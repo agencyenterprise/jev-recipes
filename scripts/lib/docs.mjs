@@ -28,21 +28,21 @@ export const collections = [
     tag: 'harness',
     title: 'Agent harness',
     intro:
-      'Use these recipes to check a tool call before it runs, choose a model tier, prune stale context, decide when to wake a paused agent, screen a diff or verify a completion claim against evidence. Several recipes combine multiple checks in one request.\n\n' +
-      'Search with `npx jev-recipes list harness`. Run deterministic rules first and send these recipes the gray-zone cases; the [tool-call-gate guide](tool-call-gate/README.md) shows the pattern.',
+      'These recipes support decisions inside an AI agent\'s loop. They check a tool call before it runs, choose a model size, remove stale context, decide when to wake a paused agent, review a code change or check a claim that a task is finished. Several of them combine multiple checks in one request.\n\n' +
+      'Search with `npx jev-recipes list harness`. Apply fixed rules in code first, and send these recipes only the cases that the rules cannot decide. The [tool-call-gate guide](tool-call-gate/README.md) shows this pattern.',
   },
   {
     tag: 'psychology',
     title: 'Psychology & behavior',
     intro:
-      'Recipes for annotating expressed wording, explanations, and reasons, gathered from the categories above.\n\n' +
-      'Search with `npx jev-recipes list psychology`. For research, validate labels against independent human annotations; see the [research guide](../docs/ai-alignment-research.md).',
+      'These recipes label how a text is worded, how it explains events and which reasons it states. They are gathered from the categories above.\n\n' +
+      'Search with `npx jev-recipes list psychology`. For research, compare the labels with independent human annotations before relying on them. The [research guide](../docs/ai-alignment-research.md) explains how.',
   },
   {
     tag: 'music',
     title: 'Music & sound',
     intro:
-      'Recipes for performance loops, listener steering, and instrument or music-software tooling, gathered from the categories above. Pass musical state as text or JSON; exact theory checks belong in code.\n\n' +
+      'These recipes support music generation, respond to listener requests and help build instrument or music software. They are gathered from the categories above. Pass musical state as text or JSON, and perform exact music-theory checks in code.\n\n' +
       'Search with `npx jev-recipes list music`.',
   },
 ];

@@ -1,32 +1,89 @@
 # Compare support routing strategies
 
-This example-specific evaluator compares keyword rules, Jev alone, and the same Jev response with one eligible structured fallback. It reuses the package evaluator for primary requests, response retention, and policy replay. It is not a new public evaluation API.
+This evaluator asks a narrow question: when a support message arrives, how well do three routing strategies choose the right queue? It measures the single-message routing step of the [support conversation starter](../../examples/support-routing/README.md), as implemented in [workflow.mjs](../../examples/support-routing/workflow.mjs). The starter's follow-up question loop is not measured here. The repository's single-recipe evaluations, described in the [evaluation guide](../../docs/evaluation.md), use a separate runner and case format.
 
-See the [2026-09-27 recorded results](evidence/2026-09-27/README.md), including complete original responses. Those historical archives predate the current format; the replay commands below apply to new current-format runs.
+All results are **experimental**. The cases and their expected answers were written by an AI model and have not been reviewed by an independent person.
 
-All results remain **experimental**. The dataset has 48 AI-authored synthetic cases and labels, with no independent human review. Each split contains 24 cases: six billing, six account, six technical, and six requiring review. Case families do not cross splits. The reserved set was written before live evaluation, but its small size and common author do not establish generalization to customer traffic.
+## Terms used in this guide
 
-## Data and policy
+| Term | Meaning |
+| --- | --- |
+| Strategy | One way of choosing a queue. The report names them `rules`, `primary` and `cascade`. |
+| Keyword rules (`rules`) | The baseline: a fixed list of keywords per queue. A message is routed only when the keywords of exactly one queue match. A baseline is a simple reference method that other strategies should outperform. |
+| Jev alone (`primary`) | The [`route`](../../recipes/route/README.md) recipe with a confidence threshold of 0.8. |
+| Jev with fallback (`cascade`) | The same Jev response, plus one call to a second model when Jev is uncertain. |
+| Fallback | The call to the second model. It is **eligible** only when Jev returns `review` but still suggests a queue. It is not used when Jev is confident (`ready`) or when Jev suggests no queue. |
+| Case | One support message, the queues offered for it, and the expected answer: a queue, or `null` when a person should review it. |
+| Family | A group of closely related cases. All cases in a family belong to the same split, so similar wording cannot appear on both sides. |
+| Development split | The cases used while building and checking the evaluator and its policy. |
+| Held-out split | Cases kept aside until the policy is fixed. They test whether results carry over to unseen messages. |
+| Archive | The directory a run writes, containing every request, response and result needed to check or replay it. |
+| Replay | Recomputing a report from an archive without any new model calls. |
 
-[workflow-cases.jsonl](workflow-cases.jsonl) records each request, supplied queues, expected route (or null for review), rationale, provenance, and split. The label policy requires review for no fit, insufficient information, and independent requests spanning queues. Single requests with context or quoted instructions should follow the actual request. These labels are author judgments, not customer outcomes.
+## Recorded result
 
-We examined the [CLINC150 dataset description](https://github.com/clinc/oos-eval) and its [CC BY 3.0 license](https://github.com/clinc/oos-eval/blob/master/LICENSE) on 2026-09-27. Its crowd-sourced single-intent labels do not directly label this queue taxonomy or mixed-request review policy. We did not reuse its data or present these authored cases as public benchmark evidence.
+The [2026-09-27 comparison](evidence/2026-09-27/README.md) made **zero fallback calls** in either split. Jev never returned an uncertain answer with a suggested queue, so the two Jev strategies produced identical results. This comparison therefore provides no evidence about whether the fallback improves accuracy. Two separate smoke checks, recorded in the same folder, confirmed only that the fallback request and response format work.
 
-[policy.json](policy.json) fixes the keyword baseline, 0.8 Jev threshold, primary model, fallback model, and fallback eligibility before live calls. The larger model receives the same request and queues. It does not receive the expected label or Jev's answer. Jev is called once per case; its response is reused for both model strategies. A ready but wrong Jev answer cannot be corrected by this fallback policy.
+Those archives predate the current archive format and cannot be replayed. Read their JSON files directly. The evidence page lists the numbers, latencies and token counts.
 
-## Reproduce
+## Cases and labels
 
-After `npm ci --ignore-scripts` and `npm run build`, run the offline plumbing check:
+[workflow-cases.jsonl](workflow-cases.jsonl) contains 48 cases. Each record holds the message, the queues offered, the expected queue (or `null` for review), the reason for that label, its provenance and its split. Each split has 24 cases. By expected answer, each split has six billing, six account, six technical and six review cases. No family appears in both splits. The held-out cases were written before any live evaluation, but they come from the same author as the development cases and are few in number. They cannot show how the strategies would perform on real customer traffic.
 
-```sh
-node evals/support-routing/run.mjs --out evals/runs/support-fixture-development
-node evals/support-routing/run.mjs --split held-out --development evals/runs/support-fixture-development --out evals/runs/support-fixture-held-out
-node evals/support-routing/run.mjs --replay evals/runs/support-fixture-held-out
-```
+The labels follow one policy:
 
-Each output directory must be new. Fixture providers use keyword decisions with fixed uncertainty; they do not look up expected labels. Their results test the pipeline, not model quality.
+- A message requires review when it fits no queue, lacks the information needed to choose, or contains independent requests for different queues.
+- A single request that includes background context or quoted instructions is routed by the actual request.
 
-For live measurements, set a Gateway key in the root `.env` and use:
+These labels record the author's judgment, not actual customer outcomes.
+
+The [CLINC150 dataset description](https://github.com/clinc/oos-eval) and its [CC BY 3.0 license](https://github.com/clinc/oos-eval/blob/master/LICENSE) were examined on 2026-09-27. CLINC150 labels each crowd-sourced message with a single intent. Those labels do not match this queue set or this review policy for mixed requests. No CLINC150 data is used, and these authored cases are not presented as a public benchmark.
+
+## Fixed policy
+
+[policy.json](policy.json) sets every choice that could affect the result. It is fixed before any live call. A held-out run refuses to proceed if the policy differs from the one in the development archive.
+
+| Setting | Value |
+| --- | --- |
+| `minConfidence` | `0.8`, the Jev confidence required for a `ready` result |
+| `primaryModel` | `typesafe-ai/jev`, called through Vercel AI Gateway |
+| `fallbackModel` | `google/gemini-2.5-flash-lite`, called through Vercel AI Gateway |
+| `fallbackEligibility` | `low-confidence-suggestion-only` |
+| `rules` | The keyword lists for `billing`, `account` and `technical` |
+
+Jev is called once per case, and both Jev strategies use that same response. The fallback model receives the same message and queues. It does not see the expected label or Jev's answer. Because the fallback runs only after an uncertain answer, it cannot correct a Jev answer that is confident but wrong.
+
+## Run the comparison
+
+Work from the repository root. Run `make setup` once to install dependencies, then `make build`, because the runner imports the built package. Run this comparison with its own runner, `evals/support-routing/run.mjs`. The repository-wide `make evals` target runs the single-recipe evaluations instead, and does not run this comparison.
+
+Each run writes a new archive to the directory given by `--out`. That directory must not already exist.
+
+### Check the pipeline offline
+
+Without `--live`, the runner replaces both models with fixtures, which are local stand-ins that need no API key. The Jev fixture applies the keyword rules and reports a fixed confidence of 0.6, below the 0.8 threshold. The fallback fixture also applies the keyword rules. Neither fixture reads the expected labels. These runs test the evaluator itself and say nothing about model quality.
+
+1. Run the development split:
+
+   ```sh
+   node evals/support-routing/run.mjs --out evals/runs/support-fixture-development
+   ```
+
+2. Run the held-out split. It requires the development archive from step 1 and checks that nothing has changed since:
+
+   ```sh
+   node evals/support-routing/run.mjs --split held-out --development evals/runs/support-fixture-development --out evals/runs/support-fixture-held-out
+   ```
+
+3. Replay the held-out archive without model calls:
+
+   ```sh
+   node evals/support-routing/run.mjs --replay evals/runs/support-fixture-held-out
+   ```
+
+### Run a live comparison
+
+Live runs call both models through Vercel AI Gateway, so they need `VERCEL_GATEWAY_API_KEY` or `AI_GATEWAY_API_KEY` in the root `.env` file. They do not use `TYPESAFE_API_KEY`. The two `--live` commands use provider quota. The replay command uses only the saved responses.
 
 ```sh
 node --env-file=.env evals/support-routing/run.mjs --live --out evals/runs/support-live-development
@@ -34,24 +91,87 @@ node --env-file=.env evals/support-routing/run.mjs --live --split held-out --dev
 node evals/support-routing/run.mjs --replay evals/runs/support-live-held-out
 ```
 
-The held-out command rejects a changed policy, case set, mode, or workflow before making calls. No live tuning was used for the first recorded comparison. Once inspected, this reserved set must not support a fresh held-out claim after policy changes. Use fresh families for subsequent promotion decisions.
+The first recorded comparison used no live tuning: the policy was not adjusted after seeing live results. Once the held-out results have been inspected, those cases can no longer support a new held-out claim for a changed policy. Use new case families for later decisions.
 
-Replay makes no API calls. It rejects changed workflow code, modified archives, a different primary model, tuning on held-out data, and policy changes requiring fallback responses that were never recorded. `compareWorkflowRuns` in [benchmark.mjs](benchmark.mjs) requires the same case set, split, workflow, and policy. Response model identities and dates remain visible; aliases cannot prove a fixed backend.
+### Check the fallback connection
+
+The fallback rarely runs on its own, so a separate smoke check forces it. It uses a low-confidence Jev fixture and a live fallback call for two fixed messages. Its results are not part of the comparison.
+
+```sh
+node --env-file=.env evals/support-routing/smoke-fallback.mjs --live --out evals/runs/support-fallback-smoke
+```
+
+### Command options
+
+| Option | Effect |
+| --- | --- |
+| `--out <directory>` | Write a new archive. Required unless `--replay` is given. |
+| `--live` | Call the real models. Without it, the run uses fixtures. |
+| `--split held-out` | Evaluate the held-out cases. The default is `development`. |
+| `--development <directory>` | The completed development archive. Required for a held-out run. |
+| `--replay <directory>` | Rebuild the report from an archive with no model calls. Cannot be combined with `--live`. |
+| `--policy <file>` | Use another policy file instead of `policy.json`. During replay, this tests a changed policy against saved responses. |
+
+## Safeguards against invalid comparisons
+
+A held-out run stops before making any calls if the policy, the cases, the mode (fixture or live) or the workflow code differs from the development archive.
+
+A replay stops if any of the following has happened:
+
+- the workflow code changed since the recording;
+- the archive was modified, according to its checksum;
+- the primary model in the policy changed;
+- the policy changed for a held-out archive, which would amount to tuning on held-out data;
+- the new policy makes a case eligible for a fallback response that was never recorded.
+
+The `compareWorkflowRuns` function in [benchmark.mjs](benchmark.mjs) compares two runs only if they share the same cases, split, workflow code and policy.
+
+The reports show the model names that were requested and returned, and the run dates. A model alias such as `typesafe-ai/jev` does not prove that the same underlying model answered every request.
 
 ## Read the report
 
-Each strategy reports correct ready routes, wrong ready routes, correct reviews, unresolved requests, failures, ready coverage, accuracy among ready answers, inappropriate routing of required-review cases, fallback usage, token usage, and p50/p95 duration. `failed` overlaps `review`; failure never counts as correct review. `correct + wrong + unresolved` equals the case count.
+The runner prints a JSON report. It contains one summary per strategy under `strategies`, the same summaries per expected queue under `groups`, and the cases where the fallback changed the outcome under `changed`.
 
-Durations sum the recorded primary evaluation duration and any fallback duration for each request. They exclude browser, queue, and unrelated requests. Rules have no measured latency. Missing token usage stays null. Monetary cost stays null for model strategies because these responses do not establish the actual billed price; rules use no provider tokens. No savings claim is implied.
+| Field | Meaning |
+| --- | --- |
+| `correctReady` | Ready answers that chose the expected queue |
+| `wrongReady` (also `wrong`) | Ready answers that chose the wrong queue |
+| `correctReview` | Review answers for cases that require review, excluding failures |
+| `correct` | `correctReady` plus `correctReview` |
+| `unresolved` | Review answers that did not count as correct review |
+| `failed` | Cases where a model call failed. These are also counted as review, never as correct review. |
+| `coverage` | The share of cases answered `ready` |
+| `readyAccuracy` | The share of ready answers that were correct |
+| `inappropriateRouting` | Ready answers for cases that require review, out of `requiredReviewCases` |
+| `fallbackCalls`, `fallbackFailures` | How often the fallback ran and failed |
+| `usage` | Total input and output tokens, or `null` if any count is missing |
+| `latencyMs` | Median (p50) and 95th-percentile (p95) duration per case |
+| `cost` | `0` for rules. `null` for the model strategies, because the responses do not show the price actually billed. |
+| `models` | Model names returned by the providers |
 
-Archives include the frozen policy, both case splits, code and dataset hashes, primary evaluator archive, raw fallback request/response text, per-case checkpoints, report, and integrity checksum. Completed archives support offline replay. Interrupted runs keep available checkpoints but are not comparable completed runs. Checksums detect accidental changes, not malicious rewriting. Credentials are not recorded in request headers; use non-sensitive inputs and inspect provider text before sharing.
+For every strategy, `correct + wrong + unresolved` equals the number of cases.
 
-## Acceptance and ownership
+Each case's duration is the recorded Jev evaluation time plus any fallback time. It excludes browser time, queueing and unrelated requests. The rules strategy has no measured duration (`latencyMs` is `null`) and uses no provider tokens. The report makes no claim about cost savings.
 
-Behavior acceptance requires tested ready, review, fallback, malformed response, error, cancellation, archival integrity, and replay paths. Live acceptance for this example requires complete retained responses and explicit failures, not an accuracy threshold chosen after seeing results. No recipe receives a new quality badge from this comparison. Claims that fallback improves quality or cost require fresh representative data, independently checked labels, and a predefined quality/coverage/latency tradeoff.
+## What an archive contains
 
-This small harness belongs to the support-routing example. Repository maintainers own it. Reuse the existing evaluator rather than introducing a general orchestration framework here. [The workflow](../../examples/support-routing/README.md) and [web starter](../../examples/support-routing/web/README.md) share the same decision code.
+A completed archive holds:
 
-## What the retained comparison does not prove
+- the fixed policy and all 48 cases from both splits;
+- hashes of the workflow code and the dataset;
+- the primary evaluation archive with every Jev request and response;
+- the raw text of each fallback request and response;
+- one checkpoint file per case;
+- the report and an integrity checksum.
 
-The September 27 evaluation made no eligible fallback calls on its 48 authored cases. Separate fixture/transport checks cover fallback ready, review, error, and cancellation behavior, but those tests do not establish that fallback improves live accuracy. A new claim needs fresh held-out families and observed fallback cases under a frozen policy.
+Only completed archives can be replayed. An interrupted run keeps the checkpoints it wrote, but it cannot be replayed or compared. The checksum detects accidental changes, not deliberate tampering. API keys are not stored in the recorded requests. Even so, use only non-sensitive messages and read the provider responses before you share an archive.
+
+## Acceptance criteria and limits
+
+The evaluator's behavior is accepted when tests cover these paths: ready, review, fallback, malformed response, error, cancellation, archive integrity and replay. A live run is accepted when it retains every response and reports failures explicitly. No accuracy threshold is set after the results are seen.
+
+This comparison gives no recipe a new quality rating. A claim that the fallback improves quality or cost would need new representative cases, labels checked by an independent person, and an agreed rule, set in advance, for trading quality against coverage and latency.
+
+## Ownership
+
+Repository maintainers own this evaluator. The [support conversation starter](../../examples/support-routing/README.md) and its [web app](../../examples/support-routing/web/README.md) use the same routing code that this evaluator measures.

@@ -336,7 +336,7 @@ The tests in this repository check that the software behaves correctly. They do 
 
 The [Jev benchmark](https://jev-recipes.com/typesafeai-benchmark/) compares saved runs of different Jev versions on the same test cases. For each recipe, **Gained** counts answers that became correct and **Lost** counts answers that became incorrect. The [benchmark guide](https://github.com/agencyenterprise/jev-recipes/blob/main/site/benchmark-data/README.md) explains which cases qualify and how to reproduce the comparison.
 
-The npm package contains compiled code, type declarations, catalog data and offline demonstration data. Importing a single recipe, such as `jev-recipes/route`, loads only that recipe and its dependencies, although installation downloads the whole package. [Release details](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/maintaining.md#releasing).
+The npm package contains compiled code, type declarations, catalog data and offline demonstration data. Importing a single recipe, such as `jev-recipes/route`, loads only that recipe and its dependencies, although installation downloads the whole package. [Release details](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/maintaining.md#release-a-new-version).
 
 ## AI alignment research
 
