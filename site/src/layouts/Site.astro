@@ -1,0 +1,48 @@
+---
+import { maintainer, metadata, source } from '../../pages.mjs';
+import '../../style.css';
+
+const { title, summary, updatedAt, type, alternates, head } = Astro.props;
+const origin = Astro.site.origin;
+const path = Astro.url.pathname;
+const home = path === '/';
+const base = home ? './' : '/';
+const links = [
+  ['#explorer', 'Explore'],
+  ['typesafeai-examples/', 'Examples'],
+  ['typesafeai-benchmark/', 'Benchmark'],
+  ['docs/getting-started/', 'Get started'],
+  ['docs/evaluation/', 'Evaluation'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={summary} />
+    <Fragment set:html={head ?? metadata({origin, path, title, summary, updatedAt, type, alternates})} />
+    {home && <link rel="preload" href="./catalog.json" as="fetch" crossorigin />}
+    <script src="../../ui.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href={home ? '#explorer' : '#guide-content'}>{home ? 'Skip to the recipe explorer' : 'Skip to content'}</a>
+    <header class="masthead">
+      <a class="brand" href={base} aria-label="Jev recipes home">jev<span>recipes</span></a>
+      <nav aria-label="Resources">
+        {links.map(([route, label]) => (
+          <a href={base + route} aria-current={path === '/' + route ? 'page' : undefined}>{label}</a>
+        ))}
+        <a href={source}>GitHub</a>
+      </nav>
+    </header>
+    <slot />
+    <footer>
+      <span>Maintained by <a rel="author" href={maintainer.url}>{maintainer.name}</a> with
+        <a href={source + '/graphs/contributors'}>jev-recipes contributors</a>.
+        MIT licensed. Independent community project. Jev and TypeSafe are products of TypeSafe AI.</span>
+      <a href={source + '/issues'}>Feedback &amp; contributions</a>
+    </footer>
+  </body>
+</html>

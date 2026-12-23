@@ -1,0 +1,85 @@
+---
+import catalog from 'virtual:jev-catalog';
+import Guide from '../../layouts/Guide.astro';
+import { recipeMetadata, source } from '../../../pages.mjs';
+import { escapeHtml, renderEvidence, schemaType } from '../../../render.js';
+
+export function getStaticPaths() {
+  return catalog.recipes.map(recipe => ({params: {id: recipe.id}, props: {recipe}}));
+}
+
+const {recipe} = Astro.props;
+const {id, title, description, useWhen, updatedAt, fixture, inputSchema, resultSchema, functionName} = recipe;
+const fields = Object.entries(inputSchema.properties ?? {});
+const required = new Set(inputSchema.required ?? []);
+const example = `import { ${functionName} } from 'jev-recipes/${id}';
+
+const result = await ${functionName}(${JSON.stringify(fixture.input, null, 2)});
+console.log(result);`;
+---
+<Guide
+  title={`${title} | Jev recipes`}
+  summary={description}
+  head={recipeMetadata(recipe, Astro.site.origin)}
+>
+  <p class="note"><a href="../">Recipe catalog</a> / {id}</p>
+  <h1>{title}</h1>
+  <p class="purpose">
+    <code>{id}</code> is a Jev recipe from the <code>jev-recipes</code> TypeScript package.
+    <Fragment set:html={escapeHtml(description)} />
+    Use it when {useWhen.charAt(0).toLowerCase() + useWhen.slice(1)}
+  </p>
+  <p class="note">Last updated <time datetime={updatedAt}>{updatedAt}</time>.</p>
+  <p>
+    <a href={'../../#' + id}>Explore this recipe interactively</a> ·
+    <a href={source + '/tree/main/recipes/' + id}>Source and implementation guide</a> ·
+    <a href="./index.md">Markdown version</a>
+  </p>
+
+  <h2>How do I use {id} in TypeScript?</h2>
+  <p>
+    Install with <code>npm install jev-recipes</code>. Requires Node.js 22.23.4 or newer and ES modules.
+    Set <code>TYPESAFE_API_KEY</code> in your server environment for live calls, which send input to TypeSafe and use API quota.
+    See the <a href={source + '/blob/main/README.md#use-a-recipe'}>installation guide</a>.
+  </p>
+  <pre><code>{example}</code></pre>
+
+  <h2>What input does {id} take?</h2>
+  <div class="table-scroll">
+    <table class="contract-table">
+      <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Needed</th></tr></thead>
+      <tbody>
+        {fields.map(([name, schema]) => (
+          <tr>
+            <th scope="row">{name}</th>
+            <td>{schemaType(schema)}</td>
+            <td>{required.has(name) ? 'Required' : 'Optional'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary>Full input and result schemas</summary>
+    <pre>{JSON.stringify({input: inputSchema, result: resultSchema}, null, 2)}</pre>
+  </details>
+
+  <h2>What does a {id} result look like?</h2>
+  <p>This hand-authored response demonstrates the contract. Run it without an API key using <code>npx jev-recipes demo {id}</code>.</p>
+  <pre set:html={escapeHtml(JSON.stringify(fixture.result, null, 2))} />
+  <Fragment set:html={recipe.guide} />
+
+  <h2>How accurate is {id}?</h2>
+  <Fragment set:html={renderEvidence(recipe, '../../')} />
+  <p>Use the <a href="../../docs/evaluation/">evaluation guide</a> to measure this decision on your own labeled cases.</p>
+
+  <h2>What are the limits of {id}?</h2>
+  <ul>{recipe.limitations.map(limit => <li set:html={escapeHtml(limit)} />)}</ul>
+
+  <h2>Which recipes are related to {id}?</h2>
+  <ul>
+    {recipe.related?.length ? recipe.related.map(item => (
+      <li><a href={`../${item.id}/`}>{item.id}</a> — {item.reason}</li>
+    )) : <li>Browse the <a href="../">full catalog</a> for more decisions.</li>}
+  </ul>
+</Guide>

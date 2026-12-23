@@ -1,0 +1,213 @@
+---
+import { source } from '../../pages.mjs';
+
+const scenes = import.meta.glob('../../../examples/*/Showcase.astro', {
+  eager: true,
+  import: 'default',
+});
+const { example, recording } = Astro.props;
+const Scene = scenes[`../../../examples/${example.id}/Showcase.astro`];
+if (!Scene) throw new Error(`Missing Showcase.astro for ${example.id}.`);
+
+const [story] = example.scenarios;
+const finish = story.steps.at(-1).at + 2;
+const decisions = story.steps.map((step) => {
+  const result = recording.results[step.name];
+  const label = result.action ?? result.commitment ?? result.verdict;
+  return { ...step, result, label: label.replaceAll('_', ' ') };
+});
+---
+<article class="simulation" data-simulation>
+  <a class="back-link" href="/typesafeai-examples/">← All examples</a>
+  <h1>{example.title}</h1>
+  <p class="summary">{example.summary}</p>
+  <div class="player" hidden>
+    <button type="button" data-play>Play simulation</button>
+    <progress value="0" max={finish} aria-label="Simulation progress"></progress>
+    <button type="button" data-finish>Skip to outcome</button>
+  </div>
+  <div class="stage">
+    <Scene input={story.input} scene={recording.scene} />
+    <section class="checks" aria-label="Recipe decisions">
+      <h2>What Jev checks</h2>
+      <span class="model">{example.model} · Simulated timing</span>
+      <p data-at="0" data-until="1" hidden>Press play to follow the decisions as they happen.</p>
+      <ol aria-live="polite" aria-relevant="additions text">
+        {decisions.map(({ at, recipe, decision, label }) => (
+          <li data-at={at}>
+            <a href={`/recipes/${recipe}/`}>{recipe}</a>
+            <p class="pending" data-at={at} data-until={at + 1} hidden>Checking…</p>
+            <div data-at={at + 1}>
+              <strong>{label}</strong>
+              <p>{decision}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+  <div role="status">
+    <p class="outcome" data-at={finish}>{story.outcome}</p>
+  </div>
+  <details class="trace">
+    <summary>Recipe inputs and results</summary>
+    {decisions.map(({ recipe, input, result }, index) => (
+      <section>
+        <h3>{index + 1}. {recipe}</h3>
+        <pre>{JSON.stringify({ input, result }, null, 2)}</pre>
+      </section>
+    ))}
+  </details>
+  <p class="example-note">The site runs the recipes with hand-written responses at build time. Playback makes no live calls and changes no external records.</p>
+  <div class="example-links">
+    <a href={`${source}/blob/main/${example.source}`}>View source ↗</a>
+    <a href={`${source}/tree/main/examples/${example.id}/`}>Setup guide</a>
+  </div>
+</article>
+
+<script>
+  import './playback.js';
+</script>
+
+<style>
+  .simulation h1 {
+    max-width: 31ch;
+    font-size: clamp(32px, 4.4vw, 48px);
+    line-height: 1.1;
+  }
+  .summary {
+    max-width: 64ch;
+    margin: 12px 0 20px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .player {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 22px 0 18px;
+  }
+  .player [data-play] {
+    min-width: 150px;
+    color: white;
+    background: var(--blue);
+  }
+  .player [data-play]:hover {
+    background: var(--ink);
+  }
+  .player button {
+    min-height: 44px;
+  }
+  progress {
+    accent-color: var(--blue);
+    flex: 1;
+    height: 6px;
+    min-width: 0;
+    border: none;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  progress::-webkit-progress-bar {
+    background: var(--wash);
+  }
+  progress::-webkit-progress-value {
+    background: var(--blue);
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(16px, 3vw, 36px);
+  }
+  .checks {
+    padding: 4px 0;
+    font-size: 15px;
+  }
+  .checks h2 {
+    font-size: 19px;
+    margin: 0;
+  }
+  .model, .checks p {
+    color: var(--muted);
+  }
+  .model {
+    font-size: 14px;
+  }
+  .checks ol {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .checks li {
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .checks a, .trace h3 {
+    font: 13px/1.6 var(--mono);
+  }
+  .checks strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 16px;
+  }
+  .checks strong::first-letter {
+    text-transform: uppercase;
+  }
+  .checks li p {
+    margin: 2px 0 0;
+    line-height: 1.45;
+  }
+  .outcome {
+    background: var(--wash);
+    padding: 16px 20px;
+    border-left: 3px solid var(--blue);
+    font-weight: 500;
+    margin: 20px 0 0;
+  }
+  .trace {
+    margin-top: 24px;
+    padding-block: 16px;
+    border-block: 1px solid var(--line);
+  }
+  .trace summary {
+    color: var(--blue);
+    font-weight: 500;
+  }
+  .trace pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 13px/1.6 var(--mono);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .simulation[data-running] :global([data-at]:not([hidden])) {
+      animation: appear 220ms ease-out;
+    }
+    .simulation[data-running] .pending {
+      animation: pulse 850ms ease-in-out infinite alternate;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(4px); }
+    }
+    @keyframes pulse {
+      to { opacity: 0.55; }
+    }
+  }
+  @media (max-width: 720px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .player {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .player [data-play] {
+      min-width: 0;
+    }
+    .player progress {
+      grid-row: 2;
+      grid-column: 1/-1;
+      width: 100%;
+    }
+  }
+</style>

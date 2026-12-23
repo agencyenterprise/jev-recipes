@@ -1,0 +1,26 @@
+---
+import catalog from 'virtual:jev-catalog';
+import Guide from '../../layouts/Guide.astro';
+import { source } from '../../../pages.mjs';
+
+export function getStaticPaths() {
+  return catalog.docs.map(doc => ({params: {name: doc.name}, props: doc}));
+}
+
+const {name, title, body, updatedAt} = Astro.props;
+const markdown = `/docs/${name}.md`;
+---
+<Guide
+  title={`${title} | Jev recipes`}
+  summary={`${title} for the jev-recipes TypeScript library.`}
+  {updatedAt}
+  alternates={[{type: 'text/markdown', href: Astro.site.origin + markdown}]}
+>
+  <p class="note"><a href="/">Jev recipes</a> / docs / {name}</p>
+  <Fragment set:html={body} />
+  <p class="note">Last updated <time datetime={updatedAt}>{updatedAt}</time>.</p>
+  <p>
+    <a href={markdown}>Markdown version</a> ·
+    <a href={source + '/blob/main' + markdown}>Source on GitHub</a>
+  </p>
+</Guide>

@@ -1,0 +1,25 @@
+---
+import catalog from 'virtual:jev-catalog';
+import Site from '../layouts/Site.astro';
+import Simulation from '../components/Simulation.astro';
+import '../../showcase.css';
+
+export function getStaticPaths() {
+  return catalog.showcases.map(({path, ...page}) => ({
+    params: {showcase: path.slice(1, -1)},
+    props: page,
+  }));
+}
+
+const { title, summary, content, updatedAt, simulation, recording } = Astro.props;
+---
+<Site {title} {summary} {updatedAt}>
+  <main class="showcase-page" id="guide-content">
+    {simulation ? (
+      <Simulation example={simulation} recording={recording} />
+    ) : (
+      <Fragment set:html={content} />
+    )}
+  </main>
+  <script src="../../showcase.js"></script>
+</Site>
