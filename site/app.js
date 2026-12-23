@@ -1,5 +1,5 @@
 import { addCopyButtons } from './ui.js';
-import { searchRecipes } from './search.js';
+import { searchRecipes } from '../dist/catalog/search.js';
 import { renderEvidence, evidenceLabel, resultFields, schemaType, escapeHtml } from './render.js';
 
 const search = document.querySelector('#search');

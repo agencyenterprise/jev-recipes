@@ -9,12 +9,14 @@ const { recipes } = JSON.parse(
   await readFile(new URL('./dist/catalog.json', import.meta.url), 'utf8'),
 );
 const find = createFindHandler({ recipes });
+const host = process.argv.includes('--local') ? '127.0.0.1' : '0.0.0.0';
 const port = Number(process.env.PORT ?? 4173);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
   throw new Error('PORT must be an integer from 1 to 65535.');
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
   '.css': 'text/css',
   '.json': 'application/json',
   '.md': 'text/markdown',
@@ -65,7 +67,7 @@ createServer(async (request, response) => {
     });
     response.end('The page could not be served. Please try again.');
   }
-}).listen(port, '0.0.0.0', () => console.log(`Catalog preview: http://127.0.0.1:${port}`));
+}).listen(port, host, () => console.log(`Catalog preview: http://127.0.0.1:${port}`));
 
 function notFound(response) {
   if (notFoundPage) {
