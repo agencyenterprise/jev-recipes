@@ -6,24 +6,24 @@ This page records a single live evaluation of five recipes, run on September 27,
 
 ## What the run established
 
-| Question                                          | Finding                                                                                                                                                                                      |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Do recipes work through Gateway?                  | Yes. Live calls used the real TypeSafe SDK and Gateway's TypeSafe-compatible endpoint. Responses of all three answer types (Choice, Score and Noul) parsed successfully.                      |
+| Question                                          | Finding                                                                                                                                                                                    |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Do recipes work through Gateway?                  | Yes. Live calls used the real TypeSafe SDK and Gateway's TypeSafe-compatible endpoint. Responses of all three answer types (Choice, Score and Noul) parsed successfully.                   |
 | Which model answered?                             | Requests and responses both named `typesafe-ai/jev`. This is an alias. It does not show which backend version answered, or which BYOK (bring-your-own-key) credential Vercel used, if any. |
-| Was direct TypeSafe access tested live?           | No. In this run the direct connection was checked only by offline tests.                                                                                                                     |
+| Was direct TypeSafe access tested live?           | No. In this run the direct connection was checked only by offline tests.                                                                                                                   |
 | Were the five recipes accurate on held-out cases? | Two recipes met their acceptance policy on synthetic cases. The other three remain experimental. See the tables below.                                                                     |
 
 ## Terms used on this page
 
-| Term              | Meaning                                                                                                                    |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Development cases | Labeled cases used to tune prompts and choose the confidence threshold.                                                    |
-| Held-out cases    | Labeled cases kept unseen until the threshold was fixed, then evaluated once with that frozen policy.                      |
+| Term              | Meaning                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Development cases | Labeled cases used to tune prompts and choose the confidence threshold.                                                   |
+| Held-out cases    | Labeled cases kept unseen until the threshold was fixed, then evaluated once with that frozen policy.                     |
 | Ready / review    | A `ready` result met the confidence threshold. A `review` result did not, and an application would pass it to a person.   |
 | Correct overall   | Cases whose decision matched the label, whether ready or review. Failed calls count as incorrect.                         |
-| Ready accuracy    | The share of `ready` results that matched the label.                                                                       |
-| Review rate       | The share of completed cases that returned `review`.                                                                       |
-| Provider failure  | A call that returned an error instead of a response, such as a connection error.                                           |
+| Ready accuracy    | The share of `ready` results that matched the label.                                                                      |
+| Review rate       | The share of completed cases that returned `review`.                                                                      |
+| Provider failure  | A call that returned an error instead of a response, such as a connection error.                                          |
 | Synthetic cases   | Cases written for testing rather than collected from real use. Here they were AI-authored and not independently reviewed. |
 
 ## Held-out results
@@ -82,16 +82,16 @@ A document recipe can lose its experimental status only if it meets every criter
 
 **paragraph-boundary**
 
-| Criterion                                           | Required   | Observed             | Met |
-| --------------------------------------------------- | ---------- | -------------------- | --- |
-| Accepted-join precision                             | ≥ 98%      | 100%                 | Yes |
-| Lower bound of the 95% bootstrap precision interval | ≥ 95%      | 100% (degenerate)    | Yes |
-| Accepted-continuation recall                        | ≥ 80%      | 96.4%                | Yes |
-| Review rate                                         | ≤ 30%      | 50.9%                | No  |
-| Accepted joins                                      | ≥ 200      | 81                   | No  |
-| Documents with accepted joins                       | ≥ 100      | 21                   | No  |
-| Provider failures                                   | 0          | 0                    | Yes |
-| Improvement over the rule baseline                  | Above zero | −10.1 to 0 points    | No  |
+| Criterion                                           | Required   | Observed          | Met |
+| --------------------------------------------------- | ---------- | ----------------- | --- |
+| Accepted-join precision                             | ≥ 98%      | 100%              | Yes |
+| Lower bound of the 95% bootstrap precision interval | ≥ 95%      | 100% (degenerate) | Yes |
+| Accepted-continuation recall                        | ≥ 80%      | 96.4%             | Yes |
+| Review rate                                         | ≤ 30%      | 50.9%             | No  |
+| Accepted joins                                      | ≥ 200      | 81                | No  |
+| Documents with accepted joins                       | ≥ 100      | 21                | No  |
+| Provider failures                                   | 0          | 0                 | Yes |
+| Improvement over the rule baseline                  | Above zero | −10.1 to 0 points | No  |
 
 The improvement row gives the 95% document-bootstrap interval for the model's accuracy minus the baseline's accuracy. The criterion requires the lower end of that interval to be above zero.
 
@@ -101,13 +101,13 @@ The checks are implemented in [acceptance.mjs](../evals/lib/acceptance.mjs). The
 
 Every response from this study is kept in the repository as a compressed archive at `evals/evidence/<recipe>/<split>-<runId>/run.json.gz`. Each held-out archive names the development run that set its threshold in `policy.selectedOn.runId`.
 
-| Recipe             | Held-out archive                                                                                                              | Development archive that set the threshold         |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| action-effects     | `held-out-8e9eb8e2-16b8-422b-8e59-5ed4b2c05d94`                                                                               | `development-5e6a8dda-1b5b-4303-b7aa-67094d4dafe2` |
-| completion-gate    | `held-out-286d6ef3-171f-42b8-80ed-7144fa86a06b`                                                                               | `development-7d00449d-b343-4833-9d77-2d8da3c3ce4e` |
+| Recipe             | Held-out archive                                                                                                            | Development archive that set the threshold         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| action-effects     | `held-out-8e9eb8e2-16b8-422b-8e59-5ed4b2c05d94`                                                                             | `development-5e6a8dda-1b5b-4303-b7aa-67094d4dafe2` |
+| completion-gate    | `held-out-286d6ef3-171f-42b8-80ed-7144fa86a06b`                                                                             | `development-7d00449d-b343-4833-9d77-2d8da3c3ce4e` |
 | context-prune      | `held-out-284b93ff-859d-4bcc-bd08-b924304510be` (rerun) and `held-out-0b28abd4-267c-4f5e-9ec5-4b3ffd68f5f3` (first attempt) | `development-2d3b8807-c465-4166-877e-4e1bfdcb4979` |
-| text-block-role    | `held-out-cc47e826-1eb4-4db7-8931-b4387bb7f866`                                                                               | `development-3ee4a404-13b0-4a60-9d52-35281782dae8` |
-| paragraph-boundary | `held-out-e243b03f-ce07-4829-a164-68d859dbe85c`                                                                               | `development-0f417565-224c-4e07-86d5-f80e27bffc8e` |
+| text-block-role    | `held-out-cc47e826-1eb4-4db7-8931-b4387bb7f866`                                                                             | `development-3ee4a404-13b0-4a60-9d52-35281782dae8` |
+| paragraph-boundary | `held-out-e243b03f-ce07-4829-a164-68d859dbe85c`                                                                             | `development-0f417565-224c-4e07-86d5-f80e27bffc8e` |
 
 The single-case live checks of `route` (Choice answers) and `model-route` (Choice and Score answers) are in `evals/evidence/route/development-bb2a43c9-1aba-4ec2-9be8-05a61286b435/` and `evals/evidence/model-route/development-a02d54ee-144c-46e9-9ada-e219570b62af/`. For `context-prune`, read `run.report.failed` in each archive to tell the first attempt (7 failures) from the rerun (0 failures). Directories named only `held-out`, without a run ID, hold a separate run with the model `jev-1.13.0` and are not part of this study.
 

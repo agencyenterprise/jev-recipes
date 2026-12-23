@@ -38,7 +38,8 @@ export function recipeBenchmarks(records) {
   const newestFirst = records
     .filter((record) => record.source === 'pinned' && record.scope === 'catalog')
     .sort(
-      (a, b) => b.version.date.localeCompare(a.version.date) || recordId(a).localeCompare(recordId(b)),
+      (a, b) =>
+        b.version.date.localeCompare(a.version.date) || recordId(a).localeCompare(recordId(b)),
     );
   const groups = new Map();
   for (const record of newestFirst) {

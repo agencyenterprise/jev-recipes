@@ -14,13 +14,13 @@ npx jev-recipes demo route
 npx jev-recipes evidence route
 ```
 
-| Command | What it shows |
-| --- | --- |
-| `list` | Recipes that match the search, with short descriptions |
+| Command    | What it shows                                                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `list`     | Recipes that match the search, with short descriptions                                                                  |
 | `describe` | The recipe's metadata, such as its limitations and related recipes, with its input and result schemas and example input |
-| `example` | Example input as JSON, which you can edit and pass to `npx jev-recipes run` for a live call |
-| `demo` | The result produced from a saved, hand-written response |
-| `evidence` | Which accuracy measurements exist for the recipe and where they came from |
+| `example`  | Example input as JSON, which you can edit and pass to `npx jev-recipes run` for a live call                             |
+| `demo`     | The result produced from a saved, hand-written response                                                                 |
+| `evidence` | Which accuracy measurements exist for the recipe and where they came from                                               |
 
 Every recipe folder contains a `demo.json` file with example input and a hand-written response. A demo shows how the recipe behaves; it does not measure accuracy. The [evaluation guide](../docs/evaluation.md#inspect-the-evidence-behind-a-recipe) explains the difference between a saved example, a current measurement and historical evidence.
 
@@ -410,11 +410,11 @@ Every recipe follows the same conventions. This section describes them once; eac
 
 Every recipe takes its input as the first argument and an optional options object as the second.
 
-| Option | Purpose |
-| --- | --- |
-| `client` | The TypeSafe client to use. By default, a client is created that reads `TYPESAFE_API_KEY` from the process environment. To configure your own, use `createClient` from `jev-recipes/client`, which loads no recipe code. |
-| `model` | The Jev version to request, such as `jev-1.13.0`. If you omit it, the request names no model and the service chooses its default version. Your application's choice is independent of the model the [repository evaluations](../docs/evaluation.md#repository-evaluation) use. |
-| `signal` | An `AbortSignal` that cancels the request. |
+| Option   | Purpose                                                                                                                                                                                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `client` | The TypeSafe client to use. By default, a client is created that reads `TYPESAFE_API_KEY` from the process environment. To configure your own, use `createClient` from `jev-recipes/client`, which loads no recipe code.                                                       |
+| `model`  | The Jev version to request, such as `jev-1.13.0`. If you omit it, the request names no model and the service chooses its default version. Your application's choice is independent of the model the [repository evaluations](../docs/evaluation.md#repository-evaluation) use. |
+| `signal` | An `AbortSignal` that cancels the request.                                                                                                                                                                                                                                     |
 
 ### Confidence threshold and status
 
@@ -426,17 +426,17 @@ A confidence threshold is the minimum probability Jev must give its answer befor
 
 Recipes of the same type share a small internal helper and therefore return the same result shape.
 
-| Recipe type | What it decides | Result fields |
-| --- | --- | --- |
-| Candidate selection | Which of your candidates matches, if any | `selection` is set only for a ready match. `suggestedSelection` keeps a low-confidence suggestion. Probabilities are keyed by your candidate IDs. Matching no candidate and an ambiguous match are separate outcomes. |
-| Item checks | A verdict for each item in a list | Each item keeps its ID, verdict, confidence and status. The coverage and tone recipes also return `allAnswered`, `allPreserved` or `allPassed`. |
-| Score | A level on an ordered rubric | `score` is Jev's expected value across the rubric levels. `level` is the most likely level index. A named label, such as `strength` or `severity`, gives that level's name. `probabilities` is keyed by level index. |
-| Gate | One yes/no question | `probability` is the probability of yes. `verdict` takes one of two values. `confidence` is the probability of the chosen side. |
-| Comparison | How two items relate, for example which one better meets a criterion | `verdict` is `first`, `second`, `tie`, `neither` or `unclear`. Jev is told that the order of presentation is irrelevant. `unclear` always requires review. |
-| Labels | Several independent yes/no questions in one request | `labels` holds one check per label, each with its own `verdict`, `probability`, `confidence` and `status`. `detected` lists the labels found present, in declaration order. The overall `status` is `review` when any label is. |
-| Assignment | One choice for each of several slots, each with its own options | `assignments` holds one entry per slot. Its `verdict` is `chosen`, `rest` or `ambiguous`. `action` holds a ready choice and `suggestedAction` a low-confidence one. Probabilities are keyed by your option IDs. The overall `status` is `review` when any slot is. |
-| Fan-out, such as `tool-call-gate` and `completion-gate` | One choice plus several yes/no labels in the same request | `verdict`, `confidence` and `probabilities` describe the choice. The labels appear under a named field such as `risks` or `signals`, with `detected` listing those present. Labels do not change the overall `status`. A guide states when a label affects another field. For example, when the verdict is `allow`, `tool-call-gate` suggests asking first unless its `irreversible` label is confidently absent. |
-| Batch, such as `route-many` | The same decision for many inputs | Inputs are split into chunks of `batchSize`, with one request per chunk, sent concurrently. `items` keeps the input order, `usage` sums tokens across requests, `requestsMade` counts the requests, and the overall `status` is `review` when any item is. |
+| Recipe type                                             | What it decides                                                      | Result fields                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Candidate selection                                     | Which of your candidates matches, if any                             | `selection` is set only for a ready match. `suggestedSelection` keeps a low-confidence suggestion. Probabilities are keyed by your candidate IDs. Matching no candidate and an ambiguous match are separate outcomes.                                                                                                                                                                                             |
+| Item checks                                             | A verdict for each item in a list                                    | Each item keeps its ID, verdict, confidence and status. The coverage and tone recipes also return `allAnswered`, `allPreserved` or `allPassed`.                                                                                                                                                                                                                                                                   |
+| Score                                                   | A level on an ordered rubric                                         | `score` is Jev's expected value across the rubric levels. `level` is the most likely level index. A named label, such as `strength` or `severity`, gives that level's name. `probabilities` is keyed by level index.                                                                                                                                                                                              |
+| Gate                                                    | One yes/no question                                                  | `probability` is the probability of yes. `verdict` takes one of two values. `confidence` is the probability of the chosen side.                                                                                                                                                                                                                                                                                   |
+| Comparison                                              | How two items relate, for example which one better meets a criterion | `verdict` is `first`, `second`, `tie`, `neither` or `unclear`. Jev is told that the order of presentation is irrelevant. `unclear` always requires review.                                                                                                                                                                                                                                                        |
+| Labels                                                  | Several independent yes/no questions in one request                  | `labels` holds one check per label, each with its own `verdict`, `probability`, `confidence` and `status`. `detected` lists the labels found present, in declaration order. The overall `status` is `review` when any label is.                                                                                                                                                                                   |
+| Assignment                                              | One choice for each of several slots, each with its own options      | `assignments` holds one entry per slot. Its `verdict` is `chosen`, `rest` or `ambiguous`. `action` holds a ready choice and `suggestedAction` a low-confidence one. Probabilities are keyed by your option IDs. The overall `status` is `review` when any slot is.                                                                                                                                                |
+| Fan-out, such as `tool-call-gate` and `completion-gate` | One choice plus several yes/no labels in the same request            | `verdict`, `confidence` and `probabilities` describe the choice. The labels appear under a named field such as `risks` or `signals`, with `detected` listing those present. Labels do not change the overall `status`. A guide states when a label affects another field. For example, when the verdict is `allow`, `tool-call-gate` suggests asking first unless its `irreversible` label is confidently absent. |
+| Batch, such as `route-many`                             | The same decision for many inputs                                    | Inputs are split into chunks of `batchSize`, with one request per chunk, sent concurrently. `items` keeps the input order, `usage` sums tokens across requests, `requestsMade` counts the requests, and the overall `status` is `review` when any item is.                                                                                                                                                        |
 
 [`game-action`](game-action/README.md) differs from the candidate-selection recipes. It returns the original selected JSON action and Jev's confidence directly, and its probabilities are keyed by internal labels. An empty action list returns `null` without a model call.
 

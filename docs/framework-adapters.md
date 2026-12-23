@@ -26,11 +26,11 @@ The adapters need the framework package itself. Both framework packages are opti
 
 Every adapter function accepts the three recipe options. They work as they do in a direct recipe call.
 
-| Option   | Meaning                                                                                                                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Option   | Meaning                                                                                                                                                                                                                                                   |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `client` | The object that sends requests to Jev. Without it, each recipe creates a TypeSafe client that reads `TYPESAFE_API_KEY`. To use Vercel AI Gateway or saved test responses instead, pass a client as described in [the integration guide](integrations.md). |
-| `model`  | The Jev model ID, such as `jev-1.13.0`. This option does not select the text model that the framework runs.                                                                                                                                                |
-| `signal` | An `AbortSignal` that cancels pending Jev requests. Guards, completion checks and recipe tools also stop when the framework aborts the tool call. `routeModelStep` uses only the signal that you supply.                                                    |
+| `model`  | The Jev model ID, such as `jev-1.13.0`. This option does not select the text model that the framework runs.                                                                                                                                               |
+| `signal` | An `AbortSignal` that cancels pending Jev requests. Guards, completion checks and recipe tools also stop when the framework aborts the tool call. `routeModelStep` uses only the signal that you supply.                                                  |
 
 Live calls send data to TypeSafe and use your API quota. The [AI SDK example](../examples/ai-sdk-agent/README.md) and the [LangChain example](../examples/langchain-tools/README.md) run offline with saved responses.
 
@@ -84,13 +84,13 @@ The [runnable example](../examples/ai-sdk-agent/README.md) exercises the guard, 
 
 ### Functions
 
-| Function                      | Recipe            | AI SDK setting         | Behavior                                                                                                                                                                                                                         |
-| ----------------------------- | ----------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `recipeTool(name, options)`   | any               | `tools`                | Returns one tool whose description and JSON input schema come from the recipe catalog. The text model writes the recipe input. The recipe validates that input and returns its full result.                                      |
-| `recipeTools(names, options)` | any               | `tools`                | Returns several recipe tools in an object keyed by recipe ID.                                                                                                                                                                    |
+| Function                      | Recipe            | AI SDK setting         | Behavior                                                                                                                                                                                                                                         |
+| ----------------------------- | ----------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `recipeTool(name, options)`   | any               | `tools`                | Returns one tool whose description and JSON input schema come from the recipe catalog. The text model writes the recipe input. The recipe validates that input and returns its full result.                                                      |
+| `recipeTools(names, options)` | any               | `tools`                | Returns several recipe tools in an object keyed by recipe ID.                                                                                                                                                                                    |
 | `guardTools(tools, options)`  | `tool-call-gate`  | `tools`                | Wraps each tool that has a local `execute` function. In enforce mode, allowed calls run and blocked calls return a reason. Other tools pass through unchanged, except as described in [shadow mode and tool rules](#shadow-mode-and-tool-rules). |
-| `routeModelStep(options)`     | `model-route`     | `prepareStep`          | Chooses a candidate model once per `generateText` or `streamText` call and applies it to every step. An uncertain decision uses `fallback` when supplied, otherwise the call's own model.                                         |
-| `completionCheck(options)`    | `completion-gate` | `tools` and `stopWhen` | Adds a `report_completion` tool. Its stop condition fires when the last step contains an accepted report. A rejected report returns the reason to the model. Other conditions, such as a step limit, can also end the loop.       |
+| `routeModelStep(options)`     | `model-route`     | `prepareStep`          | Chooses a candidate model once per `generateText` or `streamText` call and applies it to every step. An uncertain decision uses `fallback` when supplied, otherwise the call's own model.                                                        |
+| `completionCheck(options)`    | `completion-gate` | `tools` and `stopWhen` | Adds a `report_completion` tool. Its stop condition fires when the last step contains an accepted report. A rejected report returns the reason to the model. Other conditions, such as a step limit, can also end the loop.                      |
 
 ### Options
 
@@ -127,9 +127,9 @@ A Jev review that needs this text throws an error if it cannot find any, so the 
 
 In enforce mode, a guarded tool returns one of three results:
 
-| Result                     | Type                    | Contents                                                                                                                     |
-| -------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| The original tool's result | Your tool's output type | Returned when Jev allowed the call and the tool ran.                                                                         |
+| Result                     | Type                    | Contents                                                                                                                      |
+| -------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| The original tool's result | Your tool's output type | Returned when Jev allowed the call and the tool ran.                                                                          |
 | A block from a Jev review  | `BlockedToolOutput`     | `{ kind: 'jev-recipes/blocked-tool-output', blocked: true, action, verdict, status, detected, confidence, message }`          |
 | A block from a local rule  | `RuleBlockedToolOutput` | `{ kind: 'jev-recipes/rule-blocked-tool-output', toolName, source: 'rule', action, blocked: true, executed: false, message }` |
 
@@ -178,11 +178,11 @@ const tools = [
 
 Pass the tools to `bindTools`, a LangGraph `ToolNode` or `createAgent`. Object results become JSON in the tool message. The [runnable example](../examples/langchain-tools/README.md) invokes each tool directly with saved responses.
 
-| Function                      | Recipe            | Behavior                                                                                                                                                            |
-| ----------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `recipeTool(name, options)`   | any               | Returns a `DynamicStructuredTool` named after the recipe, with the catalog description and JSON input schema.                                                       |
-| `recipeTools(names, options)` | any               | Returns several recipe tools in an array, in the order of `names`.                                                                                                  |
-| `guardTools(tools, options)`  | `tool-call-gate`  | Wraps each tool and keeps its name, description, schema and `returnDirect` setting. An allowed call is passed to the original tool.                                 |
+| Function                      | Recipe            | Behavior                                                                                                                                                             |
+| ----------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `recipeTool(name, options)`   | any               | Returns a `DynamicStructuredTool` named after the recipe, with the catalog description and JSON input schema.                                                        |
+| `recipeTools(names, options)` | any               | Returns several recipe tools in an array, in the order of `names`.                                                                                                   |
+| `guardTools(tools, options)`  | `tool-call-gate`  | Wraps each tool and keeps its name, description, schema and `returnDirect` setting. An allowed call is passed to the original tool.                                  |
 | `completionTool(options)`     | `completion-gate` | Returns a `report_completion` tool that returns `{ accepted, verdict, status, detected, confidence, message }`. Your application stops the loop on `accepted: true`. |
 
 The LangChain functions accept the same options as the AI SDK functions, with these differences:

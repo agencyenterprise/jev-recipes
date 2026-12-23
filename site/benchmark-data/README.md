@@ -4,16 +4,16 @@ The [Jev benchmark page](https://jev-recipes.com/typesafeai-benchmark/) shows ho
 
 ## Terms used in this guide
 
-| Term | Meaning |
-| --- | --- |
-| Pinned model | A run that requests an exact Jev version, such as `jev-1.14.0`, and checks that every response came from that version. |
-| Approved model | A version listed in [evals/lib/models.mjs](../../evals/lib/models.mjs). Only approved versions can be benchmarked. |
-| Snapshot | One saved record of one pinned model's results on one UTC date. Snapshots are stored in `records/`, one per model per date. |
-| Case | One test input with its expected answer, taken from a recipe's single-recipe dataset in `evals/<recipe>/cases.jsonl`. A `route-many` batch of tickets counts as one case. |
-| Development split | The cases used for ordinary measurement. The benchmark scores only these. Held-out cases, which are reserved for unbiased checks, are never used. |
-| Gained | A case answered incorrectly in the first run and correctly in the second. |
-| Lost | A case answered correctly in the first run and incorrectly in the second. |
-| Historical comparison | The original comparison of two provider-default runs, made before pinned models were used. It is kept separate from pinned snapshots. |
+| Term                  | Meaning                                                                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pinned model          | A run that requests an exact Jev version, such as `jev-1.14.0`, and checks that every response came from that version.                                                    |
+| Approved model        | A version listed in [evals/lib/models.mjs](../../evals/lib/models.mjs). Only approved versions can be benchmarked.                                                        |
+| Snapshot              | One saved record of one pinned model's results on one UTC date. Snapshots are stored in `records/`, one per model per date.                                               |
+| Case                  | One test input with its expected answer, taken from a recipe's single-recipe dataset in `evals/<recipe>/cases.jsonl`. A `route-many` batch of tickets counts as one case. |
+| Development split     | The cases used for ordinary measurement. The benchmark scores only these. Held-out cases, which are reserved for unbiased checks, are never used.                         |
+| Gained                | A case answered incorrectly in the first run and correctly in the second.                                                                                                 |
+| Lost                  | A case answered correctly in the first run and incorrectly in the second.                                                                                                 |
+| Historical comparison | The original comparison of two provider-default runs, made before pinned models were used. It is kept separate from pinned snapshots.                                     |
 
 A comparison can use two different versions, or the same version on two dates to see whether its answers changed. The site builds every compatible pair of snapshots, in both directions.
 

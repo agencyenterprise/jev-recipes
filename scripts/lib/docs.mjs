@@ -30,7 +30,7 @@ export const collections = [
     tag: 'harness',
     title: 'Agent harness',
     intro:
-      'These recipes support decisions inside an AI agent\'s loop. They check a tool call before it runs, choose a model size, remove stale context, decide when to wake a paused agent, review a code change or check a claim that a task is finished. Several of them combine multiple checks in one request.\n\n' +
+      "These recipes support decisions inside an AI agent's loop. They check a tool call before it runs, choose a model size, remove stale context, decide when to wake a paused agent, review a code change or check a claim that a task is finished. Several of them combine multiple checks in one request.\n\n" +
       'Search with `npx jev-recipes list harness`. Apply fixed rules in code first, and send these recipes only the cases that the rules cannot decide. The [tool-call-gate guide](tool-call-gate/README.md) shows this pattern.',
   },
   {

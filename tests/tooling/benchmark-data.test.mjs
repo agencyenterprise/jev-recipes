@@ -106,7 +106,9 @@ test('guide rows use the latest comparable catalog run for each model', () => {
   });
   const older = record('jev-1.13.0', '2026-12-21', { outcomes: ['wrong-ready', 'wrong-ready'] });
   const first = record('jev-1.13.0', '2026-12-22');
-  const second = record('jev-1.14.0', '2026-12-23', { outcomes: ['correct-review', 'correct-review'] });
+  const second = record('jev-1.14.0', '2026-12-23', {
+    outcomes: ['correct-review', 'correct-review'],
+  });
   const incompatible = record('jev-1.16.0', '2026-12-22', { datasetFingerprint: 'other' });
   const partial = { ...record('jev-1.16.0', '2026-12-24'), scope: undefined };
   const rows = recipeBenchmarks([older, second, first, incompatible, partial]).get('route');

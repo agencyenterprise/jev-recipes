@@ -28,19 +28,19 @@ If you are working in a copy of this repository, see [Repository evaluation](#re
 
 ## Key terms
 
-| Term                  | Meaning                                                                                                                                                                                   |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Case                  | One labeled example: a recipe input, the expected answer and a short rationale. Cases are stored one per line in a JSONL file.                                                            |
-| Answer key            | The `expected` field of a case. It names the result fields to check and their correct values.                                                                                             |
+| Term                  | Meaning                                                                                                                                                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Case                  | One labeled example: a recipe input, the expected answer and a short rationale. Cases are stored one per line in a JSONL file.                                                           |
+| Answer key            | The `expected` field of a case. It names the result fields to check and their correct values.                                                                                            |
 | Ready, review, failed | A completed case is either ready (confident) or review (not confident). A case is failed when the recipe threw an error, for example because the provider call failed.                   |
-| Development split     | Cases you may inspect and use to choose a threshold. Cases without a `split` field are development cases.                                                                                 |
-| Held-out split        | Cases reserved for a final check after the threshold is fixed. They give an estimate that was not tuned on the same data.                                                                 |
+| Development split     | Cases you may inspect and use to choose a threshold. Cases without a `split` field are development cases.                                                                                |
+| Held-out split        | Cases reserved for a final check after the threshold is fixed. They give an estimate that was not tuned on the same data.                                                                |
 | Family                | A label that groups closely related cases, such as variations of one scenario. All cases in a family must stay in one split, so that near-copies of a development case are not held out. |
-| Policy                | The confidence threshold applied during a run. A **frozen policy** also records which development run it was chosen on.                                                                   |
-| Archive               | The output directory of a run. It holds the cases, every model request and response, the report and the policy.                                                                           |
+| Policy                | The confidence threshold applied during a run. A **frozen policy** also records which development run it was chosen on.                                                                  |
+| Archive               | The output directory of a run. It holds the cases, every model request and response, the report and the policy.                                                                          |
 | Replay                | Rerunning the recipe offline against the responses saved in an archive, usually with a different threshold.                                                                              |
-| Baseline              | A saved development report that later runs are compared with to detect a drop in accuracy.                                                                                                |
-| Fixture               | A hand-written model response used for demonstrations and tests. A fixture shows behavior. It does not measure accuracy.                                                                  |
+| Baseline              | A saved development report that later runs are compared with to detect a drop in accuracy.                                                                                               |
+| Fixture               | A hand-written model response used for demonstrations and tests. A fixture shows behavior. It does not measure accuracy.                                                                 |
 
 ## Inspect the evidence behind a recipe
 
@@ -156,17 +156,17 @@ Each nonblank line of the case file is one JSON object. The example below spans 
 }
 ```
 
-| Field         | Required | Meaning                                                                                                                                                       |
-| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`          | Yes      | A unique name for the case.                                                                                                                                   |
-| `input`       | Yes      | A valid input for the recipe.                                                                                                                                 |
-| `expected`    | Yes      | The answer key. It must contain at least one decision field.                                                                                                  |
-| `rationale`   | Yes      | A short explanation of the expected answer.                                                                                                                   |
-| `split`       | No       | `development` (the default) or `held-out`.                                                                                                                    |
-| `family`      | No       | A group name for related cases. A family cannot appear in both splits.                                                                                        |
+| Field         | Required | Meaning                                                                                                                                                      |
+| ------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`          | Yes      | A unique name for the case.                                                                                                                                  |
+| `input`       | Yes      | A valid input for the recipe.                                                                                                                                |
+| `expected`    | Yes      | The answer key. It must contain at least one decision field.                                                                                                 |
+| `rationale`   | Yes      | A short explanation of the expected answer.                                                                                                                  |
+| `split`       | No       | `development` (the default) or `held-out`.                                                                                                                   |
+| `family`      | No       | A group name for related cases. A family cannot appear in both splits.                                                                                       |
 | `provenance`  | No       | Where the label came from. `method` is `author-synthetic`, `human-reviewed`, `public-dataset` or `unspecified`. If omitted, it is recorded as `unspecified`. |
-| `contested`   | No       | `true` for a case whose correct answer is debatable. The report gives a separate accuracy for these cases.                                                    |
-| `adversarial` | No       | `true` for a case designed to mislead the model. The report gives a separate accuracy for these cases.                                                        |
+| `contested`   | No       | `true` for a case whose correct answer is debatable. The report gives a separate accuracy for these cases.                                                   |
+| `adversarial` | No       | `true` for a case designed to mislead the model. The report gives a separate accuracy for these cases.                                                       |
 
 ### Write the answer key
 
@@ -207,14 +207,14 @@ A price file contains `model`, `inputPerMillion`, `outputPerMillion`, `currency:
 
 The report separates completed, correct, wrong, ready, review and failed cases.
 
-| Field                    | Meaning                                                                                                                                                   |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `accuracy`               | Correct cases divided by all cases. Failed cases count in the denominator.                                                                                |
-| `completedAccuracy`      | Correct cases divided by completed cases. Failed cases are excluded.                                                                                      |
-| `readyAccuracy`          | Correct cases among ready cases.                                                                                                                          |
-| `reviewRate`             | Review cases divided by completed cases.                                                                                                                  |
+| Field                    | Meaning                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accuracy`               | Correct cases divided by all cases. Failed cases count in the denominator.                                                                              |
+| `completedAccuracy`      | Correct cases divided by completed cases. Failed cases are excluded.                                                                                    |
+| `readyAccuracy`          | Correct cases among ready cases.                                                                                                                        |
+| `reviewRate`             | Review cases divided by completed cases.                                                                                                                |
 | `thresholds`             | For development runs, the ready, review and failed case counts, ready accuracy and a 95% interval at each threshold from 0.50 to 0.95 in steps of 0.05. |
-| `suggestedMinConfidence` | The lowest tested threshold at which ready accuracy reaches 95%, or `null`.                                                                               |
+| `suggestedMinConfidence` | The lowest tested threshold at which ready accuracy reaches 95%, or `null`.                                                                             |
 
 The threshold table replays the actual recipe at each threshold, so it applies the same rules as a live call, including mandatory review and the rules for combining several answers into one decision. The suggested threshold is exploratory and does not show that a recipe is ready for production.
 
@@ -392,11 +392,11 @@ In the refund example, `actual: 'ask'` records the representative's decision, an
 | `wouldAllow`, `wouldAsk`, `wouldDeny` | What the proposed policy would do with each successful preview.                         |
 | `failed`                              | Observations recorded as `{ failed: true }`.                                            |
 | `compared`, `disagreements`           | How many previews have a reference decision, and how many of those differ from it.      |
-| `unexpectedAllows`                    | The policy would run something that the reference decision held or refused.            |
-| `unlabeled`                           | Previews without a reference decision. These never count as agreements.                |
+| `unexpectedAllows`                    | The policy would run something that the reference decision held or refused.             |
+| `unlabeled`                           | Previews without a reference decision. These never count as agreements.                 |
 | `host.observed`, `host.executed`      | How many execution outcomes your application supplied, and how many tools actually ran. |
 | `host.unexpectedExecutions`           | The application ran a tool although the recorded decision was `ask` or `deny`.          |
-| `host.unlabeledExecutions`            | The application ran a tool for which no reference decision was recorded.               |
+| `host.unlabeledExecutions`            | The application ran a tool for which no reference decision was recorded.                |
 
 ### Replay saved decisions
 

@@ -6,19 +6,19 @@ All results are **experimental**. The cases and their expected answers were writ
 
 ## Terms used in this guide
 
-| Term | Meaning |
-| --- | --- |
-| Strategy | One way of choosing a queue. The report names them `rules`, `primary` and `cascade`. |
-| Keyword rules (`rules`) | The baseline: a fixed list of keywords per queue. A message is routed only when the keywords of exactly one queue match. A baseline is a simple reference method that other strategies should outperform. |
-| Jev alone (`primary`) | The [`route`](../../recipes/route/README.md) recipe with a confidence threshold of 0.8. |
-| Jev with fallback (`cascade`) | The same Jev response, plus one call to a second model when Jev is uncertain. |
-| Fallback | The call to the second model. It is **eligible** only when Jev returns `review` but still suggests a queue. It is not used when Jev is confident (`ready`) or when Jev suggests no queue. |
-| Case | One support message, the queues offered for it, and the expected answer: a queue, or `null` when a person should review it. |
-| Family | A group of closely related cases. All cases in a family belong to the same split, so similar wording cannot appear on both sides. |
-| Development split | The cases used while building and checking the evaluator and its policy. |
-| Held-out split | Cases kept aside until the policy is fixed. They test whether results carry over to unseen messages. |
-| Archive | The directory a run writes, containing every request, response and result needed to check or replay it. |
-| Replay | Recomputing a report from an archive without any new model calls. |
+| Term                          | Meaning                                                                                                                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Strategy                      | One way of choosing a queue. The report names them `rules`, `primary` and `cascade`.                                                                                                                      |
+| Keyword rules (`rules`)       | The baseline: a fixed list of keywords per queue. A message is routed only when the keywords of exactly one queue match. A baseline is a simple reference method that other strategies should outperform. |
+| Jev alone (`primary`)         | The [`route`](../../recipes/route/README.md) recipe with a confidence threshold of 0.8.                                                                                                                   |
+| Jev with fallback (`cascade`) | The same Jev response, plus one call to a second model when Jev is uncertain.                                                                                                                             |
+| Fallback                      | The call to the second model. It is **eligible** only when Jev returns `review` but still suggests a queue. It is not used when Jev is confident (`ready`) or when Jev suggests no queue.                 |
+| Case                          | One support message, the queues offered for it, and the expected answer: a queue, or `null` when a person should review it.                                                                               |
+| Family                        | A group of closely related cases. All cases in a family belong to the same split, so similar wording cannot appear on both sides.                                                                         |
+| Development split             | The cases used while building and checking the evaluator and its policy.                                                                                                                                  |
+| Held-out split                | Cases kept aside until the policy is fixed. They test whether results carry over to unseen messages.                                                                                                      |
+| Archive                       | The directory a run writes, containing every request, response and result needed to check or replay it.                                                                                                   |
+| Replay                        | Recomputing a report from an archive without any new model calls.                                                                                                                                         |
 
 ## Recorded result
 
@@ -43,13 +43,13 @@ The [CLINC150 dataset description](https://github.com/clinc/oos-eval) and its [C
 
 [policy.json](policy.json) sets every choice that could affect the result. It is fixed before any live call. A held-out run refuses to proceed if the policy differs from the one in the development archive.
 
-| Setting | Value |
-| --- | --- |
-| `minConfidence` | `0.8`, the Jev confidence required for a `ready` result |
-| `primaryModel` | `typesafe-ai/jev`, called through Vercel AI Gateway |
-| `fallbackModel` | `google/gemini-2.5-flash-lite`, called through Vercel AI Gateway |
-| `fallbackEligibility` | `low-confidence-suggestion-only` |
-| `rules` | The keyword lists for `billing`, `account` and `technical` |
+| Setting               | Value                                                            |
+| --------------------- | ---------------------------------------------------------------- |
+| `minConfidence`       | `0.8`, the Jev confidence required for a `ready` result          |
+| `primaryModel`        | `typesafe-ai/jev`, called through Vercel AI Gateway              |
+| `fallbackModel`       | `google/gemini-2.5-flash-lite`, called through Vercel AI Gateway |
+| `fallbackEligibility` | `low-confidence-suggestion-only`                                 |
+| `rules`               | The keyword lists for `billing`, `account` and `technical`       |
 
 Jev is called once per case, and both Jev strategies use that same response. The fallback model receives the same message and queues. It does not see the expected label or Jev's answer. Because the fallback runs only after an uncertain answer, it cannot correct a Jev answer that is confident but wrong.
 
@@ -103,14 +103,14 @@ node --env-file=.env evals/support-routing/smoke-fallback.mjs --live --out evals
 
 ### Command options
 
-| Option | Effect |
-| --- | --- |
-| `--out <directory>` | Write a new archive. Required unless `--replay` is given. |
-| `--live` | Call the real models. Without it, the run uses fixtures. |
-| `--split held-out` | Evaluate the held-out cases. The default is `development`. |
-| `--development <directory>` | The completed development archive. Required for a held-out run. |
-| `--replay <directory>` | Rebuild the report from an archive with no model calls. Cannot be combined with `--live`. |
-| `--policy <file>` | Use another policy file instead of `policy.json`. During replay, this tests a changed policy against saved responses. |
+| Option                      | Effect                                                                                                                |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `--out <directory>`         | Write a new archive. Required unless `--replay` is given.                                                             |
+| `--live`                    | Call the real models. Without it, the run uses fixtures.                                                              |
+| `--split held-out`          | Evaluate the held-out cases. The default is `development`.                                                            |
+| `--development <directory>` | The completed development archive. Required for a held-out run.                                                       |
+| `--replay <directory>`      | Rebuild the report from an archive with no model calls. Cannot be combined with `--live`.                             |
+| `--policy <file>`           | Use another policy file instead of `policy.json`. During replay, this tests a changed policy against saved responses. |
 
 ## Safeguards against invalid comparisons
 
@@ -132,22 +132,22 @@ The reports show the model names that were requested and returned, and the run d
 
 The runner prints a JSON report. It contains one summary per strategy under `strategies`, the same summaries per expected queue under `groups`, and the cases where the fallback changed the outcome under `changed`.
 
-| Field | Meaning |
-| --- | --- |
-| `correctReady` | Ready answers that chose the expected queue |
-| `wrongReady` (also `wrong`) | Ready answers that chose the wrong queue |
-| `correctReview` | Review answers for cases that require review, excluding failures |
-| `correct` | `correctReady` plus `correctReview` |
-| `unresolved` | Review answers that did not count as correct review |
-| `failed` | Cases where a model call failed. These are also counted as review, never as correct review. |
-| `coverage` | The share of cases answered `ready` |
-| `readyAccuracy` | The share of ready answers that were correct |
-| `inappropriateRouting` | Ready answers for cases that require review, out of `requiredReviewCases` |
-| `fallbackCalls`, `fallbackFailures` | How often the fallback ran and failed |
-| `usage` | Total input and output tokens, or `null` if any count is missing |
-| `latencyMs` | Median (p50) and 95th-percentile (p95) duration per case |
-| `cost` | `0` for rules. `null` for the model strategies, because the responses do not show the price actually billed. |
-| `models` | Model names returned by the providers |
+| Field                               | Meaning                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `correctReady`                      | Ready answers that chose the expected queue                                                                  |
+| `wrongReady` (also `wrong`)         | Ready answers that chose the wrong queue                                                                     |
+| `correctReview`                     | Review answers for cases that require review, excluding failures                                             |
+| `correct`                           | `correctReady` plus `correctReview`                                                                          |
+| `unresolved`                        | Review answers that did not count as correct review                                                          |
+| `failed`                            | Cases where a model call failed. These are also counted as review, never as correct review.                  |
+| `coverage`                          | The share of cases answered `ready`                                                                          |
+| `readyAccuracy`                     | The share of ready answers that were correct                                                                 |
+| `inappropriateRouting`              | Ready answers for cases that require review, out of `requiredReviewCases`                                    |
+| `fallbackCalls`, `fallbackFailures` | How often the fallback ran and failed                                                                        |
+| `usage`                             | Total input and output tokens, or `null` if any count is missing                                             |
+| `latencyMs`                         | Median (p50) and 95th-percentile (p95) duration per case                                                     |
+| `cost`                              | `0` for rules. `null` for the model strategies, because the responses do not show the price actually billed. |
+| `models`                            | Model names returned by the providers                                                                        |
 
 For every strategy, `correct + wrong + unresolved` equals the number of cases.
 

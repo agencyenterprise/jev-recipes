@@ -50,13 +50,13 @@ Pin a model version when you compare evaluations. A model **alias**, such as the
 
 `createClient(config)` returns a `TypeSafeClient` from the `@typesafe-ai/sdk` package. It passes every setting to that client, but it sets a 30-second timeout and turns logging off unless you supply other values. Settings that you omit fall back to environment variables and then to the SDK defaults:
 
-| Setting        | Environment variable     | Default when omitted                                                                                       |
-| -------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `apiKey`       | `TYPESAFE_API_KEY`       | None. The client throws an error if no key is found.                                                       |
-| `baseURL`      | `TYPESAFE_BASE_URL`      | `https://api.typesafe.ai`                                                                                  |
-| `defaultModel` | `TYPESAFE_DEFAULT_MODEL` | `jev-latest`                                                                                               |
-| `timeout`      | None                     | 30,000 milliseconds                                                                                        |
-| `logLevel`     | None                     | `off`. `TYPESAFE_LOG_LEVEL` has no effect unless you pass `logLevel` yourself.                             |
+| Setting        | Environment variable     | Default when omitted                                                                                      |
+| -------------- | ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `apiKey`       | `TYPESAFE_API_KEY`       | None. The client throws an error if no key is found.                                                      |
+| `baseURL`      | `TYPESAFE_BASE_URL`      | `https://api.typesafe.ai`                                                                                 |
+| `defaultModel` | `TYPESAFE_DEFAULT_MODEL` | `jev-latest`                                                                                              |
+| `timeout`      | None                     | 30,000 milliseconds                                                                                       |
+| `logLevel`     | None                     | `off`. `TYPESAFE_LOG_LEVEL` has no effect unless you pass `logLevel` yourself.                            |
 | `retry`        | None                     | The SDK's policy: up to two retries after HTTP 408, 429 or 5xx responses, connection errors and timeouts. |
 
 Recipes add no retries of their own. The client refuses to run in a browser, because the page would expose your API key. Keep `TYPESAFE_API_KEY` and live calls on a server.
@@ -118,11 +118,11 @@ A client is compatible when it sends System One requests and returns System One 
 
 A response contains `model`, `usage` with nonnegative integer `input_tokens` and `output_tokens`, and `answers` keyed by question name. Each answer has one of three shapes. See [TypeSafe's primitives](https://docs.typesafe.ai/introduction).
 
-| Question type | Answer fields                                                                                                  |
-| ------------- | -------------------------------------------------------------------------------------------------------------- |
-| `choice`      | `choice`, one of the supplied labels; `confidence`; and `probabilities`, one for every label, summing to 1     |
+| Question type | Answer fields                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| `choice`      | `choice`, one of the supplied labels; `confidence`; and `probabilities`, one for every label, summing to 1      |
 | `score`       | `score`, the expected rubric level; `confidence`; and `probabilities`, one for every rubric level, summing to 1 |
-| `noul`        | `noul`, the probability of a yes answer, from 0 to 1                                                           |
+| `noul`        | `noul`, the probability of a yes answer, from 0 to 1                                                            |
 
 An injected client must honor the abort signal and must reject on failure. Recipes validate response shapes and reject malformed answers. They do not convert provider failures into successful judgments. Your application chooses retries and concurrency. A `ready` decision is not permission to execute an action.
 

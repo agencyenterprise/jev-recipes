@@ -36,11 +36,11 @@ npx jev-recipes demo route --compare
 
 The demonstration uses three hand-written messages and a confidence threshold of 80%.
 
-| Customer message                                                          | Result                                                                       |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| “I was charged twice for my subscription. Can someone check the invoice?” | Ready: send to `billing`. Jev is 90% confident.                              |
-| “The payment page froze. Was I charged?”                                  | Review: `technical` was the best guess, but only at 60% confidence.          |
-| “Are you hiring designers?”                                               | Review: the message fits neither team, so the recipe makes no suggestion.    |
+| Customer message                                                          | Result                                                                    |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| “I was charged twice for my subscription. Can someone check the invoice?” | Ready: send to `billing`. Jev is 90% confident.                           |
+| “The payment page froze. Was I charged?”                                  | Review: `technical` was the best guess, but only at 60% confidence.       |
+| “Are you hiring designers?”                                               | Review: the message fits neither team, so the recipe makes no suggestion. |
 
 Only send a message onward when `status` is `ready`. A `review` result always has `route: null`. If the service itself fails, the function throws an error instead of returning a result.
 
@@ -136,12 +136,12 @@ This command prints a saved JSON result with `result.status: "ready"` and `resul
 
 Every recipe returns a structured result or throws an error. The table below describes the possible outcomes.
 
-| Outcome                                                 | Meaning and recommended action                                                                                   |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `status: 'ready'`                                       | Jev is confident enough. For `route`, `result.route` holds the chosen team, and your application can act on it.  |
-| `status: 'review'`                                      | Jev is not confident enough. For `route`, `result.route` is `null`. Ask for more detail or involve a person.     |
-| Results with several checks                             | Recipes such as `verify` return an overall verdict and a result for each item. Inspect both before acting.       |
-| Invalid input, malformed model response, service error  | The function throws an error. Handle it as you would any failed network call.                                    |
+| Outcome                                                | Meaning and recommended action                                                                                  |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `status: 'ready'`                                      | Jev is confident enough. For `route`, `result.route` holds the chosen team, and your application can act on it. |
+| `status: 'review'`                                     | Jev is not confident enough. For `route`, `result.route` is `null`. Ask for more detail or involve a person.    |
+| Results with several checks                            | Recipes such as `verify` return an overall verdict and a result for each item. Inspect both before acting.      |
+| Invalid input, malformed model response, service error | The function throws an error. Handle it as you would any failed network call.                                   |
 
 A confidence score is not a guarantee. A confident answer can still be wrong, so measure each recipe on examples from your own application before you rely on it. Results also include the model name and token usage, which you can log for cost tracking and audits.
 
@@ -155,20 +155,20 @@ In TypeScript, `route()` keeps the exact team names you supplied as its result t
 
 The table lists common starting points. The [complete catalog](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/README.md) describes every recipe, and each recipe guide covers its inputs, results, limitations and related recipes.
 
-| Your task                                              | Start with                                                                                                       |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| Send a request to the right team                       | [`route`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/route/README.md)                     |
-| Route a large backlog of messages in fewer calls       | [`route-many`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/route-many/README.md)           |
-| Find the passages that best answer a question          | [`rerank`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/rerank/README.md)                   |
-| Check whether the evidence is enough to answer         | [`answerability`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/answerability/README.md)     |
-| Check claims against supplied evidence                 | [`verify`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/verify/README.md)                   |
-| Find missing or ambiguous requirements                 | [`clarify`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/clarify/README.md)                 |
-| Label whether a response agrees with a claim           | [`claim-stance`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/claim-stance/README.md)       |
-| Allow, ask about or deny an agent's tool call          | [`tool-call-gate`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/tool-call-gate/README.md)   |
-| Check an agent's claim that a task is finished         | [`completion-gate`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/completion-gate/README.md) |
-| Choose a model size and effort level for each request  | [`model-route`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/model-route/README.md)         |
-| Choose a move from a game's available actions          | [`choose-action`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/choose-action/README.md)     |
-| Choose a checkers move from a board and its legal moves | [`checkers-move`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/checkers-move/README.md)    |
+| Your task                                               | Start with                                                                                                       |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Send a request to the right team                        | [`route`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/route/README.md)                     |
+| Route a large backlog of messages in fewer calls        | [`route-many`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/route-many/README.md)           |
+| Find the passages that best answer a question           | [`rerank`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/rerank/README.md)                   |
+| Check whether the evidence is enough to answer          | [`answerability`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/answerability/README.md)     |
+| Check claims against supplied evidence                  | [`verify`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/verify/README.md)                   |
+| Find missing or ambiguous requirements                  | [`clarify`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/clarify/README.md)                 |
+| Label whether a response agrees with a claim            | [`claim-stance`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/claim-stance/README.md)       |
+| Allow, ask about or deny an agent's tool call           | [`tool-call-gate`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/tool-call-gate/README.md)   |
+| Check an agent's claim that a task is finished          | [`completion-gate`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/completion-gate/README.md) |
+| Choose a model size and effort level for each request   | [`model-route`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/model-route/README.md)         |
+| Choose a move from a game's available actions           | [`choose-action`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/choose-action/README.md)     |
+| Choose a checkers move from a board and its legal moves | [`checkers-move`](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/checkers-move/README.md)     |
 
 You can search the catalog, inspect a recipe's inputs and view a saved result from the terminal without an API key:
 
@@ -212,11 +212,11 @@ The command reads environment variables but does not load `.env` files. Errors a
 
 You can ask Jev questions directly through TypeSafe's API or SDK. A recipe adds the parts that each decision needs on top of that: the question wording, input validation, response validation, the confidence policy and a typed result.
 
-| Approach         | What you write yourself                                                     |
-| ---------------- | --------------------------------------------------------------------------- |
-| **Raw API**      | HTTP handling, the question, the choices, validation and review logic       |
-| **TypeSafe SDK** | The question, the choices, task-specific validation and review logic        |
-| **jev-recipes**  | `route({ request, routes })` and the application code that uses the result  |
+| Approach         | What you write yourself                                                    |
+| ---------------- | -------------------------------------------------------------------------- |
+| **Raw API**      | HTTP handling, the question, the choices, validation and review logic      |
+| **TypeSafe SDK** | The question, the choices, task-specific validation and review logic       |
+| **jev-recipes**  | `route({ request, routes })` and the application code that uses the result |
 
 All three approaches use the same service. [See the same task written all three ways](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/api-sdk-recipes.md).
 

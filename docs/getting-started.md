@@ -6,18 +6,18 @@ jev-recipes is a JavaScript and TypeScript library. Each **recipe** is a functio
 
 Every recipe call ends in one of three ways:
 
-| Outcome            | Meaning                                                                                        | What your application does                         |
-| ------------------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `status: 'ready'`  | Jev's confidence meets the recipe's threshold.                                                 | Act on the result.                                 |
-| `status: 'review'` | Jev is not confident enough, or no available answer fits.                                      | Ask for more information or pass the case to a person. |
-| Thrown error       | The input was invalid, the response was malformed, or the provider call failed.                | Handle it as you would any failed network call.    |
+| Outcome            | Meaning                                                                         | What your application does                             |
+| ------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `status: 'ready'`  | Jev's confidence meets the recipe's threshold.                                  | Act on the result.                                     |
+| `status: 'review'` | Jev is not confident enough, or no available answer fits.                       | Ask for more information or pass the case to a person. |
+| Thrown error       | The input was invalid, the response was malformed, or the provider call failed. | Handle it as you would any failed network call.        |
 
 ## Requirements
 
 | Requirement                    | When you need it                                                                                                           |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | Node.js 22.23.4 or newer       | Always.                                                                                                                    |
-| A project that uses ES modules | When you import the library. The package defines only `import` entry points, so `require()` cannot load it.               |
+| A project that uses ES modules | When you import the library. The package defines only `import` entry points, so `require()` cannot load it.                |
 | A TypeSafe API key             | Only for live calls. Set it as `TYPESAFE_API_KEY` on your server. The demonstrations in the next section work without one. |
 
 ## Try the library without an API key
@@ -138,10 +138,10 @@ Confidence is the model's own estimate. It is not a measured accuracy. In the sa
 
 The [rerank recipe](../recipes/rerank/README.md) takes a query and a list of retrieved passages, each with an `id` and `text`. It scores each passage for relevance to the query and returns the relevant passages in order, with their original IDs.
 
-| Option         | Default | Effect                                                         |
-| -------------- | ------- | -------------------------------------------------------------- |
-| `topK`         | `5`     | The maximum number of passages returned (1 to 100).            |
-| `minRelevance` | `0.5`   | The minimum relevance score a passage needs to be returned.    |
+| Option         | Default | Effect                                                      |
+| -------------- | ------- | ----------------------------------------------------------- |
+| `topK`         | `5`     | The maximum number of passages returned (1 to 100).         |
+| `minRelevance` | `0.5`   | The minimum relevance score a passage needs to be returned. |
 
 If no passage reaches `minRelevance`, the result has `status: 'review'`. The recipe does not retrieve documents, and a high relevance score does not show that a passage is true. Read each recipe's guide for its full contract and limitations before you use its result.
 

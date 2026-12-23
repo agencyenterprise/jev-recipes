@@ -18,14 +18,14 @@ Copy the following prompt into your coding assistant and adjust the task in the 
 
 Each instruction in the prompt has a purpose:
 
-| Instruction                                       | Why it matters                                                                                                                   |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Inspect the installed catalog and schema first    | The assistant reads the real inputs and results of the version you installed instead of relying on memory.                       |
-| Preserve our framework and provider setup         | The assistant adds the decision to your existing code instead of restructuring it.                                               |
+| Instruction                                       | Why it matters                                                                                                                     |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Inspect the installed catalog and schema first    | The assistant reads the real inputs and results of the version you installed instead of relying on memory.                         |
+| Preserve our framework and provider setup         | The assistant adds the decision to your existing code instead of restructuring it.                                                 |
 | Show ready, review and provider-failure paths     | Every recipe can return a confident result (`ready`), an uncertain result (`review`) or an error. Your code must handle all three. |
-| Use offline fixtures                              | Tests use saved responses, so they run without an API key and without cost.                                                     |
-| Keep dispatch and permissions in application code | The recipe only recommends a decision. Your application decides what to do with it.                                             |
-| Explain any live calls before running them        | Live calls send data to TypeSafe and use your API quota, so you should approve them.                                             |
+| Use offline fixtures                              | Tests use saved responses, so they run without an API key and without cost.                                                        |
+| Keep dispatch and permissions in application code | The recipe only recommends a decision. Your application decides what to do with it.                                                |
+| Explain any live calls before running them        | Live calls send data to TypeSafe and use your API quota, so you should approve them.                                               |
 
 You can replace the task with another one. For example, use "rank retrieved passages while retaining their source IDs" to select evidence for an answer, or "review proposed tool calls against our application policy" to check an AI agent's actions. The [getting-started examples](../examples/getting-started/README.md) show complete code for these three tasks.
 
@@ -76,7 +76,7 @@ npx --no-install jev-recipes evidence rerank
 | Command    | What it shows                                                                                        |
 | ---------- | ---------------------------------------------------------------------------------------------------- |
 | `list`     | Recipes that match a search, with short descriptions                                                 |
-| `describe` | A recipe's input and result schemas, its limitations and related recipes                              |
+| `describe` | A recipe's input and result schemas, its limitations and related recipes                             |
 | `example`  | Example input as JSON, which you can edit and pass to `run`                                          |
 | `demo`     | A saved result for the example input                                                                 |
 | `evidence` | How the recipe's accuracy was measured: when, on which cases, with which labels and with what limits |
