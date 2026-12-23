@@ -1,7 +1,11 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readEvaluationCases } from '../../dist/evaluation/dataset.js';
+import {
+  loadEvaluationRecipe,
+  readEvaluationCases,
+  validateCases,
+} from '../../dist/evaluation/dataset.js';
 
 export const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -17,15 +21,29 @@ export async function listRecipeIds() {
 
 export async function listGoldenRecipeIds() {
   const entries = await readdir(join(projectRoot, 'evals'), { withFileTypes: true });
-  const candidates = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
-  const withCases = [];
-  for (const id of candidates) {
-    const hasCases = await readFile(join(projectRoot, 'evals', id, 'cases.jsonl'), 'utf8')
-      .then(() => true)
-      .catch(() => false);
-    if (hasCases) withCases.push(id);
+  const ids = [];
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    try {
+      if ((await stat(goldenCasesPath(entry.name))).isFile()) ids.push(entry.name);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
   }
-  return withCases.sort();
+  return ids.sort();
+}
+
+export async function loadValidatedCases(id) {
+  const recipe = await loadEvaluationRecipe(id);
+  return validateCases(recipe, await readGoldenCases(id));
+}
+
+export function readGoldenCases(id, root = projectRoot) {
+  return readEvaluationCases(goldenCasesPath(id, root));
+}
+
+function goldenCasesPath(id, root = projectRoot) {
+  return join(root, 'evals', id, 'cases.jsonl');
 }
 
 export async function loadRecipe(id) {
@@ -35,10 +53,6 @@ export async function loadRecipe(id) {
   const [, inputSchema] = exports.find(([name]) => name.endsWith('InputSchema'));
   const fixture = JSON.parse(await readFile(join(projectRoot, 'recipes', id, 'demo.json'), 'utf8'));
   return { id, run, inputSchema, fixture };
-}
-
-export function readGoldenCases(id, root = projectRoot) {
-  return readEvaluationCases(join(root, 'evals', id, 'cases.jsonl'));
 }
 
 export function fixtureClient(response) {

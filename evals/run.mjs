@@ -7,21 +7,23 @@ import { randomUUID } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { evaluate } from '../dist/evaluation/index.js';
 import { scoringRevision } from '../dist/evaluation/comparison.js';
-import { loadEvaluationRecipe, validateCases } from '../dist/evaluation/dataset.js';
 import { readDevelopmentBaseline, readReport, saveDevelopmentBaseline } from './lib/baselines.mjs';
+import { evaluationModel, requireApprovedModel, verifyPinnedRun } from './lib/models.mjs';
 import {
   listGoldenRecipeIds,
+  loadValidatedCases,
   projectRoot,
-  readGoldenCases,
   requireApiKey,
 } from './lib/harness.mjs';
 
 const REGRESSION_TOLERANCE = 0.05;
 
-const { values, positionals } = parseArgs({
+const { values, positionals, tokens } = parseArgs({
   allowPositionals: true,
   allowNegative: true,
+  tokens: true,
   options: {
+    'benchmark-model': { type: 'string' },
     write: { type: 'boolean' },
     check: { type: 'boolean', default: false },
     concurrency: { type: 'string', default: '4' },
@@ -30,7 +32,8 @@ const { values, positionals } = parseArgs({
     'replace-held-out': { type: 'boolean', default: false },
   },
 });
-const saveResults = values.write ?? !values.check;
+const benchmark = benchmarkOptions();
+const recordRuns = values.write ?? !values.check;
 
 if (values.featured && positionals.length)
   throw new Error('Use --featured or recipe names, not both.');
@@ -48,37 +51,66 @@ if (!ids.length) {
 
 const plannedRuns = [];
 for (const id of ids) {
-  const cases = validateCases(await loadEvaluationRecipe(id), await readGoldenCases(id));
+  const cases = await loadValidatedCases(id);
   const baseline = values.check
     ? await readDevelopmentBaseline(id, cases, { expectedScoringRevision: scoringRevision })
     : undefined;
-  plannedRuns.push({ id, cases, baseline });
+  const model = benchmark?.model ?? requireApprovedModel(baseline?.model ?? evaluationModel);
+  plannedRuns.push({ id, cases, baseline, model });
 }
 requireApiKey();
 let regressed = false;
 let withheld = false;
-for (const { id, cases, baseline } of plannedRuns) {
-  const archive = saveResults
-    ? join(projectRoot, 'evals/runs', `${id}-${Date.now()}-${randomUUID().slice(0, 8)}`)
+for (const { id, cases, baseline, model } of plannedRuns) {
+  const archive = recordRuns
+    ? join(
+        projectRoot,
+        'evals/runs',
+        `${id}-${benchmark?.batch ?? Date.now()}-${randomUUID().slice(0, 8)}`,
+      )
     : undefined;
   const run = await evaluate(id, cases, {
+    model,
     concurrency: Number(values.concurrency),
     ...(archive ? { out: archive } : {}),
-    ...(baseline ? { model: baseline.model, policy: baseline.evidence.policy } : {}),
+    ...(baseline ? { policy: baseline.evidence.policy } : {}),
   });
+  verifyPinnedRun(run, model);
   const { report } = run;
   if (archive) console.log(`  Recorded responses: ${archive}`);
   printReport(report);
+  if (benchmark) {
+    if (report.failed)
+      throw new Error(
+        `${id} benchmark failed on ${report.failed} of ${report.cases} cases. Stopped the batch.`,
+      );
+    continue;
+  }
   if (baseline) regressed = checkAgainstBaseline(report, baseline) || regressed;
-  if (!saveResults) continue;
+  if (!recordRuns) continue;
   if (failuresWithholdSaving(report)) {
     withheld = true;
     continue;
   }
   await saveEvaluation(run);
 }
-if (!saveResults && !values.check) console.log('Results were not saved (--no-write).');
+if (benchmark) console.log(`Benchmark archives ready for import with --batch ${benchmark.batch}.`);
+if (!recordRuns && !values.check) console.log('Results were not saved (--no-write).');
 if (regressed || withheld) process.exitCode = 1;
+
+function benchmarkOptions() {
+  const model = values['benchmark-model'];
+  if (model === undefined) return;
+  const flags = tokens.filter((token) => token.kind === 'option').map((token) => token.name);
+  if (flags.filter((name) => name === 'benchmark-model').length !== 1)
+    throw new Error('Specify --benchmark-model exactly once.');
+  if (flags.some((name) => name !== 'benchmark-model' && name !== 'concurrency'))
+    throw new Error('Only --concurrency can accompany --benchmark-model.');
+  if (!positionals.length) throw new Error('--benchmark-model requires explicit recipe names.');
+  if (new Set(positionals).size !== positionals.length)
+    throw new Error('Duplicate recipe names in benchmark batch.');
+  return { model: requireApprovedModel(model), batch: Date.now() };
+}
 
 function printReport(report) {
   console.log(
@@ -143,6 +175,11 @@ async function saveEvaluation(run) {
     return;
   }
   const config = await resolveConfig(join(projectRoot, 'package.json'));
+  const guidePath = join(projectRoot, 'recipes', report.recipe, 'README.md');
+  const originalGuide = await readFile(guidePath, 'utf8');
+  const guide = previous ? originalGuide : prepareFirstMeasurement(originalGuide);
+  const updatedGuide = renderMeasuredAccuracy(report.recipe, guide, report);
+
   await mkdir(join(projectRoot, 'evals/results'), { recursive: true });
   await writeFile(
     reportPath,
@@ -150,11 +187,22 @@ async function saveEvaluation(run) {
   );
   console.log(`  Snapshot written to evals/results/${report.recipe}.json`);
 
-  const guidePath = join(projectRoot, 'recipes', report.recipe, 'README.md');
-  const originalGuide = await readFile(guidePath, 'utf8');
-  const updatedGuide = renderMeasuredAccuracy(report.recipe, originalGuide, report);
   await writeFile(guidePath, await formatFile(updatedGuide, { ...config, filepath: guidePath }));
   console.log(`  Guide updated: recipes/${report.recipe}/README.md`);
+}
+
+function prepareFirstMeasurement(guide) {
+  if (guide.includes('<!-- BEGIN GENERATED: accuracy -->')) return guide;
+  const section = [
+    '## Measured accuracy',
+    '',
+    '<!-- BEGIN GENERATED: accuracy -->',
+    '',
+    '<!-- END GENERATED: accuracy -->',
+  ].join('\n');
+  const reuse = guide.search(/^## Reuse\b/m);
+  if (reuse < 0) return `${guide.trimEnd()}\n\n${section}\n`;
+  return `${guide.slice(0, reuse)}${section}\n\n${guide.slice(reuse)}`;
 }
 
 function checkAgainstBaseline(report, previous) {

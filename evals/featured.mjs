@@ -13,6 +13,7 @@ import {
 import { readGoldenCases, projectRoot, requireApiKey } from './lib/harness.mjs';
 import { saveDevelopmentBaseline } from './lib/baselines.mjs';
 import { meetsReadyAccuracy } from './lib/acceptance.mjs';
+import { requireApprovedModel, verifyPinnedRun } from './lib/models.mjs';
 
 const { values } = parseArgs({
   options: {
@@ -37,6 +38,7 @@ const collections = JSON.parse(await readFile(new URL('./featured.json', import.
 const price = JSON.parse(
   await readFile(new URL('./prices/jev-1.13.0.json', import.meta.url), 'utf8'),
 );
+requireApprovedModel(price.model);
 const datasets = new Map();
 for (const id of Object.values(collections).flat()) {
   const cases = await readGoldenCases(id);
@@ -114,11 +116,11 @@ for (const [id, cases] of datasets) {
       throw error;
     });
   if (existing) {
+    verifyPinnedRun(existing, price.model);
     const current = datasetFingerprints(cases.filter((entry) => entry.split === values.split));
     if (
       existing.datasetFingerprint !== current.datasetFingerprint ||
-      existing.recipeFingerprint !== (await recipeFingerprint(id)) ||
-      existing.requestedModel !== price.model
+      existing.recipeFingerprint !== (await recipeFingerprint(id))
     )
       throw new Error(
         `${id}: the saved run uses a different dataset, recipe, or model. Choose a new run directory.`,
@@ -140,6 +142,7 @@ for (const [id, cases] of datasets) {
     maxRequests: 1000,
     out,
   });
+  verifyPinnedRun(run, price.model);
   console.log(
     `${id}: ${values.split}, ${run.report.correct}/${run.report.cases} correct, ${run.report.ready} ready, ${run.report.review} review, ${run.report.failed} failed; spend bound $${ledger.maximumCost.toFixed(6)}.`,
   );
