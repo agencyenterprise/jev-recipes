@@ -88,7 +88,7 @@ The project aims to grow toward 1,000 recipes, but only distinct, useful ones co
 3. Export one recipe function, one schema whose name ends in `InputSchema`, and one ending in `ResultSchema` from `index.ts`. Export its public types there too. Keep kebab-case recipe IDs and camelCase functions.
 4. Complete `metadata.ts`, `demo.json`, and the author-maintained parts of `README.md`.
 5. Add tests for the actual decision rules, confidence boundaries, invalid inputs, and malformed responses. Use the existing helpers where appropriate. Starter tests are not a complete contribution test suite.
-6. Run `make docs` to refresh exports, catalog registration, schemas, reference tables and counts. Test the recipe with `make test RECIPE=my-recipe`.
+6. Run `make docs` to refresh exports, catalog registration, schemas, reference tables and counts. Run `make format` for formatting, then test the recipe with `make test RECIPE=my-recipe`.
 7. Add [labeled cases](#add-a-single-recipe-dataset) for the decision before relying on it in production. Run `make ci` and inspect the changes.
 
 ### Spec-driven scaffolding
@@ -177,7 +177,11 @@ Put installation instructions in the root README, contributor workflows here, ma
 | A published guide           | Edit its source in `docs/`. [`siteDocs`](scripts/lib/docs.mjs) selects the guides that Astro publishes.                                                                   |
 | A benchmark version         | Update the [approved models](evals/lib/models.mjs). Keep prior versions available to read historical snapshots. See the [benchmark guide](site/benchmark-data/README.md). |
 
-Run `make docs` after changing a recipe, published page content, saved report or benchmark snapshot. Include the generated files that changed, especially `site/updated.json` when page content changes. `npm run generate:check` reports stale files without rewriting them. `make site` checks freshness before building, then serves a local preview. Restart it to see edits.
+Run `make docs` after changing a recipe, published page content, saved report or benchmark snapshot. It reports how many files it updated and breaks down the changes by section, catalog entry, schema and page date. One file can contain several changes. An accuracy section already written by a benchmark only appears in this summary if generation changes it again.
+
+Run `make format` separately before `make ci`. Include the generated files that changed, especially `site/updated.json` when page content changes.
+
+`npm run generate:check` reports stale content without rewriting files. `npm run format:check` checks formatting separately. `make site` checks freshness before building, then serves a local preview. Restart it to see edits.
 
 The first saved evaluation adds the accuracy section to a new recipe guide. No placeholder or accuracy markers are needed when you add cases.
 

@@ -1,10 +1,11 @@
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { format } from 'prettier';
 import { recipeBenchmarks } from '../../site/benchmark-data/compare.mjs';
 import { readRecords } from '../../site/benchmark-data/records.mjs';
 import { replaceSection } from './generate.mjs';
+import { readPageDates, updateLedgerPath } from './page-dates.mjs';
+
+export { updateLedgerPath };
 
 export const siteDocs = [
   'getting-started',
@@ -13,7 +14,6 @@ export const siteDocs = [
   'gateway-validation',
   'coding-assistants',
 ];
-export const updateLedgerPath = 'site/updated.json';
 
 const categoryTitles = {
   'answer-quality': 'Answer quality',
@@ -58,15 +58,20 @@ export async function renderDocs(root, records) {
   let rootReadme = replaceSection(readme, 'summary', summary);
   if (route) {
     const { minConfidence: _minConfidence, ...input } = route.fixture.input;
-    const snippet = await format(
-      `import { ${route.functionName} } from 'jev-recipes/route';\n\nconst result = await ${route.functionName}(${JSON.stringify(input)});\n\nif (result.status === 'ready') {\n  console.log('Send this message to:', result.route);\n} else {\n  console.log('Needs review: ask for more detail or send to a person.');\n}\n`,
-      { parser: 'babel', singleQuote: true },
-    );
-    rootReadme = replaceSection(rootReadme, 'quickstart', `\`\`\`js\n${snippet.trim()}\n\`\`\``);
+    const snippet = `import { ${route.functionName} } from 'jev-recipes/route';
+
+const result = await ${route.functionName}(${JSON.stringify(input, null, 2)});
+
+if (result.status === 'ready') {
+  console.log('Send this message to:', result.route);
+} else {
+  console.log('Needs review: ask for more detail or send to a person.');
+}`;
+    rootReadme = replaceSection(rootReadme, 'quickstart', `\`\`\`js\n${snippet}\n\`\`\``);
     const comparisonPath = 'docs/api-sdk-recipes.md';
     files.set(
       comparisonPath,
-      await renderComparison(await readFile(join(root, comparisonPath), 'utf8'), route),
+      renderComparison(await readFile(join(root, comparisonPath), 'utf8'), route),
     );
   }
   files.set('README.md', rootReadme);
@@ -89,66 +94,70 @@ export async function renderDocs(root, records) {
     ),
   );
   const benchmarks = await readRecipeBenchmarks(root);
+  const dates = await readPageDates(root);
   for (const recipe of records) {
-    const path = `recipes/${recipe.id}/README.md`;
-    const original = await readFile(join(root, path), 'utf8');
-    const code = await format(
-      `import { ${recipe.functionName} } from 'jev-recipes/${recipe.id}';\n\nconst result = await ${recipe.functionName}(${JSON.stringify(recipe.fixture.input)});\nconsole.log(result);\n`,
-      { parser: 'typescript', singleQuote: true, printWidth: 90 },
-    );
-    const alternatives = recipe.metadata.related.length
-      ? `\n\nRelated recipes:\n\n${recipe.metadata.related.map(({ id, reason }) => `- [\`${id}\`](../${id}/README.md): ${reason}`).join('\n')}`
-      : '';
-    const usage = `${recipe.metadata.description}\n\nUse when: ${recipe.metadata.useWhen}\n\nInstall \`jev-recipes\` and set \`TYPESAFE_API_KEY\` in your server environment. See the [quick start](../../README.md#use-a-recipe).\n\n\`\`\`ts\n${code.trim()}\n\`\`\`\n\nTry the saved example without an API key: \`npx jev-recipes demo ${recipe.id}\`.\n\n<details>\n<summary>Illustrative result from the offline fixture</summary>\n\n\`\`\`json\n${JSON.stringify(recipe.result, null, 2)}\n\`\`\`\n\nThis saved response illustrates behavior; it is not a model accuracy measurement.\n\n</details>${alternatives}`;
-    let updated = replaceSection(original, 'usage', usage);
-    updated = replaceSection(updated, 'input', schemaTable(recipe.inputSchema));
-    const snapshot = await readSnapshot(root, recipe.id);
-    const measurements = benchmarks.get(recipe.id);
-    if (snapshot || measurements?.length) {
-      updated = renderMeasuredAccuracy(recipe.id, updated, snapshot, recipe.evidence, measurements);
-    } else if (original.includes('<!-- BEGIN GENERATED: accuracy -->')) {
-      updated = replaceSection(
-        updated,
-        'accuracy',
-        'This guide has no saved accuracy report. [Run a model benchmark](../../site/benchmark-data/README.md#record-a-benchmark) to measure the development cases.',
-      );
-    }
-    files.set(path, updated);
+    const guide = await prepareRecipeGuide(root, recipe.id, {
+      recipe,
+      report: await readSnapshot(root, recipe.id),
+      evidence: recipe.evidence,
+      benchmarks: benchmarks.get(recipe.id),
+    });
+    files.set(guide.path, guide.content);
+    dates.addRecipe(recipe, guide);
   }
-  files.set(updateLedgerPath, await renderUpdateLedger(root, records, files));
+  files.set(updateLedgerPath, await dates.render(siteDocs));
   return files;
 }
 
-async function renderUpdateLedger(root, records, files) {
-  const previous = await readFile(join(root, updateLedgerPath), 'utf8')
-    .then(JSON.parse)
-    .catch((error) => {
-      if (error.code === 'ENOENT') return {};
-      throw error;
-    });
-  const pages = new Map();
-  for (const { id, metadata, inputSchema, resultSchema, evidence } of records)
-    pages.set(
-      `recipes/${id}`,
-      JSON.stringify({
-        readme: files.get(`recipes/${id}/README.md`),
-        metadata,
-        inputSchema,
-        resultSchema,
-        evidence,
-      }),
+export async function prepareRecipeGuide(
+  root,
+  id,
+  { recipe, report, evidence, benchmarks = [], firstMeasurement = false },
+) {
+  const path = `recipes/${id}/README.md`;
+  const original = await readFile(join(root, path), 'utf8');
+  let content = recipe ? renderRecipeDetails(original, recipe) : original;
+  if (report || benchmarks.length) {
+    if (firstMeasurement || benchmarks.length) content = prepareFirstMeasurement(content);
+    content = renderMeasuredAccuracy(id, content, report, evidence, benchmarks);
+  } else if (content.includes('<!-- BEGIN GENERATED: accuracy -->')) {
+    content = replaceSection(
+      content,
+      'accuracy',
+      'This guide has no saved accuracy report. [Run a model benchmark](../../site/benchmark-data/README.md#record-a-benchmark) to measure the development cases.',
     );
-  for (const name of siteDocs)
-    pages.set(`docs/${name}`, await readFile(join(root, 'docs', `${name}.md`), 'utf8'));
-  const { showcasePages } = await import('../../site/showcase.mjs');
-  for (const page of showcasePages) pages.set(page.path.slice(1, -1), JSON.stringify(page));
-  const today = new Date().toISOString().slice(0, 10);
-  const ledger = {};
-  for (const [page, content] of [...pages].sort(([a], [b]) => a.localeCompare(b, 'en'))) {
-    const hash = createHash('sha256').update(content).digest('hex').slice(0, 16);
-    ledger[page] = previous[page]?.hash === hash ? previous[page] : { hash, updatedAt: today };
   }
-  return JSON.stringify(ledger, null, 2);
+  return { path, original, content };
+}
+
+function renderRecipeDetails(original, recipe) {
+  const guide = replaceSection(original, 'usage', recipeUsage(recipe));
+  return replaceSection(guide, 'input', schemaTable(recipe.inputSchema));
+}
+
+function recipeUsage({ id, functionName, fixture, result, metadata }) {
+  const example = `import { ${functionName} } from 'jev-recipes/${id}';
+
+const result = await ${functionName}(${JSON.stringify(fixture.input, null, 2)});
+console.log(result);`;
+  const sections = [
+    metadata.description,
+    `Use when: ${metadata.useWhen}`,
+    'Install `jev-recipes` and set `TYPESAFE_API_KEY` in your server environment. See the [quick start](../../README.md#use-a-recipe).',
+    `\`\`\`ts\n${example}\n\`\`\``,
+    `Try the saved example without an API key: \`npx jev-recipes demo ${id}\`.`,
+    '<details>\n<summary>Illustrative result from the offline fixture</summary>',
+    `\`\`\`json\n${JSON.stringify(result, null, 2)}\n\`\`\``,
+    'This saved response illustrates behavior; it is not a model accuracy measurement.',
+    '</details>',
+  ];
+  if (metadata.related.length) {
+    const links = metadata.related.map(
+      ({ id, reason }) => `- [\`${id}\`](../${id}/README.md): ${reason}`,
+    );
+    sections.push('Related recipes:', links.join('\n'));
+  }
+  return sections.join('\n\n');
 }
 
 export async function readRecipeBenchmarks(root, pending) {
@@ -158,7 +167,6 @@ export async function readRecipeBenchmarks(root, pending) {
 }
 
 export function renderMeasuredAccuracy(id, guide, report, evidence, benchmarks = []) {
-  if (benchmarks.length) guide = prepareFirstMeasurement(guide);
   if (!guide.includes('<!-- BEGIN GENERATED: accuracy -->'))
     throw new Error(
       `recipes/${id}/README.md: evals/results/${id}.json exists, so add a "## Measured accuracy" heading with accuracy markers.`,
@@ -175,7 +183,7 @@ export function renderMeasuredAccuracy(id, guide, report, evidence, benchmarks =
   return replaceSection(guide, 'accuracy', sections.join('\n\n'));
 }
 
-export function prepareFirstMeasurement(guide) {
+function prepareFirstMeasurement(guide) {
   if (guide.includes('<!-- BEGIN GENERATED: accuracy -->')) return guide;
   const section = [
     '## Measured accuracy',
@@ -327,7 +335,7 @@ function recipeTable(records) {
   );
 }
 
-async function renderComparison(original, route) {
+function renderComparison(original, route) {
   if (route.requests.length !== 1 || route.requests[0].questions.route?.type !== 'choice') {
     throw new Error('The API/SDK comparison expects one route choice request.');
   }
@@ -378,10 +386,8 @@ const result = await ${route.functionName}({ request, routes, minConfidence }, {
 console.log({ status: result.status, route: result.route, confidence: result.confidence });`,
   };
   let updated = original;
-  for (const [marker, source] of Object.entries(snippets)) {
-    const code = await format(source, { parser: 'babel', singleQuote: true, printWidth: 90 });
-    updated = replaceSection(updated, marker, `\`\`\`js\n${code.trim()}\n\`\`\``);
-  }
+  for (const [marker, source] of Object.entries(snippets))
+    updated = replaceSection(updated, marker, `\`\`\`js\n${source}\n\`\`\``);
   const { status, route: selection, confidence } = route.result;
   return replaceSection(
     updated,

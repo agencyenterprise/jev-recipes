@@ -5,7 +5,7 @@ export RECIPE KIND
 help:
 	@echo "make setup                  Install locked development dependencies"
 	@echo "make generate               Refresh exports and catalog data"
-	@echo "make docs                   Refresh generated code and documentation"
+	@echo "make docs                   Refresh generated code and documentation without formatting"
 	@echo "make test                   Run offline recipe and tooling tests"
 	@echo "make test RECIPE=route      Run one recipe's tests"
 	@echo "make ci                     Run all checks, including the npm archive"

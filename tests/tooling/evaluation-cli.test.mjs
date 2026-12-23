@@ -93,6 +93,10 @@ test('a snapshot write failure rolls back guides and baselines and permits an of
 
 test('a benchmark adds model accuracy while protecting the held-out report', async () => {
   await withBenchmarkProject(async ({ root, benchmark }) => {
+    const guidePath = join(root, 'recipes/route/README.md');
+    const notes = '\n## Local notes\n\n```js\nconst  keepMySpacing = "two  words"\n```\n';
+    const before = (await readFile(guidePath, 'utf8')) + notes;
+    await writeFile(guidePath, before);
     const path = join(root, 'evals/results/route.json');
     const previous = JSON.parse(await readFile(path, 'utf8'));
     previous.evidence.split = 'held-out';
@@ -100,7 +104,9 @@ test('a benchmark adds model accuracy while protecting the held-out report', asy
     await writeFile(path, original);
     await benchmark(evaluationModel);
     assert.equal(await readFile(path, 'utf8'), original);
-    const guide = await readFile(join(root, 'recipes/route/README.md'), 'utf8');
+    const guide = await readFile(guidePath, 'utf8');
+    const accuracy = /<!-- BEGIN GENERATED: accuracy -->[\s\S]*?<!-- END GENERATED: accuracy -->/;
+    assert.equal(guide.replace(accuracy, ''), before.replace(accuracy, ''));
     assert.match(guide, /### Development benchmarks[\s\S]+### Held-out results/);
     const baseline = JSON.parse(await readFile(join(root, 'evals/baselines/route.json'), 'utf8'));
     assert.equal(baseline.evidence.split, 'development');
@@ -475,7 +481,9 @@ async function withEvaluationProject(check) {
       'scripts/lib/docs.mjs',
       'scripts/lib/evidence.mjs',
       'scripts/lib/generate.mjs',
+      'scripts/lib/generated-content.mjs',
       'scripts/lib/package-exports.mjs',
+      'scripts/lib/page-dates.mjs',
       'site/benchmark-data/compare.mjs',
       'site/benchmark-data/import.mjs',
       'site/benchmark-data/records.mjs',

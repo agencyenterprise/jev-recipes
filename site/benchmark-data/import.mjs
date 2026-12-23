@@ -1,7 +1,6 @@
 import { access, open, readdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
-import { format } from 'prettier';
 import { compare, readRun, replay } from '../../dist/evaluation/archive.js';
 import { datasetFingerprints, fingerprint } from '../../dist/evaluation/dataset.js';
 import { listGoldenRecipeIds, loadValidatedCases } from '../../evals/lib/harness.mjs';
@@ -57,7 +56,7 @@ export async function verifyDailyBenchmark(archives, model, date) {
 }
 
 export async function saveSnapshot(record) {
-  const json = await format(JSON.stringify(record), { parser: 'json', printWidth: 100 });
+  const json = JSON.stringify(record, null, 2) + '\n';
   const path = recordPath(record);
   const file = await open(path, 'wx').catch((error) => {
     if (error.code !== 'EEXIST') throw error;

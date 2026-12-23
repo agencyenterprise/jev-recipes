@@ -67,7 +67,7 @@ To move the pin to a newer release, install that exact version in `examples/repr
 
 Publishing to npm is a manual process. Follow these steps in order.
 
-1. **Prepare the release on `main`.** Review every change since the last release, especially changes that could break existing code. Run `make setup`, `make format`, `make docs` and `make ci`, and commit the results. `npm version` refuses to run if the working tree has uncommitted changes.
+1. **Prepare the release on `main`.** Review every change since the last release, especially changes that could break existing code. Run `make setup`, `make docs`, `make format` and `make ci`, and commit the results. `npm version` refuses to run if the working tree has uncommitted changes.
 2. **Choose the version number.** Run `npm version patch`, `npm version minor` or `npm version major`. This creates a version commit and a Git tag on your machine. Do not push them yet. Do not use `make patch`, `make minor` or `make major` here, because those targets push `main` and its tags immediately, before the package is published.
 3. **Publish to npm.** Confirm that you are signed in to the correct npm account, inspect the dry run and publish:
 

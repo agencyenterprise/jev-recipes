@@ -36,8 +36,9 @@ make evals-benchmark-jev-1.13.0
 make evals-benchmark-jev-1.14.0
 make evals-benchmark-jev-1.16.0
 
-# Refresh the catalog and page dates, then preview the site.
+# Refresh the catalog and page dates, format the files and preview the site.
 make docs
+make format
 make site
 ```
 
@@ -46,6 +47,8 @@ Open the [local benchmark](http://127.0.0.1:4173/typesafeai-benchmark/) and choo
 ### What a benchmark updates
 
 A successful run saves the dated snapshot, compressed evidence for each recipe and a regression baseline for that model. Each recipe's README shows development accuracy by model. For example, benchmarking `jev-1.14.0` after `jev-1.13.0` gives you two rows in the guide and a separate baseline for each version.
+
+Benchmarks and `make docs` use the same [guide writer](../../scripts/lib/docs.mjs). A benchmark updates only the measured accuracy section of a recipe guide. Running `make docs` afterwards also refreshes usage examples, input tables, the catalog and website dates. Both commands preserve hand-written sections.
 
 The reference model, currently `jev-1.13.0`, refreshes the default baseline in `evals/baselines/<recipe>.json` and the detailed report in `evals/results/<recipe>.json`. Other models keep separate baselines in `evals/baselines/<model>/<recipe>.json`. A benchmark preserves existing held-out reports and shows their results separately from development scores.
 

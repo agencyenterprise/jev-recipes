@@ -783,13 +783,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
           `Created recipes/${spec.id}/ (${spec.kind}) and tests/recipe/${spec.id}.test.ts from ${path}.`,
         );
       }
-      console.log('Review the generated guide prose, then run make docs and make ci.');
+      console.log('Review the generated guide prose, then run make docs, make format and make ci.');
     } else {
       const id = args[0] ?? process.env.RECIPE;
       const kind = args[1] ?? process.env.KIND ?? 'choice';
       await scaffoldRecipe(projectRoot, id, kind);
       console.log(
-        `Created recipes/${id}/ (${kind}) and tests/recipe/${id}.test.ts.\nReplace the starter decision, metadata, and fixture; add boundary tests. Then run make docs and make ci.`,
+        `Created recipes/${id}/ (${kind}) and tests/recipe/${id}.test.ts.\nReplace the starter decision, metadata, and fixture. Add boundary tests. Then run make docs, make format and make ci.`,
       );
     }
   } catch (error) {

@@ -72,10 +72,16 @@ guides in `docs/` listed in `scripts/lib/docs.mjs` are published at
 `/docs/<name>/` with a Markdown sibling at `/docs/<name>.md`. `/llms.txt` indexes
 these files and `/llms-full.txt` concatenates every recipe guide.
 
-`site/updated.json` records, for each recipe, guide, example and benchmark page, a content hash
-and the date that content last changed. `make docs` updates the date only when
-the content hash changes. Pages use these dates for `dateModified`, a visible
-"Last updated" line and sitemap `lastmod`.
+`site/updated.json` records a content hash and the last update date for each
+recipe, guide, example and benchmark page. `make docs` compares Markdown by
+what it renders. Rewrapping a paragraph, padding a table or changing quote style
+in a TypeScript example keeps the existing date. Changing a link destination,
+an example value, a schema or a measured result can change the date.
+
+The first run converts older hashes to `v2:` and preserves dates when it can
+match the previous content. The summary lists converted hashes separately from
+date changes. Pages use these dates for `dateModified`, the visible “Last
+updated” line and sitemap `lastmod`.
 
 Canonical URLs, Open Graph metadata, JSON-LD, `robots.txt`, and `sitemap.xml` use
 `https://jev-recipes.com` by default. Set `SITE_URL` to another HTTP(S) origin at
