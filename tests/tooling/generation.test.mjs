@@ -199,7 +199,8 @@ test('measured accuracy sections render from eval snapshots and demand markers w
     assert.ok(!measured.includes('adversarial'));
     assert.match(measured, /\| 0\.8 \| 25% \| 97% \|/);
     assert.match(measured, /lowest threshold reaching 95% accuracy on ready results is 0\.8/);
-    assert.match(files.get('recipes/unmeasured/README.md'), /No golden dataset has been run/);
+    assert.match(files.get('recipes/unmeasured/README.md'), /no saved accuracy report/);
+    assert.match(measured, /evaluation\.md#refresh-development-results/);
 
     await writeFile(
       join(root, 'evals/results/measured.json'),

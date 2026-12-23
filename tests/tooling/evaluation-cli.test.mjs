@@ -8,13 +8,141 @@ import { promisify } from 'node:util';
 import { projectRoot } from '../../scripts/lib/recipes.mjs';
 import { auditEvidence } from '../../scripts/lib/evidence-audit.mjs';
 import { readRun } from '../../dist/evaluation/index.js';
+import { evaluationModel } from '../../evals/lib/models.mjs';
 
 const execute = promisify(execFile);
+
+test('a daily benchmark reuses matching evidence and protects the saved snapshot', async () => {
+  await withBenchmarkProject(async ({ root, evaluate, benchmark, records }) => {
+    const calls = join(root, 'provider-calls.jsonl');
+    await assert.rejects(benchmark('jev-1.15.0'), /not approved/);
+    await assert.rejects(readFile(calls), { code: 'ENOENT' });
+    await evaluate();
+    const baselinePath = join(root, 'evals/baselines/route.json');
+    const baseline = JSON.parse(await readFile(baselinePath, 'utf8'));
+    assert.equal(baseline.model, 'jev-1.13.0');
+    await writeFile(calls, '');
+
+    const output = await benchmark(baseline.model);
+    assert.match(output, /Reused route/);
+    assert.match(output, /Verified pinned-jev-1\.13\.0/);
+    const [name] = await readdir(records);
+    const snapshot = JSON.parse(await readFile(join(records, name), 'utf8'));
+    assert.deepEqual(
+      snapshot.recipes.map(({ id }) => id),
+      ['route'],
+    );
+    await assert.rejects(benchmark(baseline.model), /already exists/);
+    assert.equal(await readFile(calls, 'utf8'), '');
+
+    await benchmark('jev-1.14.0');
+    assert.match(await readFile(calls, 'utf8'), /jev-1\.14\.0/);
+    assert.equal((await readdir(records)).length, 2);
+    assert.deepEqual(JSON.parse(await readFile(baselinePath, 'utf8')), baseline);
+  });
+});
+
+test('retrying a benchmark skips completed recipes and never saves a partial snapshot', async () => {
+  await withBenchmarkProject(async ({ root, benchmark, records }) => {
+    await cp(join(projectRoot, 'evals/action-scope'), join(root, 'evals/action-scope'), {
+      recursive: true,
+    });
+    const cases = await readFile(join(root, 'evals/route/cases.jsonl'), 'utf8');
+    const failure = JSON.parse(cases.split('\n')[0]).input.request;
+    const failures = join(root, 'provider-failures.json');
+    await writeFile(failures, JSON.stringify([failure]));
+    await assert.rejects(benchmark('jev-1.16.0'), /route: 1 of \d+ cases failed/);
+    assert.deepEqual(await readdir(records), []);
+
+    await writeFile(failures, '[]');
+    const output = await benchmark('jev-1.16.0');
+    assert.match(output, /Reused action-scope/);
+    assert.match(output, /Recorded route/);
+    assert.match(output, /with 2 recipes/);
+    assert.equal((await readdir(records)).length, 1);
+  });
+});
+
+test('--benchmark-model archives one pinned batch without updating the project', async () => {
+  await withEvaluationProject(async ({ root, evaluate }) => {
+    await cp(join(projectRoot, 'evals/action-scope'), join(root, 'evals/action-scope'), {
+      recursive: true,
+    });
+    const report = join(root, 'evals/results/route.json');
+    const guide = join(root, 'recipes/route/README.md');
+    const originalReport = await readFile(report, 'utf8');
+    const originalGuide = await readFile(guide, 'utf8');
+    const model = 'jev-1.13.0';
+    const output = await evaluate(
+      '--benchmark-model',
+      model,
+      'route',
+      'action-scope',
+      '--concurrency',
+      '2',
+    );
+    const batch = output.match(/--batch (\d{13})/)[1];
+    const runs = join(root, 'evals/runs');
+    const names = await readdir(runs);
+    assert.equal(names.length, 2);
+    for (const id of ['route', 'action-scope']) {
+      const name = names.find((name) => name.startsWith(`${id}-${batch}-`));
+      assert.ok(name, id);
+      const run = await readRun(join(runs, name));
+      assert.equal(run.requestedModel, model);
+      assert.equal(run.report.model, model);
+      assert.equal(run.split, 'development');
+      assert.equal(run.report.failed, 0);
+    }
+    assert.equal(await readFile(report, 'utf8'), originalReport);
+    assert.equal(await readFile(guide, 'utf8'), originalGuide);
+    assert.deepEqual(await readdir(join(root, 'evals/results')), ['route.json']);
+    for (const path of ['evals/evidence', 'evals/baselines', 'site'])
+      await assert.rejects(readdir(join(root, path)), { code: 'ENOENT' });
+  });
+});
+
+test('--benchmark-model rejects ambiguous or conflicting runs before spending quota', async () => {
+  await withEvaluationProject(async ({ root, evaluate }) => {
+    const benchmark = (...args) => evaluate('--benchmark-model', 'jev-1.13.0', ...args);
+    await assert.rejects(benchmark(), /explicit recipe names/);
+    await assert.rejects(benchmark('route', 'route'), /Duplicate recipe names/);
+    await assert.rejects(benchmark('--benchmark-model', 'jev-1.13.0', 'route'), /exactly once/);
+    for (const model of ['jev', 'jev-99.0.0'])
+      await assert.rejects(evaluate('--benchmark-model', model, 'route'), /not approved/);
+    for (const flag of [
+      '--write',
+      '--no-write',
+      '--check',
+      '--featured',
+      '--allow-failures',
+      '--replace-held-out',
+    ])
+      await assert.rejects(benchmark(flag, 'route'), /Only --concurrency/);
+    await assert.rejects(readFile(join(root, 'provider-calls.jsonl')), { code: 'ENOENT' });
+    await assert.rejects(readdir(join(root, 'evals/runs')), { code: 'ENOENT' });
+  });
+});
+
+test('--benchmark-model stops on a failed request and retains the local archive', async () => {
+  await withEvaluationProject(async ({ root, evaluate }) => {
+    const cases = await readFile(join(root, 'evals/route/cases.jsonl'), 'utf8');
+    const first = JSON.parse(cases.split('\n')[0]);
+    await writeFile(join(root, 'provider-failures.json'), JSON.stringify([first.input.request]));
+    await assert.rejects(
+      evaluate('--benchmark-model', 'jev-1.13.0', 'route'),
+      /benchmark failed on 1 of/,
+    );
+    assert.equal((await readdir(join(root, 'evals/runs'))).length, 1);
+    await assert.rejects(readdir(join(root, 'evals/evidence')), { code: 'ENOENT' });
+  });
+});
 
 test('a normal eval saves the report and replaces the unavailable threshold message', async () => {
   await withEvaluationProject(async ({ root, evaluate }) => {
     const output = await evaluate();
     const report = JSON.parse(await readFile(join(root, 'evals/results/route.json'), 'utf8'));
+    assert.equal(report.model, evaluationModel);
     const guide = await readFile(join(root, 'recipes/route/README.md'), 'utf8');
     assert.equal(report.thresholdEvaluation, 'recipe-replay');
     assert.equal(report.thresholds.find((row) => row.minConfidence === 0.8).deferRate, 0.12);
@@ -107,7 +235,32 @@ test('featured checks use development baselines while preserving held-out report
       .split('\n')
       .map(JSON.parse);
     assert.equal(calls.length, 50);
-    assert.ok(calls.every((request) => request.model === 'offline-cli-test'));
+    assert.ok(calls.every((request) => request.model === evaluationModel));
+  });
+});
+
+test('a provider model substitution cannot replace evidence, reports or baselines', async () => {
+  await withEvaluationProject(async ({ root, evaluate }) => {
+    const report = join(root, 'evals/results/route.json');
+    const previous = await readFile(report, 'utf8');
+    await writeFile(join(root, 'provider-model.json'), JSON.stringify('jev-99.0.0'));
+    await assert.rejects(evaluate('route', '--allow-failures'), /returned model does not match/);
+    assert.equal(await readFile(report, 'utf8'), previous);
+    for (const path of ['evals/evidence', 'evals/baselines'])
+      await assert.rejects(readdir(join(root, path)), { code: 'ENOENT' });
+  });
+});
+
+test('an unapproved baseline cannot select a new model for a regression check', async () => {
+  await withEvaluationProject(async ({ root, evaluate }) => {
+    await evaluate('route');
+    const path = join(root, 'evals/baselines/route.json');
+    const baseline = JSON.parse(await readFile(path, 'utf8'));
+    await writeFile(path, JSON.stringify({ ...baseline, model: 'jev-99.0.0' }));
+    const calls = join(root, 'provider-calls.jsonl');
+    await writeFile(calls, '');
+    await assert.rejects(evaluate('route', '--check'), /not approved/);
+    assert.equal(await readFile(calls, 'utf8'), '');
   });
 });
 
@@ -212,6 +365,23 @@ test('a real accuracy drop fails the development regression check', async () => 
   });
 });
 
+async function withBenchmarkProject(check) {
+  await withEvaluationProject(async ({ root, evaluate, run }) => {
+    const records = join(root, 'site/benchmark-data/records');
+    await mkdir(records, { recursive: true });
+    for (const path of [
+      'package.json',
+      'evals/benchmark.mjs',
+      'site/benchmark-data/import.mjs',
+      'site/benchmark-data/schema.mjs',
+      'site/benchmark-data/compare.mjs',
+    ])
+      await cp(join(projectRoot, path), join(root, path));
+    const benchmark = (model) => run('evals/benchmark.mjs', [model]);
+    await check({ root, evaluate, benchmark, records });
+  });
+}
+
 async function withEvaluationProject(check) {
   const root = await mkdtemp(join(tmpdir(), 'jev-eval-cli-'));
   try {
@@ -272,36 +442,36 @@ const cases = (await readFile(new URL('./evals/route/cases.jsonl', import.meta.u
 const expected = new Map(cases.map(entry => [entry.input.request, entry.expected.suggestedRoute]));
 const readSetting = name => readFile(new URL(name, import.meta.url), 'utf8').then(JSON.parse).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
 const forcedChoice = await readSetting('./provider-choice.json');
+const forcedModel = await readSetting('./provider-model.json');
 const failures = await readSetting('./provider-failures.json');
 TypeSafeClient.prototype.systemOne = async request => {
   await appendFile(new URL('./provider-calls.jsonl', import.meta.url), JSON.stringify(request) + '\\n');
   if (failures === 'all' || failures?.includes(request.state.request)) throw new Error('Simulated provider outage.');
-  const choice = forcedChoice ?? expected.get(request.state.request) ?? '__review__';
+  const field = request.questions.route ? 'route' : 'decision';
+  const choice = field === 'route' ? forcedChoice ?? expected.get(request.state.request) ?? '__review__' : 'additional_work';
   return {
-    model: 'offline-cli-test', usage: { input_tokens: 0, output_tokens: 0 },
-    answers: { route: { type: 'choice', choice, confidence: 1,
-      probabilities: Object.fromEntries(Object.keys(request.questions.route.criteria).map(key => [key, key === choice ? 1 : 0])),
+    model: forcedModel ?? request.model, usage: { input_tokens: 0, output_tokens: 0 },
+    answers: { [field]: { type: 'choice', choice, confidence: 1,
+      probabilities: Object.fromEntries(Object.keys(request.questions[field].criteria).map(key => [key, key === choice ? 1 : 0])),
     } },
   };
 };
 globalThis.fetch = () => { throw new Error('Evaluation CLI tests must stay offline'); };
 `,
     );
-    await check({
-      root,
-      evaluate: async (...args) => {
-        const { stdout } = await execute(
-          process.execPath,
-          ['--import', fixture, join(root, 'evals/run.mjs'), ...args],
-          {
-            cwd: root,
-            env: { ...process.env, TYPESAFE_API_KEY: 'offline-cli-test' },
-            encoding: 'utf8',
-          },
-        );
-        return stdout;
-      },
-    });
+    async function run(script, args) {
+      const { stdout } = await execute(
+        process.execPath,
+        ['--import', fixture, join(root, script), ...args],
+        {
+          cwd: root,
+          env: { ...process.env, TYPESAFE_API_KEY: 'offline-cli-test' },
+          encoding: 'utf8',
+        },
+      );
+      return stdout;
+    }
+    await check({ root, run, evaluate: (...args) => run('evals/run.mjs', args) });
   } finally {
     await rm(root, { recursive: true, force: true });
   }

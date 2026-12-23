@@ -7,6 +7,8 @@ import { run } from '../../scripts/lib/process.mjs';
 import { recipePage, siteOrigin } from '../../site/pages.mjs';
 import { escapeHtml } from '../../site/render.js';
 import { siteDocs } from '../../scripts/lib/docs.mjs';
+import { examples } from '../../site/examples-data.mjs';
+import { benchmarks } from '../../site/benchmark-data/index.mjs';
 
 async function checkPage(path) {
   const page = await readFile(`site/dist${path}index.html`, 'utf8');
@@ -41,7 +43,7 @@ test('the static catalog contains valid source entries, executable fixtures, and
   assert.ok(!homepage.includes('<!-- ROUTE_POLICY_TABLE -->'));
   const sitemap = await readFile('site/dist/sitemap.xml', 'utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(new Set(urls).size, catalog.recipes.length + 2 + siteDocs.length);
+  assert.equal(new Set(urls).size, catalog.recipes.length + 4 + siteDocs.length + examples.length);
   assert.equal(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g).length, urls.length);
   for (const name of siteDocs) {
     const doc = await checkPage(`/docs/${name}/`);
@@ -50,6 +52,7 @@ test('the static catalog contains valid source entries, executable fixtures, and
   }
   const llms = await readFile('site/dist/llms.txt', 'utf8');
   const llmsFull = await readFile('site/dist/llms-full.txt', 'utf8');
+  await checkShowcases(homepage, urls, llms);
   assert.ok(homepage.includes('Jeff Patterson'));
   assert.ok(
     (await readFile('site/dist/robots.txt', 'utf8')).includes(
@@ -109,6 +112,46 @@ test('the static catalog contains valid source entries, executable fixtures, and
   await run(process.execPath, ['site/build.mjs'], { stdio: ['ignore', 'pipe', 'pipe'] });
   assert.equal(await readFile('site/dist/catalog.json', 'utf8'), first);
 });
+
+async function checkShowcases(homepage, urls, llms) {
+  const benchmarkPath = '/typesafeai-benchmark/';
+  const examplesPath = '/typesafeai-examples/';
+  const paths = [
+    benchmarkPath,
+    examplesPath,
+    ...examples.map((example) => examplesPath + example.id + '/'),
+  ];
+  for (const path of paths) {
+    const url = siteOrigin(process.env.SITE_URL) + path;
+    assert.ok(urls.includes(url), path);
+    assert.ok(llms.includes(url), path);
+  }
+  for (const path of [benchmarkPath, examplesPath]) assert.ok(homepage.includes(`href=".${path}"`));
+  const chart = await checkPage(benchmarkPath);
+  assert.ok(chart.indexOf('Frequently asked questions') > chart.indexOf('Download data'));
+  for (const snapshot of benchmarks) {
+    const json = benchmarkPath + snapshot.id + '.json';
+    assert.ok(chart.includes(`data-pair="${snapshot.id}"`));
+    assert.deepEqual(JSON.parse(await readFile('site/dist' + json, 'utf8')), snapshot);
+    if (snapshot === benchmarks[0]) {
+      assert.ok(chart.includes(`href="${json}"`));
+      for (const { id } of snapshot.recipes) assert.ok(chart.includes(`href="/recipes/${id}/"`));
+    }
+  }
+  const directory = await checkPage(examplesPath);
+  for (const example of examples) {
+    const path = examplesPath + example.id + '/';
+    assert.ok(directory.includes(`href="${path}"`));
+    const detail = await checkPage(path);
+    for (const page of [directory, detail]) {
+      assert.ok(page.includes(escapeHtml(example.title)));
+      assert.ok(page.includes(escapeHtml(example.model)));
+      for (const recipe of example.recipes) assert.ok(page.includes(`href="/recipes/${recipe}/"`));
+    }
+    for (const scenario of example.scenarios)
+      assert.ok(detail.includes(escapeHtml(scenario.outcome)));
+  }
+}
 
 test('site URLs must be deployment origins', () => {
   assert.equal(siteOrigin('https://example.com/'), 'https://example.com');

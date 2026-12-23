@@ -8,6 +8,6 @@ Explain the resulting behavior. Mention compatibility or migration implications 
 
 ## How was it checked?
 
-List the commands you ran and their results. Distinguish offline fixtures from live model calls; do not include credentials or private data.
+List the commands you ran and their results. Identify any checks you skipped. Distinguish offline fixtures and replays from live model calls. For new measurements, include the model ID, dataset split and a link to the sanitized report or snapshot. Leave out credentials and private data.
 
 See [Contributing](https://github.com/agencyenterprise/jev-recipes/blob/main/CONTRIBUTING.md) for focused checks and generated-file instructions.

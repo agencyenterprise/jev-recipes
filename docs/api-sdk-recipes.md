@@ -26,7 +26,7 @@ const model = 'jev-latest';
 
 <!-- END GENERATED: comparison-input -->
 
-You supply the message, team descriptions, and threshold in every approach. Those are your application's choices.
+You supply the message, team descriptions, and threshold in every approach. The examples use the `jev-latest` alias. For a reproducible comparison, set `model` to the same versioned ID in all three examples and record the model returned with each response. See the [integration guide](integrations.md#typesafe-direct).
 
 ## 1. Raw API
 
