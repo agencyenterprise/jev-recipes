@@ -28,7 +28,7 @@ export const collections = [
     tag: 'harness',
     title: 'Agent harness',
     intro:
-      'Recipes for the decision points inside an agent loop: gating a tool call before it runs, choosing a model tier per turn, pruning stale context, deciding whether an event should wake a paused agent, screening a diff, and checking a completion claim against evidence. Several ask every question in one request, so the extra checks add no latency.\n\n' +
+      'Use these recipes to check a tool call before it runs, choose a model tier, prune stale context, decide when to wake a paused agent, screen a diff or verify a completion claim against evidence. Several recipes combine multiple checks in one request.\n\n' +
       'Search with `npx jev-recipes list harness`. Run deterministic rules first and send these recipes the gray-zone cases; the [tool-call-gate guide](tool-call-gate/README.md) shows the pattern.',
   },
   {
@@ -106,7 +106,7 @@ export async function renderDocs(root, records) {
       updated = replaceSection(
         updated,
         'accuracy',
-        `No golden dataset has been run for this recipe yet. Add cases under \`evals/${recipe.id}/cases.jsonl\` and run \`npm run eval -- ${recipe.id}\` to save results and update this guide.`,
+        'This guide has no saved accuracy report. [Repository evaluations](../../docs/evaluation.md#refresh-development-results) update this section. Benchmark snapshots are recorded separately.',
       );
     }
     files.set(path, updated);
@@ -136,6 +136,8 @@ async function renderUpdateLedger(root, records, files) {
     );
   for (const name of siteDocs)
     pages.set(`docs/${name}`, await readFile(join(root, 'docs', `${name}.md`), 'utf8'));
+  const { showcasePages } = await import('../../site/showcase.mjs');
+  for (const page of showcasePages) pages.set(page.path.slice(1, -1), JSON.stringify(page));
   const today = new Date().toISOString().slice(0, 10);
   const ledger = {};
   for (const [page, content] of [...pages].sort(([a], [b]) => a.localeCompare(b, 'en'))) {
@@ -251,8 +253,10 @@ function accuracySection(id, snapshot) {
   }
   lines.push(
     '',
-    `Run \`npm run eval -- ${id}\` to save new results and update this guide. The full report, including misses, is in [evals/results/${id}.json](../../evals/results/${id}.json). Accuracy on your own data may differ.`,
+    `See the [full report, including misses](../../evals/results/${id}.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.`,
   );
+  if (snapshot.evidence?.split === 'held-out')
+    lines.push('', 'Standard development runs preserve this held-out report by default.');
   return lines.join('\n');
 }
 
