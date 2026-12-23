@@ -1,7 +1,7 @@
 import { completionGate } from '../recipes/completion-gate/index.js';
 import type { CompletionGateResult } from '../recipes/completion-gate/index.js';
 import type { RecipeOptions } from '../src/schema.js';
-import { withSignal } from './shared.js';
+import { resolveRecipeOptions } from './shared.js';
 
 export type CompletionOptions = RecipeOptions & {
   task?: string;
@@ -49,9 +49,8 @@ export async function reviewCompletion(
   options: CompletionOptions,
   signal?: AbortSignal,
 ): Promise<CompletionToolOutput> {
-  const { evidence: fixedEvidence, minConfidence, onDecision, ...rest } = options;
-  const { task: _task, toolName: _toolName, ...recipeOptions } = rest;
-  const evidence = [fixedEvidence, claim.evidence]
+  const { minConfidence, onDecision } = options;
+  const evidence = [options.evidence, claim.evidence]
     .filter((text): text is string => Boolean(text?.trim()))
     .join('\n\n');
   const decision = await completionGate(
@@ -61,7 +60,7 @@ export async function reviewCompletion(
       ...(evidence ? { evidence } : {}),
       ...(minConfidence === undefined ? {} : { minConfidence }),
     },
-    withSignal(recipeOptions, signal),
+    resolveRecipeOptions(options, signal),
   );
   onDecision?.({
     report: claim.report,
@@ -69,18 +68,20 @@ export async function reviewCompletion(
     decision: structuredClone(decision),
   });
   const accepted = decision.status === 'ready' && decision.verdict === 'complete';
-  const signals = decision.detected.length ? ` Signals: ${decision.detected.join(', ')}.` : '';
-  const message = accepted
-    ? 'The completion report was accepted.'
-    : decision.status === 'review'
-      ? `The completion report could not be judged confidently (verdict: ${decision.verdict}).${signals} Supply clearer evidence or continue working.`
-      : `The completion report was not accepted (verdict: ${decision.verdict}).${signals} Finish the remaining work or supply evidence that demonstrates completion.`;
   return {
     accepted,
     verdict: decision.verdict,
     status: decision.status,
     detected: decision.detected,
     confidence: decision.confidence,
-    message,
+    message: completionMessage(decision, accepted),
   };
+}
+
+function completionMessage(decision: CompletionGateResult, accepted: boolean): string {
+  if (accepted) return 'The completion report was accepted.';
+  const signals = decision.detected.length ? ` Signals: ${decision.detected.join(', ')}.` : '';
+  if (decision.status === 'review')
+    return `The completion report could not be judged confidently (verdict: ${decision.verdict}).${signals} Supply clearer evidence or continue working.`;
+  return `The completion report was not accepted (verdict: ${decision.verdict}).${signals} Finish the remaining work or supply evidence that demonstrates completion.`;
 }

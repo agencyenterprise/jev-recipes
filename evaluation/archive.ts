@@ -13,7 +13,7 @@ import {
   validateCases,
 } from './dataset.js';
 import { confidenceThresholds, evaluateCases, indexRowsById } from './engine.js';
-import type { EvaluationRow } from './engine.js';
+import type { EvaluationRecipe, EvaluationRow } from './engine.js';
 import { buildReport } from './report.js';
 import {
   evaluationCaseSchema,
@@ -25,83 +25,12 @@ import type { EvaluationCase, EvaluationOptions, EvaluationPolicy } from './sche
 import { changedDecisionFields, scoringRevision, toolAction } from './comparison.js';
 import { isRecord } from './decisions.js';
 
-const archiveSchema = z
-  .object({
-    format: z.literal(2),
-    scoringRevision: z.literal(scoringRevision),
-    sourceMode: z.enum(['live', 'fixture']),
-    evaluatedAt: z.iso.datetime(),
-    runId: z.string(),
-    createdAt: z.iso.datetime(),
-    mode: z.enum(['live', 'fixture', 'replay']),
-    packageVersion: z.string(),
-    recipe: z.string(),
-    recipeFingerprint: z.string(),
-    datasetFingerprint: z.string(),
-    inputFingerprint: z.string(),
-    answerKeyFingerprint: z.string(),
-    split: z.enum(['development', 'held-out']),
-    requestedModel: z.string(),
-    policy: evaluationPolicySchema,
-    price: priceSchema.optional(),
-    cases: z.array(evaluationCaseSchema).min(1),
-    rows: z.array(
-      z
-        .object({
-          id: z.string(),
-          expected: z.record(z.string(), z.unknown()),
-          contested: z.boolean(),
-          adversarial: z.boolean(),
-          actual: z.record(z.string(), z.unknown()).optional(),
-          result: z.unknown().optional(),
-          error: z.string().optional(),
-          confidence: z.number().min(0).max(1).optional(),
-          model: z.string().optional(),
-          correct: z.boolean(),
-          ready: z.boolean(),
-          durationMs: z.number().nonnegative(),
-          decisions: z.array(
-            z.object({
-              minConfidence: z.number().min(0).max(1),
-              ready: z.boolean(),
-              correct: z.boolean(),
-            }),
-          ),
-          exchanges: z.array(
-            z.object({
-              request: z.record(z.string(), z.unknown()),
-              response: z.unknown().optional(),
-              error: z.string().optional(),
-              durationMs: z.number().nonnegative(),
-            }),
-          ),
-        })
-        .passthrough(),
-    ),
-    thresholds: z.array(z.number()),
-    sourceRun: z.string().optional(),
-    report: z.record(z.string(), z.unknown()),
-  })
-  .superRefine((run, context) => {
-    if (run.mode !== 'replay' && (run.sourceMode !== run.mode || run.evaluatedAt !== run.createdAt))
-      context.addIssue({
-        code: 'custom',
-        message: 'Direct runs must retain their own response mode and date.',
-      });
-    for (const [rowIndex, row] of run.rows.entries())
-      for (const [exchangeIndex, exchange] of row.exchanges.entries())
-        if (Object.hasOwn(exchange, 'response') === Object.hasOwn(exchange, 'error'))
-          context.addIssue({
-            code: 'custom',
-            path: ['rows', rowIndex, 'exchanges', exchangeIndex],
-            message: 'A completed exchange must contain exactly one response or error.',
-          });
-  });
-
 export interface EvaluationRun extends Omit<z.infer<typeof archiveSchema>, 'rows' | 'report'> {
   rows: EvaluationRow[];
   report: ReturnType<typeof buildReport>;
 }
+
+type RunMetadata = Omit<EvaluationRun, 'rows' | 'report'>;
 
 export async function evaluate(
   name: string,
@@ -114,74 +43,17 @@ export async function evaluate(
 ): Promise<EvaluationRun> {
   const settings = evaluationOptionsSchema.parse(options);
   const recipe = await loadEvaluationRecipe(name);
-  const allCases = validateCases(recipe, values);
-  const cases = allCases.filter((entry) => entry.split === settings.split);
-  if (!cases.length) throw new Error(`No ${settings.split} cases in the dataset.`);
-  if (cases.length > settings.maxCases)
-    throw new Error(
-      `${cases.length} cases exceed maxCases=${settings.maxCases}. Set an explicit larger limit.`,
-    );
-  const sourceFingerprint = await recipeFingerprint(recipe.id);
-  const requestedModel = settings.model ?? 'provider-default';
-  if (settings.split === 'held-out')
-    verifyHeldOutPolicy(settings.policy, allCases, recipe.id, sourceFingerprint, requestedModel);
-  const manifest = JSON.parse(
-    await readFile(new URL('../../package.json', import.meta.url), 'utf8'),
-  ) as { version: string };
-  const createdAt = new Date().toISOString();
-  const metadata = {
-    format: 2 as const,
-    scoringRevision,
-    sourceMode: options.mode ?? ('live' as const),
-    evaluatedAt: createdAt,
-    runId: randomUUID(),
-    createdAt,
-    mode: options.mode ?? ('live' as 'live' | 'fixture'),
-    packageVersion: manifest.version,
-    recipe: recipe.id,
-    recipeFingerprint: sourceFingerprint,
-    ...datasetFingerprints(cases),
-    split: settings.split,
-    requestedModel,
-    policy: settings.policy,
-    ...(settings.price ? { price: settings.price } : {}),
-    cases,
-    thresholds:
-      settings.split === 'development' && Object.hasOwn(recipe.inputSchema.shape, 'minConfidence')
-        ? confidenceThresholds
-        : [],
-  };
-  if (
-    settings.policy.minConfidence !== undefined &&
-    !Object.hasOwn(recipe.inputSchema.shape, 'minConfidence')
-  )
-    throw new Error('This recipe has no minConfidence policy.');
+  const metadata = await prepareEvaluation(recipe, values, settings, options.mode ?? 'live');
   if (options.out) await startArchive(options.out, metadata);
-  const rows = await evaluateCases(recipe, applyPolicy(cases, settings.policy), {
+  const rows = await evaluateCases(recipe, applyPolicy(metadata.cases, metadata.policy), {
     concurrency: settings.concurrency,
     maxRequests: settings.maxRequests,
     thresholds: metadata.thresholds,
     ...(options.client ? { client: options.client } : {}),
     ...(settings.model ? { model: settings.model } : {}),
-    ...(options.out
-      ? {
-          onCase: (row: EvaluationRow, index: number) =>
-            writeJson(join(options.out!, 'cases', `${String(index).padStart(6, '0')}.json`), row),
-        }
-      : {}),
+    ...(options.out ? { onCase: saveCaseCheckpoint(options.out) } : {}),
   });
-  const run: EvaluationRun = {
-    ...metadata,
-    rows,
-    report: buildReport(
-      recipe.id,
-      rows,
-      metadata.thresholds,
-      cases,
-      settings.price,
-      reportEvidence(metadata),
-    ),
-  };
+  const run = assembleEvaluationRun(metadata, rows);
   if (options.out) await finishArchive(options.out, run);
   return run;
 }
@@ -191,22 +63,9 @@ export async function replay(
   policy: EvaluationPolicy = run.policy,
   out?: string,
 ): Promise<EvaluationRun> {
-  const settings = evaluationPolicySchema.parse(policy);
+  const replayPolicy = evaluationPolicySchema.parse(policy);
   const recipe = await loadEvaluationRecipe(run.recipe);
-  if ((await recipeFingerprint(run.recipe)) !== run.recipeFingerprint)
-    throw new Error(
-      'The installed recipe differs from this archive. Replay requires the recorded recipe version.',
-    );
-  if (run.split === 'held-out' && fingerprint(settings) !== fingerprint(run.policy))
-    throw new Error(
-      'Do not tune a policy on held-out data. Replay a development run to choose a policy.',
-    );
-  verifyArchivedPolicy(run);
-  if (
-    settings.minConfidence !== undefined &&
-    !Object.hasOwn(recipe.inputSchema.shape, 'minConfidence')
-  )
-    throw new Error('This recipe has no minConfidence policy.');
+  await verifyReplay(run, recipe, replayPolicy);
   const cases = validateCases(recipe, run.cases);
   const metadata = {
     ...run,
@@ -216,26 +75,15 @@ export async function replay(
     createdAt: new Date().toISOString(),
     mode: 'replay' as const,
     sourceRun: run.runId,
-    policy: settings,
+    policy: replayPolicy,
   };
   if (out) await startArchive(out, { ...metadata, rows: undefined, report: undefined });
-  const rows = await evaluateCases(recipe, applyPolicy(cases, settings), {
+  const rows = await evaluateCases(recipe, applyPolicy(cases, replayPolicy), {
     recorded: run.rows,
     thresholds: run.thresholds,
     ...(run.requestedModel === 'provider-default' ? {} : { model: run.requestedModel }),
   });
-  const result = {
-    ...metadata,
-    rows,
-    report: buildReport(
-      run.recipe,
-      rows,
-      run.thresholds,
-      cases,
-      run.price,
-      reportEvidence(metadata),
-    ),
-  };
+  const result = assembleEvaluationRun(metadata, rows);
   if (out) await finishArchive(out, result);
   return result;
 }
@@ -262,28 +110,7 @@ export function validateRun(raw: unknown): EvaluationRun {
   const run = archiveSchema.parse(raw) as unknown as EvaluationRun;
   verifyArchivedPolicy(run);
   verifyArchivedRows(run);
-  return {
-    ...run,
-    report: buildReport(
-      run.recipe,
-      run.rows,
-      run.thresholds,
-      run.cases,
-      run.price,
-      reportEvidence(run),
-    ),
-  };
-}
-
-function verifyArchivedRows(run: EvaluationRun) {
-  const rows = indexRowsById(run.rows);
-  if (rows.size !== run.cases.length) throw new Error('Archive case records are incomplete.');
-  for (const { id, expected } of run.cases) {
-    const row = rows.get(id);
-    if (!row || fingerprint(row.expected) !== fingerprint(expected))
-      throw new Error(`Archive case records are incomplete or inconsistent for ${id}.`);
-    rows.delete(id);
-  }
+  return assembleEvaluationRun(run, run.rows);
 }
 
 export function freezePolicy(run: EvaluationRun): EvaluationPolicy {
@@ -307,6 +134,141 @@ export function freezePolicy(run: EvaluationRun): EvaluationPolicy {
       policyFingerprint: policyFingerprint(selection, run.policy, run.cases),
     },
   };
+}
+
+export function compare(baseline: EvaluationRun, candidate: EvaluationRun) {
+  if (baseline.scoringRevision !== candidate.scoringRevision)
+    throw new Error(
+      'Comparison requires the same scoring revision. Replay compatible archives before comparing.',
+    );
+  if (
+    baseline.recipe !== candidate.recipe ||
+    baseline.split !== candidate.split ||
+    baseline.inputFingerprint !== candidate.inputFingerprint ||
+    baseline.answerKeyFingerprint !== candidate.answerKeyFingerprint
+  )
+    throw new Error(
+      'Comparison requires the same recipe, case IDs, inputs, split, and answer key.',
+    );
+  const delta = (first: number | null, second: number | null) =>
+    first === null || second === null ? null : Number((second - first).toFixed(6));
+  const describe = (run: EvaluationRun) => ({
+    runId: run.runId,
+    packageVersion: run.packageVersion,
+    recipeFingerprint: run.recipeFingerprint,
+    requestedModel: run.requestedModel,
+    models: run.report.models,
+    policy: run.policy,
+    mode: run.mode,
+    scoringRevision: run.scoringRevision,
+    report: run.report,
+  });
+  return {
+    recipe: baseline.recipe,
+    cases: baseline.cases.length,
+    split: baseline.split,
+    baseline: describe(baseline),
+    candidate: describe(candidate),
+    delta: {
+      accuracy: delta(baseline.report.accuracy, candidate.report.accuracy),
+      readyAccuracy: delta(baseline.report.readyAccuracy, candidate.report.readyAccuracy),
+      review: candidate.report.review - baseline.report.review,
+      failed: candidate.report.failed - baseline.report.failed,
+    },
+    changed: compareRows(baseline.recipe, baseline.rows, candidate.rows),
+  };
+}
+
+async function prepareEvaluation(
+  recipe: EvaluationRecipe,
+  values: unknown[],
+  settings: z.output<typeof evaluationOptionsSchema>,
+  mode: RunMetadata['sourceMode'],
+): Promise<RunMetadata> {
+  const allCases = validateCases(recipe, values);
+  const cases = allCases.filter((entry) => entry.split === settings.split);
+  if (!cases.length) throw new Error(`No ${settings.split} cases in the dataset.`);
+  if (cases.length > settings.maxCases)
+    throw new Error(
+      `${cases.length} cases exceed maxCases=${settings.maxCases}. Set an explicit larger limit.`,
+    );
+  const sourceFingerprint = await recipeFingerprint(recipe.id);
+  const requestedModel = settings.model ?? 'provider-default';
+  if (settings.split === 'held-out')
+    verifyHeldOutPolicy(settings.policy, allCases, recipe.id, sourceFingerprint, requestedModel);
+  const manifest = JSON.parse(
+    await readFile(new URL('../../package.json', import.meta.url), 'utf8'),
+  ) as { version: string };
+  const createdAt = new Date().toISOString();
+  const metadata: RunMetadata = {
+    format: 2,
+    scoringRevision,
+    sourceMode: mode,
+    evaluatedAt: createdAt,
+    runId: randomUUID(),
+    createdAt,
+    mode,
+    packageVersion: manifest.version,
+    recipe: recipe.id,
+    recipeFingerprint: sourceFingerprint,
+    ...datasetFingerprints(cases),
+    split: settings.split,
+    requestedModel,
+    policy: settings.policy,
+    ...(settings.price ? { price: settings.price } : {}),
+    cases,
+    thresholds:
+      settings.split === 'development' && Object.hasOwn(recipe.inputSchema.shape, 'minConfidence')
+        ? confidenceThresholds
+        : [],
+  };
+  verifyPolicySupport(recipe, settings.policy);
+  return metadata;
+}
+
+async function verifyReplay(
+  run: EvaluationRun,
+  recipe: EvaluationRecipe,
+  policy: EvaluationPolicy,
+) {
+  if ((await recipeFingerprint(run.recipe)) !== run.recipeFingerprint)
+    throw new Error(
+      'The installed recipe differs from this archive. Replay requires the recorded recipe version.',
+    );
+  if (run.split === 'held-out' && fingerprint(policy) !== fingerprint(run.policy))
+    throw new Error(
+      'Do not tune a policy on held-out data. Replay a development run to choose a policy.',
+    );
+  verifyArchivedPolicy(run);
+  verifyPolicySupport(recipe, policy);
+}
+
+function verifyPolicySupport(recipe: EvaluationRecipe, policy: EvaluationPolicy) {
+  if (
+    policy.minConfidence !== undefined &&
+    !Object.hasOwn(recipe.inputSchema.shape, 'minConfidence')
+  )
+    throw new Error('This recipe has no minConfidence policy.');
+}
+
+function assembleEvaluationRun(metadata: RunMetadata, rows: EvaluationRow[]): EvaluationRun {
+  const { recipe, thresholds, cases, price } = metadata;
+  return {
+    ...metadata,
+    rows,
+    report: buildReport(recipe, rows, thresholds, cases, price, reportEvidence(metadata)),
+  };
+}
+
+function verifyArchivedRows(run: EvaluationRun) {
+  const rows = indexRowsById(run.rows);
+  if (rows.size !== run.cases.length) throw new Error('Archive case records are incomplete.');
+  for (const { id, expected } of run.cases) {
+    const row = rows.get(id);
+    if (!row || fingerprint(row.expected) !== fingerprint(expected))
+      throw new Error(`Archive case records are incomplete or inconsistent for ${id}.`);
+    rows.delete(id);
+  }
 }
 
 function verifyArchivedPolicy(run: EvaluationRun) {
@@ -406,7 +368,7 @@ function caseKeysFor(recipe: string) {
   };
 }
 
-function reportEvidence(run: Omit<EvaluationRun, 'rows' | 'report'>) {
+function reportEvidence(run: RunMetadata) {
   const provenance = new Map<
     string,
     {
@@ -434,49 +396,6 @@ function reportEvidence(run: Omit<EvaluationRun, 'rows' | 'report'>) {
     mode: run.mode,
     policy: structuredClone(run.policy),
     provenance: [...provenance.values()],
-  };
-}
-
-export function compare(baseline: EvaluationRun, candidate: EvaluationRun) {
-  if (baseline.scoringRevision !== candidate.scoringRevision)
-    throw new Error(
-      'Comparison requires the same scoring revision. Replay compatible archives before comparing.',
-    );
-  if (
-    baseline.recipe !== candidate.recipe ||
-    baseline.split !== candidate.split ||
-    baseline.inputFingerprint !== candidate.inputFingerprint ||
-    baseline.answerKeyFingerprint !== candidate.answerKeyFingerprint
-  )
-    throw new Error(
-      'Comparison requires the same recipe, case IDs, inputs, split, and answer key.',
-    );
-  const delta = (first: number | null, second: number | null) =>
-    first === null || second === null ? null : Number((second - first).toFixed(6));
-  const describe = (run: EvaluationRun) => ({
-    runId: run.runId,
-    packageVersion: run.packageVersion,
-    recipeFingerprint: run.recipeFingerprint,
-    requestedModel: run.requestedModel,
-    models: run.report.models,
-    policy: run.policy,
-    mode: run.mode,
-    scoringRevision: run.scoringRevision,
-    report: run.report,
-  });
-  return {
-    recipe: baseline.recipe,
-    cases: baseline.cases.length,
-    split: baseline.split,
-    baseline: describe(baseline),
-    candidate: describe(candidate),
-    delta: {
-      accuracy: delta(baseline.report.accuracy, candidate.report.accuracy),
-      readyAccuracy: delta(baseline.report.readyAccuracy, candidate.report.readyAccuracy),
-      review: candidate.report.review - baseline.report.review,
-      failed: candidate.report.failed - baseline.report.failed,
-    },
-    changed: compareRows(baseline.recipe, baseline.rows, candidate.rows),
   };
 }
 
@@ -533,6 +452,11 @@ async function startArchive(directory: string, metadata: unknown): Promise<void>
   await writeJson(join(directory, 'manifest.json'), { status: 'running', metadata });
 }
 
+function saveCaseCheckpoint(directory: string) {
+  return (row: EvaluationRow, index: number) =>
+    writeJson(join(directory, 'cases', `${String(index).padStart(6, '0')}.json`), row);
+}
+
 async function finishArchive(directory: string, run: EvaluationRun): Promise<void> {
   await writeJson(join(directory, 'run.json'), run);
   await writeJson(join(directory, 'report.json'), run.report);
@@ -550,3 +474,76 @@ async function finishArchive(directory: string, run: EvaluationRun): Promise<voi
 async function writeJson(path: string, value: unknown): Promise<void> {
   await writeFile(path, JSON.stringify(value, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
 }
+
+const archiveSchema = z
+  .object({
+    format: z.literal(2),
+    scoringRevision: z.literal(scoringRevision),
+    sourceMode: z.enum(['live', 'fixture']),
+    evaluatedAt: z.iso.datetime(),
+    runId: z.string(),
+    createdAt: z.iso.datetime(),
+    mode: z.enum(['live', 'fixture', 'replay']),
+    packageVersion: z.string(),
+    recipe: z.string(),
+    recipeFingerprint: z.string(),
+    datasetFingerprint: z.string(),
+    inputFingerprint: z.string(),
+    answerKeyFingerprint: z.string(),
+    split: z.enum(['development', 'held-out']),
+    requestedModel: z.string(),
+    policy: evaluationPolicySchema,
+    price: priceSchema.optional(),
+    cases: z.array(evaluationCaseSchema).min(1),
+    rows: z.array(
+      z
+        .object({
+          id: z.string(),
+          expected: z.record(z.string(), z.unknown()),
+          contested: z.boolean(),
+          adversarial: z.boolean(),
+          actual: z.record(z.string(), z.unknown()).optional(),
+          result: z.unknown().optional(),
+          error: z.string().optional(),
+          confidence: z.number().min(0).max(1).optional(),
+          model: z.string().optional(),
+          correct: z.boolean(),
+          ready: z.boolean(),
+          durationMs: z.number().nonnegative(),
+          decisions: z.array(
+            z.object({
+              minConfidence: z.number().min(0).max(1),
+              ready: z.boolean(),
+              correct: z.boolean(),
+            }),
+          ),
+          exchanges: z.array(
+            z.object({
+              request: z.record(z.string(), z.unknown()),
+              response: z.unknown().optional(),
+              error: z.string().optional(),
+              durationMs: z.number().nonnegative(),
+            }),
+          ),
+        })
+        .passthrough(),
+    ),
+    thresholds: z.array(z.number()),
+    sourceRun: z.string().optional(),
+    report: z.record(z.string(), z.unknown()),
+  })
+  .superRefine((run, context) => {
+    if (run.mode !== 'replay' && (run.sourceMode !== run.mode || run.evaluatedAt !== run.createdAt))
+      context.addIssue({
+        code: 'custom',
+        message: 'Direct runs must retain their own response mode and date.',
+      });
+    for (const [rowIndex, row] of run.rows.entries())
+      for (const [exchangeIndex, exchange] of row.exchanges.entries())
+        if (Object.hasOwn(exchange, 'response') === Object.hasOwn(exchange, 'error'))
+          context.addIssue({
+            code: 'custom',
+            path: ['rows', rowIndex, 'exchanges', exchangeIndex],
+            message: 'A completed exchange must contain exactly one response or error.',
+          });
+  });

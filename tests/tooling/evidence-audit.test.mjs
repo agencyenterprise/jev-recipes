@@ -8,88 +8,76 @@ import { auditEvidence } from '../../scripts/lib/evidence-audit.mjs';
 import { fixture } from '../../examples/shared/fixtures.mjs';
 import { documentAcceptanceChecks } from '../../evals/lib/acceptance.mjs';
 
-test('offline evidence audit distinguishes damaged archives, stale recipes and unverifiable legacy summaries', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'jev-audit-'));
-  const archivesDirectory = join(root, 'archives');
-  const reportsDirectory = join(root, 'reports');
-  try {
-    await mkdir(reportsDirectory);
-    const run = await evaluate(
-      'route',
-      [
-        {
-          id: 'invoice',
-          input: { request: 'Invoice', routes: { billing: 'Invoices' } },
-          expected: { suggestedRoute: 'billing' },
-          rationale: 'Authored regression fixture.',
-        },
-      ],
-      {
-        mode: 'fixture',
-        out: join(archivesDirectory, 'run'),
-        client: { systemOne: fixture({ route: 'billing' }) },
-      },
-    );
-    const archivePath = join(archivesDirectory, 'run', 'run.json');
-    const reportPath = join(reportsDirectory, 'route.json');
-    await writeFile(reportPath, JSON.stringify(run.report));
-    const options = { archivesDirectory, reportsDirectory };
-    const clean = await auditEvidence(options);
-    assert.deepEqual(clean.errors, []);
-    assert.equal(clean.summary.replayed, 1);
-    const original = await readFile(archivePath, 'utf8');
-    const changedDecision = structuredClone(run);
-    changedDecision.rows[0].result.route = null;
-    await writeFile(archivePath, JSON.stringify(changedDecision));
-    const mismatch = await auditEvidence(options);
-    assert.match(mismatch.errors[0].message, /changed the outcome for case invoice/);
-    const stale = structuredClone(run);
-    stale.recipeFingerprint = stale.report.evidence.recipeFingerprint = 'older-implementation';
-    await writeFile(archivePath, JSON.stringify(stale));
-    await writeFile(reportPath, JSON.stringify(stale.report));
-    const older = await auditEvidence(options);
-    assert.deepEqual(older.errors, []);
-    assert.equal(older.summary.stale, 1);
-    assert.equal(older.summary.replayed, 0);
-    await writeFile(archivePath, original);
-    await writeFile(reportPath, JSON.stringify({ recipe: 'route', cases: 1, accuracy: 1 }));
-    const legacy = await auditEvidence(options);
-    assert.equal(legacy.summary.historicalReports, 1);
-    assert.equal(legacy.reports[0].kind, 'unknown');
-    await writeFile(reportPath, JSON.stringify({ ...run.report, correct: 9 }));
-    assert.match((await auditEvidence(options)).errors[0].message, /correct disagrees/);
-    for (const [field, value] of [
-      ['model', 'other'],
-      ['reviewRate', 1],
-      ['policy', { minConfidence: 0.9 }],
-      ['provenance', [{ method: 'human-reviewed', cases: 1, source: 'Edited' }]],
-    ]) {
-      const changed = structuredClone(run.report);
-      const target = field in changed ? changed : changed.evidence;
-      target[field] = value;
-      await writeFile(reportPath, JSON.stringify(changed));
-      const audit = await auditEvidence({ ...options, replayCurrent: false });
-      assert.match(audit.errors[0].message, new RegExp(field + ' disagrees'));
-    }
-    await writeFile(reportPath, JSON.stringify(run.report));
-    const damaged = structuredClone(run);
-    delete damaged.rows[0].exchanges[0].response;
-    await writeFile(archivePath, JSON.stringify(damaged));
-    assert.ok(
-      (await auditEvidence(options)).errors.some((error) =>
-        /exactly one response or error/.test(error.message),
-      ),
-    );
-    await writeFile(archivePath, original);
-    await auditEvidence(options);
-    assert.equal(
-      await readFile(archivePath, 'utf8'),
-      original,
-      'Audit never rewrites retained archives',
-    );
-  } finally {
-    await rm(root, { recursive: true, force: true });
+test('a failed replay cannot back a checked report or let a duplicate run ID pass', async (t) => {
+  const { run, options, archivePath, reportPath } = await createRouteFixture(t);
+  const changedDecision = structuredClone(run);
+  changedDecision.rows[0].result.route = null;
+  await writeFile(archivePath, JSON.stringify(changedDecision));
+
+  const mismatch = await auditEvidence(options);
+  assert.match(mismatch.errors[0].message, /changed the outcome for case invoice/);
+  assert.deepEqual(mismatch.reports, [], 'A failed replay cannot back a checked report');
+  assert.equal(mismatch.errors[1].path, reportPath);
+  assert.match(mismatch.errors[1].message, /no validated source archive/);
+
+  const duplicateDirectory = join(options.archivesDirectory, 'second');
+  await mkdir(duplicateDirectory);
+  await writeFile(join(duplicateDirectory, 'run.json'), JSON.stringify(run));
+  const duplicate = await auditEvidence(options);
+  assert.match(duplicate.errors[1].message, /Duplicate run ID/);
+  assert.deepEqual(duplicate.reports, []);
+});
+
+test('offline evidence audit distinguishes damaged archives, stale recipes and unverifiable legacy summaries', async (t) => {
+  const { run, options, archivePath, reportPath } = await createRouteFixture(t);
+  const clean = await auditEvidence(options);
+  assert.deepEqual(clean.errors, []);
+  assert.equal(clean.summary.replayed, 1);
+  const original = await readFile(archivePath, 'utf8');
+  const stale = structuredClone(run);
+  stale.recipeFingerprint = stale.report.evidence.recipeFingerprint = 'older-implementation';
+  await writeFile(archivePath, JSON.stringify(stale));
+  await writeFile(reportPath, JSON.stringify(stale.report));
+  const older = await auditEvidence(options);
+  assert.deepEqual(older.errors, []);
+  assert.equal(older.summary.stale, 1);
+  assert.equal(older.summary.replayed, 0);
+  await writeFile(archivePath, original);
+  await writeFile(reportPath, JSON.stringify({ recipe: 'route', cases: 1, accuracy: 1 }));
+  const legacy = await auditEvidence(options);
+  assert.equal(legacy.summary.historicalReports, 1);
+  assert.equal(legacy.reports[0].kind, 'unknown');
+  await writeFile(reportPath, JSON.stringify({ ...run.report, correct: 9 }));
+  assert.match((await auditEvidence(options)).errors[0].message, /correct disagrees/);
+  for (const [field, value] of [
+    ['model', 'other'],
+    ['reviewRate', 1],
+    ['policy', { minConfidence: 0.9 }],
+    ['provenance', [{ method: 'human-reviewed', cases: 1, source: 'Edited' }]],
+  ]) {
+    const changed = structuredClone(run.report);
+    const target = field in changed ? changed : changed.evidence;
+    target[field] = value;
+    await writeFile(reportPath, JSON.stringify(changed));
+    const audit = await auditEvidence({ ...options, replayCurrent: false });
+    assert.match(audit.errors[0].message, new RegExp(field + ' disagrees'));
   }
+  await writeFile(reportPath, JSON.stringify(run.report));
+  const damaged = structuredClone(run);
+  delete damaged.rows[0].exchanges[0].response;
+  await writeFile(archivePath, JSON.stringify(damaged));
+  assert.ok(
+    (await auditEvidence(options)).errors.some((error) =>
+      /exactly one response or error/.test(error.message),
+    ),
+  );
+  await writeFile(archivePath, original);
+  await auditEvidence(options);
+  assert.equal(
+    await readFile(archivePath, 'utf8'),
+    original,
+    'Audit never rewrites retained archives',
+  );
 });
 
 test('acceptance requires the frozen development policy and sufficient held-out outcomes', async (t) => {
@@ -139,6 +127,14 @@ test('acceptance requires the frozen development policy and sufficient held-out 
   assert.match((await audit(heldOut, changed)).errors[0].message, /declared policy/);
   await writeFile(dataset, JSON.stringify({ acceptance: changed }));
   assert.match((await audit(heldOut, changed)).errors[0].message, /recorded outcomes/);
+
+  await writeFile(dataset, JSON.stringify({ acceptance: criteria }));
+  development.rows[0].result.route = null;
+  await writeFile(join(archivesDirectory, 'development', 'run.json'), JSON.stringify(development));
+  const invalidPolicySource = await audit(heldOut);
+  assert.match(invalidPolicySource.errors[0].message, /changed the outcome for case development/);
+  assert.match(invalidPolicySource.errors[1].message, /development archive/);
+  assert.deepEqual(invalidPolicySource.reports, []);
 });
 
 test('document acceptance checks use each recipe’s own sample and quality constraints', () => {
@@ -162,3 +158,31 @@ test('document acceptance checks use each recipe’s own sample and quality cons
   assert.equal(joins.precisionLowerBound, false);
   assert.equal(joins.acceptedDocuments, false);
 });
+
+async function createRouteFixture(t) {
+  const root = await mkdtemp(join(tmpdir(), 'jev-audit-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const archivesDirectory = join(root, 'archives');
+  const reportsDirectory = join(root, 'reports');
+  await mkdir(reportsDirectory);
+  const run = await evaluate(
+    'route',
+    [
+      {
+        id: 'invoice',
+        input: { request: 'Invoice', routes: { billing: 'Invoices' } },
+        expected: { suggestedRoute: 'billing' },
+        rationale: 'Authored regression fixture.',
+      },
+    ],
+    {
+      mode: 'fixture',
+      out: join(archivesDirectory, 'run'),
+      client: { systemOne: fixture({ route: 'billing' }) },
+    },
+  );
+  const archivePath = join(archivesDirectory, 'run', 'run.json');
+  const reportPath = join(reportsDirectory, 'route.json');
+  await writeFile(reportPath, JSON.stringify(run.report));
+  return { run, options: { archivesDirectory, reportsDirectory }, archivePath, reportPath };
+}

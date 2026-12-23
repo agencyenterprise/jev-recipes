@@ -30,7 +30,7 @@ import {
 } from '../guard.js';
 import { defineRecipeTool, type RecipeToolOptions, type RecipeToolOutput } from '../recipe-tool.js';
 import type { ShadowToolOutput } from '../shadow.js';
-import { requireText } from '../shared.js';
+import { ensureInvocationIsActive, requireText, resolveRecipeOptions } from '../shared.js';
 
 export type { CompletionEvent, CompletionOptions, CompletionToolOutput } from '../completion.js';
 export type {
@@ -127,7 +127,6 @@ function guardTool(
     if (neverExecute) throw new Error(`Cannot guard ${toolName} without a local execute function.`);
     return definition;
   }
-  const { request, ...guardOptions } = options;
   const toModelOutput = definition.toModelOutput;
   const guarded = { ...definition };
   if (neverExecute) {
@@ -138,25 +137,24 @@ function guardTool(
   return {
     ...guarded,
     execute: async function* (input, executionOptions) {
-      guardOptions.signal?.throwIfAborted();
-      executionOptions.abortSignal?.throwIfAborted();
-      const result = await guardToolCall(
+      ensureInvocationIsActive(options.signal, executionOptions.abortSignal);
+      const guardResult = await guardToolCall(
         {
           toolName,
           toolCallId: executionOptions.toolCallId,
           input,
-          request: () => request ?? requireText(lastUserText(executionOptions.messages), 'request'),
+          request: () =>
+            options.request ?? requireText(lastUserText(executionOptions.messages), 'request'),
         },
-        guardOptions,
+        options,
         executionOptions.abortSignal,
       );
-      guardOptions.signal?.throwIfAborted();
-      executionOptions.abortSignal?.throwIfAborted();
-      if (result.blocked) {
-        yield result;
+      ensureInvocationIsActive(options.signal, executionOptions.abortSignal);
+      if (guardResult.blocked) {
+        yield guardResult;
         return;
       }
-      const output = execute(result.input, executionOptions);
+      const output = execute(guardResult.input, executionOptions);
       if (isAsyncIterable(output)) yield* output;
       else yield await output;
     },
@@ -212,32 +210,37 @@ export type RouteModelStepOptions = RecipeOptions & {
 };
 
 export function routeModelStep(options: RouteModelStepOptions): PrepareStepFunction<any, any> {
-  const { candidates, request, context, minConfidence, fallback, onDecision, ...recipeOptions } =
-    options;
-  if (!candidates.length) throw new Error('Supply at least one model candidate.');
-  const decisions = new WeakMap<object, LanguageModel | undefined>();
+  const { request, ...routing } = options;
+  if (!routing.candidates.length) throw new Error('Supply at least one model candidate.');
+  const selectedModelBySteps = new WeakMap<object, LanguageModel | undefined>();
   return async ({ initialMessages, steps }) => {
-    // The SDK owns one steps array per generation, even when callers reuse messages.
-    if (!decisions.has(steps)) {
-      const decision = await modelRoute(
-        {
-          request: request ?? requireText(firstUserText(initialMessages), 'request'),
-          models: candidates.map(({ id, text }) => ({ id, text })),
-          ...(context === undefined ? {} : { context }),
-          ...(minConfidence === undefined ? {} : { minConfidence }),
-        },
-        recipeOptions,
-      );
-      const selected =
-        decision.status === 'ready' && decision.selection !== null
-          ? candidates.find((candidate) => candidate.id === decision.selection)?.model
-          : fallback;
-      onDecision?.({ decision, model: selected });
-      decisions.set(steps, selected);
+    if (!selectedModelBySteps.has(steps)) {
+      const userRequest = request ?? requireText(firstUserText(initialMessages), 'request');
+      const selected = await selectModelForRequest(userRequest, routing);
+      selectedModelBySteps.set(steps, selected);
     }
-    const model = decisions.get(steps);
+    const model = selectedModelBySteps.get(steps);
     return model === undefined ? {} : { model };
   };
+}
+
+async function selectModelForRequest(request: string, options: RouteModelStepOptions) {
+  const { candidates, context, minConfidence, fallback, onDecision } = options;
+  const decision = await modelRoute(
+    {
+      request,
+      models: candidates.map(({ id, text }) => ({ id, text })),
+      ...(context === undefined ? {} : { context }),
+      ...(minConfidence === undefined ? {} : { minConfidence }),
+    },
+    resolveRecipeOptions(options),
+  );
+  const model =
+    decision.status === 'ready' && decision.selection !== null
+      ? candidates.find((candidate) => candidate.id === decision.selection)?.model
+      : fallback;
+  onDecision?.({ decision, model });
+  return model;
 }
 
 export type CompletionCheck = {

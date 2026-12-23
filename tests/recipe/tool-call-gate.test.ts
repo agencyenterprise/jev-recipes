@@ -73,6 +73,24 @@ describe('toolCallGate', () => {
     );
   });
 
+  it('keeps client changes to review criteria local to one request', async () => {
+    const client = createJevClient(answers('ask'));
+    await toolCallGate(input, { client });
+    const firstQuestions = client.systemOne.mock.calls[0]?.[0].questions;
+    const decision = firstQuestions?.decision;
+    const irreversible = firstQuestions?.irreversible;
+    if (decision?.type !== 'choice') throw new Error('Expected a tool decision with choices.');
+    if (irreversible?.type !== 'noul' || !irreversible.criteria)
+      throw new Error('Expected criteria for the irreversibility check.');
+
+    const originalQuestions = structuredClone(firstQuestions);
+    decision.criteria.allow = 'Changed by the client';
+    irreversible.criteria.true = 'Changed by the client';
+
+    await toolCallGate(input, { client });
+    expect(client.systemOne.mock.calls[1]?.[0].questions).toEqual(originalQuestions);
+  });
+
   it.each(['allow', 'ask'] as const)('passes a ready %s through as the action', async (verdict) => {
     const client = createJevClient(answers(verdict));
     await expect(toolCallGate(input, { client })).resolves.toMatchObject({

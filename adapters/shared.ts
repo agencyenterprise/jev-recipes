@@ -5,12 +5,23 @@ export function requireText(value: string | undefined, description: string): str
   return value;
 }
 
-export function withSignal(options: RecipeOptions, signal: AbortSignal | undefined): RecipeOptions {
+export function ensureInvocationIsActive(
+  guardSignal?: AbortSignal,
+  invocationSignal?: AbortSignal,
+) {
+  guardSignal?.throwIfAborted();
+  invocationSignal?.throwIfAborted();
+}
+
+export function resolveRecipeOptions(
+  options: RecipeOptions,
+  invocationSignal?: AbortSignal,
+): RecipeOptions {
   const { client, model } = options;
-  const chosen = options.signal ?? signal;
+  const signal = options.signal ?? invocationSignal;
   return {
     ...(client === undefined ? {} : { client }),
     ...(model === undefined ? {} : { model }),
-    ...(chosen === undefined ? {} : { signal: chosen }),
+    ...(signal === undefined ? {} : { signal }),
   };
 }

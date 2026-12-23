@@ -74,20 +74,21 @@ export async function previewToolCall(
 export function replayShadow(observations: unknown, rules: ShadowRules = {}): ShadowObservation[] {
   const entries = observationsSchema.parse(observations);
   const policy = configureGuard({ rules });
-  const unmatched = new Set(Object.keys(policy.rules));
-  if (!unmatched.size) return entries;
+  const unmatchedToolNames = new Set(Object.keys(policy.rules));
+  if (!unmatchedToolNames.size) return entries;
 
   for (const entry of entries) {
     if ('failed' in entry) continue;
     const { toolName } = entry.preview;
     if (!Object.hasOwn(policy.rules, toolName)) continue;
-    unmatched.delete(toolName);
+    unmatchedToolNames.delete(toolName);
     entry.preview = shadowOutput(entry.preview, {
       source: 'rule',
       action: policy.rules[toolName]!,
     });
   }
-  if (unmatched.size) throw new Error(`Unknown tool in rules: ${[...unmatched].join(', ')}`);
+  if (unmatchedToolNames.size)
+    throw new Error(`Unknown tool in rules: ${[...unmatchedToolNames].join(', ')}`);
   return entries;
 }
 

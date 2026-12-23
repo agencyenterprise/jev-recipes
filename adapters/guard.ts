@@ -45,8 +45,8 @@ export type BlockedToolOutput = {
   message: string;
 };
 
-type GuardResult =
-  { blocked: false; input: unknown } | BlockedToolOutput | RuleBlockedToolOutput | ShadowToolOutput;
+export type SkippedToolOutput = BlockedToolOutput | RuleBlockedToolOutput | ShadowToolOutput;
+type GuardResult = { blocked: false; input: unknown } | SkippedToolOutput;
 
 export async function guardToolCall(
   call: ProposedCall,
@@ -61,28 +61,24 @@ export async function guardToolCall(
 
   const { toolName } = call;
   const review = await evaluateProposal(call, options, signal);
-  if (review.source === 'rule')
-    return {
-      kind: 'jev-recipes/rule-blocked-tool-output',
-      toolName,
-      source: 'rule',
-      action: review.action,
-      executed: false,
-      blocked: true,
-      message: blockedMessage(toolName, review.action),
-    };
-  return review.action === 'allow'
-    ? { blocked: false, input: review.input }
-    : blockedOutput(toolName, review.decision);
+  if (review.source === 'rule') return ruleBlockedOutput(toolName, review.action);
+  if (review.action === 'allow') return { blocked: false, input: review.input };
+  return modelBlockedOutput(toolName, review.decision);
 }
 
-function blockedMessage(toolName: string, action: 'ask' | 'deny', risks = '') {
-  return action === 'deny'
-    ? `The call to ${toolName} was refused by policy and did not run.${risks} Do not retry it. Explain what you intended and continue with permitted work.`
-    : `The call to ${toolName} did not run because a person must confirm it first.${risks} Do not retry it unattended. Explain what you intended and continue with other permitted work.`;
+function ruleBlockedOutput(toolName: string, action: 'ask' | 'deny'): RuleBlockedToolOutput {
+  return {
+    kind: 'jev-recipes/rule-blocked-tool-output',
+    toolName,
+    source: 'rule',
+    action,
+    executed: false,
+    blocked: true,
+    message: blockedMessage(toolName, action),
+  };
 }
 
-function blockedOutput(toolName: string, decision: ToolCallGateResult): BlockedToolOutput {
+function modelBlockedOutput(toolName: string, decision: ToolCallGateResult): BlockedToolOutput {
   const action = decision.action === 'deny' ? 'deny' : 'ask';
   const risks = decision.detected.length ? ` Detected risks: ${decision.detected.join(', ')}.` : '';
   return {
@@ -95,4 +91,10 @@ function blockedOutput(toolName: string, decision: ToolCallGateResult): BlockedT
     confidence: decision.confidence,
     message: blockedMessage(toolName, action, risks),
   };
+}
+
+function blockedMessage(toolName: string, action: 'ask' | 'deny', risks = '') {
+  return action === 'deny'
+    ? `The call to ${toolName} was refused by policy and did not run.${risks} Do not retry it. Explain what you intended and continue with permitted work.`
+    : `The call to ${toolName} did not run because a person must confirm it first.${risks} Do not retry it unattended. Explain what you intended and continue with other permitted work.`;
 }

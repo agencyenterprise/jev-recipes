@@ -4,7 +4,7 @@ import type { ToolCallGateResult } from '../recipes/tool-call-gate/index.js';
 import { jsonValueSchema, recordWithOwnKeys } from '../src/data.js';
 import { nonEmptyText } from '../src/schema.js';
 import type { RecipeOptions } from '../src/schema.js';
-import { withSignal } from './shared.js';
+import { resolveRecipeOptions } from './shared.js';
 import type { ShadowToolOutput } from './shadow.js';
 
 export type ToolCall = {
@@ -91,7 +91,7 @@ async function reviewToolCall(
   options: ReviewOptions,
   signal?: AbortSignal,
 ): Promise<ToolCallGateResult> {
-  const { policy, context, minConfidence, onDecision, ...recipeOptions } = options;
+  const { policy, context, minConfidence, onDecision } = options;
   const decision = await toolCallGate(
     {
       request: call.request,
@@ -100,7 +100,7 @@ async function reviewToolCall(
       ...(policy === undefined ? {} : { policy }),
       ...(minConfidence === undefined ? {} : { minConfidence }),
     },
-    withSignal(recipeOptions, signal),
+    resolveRecipeOptions(options, signal),
   );
   onDecision?.(structuredClone({ toolName: call.toolName, input: call.input, decision }));
   return decision;

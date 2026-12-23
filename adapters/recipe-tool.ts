@@ -2,7 +2,7 @@ import { describeRecipe } from '../catalog/index.js';
 import { loadRecipe } from '../catalog/runner.js';
 import type { RecipeName } from '../catalog/schema.js';
 import type { RecipeOptions } from '../src/schema.js';
-import { withSignal } from './shared.js';
+import { resolveRecipeOptions } from './shared.js';
 
 export type RecipeToolOptions = RecipeOptions & { description?: string };
 
@@ -30,7 +30,7 @@ export function defineRecipeTool(
     inputSchema: recipe.inputSchema,
     execute: async (input, signal) => {
       const run = await loadRecipe(name);
-      const result = await run(input, withSignal(recipeOptions, signal));
+      const result = await run(input, resolveRecipeOptions(recipeOptions, signal));
       return result as RecipeToolOutput;
     },
   };

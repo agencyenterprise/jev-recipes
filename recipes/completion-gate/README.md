@@ -116,7 +116,7 @@ A result is `ready` when the decision confidence meets `minConfidence` and the v
 
 <!-- BEGIN GENERATED: accuracy -->
 
-**Current mixed-source measurement; experimental.**
+**Earlier-version measurement; experimental.**
 
 Measured on 144 golden cases against `jev-1.13.0`: **98% accurate** overall (contested cases 100%, adversarial cases 100%).
 
