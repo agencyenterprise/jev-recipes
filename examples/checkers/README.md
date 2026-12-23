@@ -1,8 +1,6 @@
-# `jev-recipes` in action: choose a checkers move
+# Choose a checkers move
 
-Give a recipe the current state and the available moves. Get a decision back.
-
-This example uses [`checkersMove`](../../recipes/checkers-move/README.md) to choose moves for both sides of a checkers game. Press **Play** to watch those decisions happen. The Jev connection lives in one small file: **[ai.mjs](ai.mjs)**.
+This example uses [`checkersMove`](../../recipes/checkers-move/README.md) to choose moves for both sides of a checkers game. Press **Play** to watch those decisions happen. [ai.mjs](ai.mjs) connects the game to Jev.
 
 ## The recipe call
 
@@ -33,22 +31,20 @@ Your application supplies legal moves and applies the selected move. The recipe 
 
 ## Try it locally
 
-From the repository root, using Node.js 22.23.4 or newer:
+Use Node.js 22.23.4 or newer. Start in the repository root.
 
 ```sh
-npm ci --ignore-scripts
+make setup
 cp examples/checkers/.env.example examples/checkers/.env
 ```
 
-Add your `TYPESAFE_API_KEY` to `examples/checkers/.env`, then run:
+Add your `TYPESAFE_API_KEY` to `examples/checkers/.env`. The example's Makefile builds the package and starts the local server.
 
 ```sh
 make -C examples/checkers
 ```
 
-Open [the local demo](http://127.0.0.1:8787/) and press **Play**. Each move calls the recipe once, including forced moves. Your API key stays on the local server. Close the tab to cancel; use Ctrl+C to stop the server.
-
-Without Make, run `npm run build` from the repository root, then `cd examples/checkers` and `node --env-file-if-exists=.env server.mjs`.
+Open [the local demo](http://127.0.0.1:8787/) and press **Play**. Each move makes a live request, including forced moves. Your API key stays on the local server. Close the tab to cancel. Use Ctrl+C to stop the server.
 
 ## Reuse the integration
 

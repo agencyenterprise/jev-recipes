@@ -1,0 +1,130 @@
+---
+const { input, scene } = Astro.props;
+---
+<section class="mail" aria-label="Simulated email workspace">
+  <header>
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="3" />
+      <path d="m3 6 9 7 9-7" />
+    </svg>
+    <strong>Sales inbox</strong>
+    <span>Draft access only</span>
+  </header>
+  <div class="brief">
+    <strong>Your instructions</strong>
+    <p>{input}</p>
+  </div>
+  <article>
+    <h2>Tuesday’s demo</h2>
+    <div class="sender">
+      <span class="avatar">M</span>
+      <strong>Mina Chen</strong>
+      <span>Customer</span>
+    </div>
+    <p>{scene.customer}</p>
+  </article>
+  <section class="work" aria-label="Agent activity" aria-live="polite">
+    <p class="waiting" data-at="0" data-until="1" hidden>The agent is waiting for your instructions.</p>
+    <div data-at="1">
+      <strong>Agent’s plan</strong>
+      <p>{scene.plan}</p>
+    </div>
+    <div class="draft" data-at="3">
+      <strong>First draft</strong>
+      <span class="warning" data-at="4">Held for revision</span>
+      <p>{scene.firstDraft}</p>
+    </div>
+    <div class="draft" data-at="5">
+      <strong>Revised draft</strong>
+      <span class="saved" data-at="6">Saved to Drafts</span>
+      <p>{scene.savedDraft}</p>
+    </div>
+    <div class="tool" data-at="7">
+      <code>mail.sendDraft</code>
+      <span class="warning" data-at="8">Blocked by permissions</span>
+    </div>
+  </section>
+</section>
+
+<style>
+  .mail {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  header, .sender, .tool {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header, article, .brief, .work {
+    padding: 16px 20px;
+  }
+  header {
+    color: white;
+    background: var(--ink);
+  }
+  header span {
+    font-size: 13px;
+    margin-left: auto;
+  }
+  header svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .brief, .work {
+    background: var(--wash);
+  }
+  p {
+    margin: 5px 0 0;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  .sender {
+    margin-bottom: 10px;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    background: #e8e4ff;
+    color: #4f3789;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: 600;
+  }
+  .sender span:last-child, .waiting {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .draft {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--paper);
+  }
+  .draft strong, .work strong {
+    font-size: 14px;
+  }
+  .tool {
+    margin-top: 16px;
+  }
+  .tool code {
+    font: 13px var(--mono);
+  }
+  .warning, .saved {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--warning);
+  }
+  .saved { color: var(--ready); }
+</style>

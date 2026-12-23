@@ -4,7 +4,7 @@ Run a customer request through `clarify` and `route`. The result proposes a queu
 
 ## Run the starter
 
-This folder is self-contained. Copy `examples/support-routing/` into your project, or run it here. It does not need the repository build or files from other examples. Requires Node.js 22.23.4 or newer.
+Use Node.js 22.23.4 or newer. Copy the entire `examples/support-routing/` folder into your project or run it here. The starter has its own package and works without a repository build. In a checkout, `make setup` at the repository root already installs the starter dependencies, so you can skip the `npm ci` line.
 
 ```sh
 cd examples/support-routing
@@ -104,6 +104,6 @@ npm start
 
 Tests exercise both the workflow and HTTP handler: question/answer/resume, already-supplied information, unresolved and conflicting answers, question priority and limits, no fit, optional fallback, malformed responses, errors, and cancellation. Tests use authored responses and make no live provider calls. The web build uses only this folder and its installed dependencies.
 
-The repository's [existing routing comparison](https://github.com/agencyenterprise/jev-recipes/tree/main/evals/support-routing) measures the single-turn routing branch. Its historical results do not measure this new clarification loop. Use the existing package evaluator for budgeted recipe measurements, retain responses, and distinguish development data from held-out cases before making live quality claims.
+The [routing comparison](https://github.com/agencyenterprise/jev-recipes/tree/main/evals/support-routing) measures only the single-turn routing branch. It explains how to retain responses and separate development and held-out cases. The clarification loop needs its own evaluation.
 
 Repository maintainers own this example; adopters own their applications and deployments. Report issues in the [project tracker](https://github.com/agencyenterprise/jev-recipes/issues). Nothing in this starter assigns tickets or sends customer messages automatically.

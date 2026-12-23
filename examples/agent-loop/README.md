@@ -1,6 +1,6 @@
 # An agent turn with explicit decisions
 
-Build the package, then run `node examples/agent-loop/run.mjs`. The default uses labeled fixtures and makes no network calls. Add `--live` with `TYPESAFE_API_KEY` to evaluate the same illustrative inputs with Jev. Neither mode executes tools or calls a text-generation model.
+From the repository root, run [`make build`](../README.md#run-a-workflow) followed by `node examples/agent-loop/run.mjs`. The default uses labeled fixtures and makes no network calls. Add `--live` with `TYPESAFE_API_KEY` to evaluate the same illustrative inputs with Jev. Neither mode executes tools or calls a text-generation model.
 
 Read [workflow.mjs](workflow.mjs) from top to bottom: select a model, retain useful context and its dependencies, check progress, decide whether retrying helps, and return the next permitted step. A completion claim is checked against supplied evidence. Unverified claims return `verify`; uncertainty or provider failure returns `review`.
 

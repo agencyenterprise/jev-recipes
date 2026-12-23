@@ -1,0 +1,122 @@
+---
+const { input, scene } = Astro.props;
+const turns = [
+  { at: 1, time: '08:42', speaker: 'Jo', role: 'Client', text: scene.exportRequest },
+  { at: 2, time: '08:47', speaker: 'Alex', role: 'Engineer', text: 'Yes. The download button is in the report toolbar.' },
+  { at: 3, time: '08:54', speaker: 'Jo', role: 'Client', text: scene.extraRequest },
+  { at: 5, time: '09:02', speaker: 'Alex', role: 'Engineer', text: scene.reply },
+];
+---
+<section class="meeting" aria-label="Simulated project meeting">
+  <div class="contract">
+    <h2>Signed scope of work</h2>
+    <p>{input}</p>
+    <p>{scene.exclusions}</p>
+  </div>
+  <header>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <rect x="2" y="5" width="14" height="14" rx="3" />
+      <path d="m16 10 6-4v12l-6-4" />
+    </svg>
+    <strong>Weekly project call</strong>
+    <span>Transcript</span>
+  </header>
+  <ol aria-live="polite">
+    <li data-at="0" data-until="1" hidden>Jo and Alex have joined the call.</li>
+    {turns.map(({ at, time, speaker, role, text }) => (
+      <li data-at={at}>
+        <div>
+          <strong class:list={{ client: role === 'Client' }}>{speaker}</strong>
+          <span>{role}</span>
+          <span class="timestamp">{time}</span>
+        </div>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+  <aside data-at="6">
+    <strong>Flagged for the {scene.alert.owner.toLowerCase()}</strong>
+    <blockquote>“{scene.alert.quote}”</blockquote>
+    <p>Review the estimate before adding scheduled delivery.</p>
+  </aside>
+</section>
+
+<style>
+  .meeting {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .contract {
+    padding: 16px 20px;
+    background: #fff9ea;
+    border: 1px solid #ead9b0;
+    border-radius: 8px;
+    color: #624118;
+  }
+  h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+  p {
+    margin: 4px 0 0;
+  }
+  header, li div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  header {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 10px 10px 0 0;
+    background: var(--ink);
+    color: white;
+  }
+  header svg {
+    stroke-width: 1.6;
+    stroke: currentColor;
+    fill: none;
+  }
+  header span, .timestamp {
+    margin-left: auto;
+  }
+  ol {
+    padding: 0 18px;
+    margin: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 0 0 10px 10px;
+  }
+  li {
+    padding: 12px 0;
+  }
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+  li strong {
+    color: var(--blue);
+  }
+  li strong.client {
+    color: var(--ready);
+  }
+  span {
+    font-size: 13px;
+  }
+  li span {
+    color: var(--muted);
+  }
+  .timestamp {
+    font-variant-numeric: tabular-nums;
+  }
+  aside {
+    margin-top: 12px;
+    background: #fff3e9;
+    border-left: 3px solid var(--amber);
+    padding: 14px 18px;
+  }
+  blockquote {
+    margin: 6px 0;
+    font-style: italic;
+  }
+</style>

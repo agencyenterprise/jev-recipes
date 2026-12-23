@@ -1,0 +1,134 @@
+---
+const { input, scene } = Astro.props;
+const conversation = [
+  { at: 1, speaker: 'Nora', text: scene.request },
+  { at: 2, speaker: 'Reception', text: scene.proposal },
+  { at: 3, speaker: 'Nora', text: scene.question },
+  { at: 4, speaker: 'Reception', text: scene.answer },
+  { at: 5, speaker: 'Nora', text: scene.confirmation },
+  { at: 7, speaker: 'Reception', text: `You’re all set for ${scene.updated.booked}. See you then!` },
+];
+---
+<section class="call" aria-label="Simulated appointment call">
+  <header>
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+      <path d="M7 3H4a2 2 0 0 0-2 2C3 14 10 21 19 22a2 2 0 0 0 2-2v-3l-5-2-2 2c-3-1.5-5.5-4-7-7l2-2Z" />
+    </svg>
+    <strong>Nora Patel</strong>
+    <span data-at="0" data-until="1" hidden>Incoming call</span>
+    <span class="wave" data-at="1" data-until="7" hidden>
+      Call in progress
+      <svg viewBox="0 0 51 24" width="44" height="21" aria-hidden="true">
+        <path d="M2 10v4m5-8v12m5-15v18m5-12v6m5-10v14m5-17v20m5-15v10m5-6v2m5-8v14m5-10v6"/>
+      </svg>
+    </span>
+    <span data-at="7">Call ended</span>
+  </header>
+  <div class="calendar" aria-live="polite">
+    <div data-at="0" data-until="4" hidden>
+      <small>Current appointment</small>
+      <strong>{input}</strong>
+    </div>
+    <div data-at="4" data-until="7" hidden>
+      <small>Waiting for confirmation</small>
+      <strong>{scene.pending.booked} still booked</strong>
+    </div>
+    <div data-at="7">
+      <small>Calendar updated</small>
+      <strong>{scene.updated.booked}</strong>
+      <span>{scene.updated.available} released</span>
+    </div>
+  </div>
+  <ol aria-live="polite">
+    <li data-at="0" data-until="1" hidden>Call transcript</li>
+    {conversation.map(({ at, speaker, text }) => (
+      <li data-at={at} class:list={{ staff: speaker === 'Reception' }}>
+        <strong>{speaker}</strong>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .call {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.42;
+  }
+  header, .wave {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  header {
+    background: #124b48;
+    color: white;
+    padding: 17px 20px;
+  }
+  svg {
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-width: 1.8;
+  }
+  header span {
+    font-size: 13px;
+    margin-left: auto;
+  }
+  .calendar {
+    padding: 13px 20px;
+    background: #e6f6ef;
+    color: #10524c;
+  }
+  .calendar small {
+    display: block;
+    font-size: 13px;
+  }
+  .calendar strong {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 18px;
+  }
+  .calendar span {
+    font-size: 13px;
+  }
+  ol {
+    margin: 0;
+    padding: 15px 20px;
+    list-style: none;
+  }
+  li {
+    width: fit-content;
+    max-width: 89%;
+  }
+  li + li {
+    margin-top: 9px;
+  }
+  li strong {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  li p {
+    margin: 3px 0 0;
+    background: var(--wash);
+    padding: 10px 13px;
+    border-radius: 2px 13px 13px;
+  }
+  .staff {
+    margin-left: auto;
+  }
+  .staff strong {
+    text-align: right;
+  }
+  .staff p {
+    background: #e6f6ef;
+    border-radius: 13px 2px 13px 13px;
+  }
+</style>

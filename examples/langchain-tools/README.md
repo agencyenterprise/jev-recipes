@@ -1,6 +1,6 @@
 # LangChain tools backed by Jev
 
-Build the package, then run `node examples/langchain-tools/run.mjs`. It needs no key: Jev decisions come from saved fixtures. Add `--live` with `TYPESAFE_API_KEY` to make the same decisions with Jev.
+From the repository root, run [`make build`](../README.md#run-a-workflow) followed by `node examples/langchain-tools/run.mjs`. Saved fixtures need no API key. Add `--live` with `TYPESAFE_API_KEY` to use Jev for the decisions. The tools remain simulated.
 
 [run.mjs](run.mjs) builds four tools from `jev-recipes/langchain` and invokes each one directly, the same way a LangGraph `ToolNode` or a LangChain agent would:
 
