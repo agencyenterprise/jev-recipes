@@ -431,58 +431,52 @@ Most datasets contain 16 development cases and 8 held-out cases, with separate f
 
 ### Refresh development results
 
-**Live commands spend API quota.** Run `make build` first, and set `TYPESAFE_API_KEY` in the environment or in the repository's `.env` file.
+**Live commands spend API quota.** Run `make build` first and set `TYPESAFE_API_KEY` in the environment or in the repository's `.env` file. If you want to detect a regression, check the existing baseline before refreshing it.
 
-- `make evals` validates all datasets and then evaluates every single-recipe dataset.
-- `npm run eval -- route` evaluates one recipe. You can list several recipe names.
+For a full run, use `make evals-benchmark-jev-1.13.0`. It evaluates the development cases of every single-recipe dataset for that model. The benchmark uses the same verified recordings for four outputs.
 
-These commands evaluate the development split and request the pinned `evaluationModel` from the [model settings](../evals/lib/models.mjs). The scheduled smoke checks use the same model.
+- A dated snapshot in `site/benchmark-data/records/`.
+- Compressed evidence in `evals/evidence/<recipe>/development-<run-id>/run.json.gz` for offline replay.
+- A regression baseline for each recipe on that model.
+- A table in each recipe's README showing the latest comparable development results for each model. Rows share the same recipe implementation, cases, answer key, confidence policy and scoring revision.
 
-A saved run does the following:
+The reference model, currently `jev-1.13.0`, also updates the default regression baseline and the report in `evals/results/<recipe>.json`. If the report contains a held-out measurement, the benchmark preserves it. The guide shows development scores separately from held-out results.
 
-1. It keeps the local archive in `evals/runs/`.
-2. It writes compressed evidence to `evals/evidence/<recipe>/development-<run-id>/run.json.gz`.
-3. It updates the regression baseline in `evals/baselines/` and the report in `evals/results/`.
-4. It updates the measured accuracy section of the recipe guide, and adds that section if this is the recipe's first saved result.
-
-Then run `make docs` to refresh the catalog and page dates. Commit the evidence archive together with the published results so that the [offline audit](#offline-evidence-audit) can replay them.
-
-| Option               | Effect                                                                                                                                                                                              |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--no-write`         | Makes live calls and prints the results without saving anything.                                                                                                                                    |
-| `--write`            | Saves results. This is the default unless `--check` is used.                                                                                                                                        |
-| `--allow-failures`   | Saves a measurement even when some cases failed. Without it, such a run is printed but not saved, and the command exits with an error. A run in which every case failed is never saved.           |
-| `--replace-held-out` | Replaces an existing held-out report and its guide section with this development run. Without it, they stay in place, although the development baseline and evidence are still updated.          |
-| `--concurrency <n>`  | The number of cases evaluated at once. The default is 4.                                                                                                                                            |
-
-If the provider returns a model other than the one requested, the runner stops with an error before it updates that recipe's report, guide or baseline.
+After recording the models you want, run `make docs` to refresh the catalog and page dates. Include the evidence archives with the results so the [offline audit](#offline-evidence-audit) can replay them. Keep `evals/runs/` local.
 
 ### Compare model versions
 
-A **benchmark** records the development cases of every single-recipe dataset with one specific model version on one UTC date, so that versions can be compared on the website.
+Run each approved version independently against the same checkout. For example, after recording `jev-1.13.0`, run `make evals-benchmark-jev-1.14.0`. The [benchmark guide](../site/benchmark-data/README.md#record-a-benchmark) lists all commands and explains how to preview the chart.
 
-1. Run `make build`.
-2. Run `make evals-benchmark-jev-1.13.0` to record one model.
-3. Repeat with another approved version, for example `make evals-benchmark-jev-1.14.0`, on the same checkout.
+The benchmark reuses compatible successful recordings from the same UTC day, makes live requests for missing results and replays the responses offline. Each version can have one snapshot per UTC day. The website compares compatible snapshots and keeps historical runs that used the provider's default model separate.
 
-The [benchmark guide](../site/benchmark-data/README.md) lists the full sequence of commands, including how to preview the chart.
+To add a version, add its exact ID to `approvedModels` in the [model settings](../evals/lib/models.mjs). Keep earlier IDs because saved snapshots and baseline checks refer to them. Changing `evaluationModel`, the reference model, is a separate decision. Earlier versions must still be available from the provider and support the questions being evaluated.
 
-Each benchmark command reuses compatible successful recordings from the same UTC day, requests results that are missing, replays the responses offline and saves a dated snapshot. Benchmark commands do not change baselines or the measurements in recipe guides. Run `make evals` first if you also want to refresh the recipe guides. A snapshot can be compared once the website can pair it with a compatible snapshot. Historical runs that used the provider's default model remain a separate comparison.
+### Run selected recipes
 
-To add a version to the benchmark, add its exact ID to `approvedModels` in the [model settings](../evals/lib/models.mjs). Keep the earlier IDs, because saved snapshots and baseline checks refer to them. Changing `evaluationModel`, the model used for ordinary evaluations, is a separate decision. Earlier versions must still be available from the provider and must support the questions being evaluated.
+Use `npm run eval -- route` to measure one recipe on the reference model. You can list several recipe names or use `npm run eval -- --featured` for the [featured set](../evals/featured.json). The command requires an explicit selection. These focused runs can save development evidence, baselines and reports without creating a benchmark snapshot.
+
+| Option               | Effect                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `--no-write`         | Makes live calls and prints results without saving.                                                           |
+| `--write`            | Saves results. This is the default unless `--check` is used.                                                  |
+| `--allow-failures`   | Allows a partial result when some cases failed. A run in which every case failed never becomes a measurement. |
+| `--replace-held-out` | Replaces the existing held-out report with this development run. The default preserves the held-out report.   |
+| `--concurrency <n>`  | Sets the number of cases evaluated at once. The default is 4.                                                 |
+
+A run with failed cases normally exits with an error and keeps the local recording for inspection. A response from an unexpected model stops the run before it updates the affected recipe's report, guide or baseline.
 
 ### Check a regression baseline
 
-A regression check compares fresh live results with a saved baseline.
+A regression check compares fresh live results with an existing baseline. Each check uses that baseline's model and confidence policy.
 
-- `npm run eval -- route --check` checks one recipe.
-- `npm run eval -- --featured --check` checks every recipe in the [featured set](../evals/featured.json).
+- `npm run eval -- route --check` checks one recipe against its default baseline.
+- `npm run eval -- route --check --model jev-1.14.0` compares `route` with its saved baseline for that exact version.
+- `npm run eval -- --featured --check` checks the default baselines for the featured recipes.
 
-Both commands make live calls. By default they save nothing. A drop of more than five percentage points in accuracy fails the check.
+The runner verifies the selected baselines before spending quota. Each baseline must match the current development dataset and scoring revision and identify an approved model. A compatible development report in `evals/results/` can supply a missing default baseline. A held-out report cannot.
 
-The runner verifies all selected baselines before it spends any quota. Each baseline must match the current development dataset and scoring revision, and must name a single approved model. If `evals/baselines/` has no baseline for a recipe, a compatible development report in `evals/results/` can serve instead. A held-out report cannot. The check uses the baseline's model and confidence policy.
-
-The [evaluation workflow](../.github/workflows/evals.yml) runs live smoke checks every day. It can also be started manually with an optional golden check, which runs the featured regression check. Neither job updates benchmark snapshots.
+Checks make live calls and save nothing by default. A drop of more than five percentage points in accuracy fails the check. A full benchmark reports that drop as a warning and refreshes the baseline. To exercise the demos with a live model, run `npm run eval:smoke` manually.
 
 ### Evaluate the featured set with a budget
 

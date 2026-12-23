@@ -1,4 +1,4 @@
-import { access, readdir, readFile, writeFile } from 'node:fs/promises';
+import { access, open, readdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { format } from 'prettier';
@@ -49,25 +49,31 @@ export async function assertNewSnapshot(model, date) {
   throw new Error(`A snapshot for ${model} on ${date} UTC already exists. No calls made.`);
 }
 
-export async function saveDailyBenchmark(archives, model, date) {
+export async function verifyDailyBenchmark(archives, model, date) {
   const ids = await listGoldenRecipeIds();
   if (!isDeepStrictEqual([...archives.keys()].sort(), ids))
     throw new Error('The benchmark must include every single-recipe dataset.');
-  const record = await buildRecord(archives, { daily: { model, date } });
-  await saveSnapshot(record);
-  await checkRecord(record);
+  return buildRecord(archives, { daily: { model, date } });
 }
 
-async function saveSnapshot(record) {
+export async function saveSnapshot(record) {
   const json = await format(JSON.stringify(record), { parser: 'json', printWidth: 100 });
-  try {
-    await writeFile(recordPath(record), json, { flag: 'wx' });
-  } catch (error) {
+  const path = recordPath(record);
+  const file = await open(path, 'wx').catch((error) => {
     if (error.code !== 'EEXIST') throw error;
     throw new Error(
       `A snapshot for ${record.version.model} on ${record.version.date} UTC already exists. Use --check to verify it.`,
       { cause: error },
     );
+  });
+  try {
+    await file.writeFile(json);
+    await checkRecord(record);
+  } catch (error) {
+    await rm(path, { force: true });
+    throw error;
+  } finally {
+    await file.close();
   }
   console.log(`Saved ${recordId(record)} with ${record.recipes.length} recipes.`);
 }
@@ -104,11 +110,13 @@ async function readBatch(directory, batch, historical) {
     if (archives.length > 1) throw new Error(`${id}: expected one archive in this batch.`);
     selected.set(id, join(directory, archives[0]));
   }
-  return buildRecord(selected, { historical });
+  const { record } = await buildRecord(selected, { historical });
+  return record;
 }
 
 async function buildRecord(archives, { historical, daily }) {
   const recipes = [];
+  const runs = [];
   let metadata;
   let tickets = [];
   for (const [id, directory] of archives) {
@@ -129,17 +137,20 @@ async function buildRecord(archives, { historical, daily }) {
     await verifyPublicCases(run);
     if (historical?.excluded.includes(id)) continue;
     await verifyReplay(run);
+    if (daily) runs.push(run);
     recipes.push(recipeRecord(run));
     if (id === 'route-many')
       tickets = [0.8, 0.9, 0.95].map((cutoff) => ({ cutoff, counts: ticketCounts(run, cutoff) }));
   }
   if (!recipes.length) throw new Error('No recipe runs found for this batch.');
-  return recordSchema.parse({
+  const record = recordSchema.parse({
     ...metadata,
+    ...(daily ? { scope: 'catalog' } : {}),
     excluded: historical?.excluded ?? [],
     recipes,
     tickets,
   });
+  return { record, runs };
 }
 
 export function identifyRun(run, historical = false) {

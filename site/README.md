@@ -45,8 +45,10 @@ confidence scores to show the trade-off between
 review volume and incorrect routes. Each comparison has a downloadable file
 of aggregate counts. The site reads `site/benchmark-data/records/` and builds
 both directions of every compatible pair. Each approved model can have one
-snapshot per UTC day. The [benchmark guide](benchmark-data/README.md) covers
-the per-model commands, API usage and reuse of eligible `make evals` results.
+snapshot per UTC day. Recording a benchmark also updates the recipe READMEs
+and regression baselines for that model. Run `make docs` after recording the
+models you want to compare. The [benchmark guide](benchmark-data/README.md)
+covers the commands, API usage and reuse of recordings from the same UTC day.
 
 The [example gallery](http://127.0.0.1:4173/typesafeai-examples/) builds a page per entry in
 [`examples-data.mjs`](examples-data.mjs). Each entry links to the source and

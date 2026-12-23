@@ -19,42 +19,41 @@ A comparison can use two different versions, or the same version on two dates to
 
 ## Record a benchmark
 
-Each benchmark command records one model and stands on its own. To compare versions, record at least two versions from the same checkout, so that both use the same recipes and cases.
+Run these commands from the repository root. Each model command stands on its own. To compare versions, record at least two from the same checkout so they use the same recipes and cases.
 
-1. From the repository root, run `make setup` once in a fresh checkout.
-2. Build the library and check every single-recipe dataset without API calls:
+**Live runs spend API quota.** Set `TYPESAFE_API_KEY` in your environment or the repository's `.env` file. To detect a regression, [check the existing baselines](../../docs/evaluation.md#repository-evaluation) before refreshing them.
 
-   ```sh
-   make build
-   make validate-evals-offline
-   ```
+```sh
+# Install dependencies once in a fresh checkout.
+make setup
 
-3. Optionally, run the standard live evaluation. It refreshes the regression baselines, published reports and recipe guides. A benchmark of the same model on the same UTC day can reuse these results instead of calling the model again.
+# Build and validate the single-recipe datasets without model calls.
+make build
+make validate-evals-offline
 
-   ```sh
-   make evals
-   ```
+# Record one benchmark per model. Run each command independently.
+make evals-benchmark-jev-1.13.0
+make evals-benchmark-jev-1.14.0
+make evals-benchmark-jev-1.16.0
 
-4. Record one snapshot per model. Name the exact approved version in the target:
+# Refresh the catalog and page dates, then preview the site.
+make docs
+make site
+```
 
-   ```sh
-   make evals-benchmark-jev-1.13.0
-   make evals-benchmark-jev-1.14.0
-   make evals-benchmark-jev-1.16.0
-   ```
+Open the [local benchmark](http://127.0.0.1:4173/typesafeai-benchmark/) and choose two compatible snapshots.
 
-5. Refresh the page dates, then build the site and open a local preview:
+### What a benchmark updates
 
-   ```sh
-   make docs
-   make site
-   ```
+A successful run saves the dated snapshot, compressed evidence for each recipe and a regression baseline for that model. Each recipe's README shows development accuracy by model. For example, benchmarking `jev-1.14.0` after `jev-1.13.0` gives you two rows in the guide and a separate baseline for each version.
 
-Live runs send requests to TypeSafe, use API quota and need `TYPESAFE_API_KEY`. A benchmark on its own leaves the recipe guides, published reports and regression baselines unchanged.
+The reference model, currently `jev-1.13.0`, refreshes the default baseline in `evals/baselines/<recipe>.json` and the detailed report in `evals/results/<recipe>.json`. Other models keep separate baselines in `evals/baselines/<model>/<recipe>.json`. A benchmark preserves existing held-out reports and shows their results separately from development scores.
+
+If accuracy drops by more than five percentage points on comparable cases, the benchmark prints a regression warning and saves the new measurement. Use `npm run eval -- route --check --model jev-1.14.0` for a live check that leaves the existing baseline in place.
 
 ### Add a new Jev version
 
-Add the version to `approvedModels` in [evals/lib/models.mjs](../../evals/lib/models.mjs), then run `make evals-benchmark-<version>`. The ID must have the form `jev-X.Y.Z`. No Makefile change or recipe list is needed. Adding a version does not change `evaluationModel`, the model that `make evals` uses. Keep older versions in the approved list. A pinned snapshot whose model is no longer approved fails validation, and the site build stops.
+Add the version to `approvedModels` in [evals/lib/models.mjs](../../evals/lib/models.mjs), then run `make evals-benchmark-<version>`. The ID must have the form `jev-X.Y.Z`. No Makefile change or recipe list is needed. Adding a version leaves the reference model (`evaluationModel`) in place. Keep older versions in the approved list so that saved snapshots and regression checks remain valid.
 
 ### Retry a failed run
 
@@ -62,14 +61,15 @@ If a request fails, run the same command again. It reuses every recipe already c
 
 ### Add recipes or cases
 
-Keep the existing snapshots. Record each model again on the expanded dataset. A recipe is left out of a comparison when the two snapshots used different cases for it. When you share the updated site, include the new files in `records/` and the output of `make docs`. Keep `evals/runs/` local; it is not committed.
+Keep the existing snapshots. Record each model again on the expanded dataset. A recipe is left out of a comparison when the two snapshots used different cases for it. Share the new files in `records/` together with the updated guides, baselines, reports, supporting evidence and output of `make docs`. Keep `evals/runs/` local.
 
 ## How a benchmark is built
 
 1. The [dataset loader](../../evals/lib/harness.mjs) finds every single-recipe dataset and validates all cases before the first request. Only development cases are scored. The workflow dataset in `evals/support-routing/` is not included.
-2. The [benchmark runner](../../evals/benchmark.mjs) looks for an existing successful live run for each recipe. It checks the evidence saved by `make evals` first, then `evals/runs/benchmarks/<model>/<date>/<recipe>/`. A run is reused only if it has no failed cases and matches on UTC date, model, package version, recipe implementation, development cases, scoring revision and the default confidence policy. Any recipe without a match is run live.
-3. The [importer](import.mjs) checks that every request named the model and every response came from it. It replays each recording offline, confirms the cases match the public dataset, writes the snapshot to `records/` and reads it back to verify it. A snapshot stores the model, date, package version, scoring revision, split, fingerprints, per-case outcomes and `route-many` ticket counts. Raw requests and responses are not copied to the site.
-4. When the site is built, [index.mjs](index.mjs) pairs every compatible pair of snapshots in both directions. For example, after recording 1.13.0 and 1.14.0, either can be chosen as the starting version on `/typesafeai-benchmark/`. Only aggregate JSON files are written to `site/dist`. Opening the page makes no model calls.
+2. The [benchmark runner](../../evals/benchmark.mjs) looks for saved evidence from a focused evaluation or a previous attempt under `evals/runs/benchmarks/<model>/<date>/<recipe>/`. A run is reused only if it has no failed cases and matches on UTC date, model, package version, recipe implementation, development cases, scoring revision and the default confidence policy. Any recipe without a match is run live.
+3. The [importer](import.mjs) checks that every request named the model and every response came from it. It replays each recording offline and confirms the cases match the public dataset before any guide or baseline changes.
+4. The [results writer](../../evals/lib/results.mjs) uses those recordings to update evidence, guides and regression baselines. It saves the snapshot in `records/` and reads it back to verify it. The snapshot stores the model, date, package version, scoring revision, split, fingerprints, per-case outcomes and `route-many` ticket counts. Raw requests and responses stay out of the site.
+5. When the site is built, [index.mjs](index.mjs) pairs every compatible pair of snapshots in both directions. For example, after recording 1.13.0 and 1.14.0, either can be chosen as the starting version on `/typesafeai-benchmark/`. Only aggregate JSON files are written to `site/dist`. Opening the page makes no model calls.
 
 Snapshot files are named `pinned-<model>-<date>.json`. The two historical records are `historical-jev-1.13.0.json` and `historical-jev-1.14.0.json`.
 
@@ -85,7 +85,7 @@ The development cases include synthetic labels. These results describe changes o
 
 ## Import selected recordings manually
 
-This optional path is for an existing archive or a deliberately limited set of recipes. The `make evals-benchmark-*` commands already import their results.
+This optional path is for an existing archive or a deliberately limited set of recipes. It creates a chart snapshot only. Use the full `make evals-benchmark-*` commands to update the recipe guides and regression baselines.
 
 1. Record the chosen recipes with one model. This live command records two recipes without saving a snapshot and, on success, prints a batch ID:
 

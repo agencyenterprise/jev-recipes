@@ -55,7 +55,7 @@ Jev is called once per case, and both Jev strategies use that same response. The
 
 ## Run the comparison
 
-Work from the repository root. Run `make setup` once to install dependencies, then `make build`, because the runner imports the built package. Run this comparison with its own runner, `evals/support-routing/run.mjs`. The repository-wide `make evals` target runs the single-recipe evaluations instead, and does not run this comparison.
+Work from the repository root. Run `make setup` once to install dependencies, then `make build`, because the runner imports the built package. This workflow has its own runner, `evals/support-routing/run.mjs`. The [model benchmarks](../../site/benchmark-data/README.md) cover only single-recipe datasets and skip this workflow.
 
 Each run writes a new archive to the directory given by `--out`. That directory must not already exist.
 

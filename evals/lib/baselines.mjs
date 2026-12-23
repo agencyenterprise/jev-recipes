@@ -3,12 +3,23 @@ import { join } from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import { datasetFingerprints } from '../../dist/evaluation/dataset.js';
 import { projectRoot } from './harness.mjs';
+import { evaluationModel, requireApprovedModel } from './models.mjs';
 
-export async function readDevelopmentBaseline(id, cases, { expectedScoringRevision } = {}) {
-  const path = join(projectRoot, 'evals/baselines', `${id}.json`);
-  const baseline =
-    (await readReport(path)) ??
-    (await readReport(join(projectRoot, 'evals/results', `${id}.json`)));
+const REGRESSION_TOLERANCE = 0.05;
+
+export function baselinePath(id, model = evaluationModel) {
+  const folder = model === evaluationModel ? '' : requireApprovedModel(model);
+  return join(projectRoot, 'evals/baselines', folder, `${id}.json`);
+}
+
+export async function readDevelopmentBaseline(id, cases, { expectedScoringRevision, model } = {}) {
+  let baseline = await readReport(baselinePath(id, model));
+  if (!baseline && (!model || model === evaluationModel))
+    baseline = await readReport(join(projectRoot, 'evals/results', `${id}.json`));
+  if (model && baseline?.model !== model)
+    throw new Error(
+      `Cannot compare ${id}: no matching baseline for ${model}. Run make evals-benchmark-${model}.`,
+    );
   const development = cases.filter((entry) => entry.split === 'development');
   const { datasetFingerprint } = datasetFingerprints(development);
   if (
@@ -41,14 +52,22 @@ export async function readDevelopmentBaseline(id, cases, { expectedScoringRevisi
   return baseline;
 }
 
+export function checkAgainstBaseline(report, previous) {
+  const drop = previous.accuracy - report.accuracy;
+  if (drop <= REGRESSION_TOLERANCE + Number.EPSILON) return false;
+  console.error(
+    `  REGRESSION ${report.recipe}: accuracy fell from ${previous.accuracy} to ${report.accuracy} on ${report.model}.`,
+  );
+  return true;
+}
+
 export async function saveDevelopmentBaseline(report) {
   if (report.evidence?.split !== 'development')
     throw new Error('Only development reports can become regression baselines.');
-  const directory = join(projectRoot, 'evals/baselines');
-  await mkdir(directory, { recursive: true });
+  await mkdir(join(projectRoot, 'evals/baselines'), { recursive: true });
   const config = await resolveConfig(join(projectRoot, 'package.json'));
   await writeFile(
-    join(directory, `${report.recipe}.json`),
+    baselinePath(report.recipe),
     await format(JSON.stringify(report), { ...config, parser: 'json' }),
   );
 }

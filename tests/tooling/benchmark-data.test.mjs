@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { compareModels } from '../../site/benchmark-data/compare.mjs';
+import { compareModels, recipeBenchmarks } from '../../site/benchmark-data/compare.mjs';
 import { benchmarkSchema, recordSchema, historicalId } from '../../site/benchmark-data/schema.mjs';
 import { listRecipes } from '../../dist/catalog/index.js';
 import { benchmarks, records } from '../../site/benchmark-data/index.mjs';
@@ -93,6 +93,28 @@ test('case outcomes are aligned by stable case ID, independent of file order and
   run.rows.reverse();
   assert.deepEqual(recipeRecord(run), recipe);
   assert.ok(!JSON.stringify(recipe).includes('provider error'));
+});
+
+test('guide rows use the latest comparable catalog run for each model', () => {
+  const recipe = { id: 'route', outcomes: ['correct-ready', 'wrong-review'] };
+  const record = (model, date, changes = {}) => ({
+    source: 'pinned',
+    scope: 'catalog',
+    version: { model, date },
+    scoringRevision: 2,
+    recipes: [{ ...recipe, ...changes }],
+  });
+  const older = record('jev-1.13.0', '2026-12-21', { outcomes: ['wrong-ready', 'wrong-ready'] });
+  const first = record('jev-1.13.0', '2026-12-22');
+  const second = record('jev-1.14.0', '2026-12-23', { outcomes: ['correct-review', 'correct-review'] });
+  const incompatible = record('jev-1.16.0', '2026-12-22', { datasetFingerprint: 'other' });
+  const partial = { ...record('jev-1.16.0', '2026-12-24'), scope: undefined };
+  const rows = recipeBenchmarks([older, second, first, incompatible, partial]).get('route');
+  assert.deepEqual(rows, [
+    { ...first.version, cases: 2, accuracy: 0.5, readyAccuracy: 1, reviewRate: 0.5 },
+    { ...second.version, cases: 2, accuracy: 1, readyAccuracy: null, reviewRate: 1 },
+  ]);
+  assert.equal(recipeBenchmarks(records.filter((row) => row.source === 'historical')).size, 0);
 });
 
 test('crossing data, recipe or policy boundaries excludes the affected recipe', () => {

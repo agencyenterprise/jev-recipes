@@ -200,21 +200,23 @@ The scaffolder leaves labeling to the contributor. Create `evals/<recipe>/cases.
 
 ### Choose a run
 
-The following commands use a built checkout. Live requests require `TYPESAFE_API_KEY` in the environment or `.env` and spend quota.
+Run `make build` first. Live requests require `TYPESAFE_API_KEY` in the environment or `.env` and spend quota.
 
-| Task                                                            | Command                              |
-| --------------------------------------------------------------- | ------------------------------------ |
-| Run all single-recipe development datasets and refresh evidence | `make evals`                         |
-| Save one recipe's development results                           | `npm run eval -- route`              |
-| Run a recipe without saving                                     | `npm run eval -- route --no-write`   |
-| Check a recipe against its saved baseline                       | `npm run eval -- route --check`      |
-| Check featured development baselines                            | `npm run eval -- --featured --check` |
-| Smoke-test the demos with a live model                          | `npm run eval:smoke`                 |
-| Save and verify one benchmark snapshot                          | `make evals-benchmark-jev-1.13.0`    |
+| Task                                                 | Command                                            |
+| ---------------------------------------------------- | -------------------------------------------------- |
+| Benchmark every single-recipe dataset with one model | `make evals-benchmark-jev-1.13.0`                  |
+| Save one recipe's development results                | `npm run eval -- route`                            |
+| Run a recipe without saving                          | `npm run eval -- route --no-write`                 |
+| Check a recipe against its default baseline          | `npm run eval -- route --check`                    |
+| Check a specific model's baseline                    | `npm run eval -- route --check --model jev-1.14.0` |
+| Check featured development baselines                 | `npm run eval -- --featured --check`               |
+| Smoke-test the demos with a live model               | `npm run eval:smoke`                               |
 
-`make evals` saves development baselines, compressed evidence and recipe reports. It preserves existing held-out summaries by default. Include the supporting `evals/evidence/<recipe>/development-<run-id>/run.json.gz` with each new development report. Run `make docs` to refresh the guide and catalog. Use `npm run eval:audit` after building for an offline evidence audit.
+For a full run, follow the [benchmark workflow](site/benchmark-data/README.md). Each command saves a dated snapshot, records replayable evidence and updates the model's regression baselines and accuracy in the recipe READMEs. The [reference model](evals/lib/models.mjs) also updates the default baselines and recipe reports. Benchmarks preserve existing held-out reports.
 
-For model comparisons, follow the [benchmark workflow](site/benchmark-data/README.md). Run each version independently on the same data. The benchmark can reuse compatible results from `make evals` on the same UTC day. It leaves baselines and guide measurements unchanged.
+To detect a regression, use `--check` before refreshing the baseline. For a focused run, pass one or more recipe names or `--featured` to `npm run eval`.
+
+After saving results, run `make docs` to refresh the catalog and page dates. Include the supporting `evals/evidence/<recipe>/development-<run-id>/run.json.gz` with each new development report. Use `npm run eval:audit` after building for an offline evidence audit.
 
 See the [evaluation guide](docs/evaluation.md#repository-evaluation) for regression checks, failure handling and held-out policies. The separate [support-routing workflow](evals/support-routing/README.md) compares application strategies using its own case format.
 

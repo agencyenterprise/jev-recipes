@@ -1,4 +1,4 @@
-.PHONY: help setup generate docs test ci pack-check build site clean new format validate-evals-offline evals patch minor major FORCE
+.PHONY: help setup generate docs test ci pack-check build site clean new format validate-evals-offline patch minor major FORCE
 .DEFAULT_GOAL := help
 export RECIPE KIND
 
@@ -12,8 +12,8 @@ help:
 	@echo "make pack-check             Build, inspect, and test the npm archive"
 	@echo "make new RECIPE=my-recipe   Scaffold a recipe and its test file (KIND=choice|score|gate|comparison|labels|selection)"
 	@echo "make validate-evals-offline Check all single-recipe datasets without model calls"
-	@echo "make evals                  Run live development cases and update baselines, reports and guides"
-	@echo "make evals-benchmark-MODEL  Save one dated snapshot using an approved model ID such as jev-1.13.0"
+	@echo "make evals-benchmark-MODEL  Benchmark one approved model such as jev-1.13.0 and save a dated snapshot"
+	@echo "                            Review updated recipe guides and regression baselines after the run."
 	@echo "                            Run make build first. Live calls require TYPESAFE_API_KEY and spend quota."
 	@echo "make build / make clean     Build or remove compiled output"
 	@echo "make site                   Build the site and start a local preview (default port 4173)"
@@ -54,9 +54,6 @@ new:
 
 validate-evals-offline:
 	@npm run eval:validate
-
-evals: validate-evals-offline
-	@npm run eval
 
 evals-benchmark-%: FORCE
 	@node --env-file-if-exists=.env evals/benchmark.mjs "$*"

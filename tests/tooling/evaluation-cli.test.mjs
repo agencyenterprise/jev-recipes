@@ -17,7 +17,7 @@ test('a daily benchmark reuses matching evidence and protects the saved snapshot
     const calls = join(root, 'provider-calls.jsonl');
     await assert.rejects(benchmark('jev-1.15.0'), /not approved/);
     await assert.rejects(readFile(calls), { code: 'ENOENT' });
-    await evaluate();
+    await evaluate('route');
     const baselinePath = join(root, 'evals/baselines/route.json');
     const baseline = JSON.parse(await readFile(baselinePath, 'utf8'));
     assert.equal(baseline.model, 'jev-1.13.0');
@@ -28,6 +28,8 @@ test('a daily benchmark reuses matching evidence and protects the saved snapshot
     assert.match(output, /Verified pinned-jev-1\.13\.0/);
     const [name] = await readdir(records);
     const snapshot = JSON.parse(await readFile(join(records, name), 'utf8'));
+    assert.equal(snapshot.scope, 'catalog');
+    assert.equal((await readdir(join(root, 'evals/evidence/route'))).length, 1);
     assert.deepEqual(
       snapshot.recipes.map(({ id }) => id),
       ['route'],
@@ -39,6 +41,70 @@ test('a daily benchmark reuses matching evidence and protects the saved snapshot
     assert.match(await readFile(calls, 'utf8'), /jev-1\.14\.0/);
     assert.equal((await readdir(records)).length, 2);
     assert.deepEqual(JSON.parse(await readFile(baselinePath, 'utf8')), baseline);
+    const modelPath = join(root, 'evals/baselines/jev-1.14.0/route.json');
+    const comparison = JSON.parse(await readFile(modelPath, 'utf8'));
+    assert.equal(comparison.model, 'jev-1.14.0');
+    const detailed = JSON.parse(await readFile(join(root, 'evals/results/route.json'), 'utf8'));
+    assert.deepEqual(detailed, baseline);
+    assert.equal((await readdir(join(root, 'evals/evidence/route'))).length, 2);
+    const guide = await readFile(join(root, 'recipes/route/README.md'), 'utf8');
+    assert.match(guide, /### Development benchmarks/);
+    for (const model of [baseline.model, comparison.model]) {
+      const row = guide.split('\n').find((line) => line.startsWith(`| \`${model}\``));
+      assert.match(row, /\|\s*50\s*\|\s*100%\s*\|\s*100%\s*\|\s*12%\s*\|/);
+    }
+    await writeFile(calls, '');
+    await assert.rejects(
+      evaluate('route', '--check', '--model', 'jev-1.16.0'),
+      /no matching baseline/,
+    );
+    assert.equal(await readFile(calls, 'utf8'), '');
+    await evaluate('route', '--check', '--model', comparison.model);
+    const requests = (await readFile(calls, 'utf8')).trim().split('\n').map(JSON.parse);
+    assert.equal(requests.length, 50);
+    assert.ok(requests.every((request) => request.model === comparison.model));
+    assert.deepEqual(JSON.parse(await readFile(modelPath, 'utf8')), comparison);
+  });
+});
+
+test('a snapshot write failure rolls back guides and baselines and permits an offline retry', async () => {
+  await withBenchmarkProject(async ({ root, benchmark, records }) => {
+    const guide = join(root, 'recipes/route/README.md');
+    const report = join(root, 'evals/results/route.json');
+    const baseline = join(root, 'evals/baselines/route.json');
+    const originalGuide = await readFile(guide, 'utf8');
+    const originalReport = await readFile(report, 'utf8');
+    await rm(records, { recursive: true });
+    await assert.rejects(benchmark(evaluationModel), /ENOENT/);
+    assert.equal(await readFile(guide, 'utf8'), originalGuide);
+    assert.equal(await readFile(report, 'utf8'), originalReport);
+    await assert.rejects(readFile(baseline), { code: 'ENOENT' });
+
+    const calls = join(root, 'provider-calls.jsonl');
+    await writeFile(calls, '');
+    await mkdir(records);
+    assert.match(await benchmark(evaluationModel), /Reused route/);
+    assert.equal(await readFile(calls, 'utf8'), '');
+    assert.equal(await readFile(baseline, 'utf8'), await readFile(report, 'utf8'));
+    assert.match(await readFile(guide, 'utf8'), /### Development benchmarks/);
+    assert.equal((await readdir(join(root, 'evals/evidence/route'))).length, 1);
+  });
+});
+
+test('a benchmark adds model accuracy while protecting the held-out report', async () => {
+  await withBenchmarkProject(async ({ root, benchmark }) => {
+    const path = join(root, 'evals/results/route.json');
+    const previous = JSON.parse(await readFile(path, 'utf8'));
+    previous.evidence.split = 'held-out';
+    const original = JSON.stringify(previous);
+    await writeFile(path, original);
+    await benchmark(evaluationModel);
+    assert.equal(await readFile(path, 'utf8'), original);
+    const guide = await readFile(join(root, 'recipes/route/README.md'), 'utf8');
+    assert.match(guide, /### Development benchmarks[\s\S]+### Held-out results/);
+    const baseline = JSON.parse(await readFile(join(root, 'evals/baselines/route.json'), 'utf8'));
+    assert.equal(baseline.evidence.split, 'development');
+    assert.equal(baseline.model, evaluationModel);
   });
 });
 
@@ -47,12 +113,17 @@ test('retrying a benchmark skips completed recipes and never saves a partial sna
     await cp(join(projectRoot, 'evals/action-scope'), join(root, 'evals/action-scope'), {
       recursive: true,
     });
+    const guide = join(root, 'recipes/action-scope/README.md');
+    await mkdir(dirname(guide), { recursive: true });
+    await writeFile(guide, '# Action scope\n\n## Reuse\n');
     const cases = await readFile(join(root, 'evals/route/cases.jsonl'), 'utf8');
     const failure = JSON.parse(cases.split('\n')[0]).input.request;
     const failures = join(root, 'provider-failures.json');
     await writeFile(failures, JSON.stringify([failure]));
     await assert.rejects(benchmark('jev-1.16.0'), /route: 1 of \d+ cases failed/);
     assert.deepEqual(await readdir(records), []);
+    assert.equal(await readFile(guide, 'utf8'), '# Action scope\n\n## Reuse\n');
+    await assert.rejects(readdir(join(root, 'evals/baselines')), { code: 'ENOENT' });
 
     await writeFile(failures, '[]');
     const output = await benchmark('jev-1.16.0');
@@ -60,6 +131,18 @@ test('retrying a benchmark skips completed recipes and never saves a partial sna
     assert.match(output, /Recorded route/);
     assert.match(output, /with 2 recipes/);
     assert.equal((await readdir(records)).length, 1);
+    assert.match(
+      await readFile(guide, 'utf8'),
+      /## Measured accuracy[\s\S]*jev-1\.16\.0[\s\S]*## Reuse/,
+    );
+  });
+});
+
+test('a focused evaluation requires an explicit selection before spending quota', async () => {
+  await withEvaluationProject(async ({ root, evaluate }) => {
+    await assert.rejects(evaluate(), /make evals-benchmark-/);
+    await assert.rejects(evaluate('route', '--model', evaluationModel), /with --check/);
+    await assert.rejects(readFile(join(root, 'provider-calls.jsonl')), { code: 'ENOENT' });
   });
 });
 
@@ -97,7 +180,7 @@ test('--benchmark-model archives one pinned batch without updating the project',
     assert.equal(await readFile(report, 'utf8'), originalReport);
     assert.equal(await readFile(guide, 'utf8'), originalGuide);
     assert.deepEqual(await readdir(join(root, 'evals/results')), ['route.json']);
-    for (const path of ['evals/evidence', 'evals/baselines', 'site'])
+    for (const path of ['evals/evidence', 'evals/baselines', 'site/benchmark-data/records'])
       await assert.rejects(readdir(join(root, path)), { code: 'ENOENT' });
   });
 });
@@ -140,7 +223,7 @@ test('--benchmark-model stops on a failed request and retains the local archive'
 
 test('a normal eval saves the report and replaces the unavailable threshold message', async () => {
   await withEvaluationProject(async ({ root, evaluate }) => {
-    const output = await evaluate();
+    const output = await evaluate('route');
     const report = JSON.parse(await readFile(join(root, 'evals/results/route.json'), 'utf8'));
     assert.equal(report.model, evaluationModel);
     const guide = await readFile(join(root, 'recipes/route/README.md'), 'utf8');
@@ -369,13 +452,7 @@ async function withBenchmarkProject(check) {
   await withEvaluationProject(async ({ root, evaluate, run }) => {
     const records = join(root, 'site/benchmark-data/records');
     await mkdir(records, { recursive: true });
-    for (const path of [
-      'package.json',
-      'evals/benchmark.mjs',
-      'site/benchmark-data/import.mjs',
-      'site/benchmark-data/schema.mjs',
-      'site/benchmark-data/compare.mjs',
-    ])
+    for (const path of ['package.json', 'evals/benchmark.mjs'])
       await cp(join(projectRoot, path), join(root, path));
     const benchmark = (model) => run('evals/benchmark.mjs', [model]);
     await check({ root, evaluate, benchmark, records });
@@ -396,8 +473,13 @@ async function withEvaluationProject(check) {
       'recipes/route/README.md',
       'recipes/route/demo.json',
       'scripts/lib/docs.mjs',
+      'scripts/lib/evidence.mjs',
       'scripts/lib/generate.mjs',
       'scripts/lib/package-exports.mjs',
+      'site/benchmark-data/compare.mjs',
+      'site/benchmark-data/import.mjs',
+      'site/benchmark-data/records.mjs',
+      'site/benchmark-data/schema.mjs',
     ]) {
       await mkdir(dirname(join(root, path)), { recursive: true });
       await cp(join(projectRoot, path), join(root, path), { recursive: true });

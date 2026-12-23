@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { format } from 'prettier';
+import { recipeBenchmarks } from '../../site/benchmark-data/compare.mjs';
+import { readRecords } from '../../site/benchmark-data/records.mjs';
 import { replaceSection } from './generate.mjs';
 
 export const siteDocs = [
@@ -86,6 +88,7 @@ export async function renderDocs(root, records) {
       `${count} recipes. Each guide includes a working call, input reference, result behavior, and nearby alternatives.\n\n${sections.filter(Boolean).join('\n\n')}`,
     ),
   );
+  const benchmarks = await readRecipeBenchmarks(root);
   for (const recipe of records) {
     const path = `recipes/${recipe.id}/README.md`;
     const original = await readFile(join(root, path), 'utf8');
@@ -100,13 +103,14 @@ export async function renderDocs(root, records) {
     let updated = replaceSection(original, 'usage', usage);
     updated = replaceSection(updated, 'input', schemaTable(recipe.inputSchema));
     const snapshot = await readSnapshot(root, recipe.id);
-    if (snapshot) {
-      updated = renderMeasuredAccuracy(recipe.id, updated, snapshot, recipe.evidence);
+    const measurements = benchmarks.get(recipe.id);
+    if (snapshot || measurements?.length) {
+      updated = renderMeasuredAccuracy(recipe.id, updated, snapshot, recipe.evidence, measurements);
     } else if (original.includes('<!-- BEGIN GENERATED: accuracy -->')) {
       updated = replaceSection(
         updated,
         'accuracy',
-        'This guide has no saved accuracy report. [Repository evaluations](../../docs/evaluation.md#refresh-development-results) update this section. Benchmark snapshots are recorded separately.',
+        'This guide has no saved accuracy report. [Run a model benchmark](../../site/benchmark-data/README.md#record-a-benchmark) to measure the development cases.',
       );
     }
     files.set(path, updated);
@@ -147,24 +151,73 @@ async function renderUpdateLedger(root, records, files) {
   return JSON.stringify(ledger, null, 2);
 }
 
-export function renderMeasuredAccuracy(id, guide, report, evidence) {
+export async function readRecipeBenchmarks(root, pending) {
+  const records = await readRecords(join(root, 'site/benchmark-data/records'));
+  if (pending) records.push(pending);
+  return recipeBenchmarks(records);
+}
+
+export function renderMeasuredAccuracy(id, guide, report, evidence, benchmarks = []) {
+  if (benchmarks.length) guide = prepareFirstMeasurement(guide);
   if (!guide.includes('<!-- BEGIN GENERATED: accuracy -->'))
     throw new Error(
       `recipes/${id}/README.md: evals/results/${id}.json exists, so add a "## Measured accuracy" heading with accuracy markers.`,
     );
+  const sections = [];
+  if (benchmarks.length) sections.push(benchmarkTable(benchmarks));
+  if (report) {
+    if (benchmarks.length) {
+      const heldOut = report.evidence?.split === 'held-out';
+      sections.push(heldOut ? '### Held-out results' : '### Detailed report');
+    }
+    sections.push(reportSummary(id, report, evidence));
+  }
+  return replaceSection(guide, 'accuracy', sections.join('\n\n'));
+}
+
+export function prepareFirstMeasurement(guide) {
+  if (guide.includes('<!-- BEGIN GENERATED: accuracy -->')) return guide;
+  const section = [
+    '## Measured accuracy',
+    '',
+    '<!-- BEGIN GENERATED: accuracy -->',
+    '',
+    '<!-- END GENERATED: accuracy -->',
+  ].join('\n');
+  const reuse = guide.search(/^## Reuse\b/m);
+  if (reuse < 0) return `${guide.trimEnd()}\n\n${section}\n`;
+  return `${guide.slice(0, reuse)}${section}\n\n${guide.slice(reuse)}`;
+}
+
+function benchmarkTable(rows) {
+  return [
+    '### Development benchmarks',
+    '',
+    'Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.',
+    '',
+    '| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |',
+    '| --- | --- | ---: | ---: | ---: | ---: |',
+    ...rows.map(
+      (row) =>
+        `| \`${row.model}\` | ${row.date} | ${row.cases} | ${pct(row.accuracy)} | ${pct(row.readyAccuracy)} | ${pct(row.reviewRate)} |`,
+    ),
+    '',
+    '[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)',
+  ].join('\n');
+}
+
+function reportSummary(id, report, evidence) {
   const status = evidence
     ? `**${evidence.label}${evidence.experimental ? '; experimental' : ''}.**\n\n`
     : '';
   const origin = report.evidence?.sourceMode ?? report.evidence?.mode;
   const unmeasured = evidence?.measurement === null || !['live', 'fixture'].includes(origin);
   if (origin === 'fixture' || unmeasured)
-    return replaceSection(
-      guide,
-      'accuracy',
+    return (
       status +
-        'No verified live measurement is available. Saved fixture or unknown-origin results do not establish model accuracy.',
+      'No verified live measurement is available. Saved fixture or unknown-origin results do not establish model accuracy.'
     );
-  return replaceSection(guide, 'accuracy', status + accuracySection(id, report));
+  return status + accuracySection(id, report);
 }
 
 async function readSnapshot(root, id) {
@@ -178,9 +231,11 @@ async function readSnapshot(root, id) {
 
 const REPORTED_THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95];
 
+function pct(value) {
+  return value == null ? 'n/a' : `${Math.round(value * 100)}%`;
+}
+
 function accuracySection(id, snapshot) {
-  const pct = (value) =>
-    value === null || value === undefined ? 'n/a' : `${Math.round(value * 100)}%`;
   const breakdown = [
     snapshot.contestedAccuracy === null ? '' : `contested cases ${pct(snapshot.contestedAccuracy)}`,
     snapshot.adversarialAccuracy === null

@@ -202,6 +202,41 @@ test('measured accuracy sections render from eval snapshots and demand markers w
     assert.match(files.get('recipes/unmeasured/README.md'), /no saved accuracy report/);
     assert.match(measured, /evaluation\.md#refresh-development-results/);
 
+    const folder = join(root, 'site/benchmark-data/records');
+    await mkdir(folder, { recursive: true });
+    const digest = 'a'.repeat(64);
+    const model = 'jev-1.14.0';
+    const date = '2026-12-24';
+    await writeFile(
+      join(folder, `pinned-${model}-${date}.json`),
+      JSON.stringify({
+        source: 'pinned',
+        scope: 'catalog',
+        version: { model, date, packageVersion: '0.9.17' },
+        split: 'development',
+        scoringRevision: 2,
+        excluded: [],
+        tickets: [],
+        recipes: [
+          {
+            id: 'unmeasured',
+            recipeFingerprint: digest,
+            datasetFingerprint: digest,
+            inputFingerprint: digest,
+            answerKeyFingerprint: digest,
+            policyFingerprint: digest,
+            outcomes: ['correct-review', 'wrong-review'],
+          },
+        ],
+      }),
+    );
+    const path = 'recipes/unmeasured/README.md';
+    const regenerated = (await renderDocs(root, [record('unmeasured')])).get(path);
+    assert.match(regenerated, /jev-1\.14\.0` \| 2026-12-24 \| 2 \| 50% \| n\/a \| 100%/);
+    assert.doesNotMatch(regenerated, /no saved accuracy report/);
+    await writeFile(join(root, path), regenerated);
+    assert.equal((await renderDocs(root, [record('unmeasured')])).get(path), regenerated);
+
     await writeFile(
       join(root, 'evals/results/measured.json'),
       JSON.stringify({

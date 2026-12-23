@@ -56,6 +56,7 @@ const recordedRecipe = z.strictObject({
 export const recordSchema = z
   .strictObject({
     source: z.enum(['pinned', 'historical']),
+    scope: z.literal('catalog').optional(),
     version,
     split: z.literal('development'),
     scoringRevision: count,
@@ -69,6 +70,14 @@ export const recordSchema = z
         ? isHistoricalVersion(record.version) && record.scoringRevision === 2
         : isApprovedModel(record.version.model),
     'Unapproved model or unrecognized historical record.',
+  )
+  .refine(
+    (record) =>
+      record.scope !== 'catalog' ||
+      (record.source === 'pinned' &&
+        record.excluded.length === 0 &&
+        record.recipes.every((recipe) => !recipe.outcomes.includes('failed'))),
+    'Catalog benchmarks require a pinned model and complete results.',
   )
   .refine((record) => {
     const names = [...record.recipes.map((recipe) => recipe.id), ...record.excluded];

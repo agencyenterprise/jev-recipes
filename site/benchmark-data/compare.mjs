@@ -34,6 +34,47 @@ export function compareModels(first, second) {
   };
 }
 
+export function recipeBenchmarks(records) {
+  const newestFirst = records
+    .filter((record) => record.source === 'pinned' && record.scope === 'catalog')
+    .sort(
+      (a, b) => b.version.date.localeCompare(a.version.date) || recordId(a).localeCompare(recordId(b)),
+    );
+  const groups = new Map();
+  for (const record of newestFirst) {
+    for (const recipe of record.recipes) {
+      if (!groups.has(recipe.id))
+        groups.set(recipe.id, { recipe, revision: record.scoringRevision, rows: new Map() });
+      const { recipe: latest, revision, rows } = groups.get(recipe.id);
+      const { model, date } = record.version;
+      if (rows.has(model) || revision !== record.scoringRevision) continue;
+      if (sameExperiment(latest, recipe)) rows.set(model, modelAccuracy(model, date, recipe));
+    }
+  }
+
+  const tables = new Map();
+  for (const [id, { rows }] of groups) {
+    const ordered = [...rows.values()].sort((a, b) =>
+      a.model.localeCompare(b.model, 'en', { numeric: true }),
+    );
+    tables.set(id, ordered);
+  }
+  return tables;
+}
+
+function modelAccuracy(model, date, recipe) {
+  const { correct, ready, wrongReady } = counts(recipe.outcomes);
+  const cases = recipe.outcomes.length;
+  return {
+    model,
+    date,
+    cases,
+    accuracy: correct / cases,
+    readyAccuracy: ready ? (ready - wrongReady) / ready : null,
+    reviewRate: (cases - ready) / cases,
+  };
+}
+
 function sameExperiment(before, after) {
   return (
     before &&

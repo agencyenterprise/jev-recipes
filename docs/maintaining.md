@@ -12,9 +12,7 @@ This guide describes how jev-recipes is tested and released. Maintainers use it 
 
 ## Automated checks
 
-Two GitHub Actions workflows run the automated checks.
-
-[CI](../.github/workflows/ci.yml) runs on every push and pull request. It makes no live model calls.
+The [CI workflow](../.github/workflows/ci.yml) runs on every push and pull request. It makes no live model calls.
 
 | Job                 | Environment                                         | What it checks                                                                                                                                                       |
 | ------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -26,7 +24,11 @@ Two GitHub Actions workflows run the automated checks.
 
 The consumer jobs show that the package installs and runs on each platform. They do not show that it works with every framework or runtime.
 
-[Evals](../.github/workflows/evals.yml) runs every day at 09:30 UTC and can also be started by hand. It validates the evaluation datasets and runs the live demonstration smoke test. When started by hand with the `golden` option, it also compares featured datasets with their recorded results. These steps call the live model, so the repository needs a `TYPESAFE_API_KEY` secret, and each run uses API quota.
+## Refresh model measurements
+
+Maintainers run [benchmarks](../site/benchmark-data/README.md#record-a-benchmark) manually, one approved model at a time. A benchmark uses API quota and requires `TYPESAFE_API_KEY` for live calls. It saves a dated snapshot, updates each recipe's development accuracy and refreshes the regression baseline for that model. Existing held-out reports stay in place.
+
+To check for a regression against an existing baseline, run the [live check](evaluation.md#repository-evaluation) before refreshing that baseline. After recording the benchmarks, run `make docs` and review the guides, reports, baselines, evidence and snapshots together.
 
 ## Run the package checks locally
 

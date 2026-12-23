@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { evaluate } from '../dist/evaluation/archive.js';
+import { evaluate, readRun } from '../dist/evaluation/archive.js';
 import { scoringRevision } from '../dist/evaluation/comparison.js';
 import { datasetFingerprints, recipeFingerprint } from '../dist/evaluation/dataset.js';
-import { assertNewSnapshot, saveDailyBenchmark } from '../site/benchmark-data/import.mjs';
-import { readReport } from './lib/baselines.mjs';
+import { assertNewSnapshot, verifyDailyBenchmark } from '../site/benchmark-data/import.mjs';
+import { baselinePath, readReport } from './lib/baselines.mjs';
 import {
   listGoldenRecipeIds,
   loadValidatedCases,
@@ -13,6 +13,7 @@ import {
   requireApiKey,
 } from './lib/harness.mjs';
 import { requireApprovedModel, verifyPinnedRun } from './lib/models.mjs';
+import { saveDevelopmentResults } from './lib/results.mjs';
 
 if (process.argv.length !== 3) throw new Error('Specify one approved Jev version.');
 await benchmarkModel(requireApprovedModel(process.argv[2]));
@@ -33,7 +34,9 @@ async function benchmarkModel(model) {
     console.log(`[${archives.size}/${datasets.length}] ${saved ? 'Reused' : 'Recorded'} ${id}`);
   }
 
-  await saveDailyBenchmark(archives, model, date);
+  const { record, runs } = await verifyDailyBenchmark(archives, model, date);
+  await saveDevelopmentResults(runs, { benchmark: record });
+  console.log(`Updated ${runs.length} recipe guides and regression baselines for ${model}.`);
 }
 
 async function prepareDatasets() {
@@ -56,10 +59,12 @@ async function prepareDatasets() {
 }
 
 async function findRecording(dataset, model, date, directory) {
-  const baseline = await readReport(join(projectRoot, 'evals/baselines', `${dataset.id}.json`));
+  const baseline = await readReport(baselinePath(dataset.id, model));
   if (matchesBenchmark(baseline, dataset, model, date)) {
-    const archive = `development-${baseline.evidence.runId}`;
-    return join(projectRoot, 'evals/evidence', dataset.id, archive);
+    const folder = `development-${baseline.evidence.runId}`;
+    const archive = join(projectRoot, 'evals/evidence', dataset.id, folder);
+    const run = await readRun(archive);
+    if (run.requestedModel === model) return archive;
   }
 
   const attempts = await readdir(directory).catch((error) => {
