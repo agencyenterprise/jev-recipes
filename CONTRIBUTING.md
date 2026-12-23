@@ -228,4 +228,4 @@ The [coding-assistant guide](docs/coding-assistants.md) describes the repository
 
 ## Maintainers
 
-Releasing, consumer compatibility checks and adoption evidence are covered in the [maintainer guide](docs/maintaining.md).
+Releasing and consumer compatibility checks are covered in the [maintainer guide](docs/maintaining.md).
