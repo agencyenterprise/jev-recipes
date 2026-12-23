@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { readRun } from '../dist/evaluation/index.js';
 import { saveDevelopmentBaseline } from './lib/baselines.mjs';
 import { ingestionMetrics } from './lib/ingestion-metrics.mjs';
-import { meetsReadyAccuracy } from './lib/acceptance.mjs';
+import { documentAcceptanceChecks, meetsReadyAccuracy } from './lib/acceptance.mjs';
 
 const directory = process.argv[2];
 if (!directory)
@@ -37,30 +37,7 @@ for (const recipe of [
   }
   if (['text-block-role', 'paragraph-boundary'].includes(recipe)) {
     report.documentEvaluation = ingestionMetrics(heldOut);
-    const metrics = report.documentEvaluation;
-    const common = {
-      noProviderFailures: report.failed === 0,
-      beatsFrozenBaseline: metrics.baselineImprovementInterval95?.[0] > 0,
-    };
-    const checks =
-      recipe === 'text-block-role'
-        ? {
-            ...common,
-            readyAccuracy: meetsReadyAccuracy(heldOut.rows, 0.95),
-            precisionLowerBound: metrics.acceptedPrecisionInterval95?.[0] >= 0.9,
-            macroF1: metrics.macroF1 >= 0.9,
-            readyCoverage: metrics.readyCoverage >= 0.7,
-            everyRoleRepresented: metrics.perLabel.every((entry) => entry.cases >= 30),
-          }
-        : {
-            ...common,
-            acceptedJoinPrecision: metrics.acceptedPrecision >= 0.98,
-            precisionLowerBound: metrics.acceptedPrecisionInterval95?.[0] >= 0.95,
-            continuationRecall: metrics.acceptedContinuationRecall >= 0.8,
-            reviewRate: report.completed > 0 && report.review / report.completed <= 0.3,
-            acceptedJoins: metrics.acceptedDecisions >= 200,
-            acceptedDocuments: metrics.acceptedDocuments >= 100,
-          };
+    const checks = documentAcceptanceChecks(heldOut, report.documentEvaluation);
     report.acceptance = {
       met: Object.values(checks).every(Boolean),
       checks,

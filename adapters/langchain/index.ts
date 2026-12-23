@@ -7,29 +7,23 @@ import {
   COMPLETION_TOOL_DESCRIPTION,
   COMPLETION_TOOL_INPUT_SCHEMA,
   DEFAULT_COMPLETION_TOOL_NAME,
-  blockedOutput,
-  defineRecipeTool,
-  requireText,
   reviewCompletion,
-  reviewToolCall,
-} from '../shared.js';
-import type {
-  CompletionOptions,
-  CompletionToolOutput,
-  GuardOptions,
-  RecipeToolOptions,
-} from '../shared.js';
+  type CompletionOptions,
+  type CompletionToolOutput,
+} from '../completion.js';
+import { configureGuard, guardToolCall, type GuardOptions } from '../guard.js';
+import { defineRecipeTool, type RecipeToolOptions } from '../recipe-tool.js';
+import { requireText } from '../shared.js';
 
+export type { CompletionEvent, CompletionOptions, CompletionToolOutput } from '../completion.js';
 export type {
   BlockedToolOutput,
-  CompletionEvent,
-  CompletionOptions,
-  CompletionToolOutput,
   GuardEvent,
   GuardOptions,
-  RecipeToolOptions,
-  RecipeToolOutput,
-} from '../shared.js';
+  RuleBlockedToolOutput,
+} from '../guard.js';
+export type { RecipeToolOptions, RecipeToolOutput } from '../recipe-tool.js';
+export type { ShadowToolOutput } from '../shadow.js';
 
 type JsonSchema = Record<string, unknown>;
 
@@ -71,7 +65,11 @@ export function guardTools(
   tools: readonly GuardableTool[],
   options: GuardToolsOptions,
 ): DynamicStructuredTool[] {
-  return tools.map((original) => new GuardedTool(original, options));
+  const config = configureGuard(
+    options,
+    tools.map((tool) => tool.name),
+  );
+  return tools.map((original) => new GuardedTool(original, config));
 }
 
 class GuardedTool extends DynamicStructuredTool {
@@ -90,25 +88,33 @@ class GuardedTool extends DynamicStructuredTool {
 
   override async invoke(input: unknown, config?: ToolRunnableConfig): Promise<any> {
     const { request, ...options } = this.guardOptions;
-    const args = isToolCall(input) ? input.args : input;
-    const requestConfig = isToolCall(input) ? { ...config, toolCall: input } : config;
+    const invocationConfig = config && { ...config };
     options.signal?.throwIfAborted();
-    config?.signal?.throwIfAborted();
-    const decision = await reviewToolCall(
+    invocationConfig?.signal?.throwIfAborted();
+    const enveloped = isToolCall(input);
+    const args = enveloped ? input.args : input;
+    const requestConfig = enveloped ? { ...config, toolCall: input } : config;
+    const envelope = requestConfig?.toolCall && { ...requestConfig.toolCall };
+    const output = await guardToolCall(
       {
         toolName: this.name,
+        toolCallId: envelope?.id,
         input: args,
-        request: typeof request === 'function' ? request(args, requestConfig) : request,
+        request: () => (typeof request === 'function' ? request(args, requestConfig) : request),
       },
       options,
-      config?.signal,
+      invocationConfig?.signal,
     );
     options.signal?.throwIfAborted();
-    config?.signal?.throwIfAborted();
-    if (decision.action === 'allow') return this.original.invoke(input, config);
-
-    const output = blockedOutput(this.name, decision);
-    const toolCallId = requestConfig?.toolCall?.id;
+    invocationConfig?.signal?.throwIfAborted();
+    if (!output.blocked) {
+      const reviewedCall = envelope && { ...envelope, args: output.input };
+      const reviewedConfig = invocationConfig?.toolCall
+        ? { ...invocationConfig, toolCall: reviewedCall }
+        : invocationConfig;
+      return this.original.invoke(enveloped ? reviewedCall : output.input, reviewedConfig);
+    }
+    const toolCallId = envelope?.id;
     return toolCallId === undefined
       ? output
       : new ToolMessage({

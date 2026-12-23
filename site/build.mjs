@@ -190,7 +190,7 @@ const llmsIndex = `# Jev recipes
 
 > ${description}
 
-jev-recipes is an MIT-licensed npm package (\`npm install jev-recipes\`) for Node.js 22.9 or newer. Each recipe asks Jev one bounded question and returns a typed decision with explicit uncertainty. Maintained by ${maintainer.name} (${maintainer.url}). Source: ${source}
+jev-recipes is an MIT-licensed npm package (\`npm install jev-recipes\`) for Node.js 22.23.4 or newer. Each recipe asks Jev one bounded question and returns a typed decision with explicit uncertainty. Maintained by ${maintainer.name} (${maintainer.url}). Source: ${source}
 
 ## Docs
 

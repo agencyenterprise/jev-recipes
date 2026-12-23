@@ -22,11 +22,21 @@ async function main(): Promise<void> {
       return printVersion();
     case 'list':
       return printRecipeList(command.slice(1));
+    case 'evidence': {
+      const { summarizeEvidence } = await import('./evidence.js');
+      return printJson(summarizeEvidence(command[1]));
+    }
+    case 'shadow': {
+      const { shadowReport } = await import('./shadow.js');
+      const { source, rules } = command[1];
+      return printJson(await shadowReport(source ? await readJsonInput(source) : undefined, rules));
+    }
     case 'describe':
       return printRecipeDescription(command[1]);
     case 'example':
       return printExampleInput(command[1]);
     case 'demo':
+      if (command[2] === '--compare') return runDemoComparison(command[1]);
       return runOfflineRecipes(command[1]);
     case 'run':
       return runLiveRecipe(command[1], command[2]);
@@ -44,8 +54,14 @@ function printHelp(): void {
 
   jev-recipes list [query] [--category <category>] [--limit <count>]
                                         Find recipes, with the closest matches first
+  jev-recipes evidence [recipe]         Check catalog coverage or one recipe's evidence offline
+  jev-recipes shadow [file|-] [--ask <tool> | --deny <tool>]
+                                        Replay the demo or saved observations offline
   jev-recipes describe <recipe>         Print metadata, JSON schemas, and example input
   jev-recipes demo <recipe|all>         Run offline fixtures (no model calls)
+  jev-recipes demo route --compare     Compare a clear match and two reasons for review
+  jev-recipes demo route-many --compare
+                                        Replay saved ticket counts at different thresholds
   jev-recipes example <recipe>          Print example input as JSON
   jev-recipes run <recipe> <file|->      Run live with a JSON file or stdin
   jev-recipes evaluate <recipe> --cases <file.jsonl> --out <new-directory>
@@ -92,6 +108,16 @@ async function printExampleInput(name: RecipeName): Promise<void> {
   printJson(fixture.input);
 }
 
+async function runDemoComparison(name: 'route' | 'route-many'): Promise<void> {
+  if (name === 'route-many') {
+    const { replayTicketDemo } = await import('./ticket-replay.js');
+    return printJson(await replayTicketDemo());
+  }
+  const { compareRouteDemo } = await import('./route-demo.js');
+  const fixture = await readDemoFixture(name);
+  printJson(await compareRouteDemo(fixture));
+}
+
 async function runOfflineRecipes(name: RecipeName | 'all'): Promise<void> {
   const output =
     name === 'all'
@@ -131,7 +157,11 @@ async function runLiveRecipe(name: RecipeName, source: string): Promise<void> {
 async function readJsonInput(source: string): Promise<unknown> {
   const inputBytes = source === '-' ? await readStandardInput() : await readFile(source);
   const inputText = decodeInputText(inputBytes);
-  return JSON.parse(inputText);
+  try {
+    return JSON.parse(inputText);
+  } catch {
+    throw new Error('Invalid JSON input. Check the file or standard input.');
+  }
 }
 
 async function readStandardInput(): Promise<Buffer> {

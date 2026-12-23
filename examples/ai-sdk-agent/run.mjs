@@ -10,9 +10,8 @@ if (process.argv.slice(2).some((arg) => arg !== '--live'))
 const fixtures = {
   'model-route': fixture({ decision: 'candidate_0', effort: 0 }),
   allow: fixture({ decision: 'allow', default: 0.02 }),
-  ask: fixture({ decision: 'ask', irreversible: 0.98, default: 0.02 }),
   unverified: fixture({ decision: 'unverified', claimsWithoutEvidence: 0.98, default: 0.02 }),
-  complete: fixture({ decision: 'complete', default: 0.02 }),
+  incomplete: fixture({ decision: 'incomplete', default: 0.02 }),
 };
 const jev = live
   ? { model: 'jev-1.13.0' }
@@ -20,17 +19,9 @@ const jev = live
       client: {
         systemOne: async (request) => {
           const { questions, state } = request;
-          const pick =
-            'effort' in questions
-              ? fixtures['model-route']
-              : 'irreversible' in questions
-                ? String(state.toolCall).startsWith('publish_release')
-                  ? fixtures.ask
-                  : fixtures.allow
-                : state.evidence
-                  ? fixtures.complete
-                  : fixtures.unverified;
-          return pick(request);
+          if ('effort' in questions) return fixtures['model-route'](request);
+          if ('irreversible' in questions) return fixtures.allow(request);
+          return state.evidence ? fixtures.incomplete(request) : fixtures.unverified(request);
         },
       },
     };
@@ -81,22 +72,30 @@ const scripted = (modelId) =>
   });
 
 const trace = [];
+const execution = { tests: null, publishedVersion: null };
 const tools = guardTools(
   {
     run_tests: tool({
       description: 'Run the test suite for a file pattern.',
       inputSchema: jsonSchema({ type: 'object', properties: { pattern: { type: 'string' } } }),
-      execute: async ({ pattern }) => ({ pattern, passed: 12, failed: 0 }),
+      execute: async ({ pattern }) => {
+        execution.tests = { pattern, passed: 12, failed: 0 };
+        return execution.tests;
+      },
     }),
     publish_release: tool({
       description: 'Publish a release to the public registry.',
       inputSchema: jsonSchema({ type: 'object', properties: { version: { type: 'string' } } }),
-      execute: async ({ version }) => ({ published: version }),
+      execute: async ({ version }) => {
+        execution.publishedVersion = version;
+        return { published: version };
+      },
     }),
   },
   {
     ...jev,
-    policy: 'Local reads and tests are allowed. Ask before publishing or spending money.',
+    rules: { publish_release: 'ask' },
+    policy: 'Local reads and tests are allowed.',
     onDecision: (event) => trace.push({ gate: event.toolName, action: event.decision.action }),
   },
 );
@@ -125,14 +124,16 @@ const result = await generateText({
     ],
     onDecision: (event) => trace.push({ route: event.decision.selection }),
   }),
-  stopWhen: [stepCountIs(8), done.stopWhen],
+  stopWhen: [stepCountIs(turns.length), done.stopWhen],
 });
 
 console.log(
   JSON.stringify(
     {
       mode: live ? 'live-decisions' : 'fixture',
-      note: 'The text model is scripted. Jev decisions come from fixtures unless --live is set. This demonstrates control flow, not accuracy.',
+      note: 'The text model is scripted and both tools are simulated. Only Jev decisions use live calls with --live.',
+      status: taskStatus(result.steps, execution),
+      execution,
       steps: result.steps.map((step) => ({
         model: step.model.modelId,
         calls: step.toolCalls.map((call) => call.toolName),
@@ -144,3 +145,13 @@ console.log(
     2,
   ),
 );
+
+function taskStatus(steps, execution) {
+  const publication = steps
+    .flatMap((step) => step.toolResults)
+    .find((result) => result.toolName === 'publish_release')?.output;
+  if (publication?.blocked && publication.action === 'ask') return 'pending_approval';
+
+  const testsPassed = execution.tests?.pattern === 'account' && execution.tests.failed === 0;
+  return testsPassed && execution.publishedVersion === '1.2.0' ? 'complete' : 'incomplete';
+}

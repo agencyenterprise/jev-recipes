@@ -74,11 +74,40 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 ## Result
 
+Run `npx jev-recipes demo route --compare` to try a clear match, a low-confidence suggestion and a request outside both queues. All three use hand-authored responses without a key.
+
 A confident selection returns `status: "ready"` and the route name in `route`. A low-confidence result or the reserved `__review__` choice returns `status: "review"` and a null `route`.
 
 `suggestedRoute` preserves a low-confidence suggestion. It is null when no route is selected. `confidence` and `probabilities` describe the model decision, including the `__review__` option.
 
 The result includes model and token usage. Inspect the outcome as well as its review status.
+
+## Dispatch in TypeScript
+
+Keep the result inferred so a ready decision can index the handlers directly. This example makes a live call when you invoke `dispatch`.
+
+```ts
+import { route } from 'jev-recipes/route';
+
+const handlers = {
+  billing: (message: string) => console.log('Billing received', message),
+  technical: (message: string) => console.log('Support received', message),
+};
+
+export async function dispatch(message: string) {
+  const result = await route({
+    request: message,
+    routes: { billing: 'Payments and invoices', technical: 'Bugs and outages' },
+  });
+  if (result.status === 'review') {
+    return { needsReview: true, suggestion: result.suggestedRoute };
+  }
+  handlers[result.route](message);
+  return { needsReview: false };
+}
+```
+
+After the review branch returns, `result.route` is `'billing' | 'technical'`. If you supply a dynamic `Record<string, string>`, the ready route is a string. A provider failure rejects the call before a handler runs.
 
 ## Measured accuracy
 

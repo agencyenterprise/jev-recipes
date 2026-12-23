@@ -67,10 +67,10 @@ export async function toolCallGate(
   const status =
     decision.confidence < minConfidence || decision.verdict === 'unclear' ? 'review' : 'ready';
   const { labels: risks, detected } = resolveLabels(decision.labels, minConfidence);
-  const irreversible =
-    risks.irreversible.status === 'ready' && risks.irreversible.verdict === 'present';
+  const confidentlyReversible =
+    risks.irreversible.status === 'ready' && risks.irreversible.verdict === 'absent';
   const suggestedAction =
-    decision.verdict === 'unclear' || (decision.verdict === 'allow' && irreversible)
+    decision.verdict === 'unclear' || (decision.verdict === 'allow' && !confidentlyReversible)
       ? 'ask'
       : decision.verdict;
   return toolCallGateResultSchema.parse({

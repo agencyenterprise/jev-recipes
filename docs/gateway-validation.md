@@ -18,6 +18,8 @@ These completed runs had no provider failures. The first context-prune held-out 
 
 The two passing synthetic recipes met the existing policy: at least 20 ready cases, at least 95% ready accuracy, and zero provider failures. Their new sets differ from the original evaluation, so the percentages do not establish a controlled before/after improvement or production reliability.
 
+The historical paragraph-boundary run used 167 held-out cases. Two boilerplate examples duplicated development inputs across source documents. The current dataset excludes those two from future held-out runs. The historical counts above remain unchanged.
+
 ## Document limits and promotion criteria
 
 Each document recipe has 21 held-out source documents. Text-block-role covers only heading, body, and code. List item, table, caption, formula, and other have no live labels in this corpus. Macro-F1 across all eight substantive roles is 0.300, counting unsupported roles as zero. The document-bootstrap interval for ready precision is 87.2% to 93.9%.

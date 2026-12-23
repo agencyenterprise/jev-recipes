@@ -1,5 +1,6 @@
-import { isRecord, roundedTo } from './decisions.js';
-import { matchesExpected } from './comparison.js';
+import { isRecord, roundedTo, valueAtPath } from './decisions.js';
+import { matchesExpected, toolAction } from './comparison.js';
+import { routeManyResultSchema } from '../recipes/route-many/schema.js';
 import { resultMetadataSchema } from '../src/schema.js';
 import type { EvaluationRow } from './engine.js';
 import type { Price } from './schema.js';
@@ -24,27 +25,29 @@ export function buildReport(
   id: string,
   rows: EvaluationRow[],
   confidenceThresholds: number[],
+  cases: EvaluationCase[],
   price?: Price,
   evidence?: ReportEvidence,
 ) {
   const completed = rows.filter((row) => row.error === undefined);
   const ready = completed.filter((row) => row.ready);
+  const countTickets = id === 'route-many' ? routingTicketCounter(rows, cases) : undefined;
+  const counts = thresholdCounts(completed);
   const thresholdEvaluations = confidenceThresholds.map((minConfidence) => {
-    const decisions = completed
-      .flatMap((row) => row.decisions)
-      .filter((decision) => decision.minConfidence === minConfidence);
-    const accepted = decisions.filter((decision) => decision.ready);
-    const correctReadyCases = accepted.filter((decision) => decision.correct).length;
+    const { readyCases, correctReadyCases } = counts.get(minConfidence) ?? {
+      readyCases: 0,
+      correctReadyCases: 0,
+    };
+    const reviewCases = completed.length - readyCases;
     return {
       minConfidence,
-      deferRate: completed.length
-        ? roundedTo(3, (completed.length - accepted.length) / completed.length)
-        : null,
-      readyAccuracy: accepted.length ? correctReadyCases / accepted.length : null,
-      readyCases: accepted.length,
-      reviewCases: completed.length - accepted.length,
+      deferRate: completed.length ? roundedTo(3, reviewCases / completed.length) : null,
+      readyAccuracy: readyCases ? correctReadyCases / readyCases : null,
+      readyCases,
+      reviewCases,
       failedCases: rows.length - completed.length,
-      readyAccuracyInterval95: wilsonInterval(correctReadyCases, accepted.length),
+      ...(countTickets && { tickets: countTickets(minConfidence) }),
+      readyAccuracyInterval95: wilsonInterval(correctReadyCases, readyCases),
     };
   });
   const suggestedMinConfidence =
@@ -82,6 +85,8 @@ export function buildReport(
       ? roundedTo(3, (completed.length - ready.length) / completed.length)
       : null,
     ...itemAccuracyOf(id, rows),
+    ...(countTickets && { tickets: countTickets() }),
+    ...(id === 'tool-call-gate' && { actions: countToolActions(completed) }),
     contestedAccuracy: accuracyOf(rows.filter((row) => row.contested)),
     adversarialAccuracy: accuracyOf(rows.filter((row) => row.adversarial)),
     calibration: [0, 0.5, 0.6, 0.7, 0.8, 0.9].map((lower, index, edges) => {
@@ -118,6 +123,69 @@ export function buildReport(
         ...(adversarial ? { adversarial } : {}),
       })),
   };
+}
+
+function thresholdCounts(rows: EvaluationRow[]) {
+  const totals = new Map<number, { readyCases: number; correctReadyCases: number }>();
+  for (const row of rows) {
+    for (const { minConfidence, ready, correct } of row.decisions) {
+      if (!ready) continue;
+      const counts = totals.get(minConfidence) ?? { readyCases: 0, correctReadyCases: 0 };
+      counts.readyCases++;
+      if (correct) counts.correctReadyCases++;
+      totals.set(minConfidence, counts);
+    }
+  }
+  return totals;
+}
+
+function countToolActions(completed: EvaluationRow[]) {
+  const actions = { allow: 0, ask: 0, deny: 0 };
+  for (const row of completed) actions[toolAction(row.result)]++;
+  return actions;
+}
+
+function routingTicketCounter(rows: EvaluationRow[], cases: EvaluationCase[]) {
+  const inputs = new Map(cases.map(({ id, input }) => [id, input.requests]));
+  let failed = 0;
+  const tickets = rows.flatMap((row) => {
+    if (row.error !== undefined) {
+      const requests = inputs.get(row.id);
+      if (!Array.isArray(requests)) throw new Error(`Missing requests for case ${row.id}.`);
+      failed += requests.length;
+      return [];
+    }
+    const { items } = routeManyResultSchema.parse(row.result);
+    return items.map((item, index) => ({ item, expected: expectedRoute(row.expected, index) }));
+  });
+
+  return function countTickets(minConfidence?: number) {
+    const total = tickets.length + failed;
+    let review = 0,
+      correctReady = 0,
+      wrongReady = 0,
+      unknownReady = 0;
+    for (const { item, expected } of tickets) {
+      const needsReview =
+        minConfidence === undefined
+          ? item.status === 'review'
+          : item.suggestedRoute === null || item.confidence < minConfidence;
+      if (needsReview) review++;
+      else if (expected === undefined) unknownReady++;
+      else if (expected === item.suggestedRoute) correctReady++;
+      else wrongReady++;
+    }
+    const ready = correctReady + wrongReady + unknownReady;
+    return { total, ready, review, failed, correctReady, wrongReady, unknownReady };
+  };
+}
+
+function expectedRoute(expected: EvaluationRow['expected'], index: number) {
+  const item = `items.${index}`;
+  const path = `${item}.suggestedRoute`;
+  if (Object.hasOwn(expected, path)) return expected[path];
+  if (Object.hasOwn(expected, item)) return valueAtPath(expected[item], 'suggestedRoute');
+  return valueAtPath(expected, path);
 }
 
 function accuracyOf(rows: { correct: boolean }[]): number | null {

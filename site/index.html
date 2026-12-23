@@ -142,17 +142,19 @@
       </section>
       <section class="getting-started-strip" aria-label="Start building">
         <div>
-          <h2>From a decision to your code.</h2>
+          <h2>See what your agent would do</h2>
           <p>
-            Run a saved example without an API key. Then connect TypeSafe and evaluate your own
-            cases.
+            Preview five proposed tool calls. Then require approval to edit a shared draft and see
+            how the decisions change. No tools run.
           </p>
-          <a href="./docs/getting-started/">Get started with TypeScript</a>
+          <a href="./docs/evaluation/#preview-tool-calls-in-shadow-mode"
+            >Compare your own decisions</a
+          >
         </div>
         <div>
-          <pre><code>npm install jev-recipes
-npx jev-recipes demo route</code></pre>
-          <p class="note">Node.js 22.9+ · Saved examples run offline.</p>
+          <pre><code>jev-recipes shadow
+jev-recipes shadow --ask edit_shared_draft</code></pre>
+          <p class="note">Node.js 22.23.4+ · Saved examples run offline.</p>
         </div>
       </section>
       <section class="showcase" aria-label="Built with Jev">

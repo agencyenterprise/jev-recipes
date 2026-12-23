@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
+import { describeRecipe } from '../catalog/index.js';
 import { recipeNameSchema } from '../catalog/schema.js';
 import { isRecord } from './decisions.js';
 import {
@@ -41,9 +42,11 @@ export async function readEvaluationCases(path: string): Promise<unknown[]> {
 export function validateCases(recipe: EvaluationRecipe, values: unknown[]): EvaluationCase[] {
   if (!values.length) throw new Error('The case file is empty.');
   const resultSchema = resultSchemaFor(recipe.id);
+  const inputKeyFor = decisionInputKeyFor(recipe.id);
   const cases = values.map((value) => evaluationCaseSchema.parse(value));
   const ids = new Set<string>();
   const familySplits = new Map<string, string>();
+  const inputSplits = new Map<string, string>();
   for (const entry of cases) {
     if (ids.has(entry.id)) throw new Error(`Duplicate case ID: ${entry.id}`);
     ids.add(entry.id);
@@ -53,6 +56,10 @@ export function validateCases(recipe: EvaluationRecipe, values: unknown[]): Eval
       familySplits.set(entry.family, entry.split);
     }
     recipe.inputSchema.parse(entry.input);
+    const inputKey = inputKeyFor(entry.input);
+    if (inputSplits.has(inputKey) && inputSplits.get(inputKey) !== entry.split)
+      throw new Error(`Case ${entry.id} repeats an input across development and held-out splits.`);
+    inputSplits.set(inputKey, entry.split);
     for (const [path, expected] of Object.entries(entry.expected)) {
       const segments = path.split('.');
       if (isMetadataPath(resultSchema, segments))
@@ -71,6 +78,25 @@ export function validateCases(recipe: EvaluationRecipe, values: unknown[]): Eval
       throw new Error(`${entry.id}: expected must contain a decision to compare.`);
   }
   return cases;
+}
+
+export function decisionInputKeyFor(recipe: string) {
+  const { inputSchema } = describeRecipe(recipeNameSchema.parse(recipe));
+  if (!isRecord(inputSchema.properties)) throw new Error(`Missing input fields for ${recipe}.`);
+  return ({ minConfidence: _, ...input }: EvaluationCase['input']) =>
+    fingerprint(['input', declaredInputFields(inputSchema, input)]);
+}
+
+function declaredInputFields(schema: Record<string, unknown>, value: unknown): unknown {
+  const { items, properties } = schema;
+  if (Array.isArray(value) && isRecord(items))
+    return value.map((item) => declaredInputFields(items, item));
+  if (!isRecord(value) || !isRecord(properties)) return value;
+  const fields = Object.entries(value).flatMap(([key, field]) => {
+    const child = schemaAtPath(schema, [key]);
+    return child ? [[key, declaredInputFields(child, field)]] : [];
+  });
+  return Object.fromEntries(fields);
 }
 
 function acceptsValue(schema: Record<string, unknown>, value: unknown): boolean {

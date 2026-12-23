@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { describeRecipe } from '../catalog/index.js';
 import { recipeNameSchema } from '../catalog/schema.js';
+import { toolCallGateActionSchema } from '../recipes/tool-call-gate/schema.js';
 import { isRecord } from './decisions.js';
 
 export const scoringRevision = 2 as const;
@@ -44,6 +45,19 @@ export function matchesExpected(actual: unknown, expected: unknown, recipe: stri
     comparableDecision(actual, recipe),
     comparableDecision(expected, recipe),
   );
+}
+
+export function changedDecisionFields(before: unknown, after: unknown, recipe: string): string[] {
+  if (isDeepStrictEqual(before, after)) return [];
+  const first = comparableDecision(before, recipe);
+  const second = comparableDecision(after, recipe);
+  if (!isRecord(first) || !isRecord(second)) return ['result'];
+  const fields = new Set([...Object.keys(first), ...Object.keys(second)]);
+  return [...fields].filter((key) => !isDeepStrictEqual(first[key], second[key]));
+}
+
+export function toolAction(result: unknown) {
+  return toolCallGateActionSchema.parse(isRecord(result) ? result.action : undefined);
 }
 
 export function isReady(result: unknown, recipe: string): boolean {

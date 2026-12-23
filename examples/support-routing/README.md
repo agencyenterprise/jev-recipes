@@ -4,7 +4,7 @@ Run a customer request through `clarify` and `route`. The result proposes a queu
 
 ## Run the starter
 
-This folder is self-contained. Copy `examples/support-routing/` into your project, or run it here. It does not need the repository build or files from other examples. Requires Node.js 22.9 or newer.
+This folder is self-contained. Copy `examples/support-routing/` into your project, or run it here. It does not need the repository build or files from other examples. Requires Node.js 22.23.4 or newer.
 
 ```sh
 cd examples/support-routing

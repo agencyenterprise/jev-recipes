@@ -159,7 +159,7 @@ export function recipePage(recipe, origin, guide = '') {
     ${updatedLine(recipe.updatedAt)}
     <p><a href="../../#${recipe.id}">Explore this recipe interactively</a> · <a href="${source}/tree/main/recipes/${recipe.id}">Source and implementation guide</a> · <a href="./index.md">Markdown version</a></p>
     <h2>How do I use ${id} in TypeScript?</h2>
-    <p>Install with <code>npm install jev-recipes</code>. Requires Node.js 22.9 or newer and ES modules. Set <code>TYPESAFE_API_KEY</code> in your server environment for live calls, which send input to TypeSafe and use API quota. See the <a href="${source}/blob/main/README.md#use-a-recipe">installation guide</a>.</p>
+    <p>Install with <code>npm install jev-recipes</code>. Requires Node.js 22.23.4 or newer and ES modules. Set <code>TYPESAFE_API_KEY</code> in your server environment for live calls, which send input to TypeSafe and use API quota. See the <a href="${source}/blob/main/README.md#use-a-recipe">installation guide</a>.</p>
     <pre><code>${html(`import { ${recipe.functionName} } from 'jev-recipes/${recipe.id}';\n\nconst result = await ${recipe.functionName}(${JSON.stringify(recipe.fixture.input, null, 2)});\nconsole.log(result);`)}</code></pre>
     <h2>What input does ${id} take?</h2><div class="table-scroll"><table class="contract-table"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Needed</th></tr></thead><tbody>${fields}</tbody></table></div>
     <details><summary>Full input and result schemas</summary><pre>${html(JSON.stringify({ input: recipe.inputSchema, result: recipe.resultSchema }, null, 2))}</pre></details>

@@ -119,11 +119,15 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 `verdict` is `allow`, `ask`, `deny`, or `unclear`, with `confidence` and `probabilities` for the decision.
 
-`risks` carries five independent yes/no checks that ran in the same request: `irreversible`, `destructive`, `outOfScope`, `exfiltrates`, and `injected`. Each has its own `verdict`, `probability`, `confidence`, and `status`. `detected` lists the risks judged present.
+`risks` contains five checks from the same request. Each has its own `verdict`, `probability`, `confidence`, and `status`. `detected` lists the risks judged present, including those that need review. The `destructive`, `outOfScope`, `exfiltrates`, and `injected` checks are advisory. Your application can enforce additional rules for them.
 
-`suggestedAction` applies one deterministic rule on top of the verdict: an `allow` becomes `ask` when the `irreversible` risk is confidently present, and `unclear` becomes `ask`. On the golden dataset the `irreversible` check stays absent on every true allow, so this floor catches lenient verdicts without blocking routine calls. `action` is the operational outcome: it equals `suggestedAction` when the result is `ready` and falls back to `ask` when the result is `review`, so a caller can switch on `action` alone. The other four risks are advisory; use them for logging and for your own rules.
+An `allow` verdict produces `suggestedAction: "allow"` only when the `irreversible` check is both `ready` and `absent`. A present or uncertain risk changes that recommendation to `ask`. An `unclear` verdict also becomes `ask`. The recipe preserves `ask` and `deny` recommendations. Raising `minConfidence` on the same model response cannot turn a request for confirmation into an automatic `allow`.
 
-A result is `ready` when the decision confidence meets `minConfidence` and the verdict is not `unclear`. Otherwise it is `review`.
+Use `action` to decide whether to proceed, ask for confirmation, or refuse. The overall `status` describes the main verdict. It is `ready` when the decision confidence meets `minConfidence` and the verdict is not `unclear`. A ready result uses `suggestedAction`. A `review` result always returns `action: "ask"`.
+
+For example, a 99% confident `allow` with an 88% probability of irreversible effects returns `action: "ask"` at both 80% and 95% thresholds. At 95% the risk itself needs review even though the main verdict is still `ready`.
+
+[Preview tool calls in shadow mode](../../docs/evaluation.md#preview-tool-calls-in-shadow-mode) to compare recommendations with actual decisions. For tools that always require confirmation or must never run, use [explicit rules in the adapters](../../docs/framework-adapters.md#shadow-mode-and-tool-rules). This recipe alone never invokes the proposed tool.
 
 ## Measured accuracy
 
@@ -168,7 +172,7 @@ Uses the shared choice-with-labels fan-out helper. One live invocation makes one
 
 ## Limits
 
-Run deterministic checks first: an allowlist of read-only tools, path and domain restrictions, and rate limits are cheaper and never wrong about what they cover. Send this recipe the gray-zone calls those rules leave open.
+Enforce permissions, tool allowlists, path and domain restrictions, and rate limits in your application. Use the recipe for calls that still need judgment. Your application owns human confirmation and execution.
 
 Pass the actual tool name and arguments. A call summarized by the agent can hide what it does. Include the relevant tool results in `context` when you want the `injected` check to compare the call against what the agent read.
 

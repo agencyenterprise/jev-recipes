@@ -114,10 +114,11 @@ async function main() {
     roles.push(...cases.roles);
     boundaries.push(...cases.boundaries);
   }
-  for (const [id, cases] of [
+  for (const [id, examples] of [
     ['text-block-role', roles],
     ['paragraph-boundary', boundaries],
   ]) {
+    const cases = excludeRepeatedHoldouts(examples);
     await mkdir(`evals/${id}`, { recursive: true });
     await writeFile(
       `evals/${id}/cases.jsonl`,
@@ -148,6 +149,17 @@ async function main() {
     );
     console.log(`${id}: ${cases.length} cases`);
   }
+}
+
+function excludeRepeatedHoldouts(cases) {
+  const development = new Set(
+    cases
+      .filter((entry) => entry.split === 'development')
+      .map((entry) => JSON.stringify(entry.input)),
+  );
+  return cases.filter(
+    (entry) => entry.split === 'development' || !development.has(JSON.stringify(entry.input)),
+  );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)

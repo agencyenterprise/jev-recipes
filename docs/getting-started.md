@@ -2,18 +2,35 @@
 
 Jev recipes is a TypeScript library for routing requests, reranking evidence, and reviewing agent actions. Each small function asks Jev one bounded question and validates the response. Your application owns tools, permissions, and what happens next.
 
-## Install and run a saved example
+## Preview actions before enabling them
 
-Use Node.js 22.9 or newer with ES modules.
+Would your agent edit a shared draft without asking? Shadow mode lets you see what it would do while the draft stays untouched.
+
+Run `jev-recipes shadow` and find `edit_shared_draft`. The agent would go ahead (`allow`), but the example calls for confirmation (`ask`). Try `jev-recipes shadow --ask edit_shared_draft` to see how adding that rule changes the result. Both commands use the same five hand-written examples and run offline.
+
+Use `jev-recipes evidence tool-call-gate` to check which version was measured and whose labels were used. [Record and replay your own observations](evaluation.md#preview-tool-calls-in-shadow-mode) before enabling automatic execution.
+
+## Try three support tickets without a key
+
+Use Node.js 22.23.4 or newer. The CLI runs the routing code with saved responses. No model calls or signup are needed.
+
+```sh
+npx jev-recipes demo route --compare
+```
+
+The first ticket goes to billing. The second has a suggestion below the 80% cutoff. The third asks about a job opening, so neither billing nor technical support fits. Both uncertain tickets return `status: 'review'` and `route: null`. Only the second has a `suggestedRoute`.
+
+Try `npx jev-recipes demo route-many --compare` to see how changing the cutoff affects wrong assignments and review volume on 217 saved tickets. [Read the evaluation guide](evaluation.md) for the results and their limits.
+
+## Install the package
+
+Use ES modules and install the library in your project.
 
 ```sh
 npm install jev-recipes
-npx jev-recipes demo route
 ```
 
-The demo runs offline without an API key. It replays a hand-authored response to demonstrate the contract, not live accuracy. A fixture is the saved input and response used for that demonstration.
-
-For a new TypeScript project, install the compiler and Node.js type definitions:
+For a new TypeScript project, add the compiler and Node.js type definitions.
 
 ```sh
 npm install --save-dev typescript @types/node
@@ -26,6 +43,11 @@ Set `TYPESAFE_API_KEY` in your server environment. Live calls send the supplied 
 ```ts
 import { route } from 'jev-recipes/route';
 
+const handlers = {
+  billing: () => console.log('Send to billing'),
+  technical: () => console.log('Send to technical support'),
+};
+
 try {
   const result = await route({
     request: 'Please correct a duplicate charge.',
@@ -36,7 +58,7 @@ try {
     minConfidence: 0.8,
   });
   if (result.status === 'ready') {
-    console.log('Selected handler:', result.route);
+    handlers[result.route]();
   } else {
     console.log('Review required:', result.suggestedRoute);
   }
@@ -47,7 +69,7 @@ try {
 
 Handle ready decisions, review decisions, and provider failures separately. A validated decision does not execute an action. Keep dispatch and access checks in your application.
 
-TypeScript infers each recipe’s input and result from its exported schemas. Use `RouteInput` and `RouteResult` when you need named types. Zod runtime validation still runs because static types do not validate incoming data.
+Let TypeScript infer the result. In the ready branch, `result.route` can only be `'billing'` or `'technical'`. In the review branch it is `null`. A variable explicitly annotated as `RouteResult` keeps the broader schema type. The recipe also validates inputs and responses at runtime.
 
 ## Route requests and handle uncertainty
 

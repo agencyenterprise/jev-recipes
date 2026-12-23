@@ -4,16 +4,16 @@
     "updatedAt": "2026-09-30"
   },
   "docs/evaluation": {
-    "hash": "76b5f7fca3bdbc58",
-    "updatedAt": "2026-11-05"
+    "hash": "003cd14e894f3518",
+    "updatedAt": "2026-12-23"
   },
   "docs/gateway-validation": {
-    "hash": "49cec7ec11b0a8cc",
-    "updatedAt": "2026-10-04"
+    "hash": "4b978d7dc331fed7",
+    "updatedAt": "2026-12-23"
   },
   "docs/getting-started": {
-    "hash": "0f2044ff86499d35",
-    "updatedAt": "2026-10-04"
+    "hash": "0922d31ba431b379",
+    "updatedAt": "2026-12-23"
   },
   "docs/integrations": {
     "hash": "a8cba4ef1e435441",
@@ -844,12 +844,12 @@
     "updatedAt": "2026-09-30"
   },
   "recipes/route": {
-    "hash": "190e53843977eecf",
-    "updatedAt": "2026-10-04"
+    "hash": "1990d262e9f9cd80",
+    "updatedAt": "2026-12-23"
   },
   "recipes/route-many": {
-    "hash": "dd4bd7848296a7c7",
-    "updatedAt": "2026-10-04"
+    "hash": "53e4184f7b0bba7d",
+    "updatedAt": "2026-12-23"
   },
   "recipes/rule-compliance": {
     "hash": "34d5bff145080d3b",
@@ -964,8 +964,8 @@
     "updatedAt": "2026-09-30"
   },
   "recipes/tool-call-gate": {
-    "hash": "3e96e51140cec4af",
-    "updatedAt": "2026-10-12"
+    "hash": "54f9669c3edcbee5",
+    "updatedAt": "2026-12-23"
   },
   "recipes/tool-compare": {
     "hash": "cbbbfc648f2c7a0a",

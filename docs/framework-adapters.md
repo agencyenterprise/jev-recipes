@@ -11,6 +11,55 @@ Install the framework you use alongside `jev-recipes`. Both are optional peer de
 
 Every adapter accepts the usual `{ client, model, signal }` recipe options, so a Gateway or local client injected through [the integration guide](integrations.md) applies here too. Live calls need `TYPESAFE_API_KEY` or an injected client and use API quota.
 
+## Shadow mode and tool rules
+
+Both adapters accept `mode: 'shadow'` on `guardTools`. Use it on a separate run. Each call that reaches the wrapper returns a preview, including an `allow`. The original tool never runs. For a comparison alongside an active workflow, leave the active tools alone and [review a copy of each proposal](evaluation.md#preview-tool-calls-in-shadow-mode).
+
+This example runs locally. A rule marks the proposal as requiring approval. The application decides how to request approval.
+
+```js
+import { jsonSchema, tool } from 'ai';
+import { guardTools } from 'jev-recipes/ai-sdk';
+import { summarizeShadow } from 'jev-recipes/evaluation';
+
+const observations = [];
+const publish = tool({
+  inputSchema: jsonSchema({ type: 'object' }),
+  execute: async () => {
+    throw new Error('The publish tool should never run during a preview.');
+  },
+});
+const guarded = guardTools(
+  { publish_release: publish },
+  {
+    request: 'Prepare a release for review.',
+    mode: 'shadow',
+    rules: { publish_release: 'ask' },
+    onShadow: (preview) => observations.push({ preview }),
+  },
+);
+
+const execution = { toolCallId: 'release-42', messages: [], context: {} };
+for await (const preview of guarded.publish_release.execute({ version: '1.2.0' }, execution)) {
+  console.log(preview.wouldAction, preview.executed);
+}
+console.log(summarizeShadow(observations));
+```
+
+With LangChain, pass an array of tools to `guardTools` from `jev-recipes/langchain` and supply the same options. A preview contains the tool name, call ID when available, `wouldAction`, `source`, `blocked: true` and `executed: false`. Model reviews also include the model name, main verdict confidence and reason. For example, `uncertain-reversibility` means the gate would ask even though the main verdict said allow. A provider error rejects the call. Record it as `{ failed: true }` if you want it counted.
+
+**Rules apply in both modes.** Exact tool names map to `ask` or `deny`. Rule matches skip model evaluation and call neither the original tool nor `onDecision`. Unrecognized tool names in the rule map and invalid modes fail when wrapping. A rule cannot force an allow. Use `policy` to supply context for the remaining model decisions.
+
+The default mode is `enforce`. Only a model-approved `allow` can run a wrapped tool. Rule blocks return `kind: 'jev-recipes/rule-blocked-tool-output'`, `source: 'rule'`, `action`, and `executed: false`. They have no model confidence. Previews use `kind: 'jev-recipes/shadow-tool-output'`. Keep `onShadow` only in shadow mode and remove it when enabling execution.
+
+**The tool receives the arguments Jev reviewed.** Both adapters copy the arguments before model review. A logger can redact its own `onDecision` event without changing the tool input or verdict. Completion checks also send observers a separate copy of the decision.
+
+Use JSON values for reviewed arguments. Omit optional properties whose value is `undefined`. For example, pass `{ amount: 120 }` when there is no note. Values such as `NaN`, `Map`, and `Date` fail validation before model review. A tool that takes no arguments can still receive `undefined`. A matching local rule skips argument serialization.
+
+The AI SDK can request approval before it calls a wrapper. When `needsApproval` pauses a call, there is no shadow preview yet. To evaluate the proposal while approval is pending, pass a copy to `shadowToolCall` and keep the SDK approval in place.
+
+The AI SDK adapter rejects provider-managed tools and tools without a local `execute` when shadowing or applying a rule to them. It also skips their input callbacks. The host still owns schema validation, request construction, logging callbacks, authorizations and any work outside the wrapper. Use side-effect-free callbacks during a dry run.
+
 ## Vercel AI SDK
 
 ```js
@@ -24,7 +73,7 @@ const result = await generateText({
   tools: {
     ...guardTools(
       { run_tests, publish_release },
-      { policy: 'Local reads and tests are allowed. Ask before publishing or spending money.' },
+      { policy: 'Local reads and tests are allowed.', rules: { publish_release: 'ask' } },
     ),
     ...recipeTools(['route', 'verify']),
     ...done.tools,
@@ -59,7 +108,7 @@ const result = await generateText({
 
 Recipe tools return `RecipeToolOutput`, typed as `Record<string, unknown> | null`. For example, `game-action` returns `null` without a provider call when `legalActions` is empty. Check for `null` before reading output fields. Earlier adapter declarations omitted this valid result, so upgrading may require a null check in TypeScript callers.
 
-The blocked output is `{ kind: 'jev-recipes/blocked-tool-output', blocked: true, action, verdict, status, detected, confidence, message }`. The message tells the model the call did not run and not to retry it unattended. The application decides whether to surface an `ask` to a person; the adapter does not queue approvals.
+The model-based blocked output is `{ kind: 'jev-recipes/blocked-tool-output', blocked: true, action, verdict, status, detected, confidence, message }`. The message tells the model the call did not run and not to retry it unattended. The application decides whether to surface an `ask` to a person. The adapter does not queue approvals.
 
 Guarded tools support both regular results and streaming results. The wrapper's `execute` returns an async iterable: `generateText` collects its final result, and `streamText` can expose preliminary results. If you call `execute` directly, consume it with `for await`:
 
@@ -86,7 +135,7 @@ const tools = [
   ...recipeTools(['route']),
   ...guardTools([runTests, dropTable], {
     request,
-    policy: 'Never drop tables without a person confirming.',
+    rules: { drop_table: 'ask' },
   }),
   completionTool({ task: request }),
 ];
@@ -110,5 +159,5 @@ Pass the tools to `bindTools`, a LangGraph `ToolNode`, or `createAgent`. Object 
 - Input validation, response validation, and confidence thresholds are the recipe's own. `minConfidence` in the adapter options is passed to the recipe.
 - A provider failure or invalid Jev response rejects the tool call. The framework reports it as a tool error and the guarded tool does not run.
 - `onDecision` receives each recipe result for logging. Events include the tool name and input for guards and the report for completion checks; keep them out of logs that must not contain customer content.
-- Adapters do not enforce permissions, execute actions, or persist approvals. A ready decision is not permission to act.
+- In enforce mode an allowed call delegates to the original tool. The application must enforce permissions, handle approvals and verify the outcome before marking a task complete.
 - Fixture tests and the examples verify control flow. They do not measure recipe accuracy on your tasks; see [evaluation](evaluation.md).

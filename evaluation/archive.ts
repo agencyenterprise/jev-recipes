@@ -6,12 +6,13 @@ import { gunzipSync } from 'node:zlib';
 import type { DecisionClient } from '../src/schema.js';
 import {
   datasetFingerprints,
+  decisionInputKeyFor,
   fingerprint,
   loadEvaluationRecipe,
   recipeFingerprint,
   validateCases,
 } from './dataset.js';
-import { confidenceThresholds, evaluateCases } from './engine.js';
+import { confidenceThresholds, evaluateCases, indexRowsById } from './engine.js';
 import type { EvaluationRow } from './engine.js';
 import { buildReport } from './report.js';
 import {
@@ -20,8 +21,9 @@ import {
   evaluationPolicySchema,
   priceSchema,
 } from './schema.js';
-import type { EvaluationOptions, EvaluationPolicy } from './schema.js';
-import { scoringRevision } from './comparison.js';
+import type { EvaluationCase, EvaluationOptions, EvaluationPolicy } from './schema.js';
+import { changedDecisionFields, scoringRevision, toolAction } from './comparison.js';
+import { isRecord } from './decisions.js';
 
 const archiveSchema = z
   .object({
@@ -120,18 +122,9 @@ export async function evaluate(
       `${cases.length} cases exceed maxCases=${settings.maxCases}. Set an explicit larger limit.`,
     );
   const sourceFingerprint = await recipeFingerprint(recipe.id);
-  if (settings.split === 'held-out') {
-    const chosen = settings.policy.selectedOn;
-    if (!chosen)
-      throw new Error('Held-out evaluation requires a policy frozen on a development run.');
-    if (
-      chosen.recipeFingerprint !== sourceFingerprint ||
-      chosen.model !== (settings.model ?? 'provider-default')
-    )
-      throw new Error(
-        'The frozen policy belongs to a different recipe version or requested model.',
-      );
-  }
+  const requestedModel = settings.model ?? 'provider-default';
+  if (settings.split === 'held-out')
+    verifyHeldOutPolicy(settings.policy, allCases, recipe.id, sourceFingerprint, requestedModel);
   const manifest = JSON.parse(
     await readFile(new URL('../../package.json', import.meta.url), 'utf8'),
   ) as { version: string };
@@ -149,7 +142,7 @@ export async function evaluate(
     recipeFingerprint: sourceFingerprint,
     ...datasetFingerprints(cases),
     split: settings.split,
-    requestedModel: settings.model ?? 'provider-default',
+    requestedModel,
     policy: settings.policy,
     ...(settings.price ? { price: settings.price } : {}),
     cases,
@@ -184,6 +177,7 @@ export async function evaluate(
       recipe.id,
       rows,
       metadata.thresholds,
+      cases,
       settings.price,
       reportEvidence(metadata),
     ),
@@ -207,6 +201,7 @@ export async function replay(
     throw new Error(
       'Do not tune a policy on held-out data. Replay a development run to choose a policy.',
     );
+  verifyArchivedPolicy(run);
   if (
     settings.minConfidence !== undefined &&
     !Object.hasOwn(recipe.inputSchema.shape, 'minConfidence')
@@ -232,7 +227,14 @@ export async function replay(
   const result = {
     ...metadata,
     rows,
-    report: buildReport(run.recipe, rows, run.thresholds, run.price, reportEvidence(metadata)),
+    report: buildReport(
+      run.recipe,
+      rows,
+      run.thresholds,
+      cases,
+      run.price,
+      reportEvidence(metadata),
+    ),
   };
   if (out) await finishArchive(out, result);
   return result;
@@ -245,43 +247,162 @@ export async function readRun(directory: string): Promise<EvaluationRun> {
       return gunzipSync(await readFile(join(directory, 'run.json.gz'))).toString('utf8');
     },
   );
-  const raw = JSON.parse(content);
-  if (raw.format !== 2)
+  return parseRun(content);
+}
+
+export function parseRun(content: string): EvaluationRun {
+  return validateRun(JSON.parse(content));
+}
+
+export function validateRun(raw: unknown): EvaluationRun {
+  if (!isRecord(raw) || raw.format !== 2)
     throw new Error(
       'Unsupported archive format. This evaluator reads format 2; historical files remain available for direct inspection.',
     );
   const run = archiveSchema.parse(raw) as unknown as EvaluationRun;
-  const hashes = datasetFingerprints(run.cases);
-  if (Object.entries(hashes).some(([key, hash]) => run[key as keyof typeof hashes] !== hash))
-    throw new Error('Archive dataset fingerprints do not match its cases.');
-  if (
-    run.rows.length !== run.cases.length ||
-    new Set(run.rows.map((row) => row.id)).size !== run.cases.length ||
-    run.cases.some(
-      (entry) =>
-        !run.rows.some(
-          (row) => row.id === entry.id && fingerprint(row.expected) === fingerprint(entry.expected),
-        ),
-    )
-  )
-    throw new Error('Archive case records are incomplete.');
+  verifyArchivedPolicy(run);
+  verifyArchivedRows(run);
   return {
     ...run,
-    report: buildReport(run.recipe, run.rows, run.thresholds, run.price, reportEvidence(run)),
+    report: buildReport(
+      run.recipe,
+      run.rows,
+      run.thresholds,
+      run.cases,
+      run.price,
+      reportEvidence(run),
+    ),
   };
 }
 
+function verifyArchivedRows(run: EvaluationRun) {
+  const rows = indexRowsById(run.rows);
+  if (rows.size !== run.cases.length) throw new Error('Archive case records are incomplete.');
+  for (const { id, expected } of run.cases) {
+    const row = rows.get(id);
+    if (!row || fingerprint(row.expected) !== fingerprint(expected))
+      throw new Error(`Archive case records are incomplete or inconsistent for ${id}.`);
+    rows.delete(id);
+  }
+}
+
 export function freezePolicy(run: EvaluationRun): EvaluationPolicy {
-  if (run.split !== 'development') throw new Error('Choose the policy on a development run.');
+  if (run.split !== 'development' || run.cases.some((entry) => entry.split !== 'development'))
+    throw new Error('Choose the policy on a development run.');
+  if (datasetFingerprints(run.cases).datasetFingerprint !== run.datasetFingerprint)
+    throw new Error('The development cases have changed since evaluation.');
+  verifyRecordedPolicy(run);
+  const selection = {
+    runId: run.runId,
+    datasetFingerprint: run.datasetFingerprint,
+    recipeFingerprint: run.recipeFingerprint,
+    model: run.requestedModel,
+    split: 'development' as const,
+    developmentKeys: [...new Set(run.cases.flatMap(caseKeysFor(run.recipe)))],
+  };
   return {
     ...run.policy,
     selectedOn: {
-      runId: run.runId,
-      datasetFingerprint: run.datasetFingerprint,
-      recipeFingerprint: run.recipeFingerprint,
-      model: run.requestedModel,
-      split: 'development',
+      ...selection,
+      policyFingerprint: policyFingerprint(selection, run.policy, run.cases),
     },
+  };
+}
+
+function verifyArchivedPolicy(run: EvaluationRun) {
+  if (run.cases.some((entry) => entry.split !== run.split))
+    throw new Error('Archive split does not match its cases.');
+  const hashes = datasetFingerprints(run.cases);
+  if (Object.entries(hashes).some(([key, hash]) => run[key as keyof typeof hashes] !== hash))
+    throw new Error('Archive dataset fingerprints do not match its cases.');
+  if (run.split === 'held-out') verifyHeldOutArchive(run);
+  verifyRecordedPolicy(run);
+}
+
+function verifyHeldOutArchive(run: EvaluationRun) {
+  if (run.thresholds.length || run.rows.some((row) => row.decisions.length))
+    throw new Error('A held-out archive cannot contain a confidence threshold search.');
+  const selection = run.policy.selectedOn;
+  if (!selection || selection.split !== 'development')
+    throw new Error('A held-out archive requires a frozen development policy.');
+  if (selection.developmentKeys !== undefined || selection.policyFingerprint !== undefined)
+    return verifyHeldOutPolicy(
+      run.policy,
+      run.cases,
+      run.recipe,
+      run.recipeFingerprint,
+      run.requestedModel,
+    );
+  if (
+    selection.recipeFingerprint !== run.recipeFingerprint ||
+    selection.model !== run.requestedModel
+  )
+    throw new Error(
+      'The legacy held-out policy belongs to a different recipe version or requested model.',
+    );
+}
+
+function verifyRecordedPolicy(run: EvaluationRun) {
+  const recorded = run.report.evidence?.policy;
+  if (!recorded || fingerprint(recorded) !== fingerprint(run.policy))
+    throw new Error('The policy differs from the recorded run. Replay development to change it.');
+}
+
+function verifyHeldOutPolicy(
+  policy: EvaluationPolicy,
+  cases: EvaluationCase[],
+  recipe: string,
+  recipeFingerprint: string,
+  model: string,
+) {
+  if (!policy.selectedOn?.developmentKeys || !policy.selectedOn.policyFingerprint)
+    throw new Error(
+      'Held-out evaluation requires a policy frozen by replaying a development archive or calling freezePolicy.',
+    );
+  const { policyFingerprint: recorded, ...selection } = policy.selectedOn;
+  if (selection.recipeFingerprint !== recipeFingerprint || selection.model !== model)
+    throw new Error('The frozen policy belongs to a different recipe version or requested model.');
+  const development = cases.filter((entry) => entry.split === 'development');
+  if (
+    development.length &&
+    datasetFingerprints(development).datasetFingerprint !== selection.datasetFingerprint
+  )
+    throw new Error('Development cases differ from the frozen dataset.');
+  const heldOut = cases.filter((entry) => entry.split === 'held-out');
+  const keys = new Set(selection.developmentKeys);
+  const caseKeys = caseKeysFor(recipe);
+  for (const entry of heldOut)
+    if (caseKeys(entry).some((key) => keys.has(key)))
+      throw new Error(`Held-out case ${entry.id} reuses a development ID, input or family.`);
+  if (recorded !== policyFingerprint(selection, policy, heldOut))
+    throw new Error(
+      'The frozen policy or confidence threshold changed. Replay development with a single threshold.',
+    );
+}
+
+function policyFingerprint(
+  selection: NonNullable<EvaluationPolicy['selectedOn']>,
+  policy: EvaluationPolicy,
+  cases: EvaluationCase[],
+) {
+  const thresholds = new Set(
+    cases.map(({ input }) => policy.minConfidence ?? input.minConfidence ?? null),
+  );
+  if (cases[0]?.split === 'held-out' && thresholds.size > 1)
+    throw new Error('Held-out evaluation requires a single confidence threshold.');
+  return fingerprint({
+    selection,
+    minConfidence: policy.minConfidence,
+    thresholds: [...thresholds],
+  });
+}
+
+function caseKeysFor(recipe: string) {
+  const inputKey = decisionInputKeyFor(recipe);
+  return ({ id, input, family }: EvaluationCase) => {
+    const keys = [fingerprint(['id', id]), inputKey(input)];
+    if (family) keys.push(fingerprint(['family', family]));
+    return keys;
   };
 }
 
@@ -311,7 +432,7 @@ function reportEvidence(run: Omit<EvaluationRun, 'rows' | 'report'>) {
     datasetFingerprint: run.datasetFingerprint,
     split: run.split,
     mode: run.mode,
-    policy: run.policy,
+    policy: structuredClone(run.policy),
     provenance: [...provenance.values()],
   };
 }
@@ -323,6 +444,7 @@ export function compare(baseline: EvaluationRun, candidate: EvaluationRun) {
     );
   if (
     baseline.recipe !== candidate.recipe ||
+    baseline.split !== candidate.split ||
     baseline.inputFingerprint !== candidate.inputFingerprint ||
     baseline.answerKeyFingerprint !== candidate.answerKeyFingerprint
   )
@@ -354,20 +476,43 @@ export function compare(baseline: EvaluationRun, candidate: EvaluationRun) {
       review: candidate.report.review - baseline.report.review,
       failed: candidate.report.failed - baseline.report.failed,
     },
-    changed: candidate.rows.flatMap((row) => {
-      const before = baseline.rows.find((entry) => entry.id === row.id)!;
-      return before.correct !== row.correct ||
-        before.ready !== row.ready ||
-        before.error !== row.error
-        ? [
-            {
-              id: row.id,
-              before: { correct: before.correct, ready: before.ready, error: before.error },
-              after: { correct: row.correct, ready: row.ready, error: row.error },
-            },
-          ]
-        : [];
-    }),
+    changed: compareRows(baseline.recipe, baseline.rows, candidate.rows),
+  };
+}
+
+function compareRows(recipe: string, baseline: EvaluationRow[], candidate: EvaluationRow[]) {
+  const remaining = indexRowsById(baseline);
+  const changes = [];
+  for (const after of candidate) {
+    const before = remaining.get(after.id);
+    if (!before) throw new Error(`Missing or repeated comparison case: ${after.id}`);
+    remaining.delete(after.id);
+    const changedFields = changedDecisionFields(before.result, after.result, recipe);
+    if (
+      changedFields.length ||
+      before.correct !== after.correct ||
+      before.ready !== after.ready ||
+      before.error !== after.error
+    ) {
+      changes.push({
+        id: after.id,
+        changedFields,
+        before: caseOutcome(recipe, before),
+        after: caseOutcome(recipe, after),
+      });
+    }
+  }
+  if (remaining.size) throw new Error('Candidate is missing comparison cases.');
+  return changes;
+}
+
+function caseOutcome(recipe: string, row: EvaluationRow) {
+  return {
+    correct: row.correct,
+    ready: row.ready,
+    error: row.error,
+    ...(recipe === 'tool-call-gate' &&
+      row.error === undefined && { action: toolAction(row.result) }),
   };
 }
 

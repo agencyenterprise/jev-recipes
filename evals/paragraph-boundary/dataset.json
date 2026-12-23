@@ -1,9 +1,9 @@
 {
   "version": 1,
   "recipe": "paragraph-boundary",
-  "cases": 279,
+  "cases": 277,
   "development": 112,
-  "heldOut": 167,
+  "heldOut": 165,
   "provenance": "Public Node.js v22.20.0 Markdown; markup-derived labels, not independently reviewed.",
   "familySplit": "Hash source filename modulo 3; all excerpts and transformations from one document remain together.",
   "limitations": [

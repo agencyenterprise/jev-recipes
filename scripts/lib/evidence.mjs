@@ -20,7 +20,7 @@ export function summarizeEvidence(report, fingerprint) {
     (['live', 'fixture'].includes(report?.evidence?.mode) ? report.evidence.mode : 'unknown');
   if (!report || sourceMode === 'fixture')
     return { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null };
-  if (sourceMode === 'unknown')
+  if (sourceMode !== 'live')
     return {
       kind: 'unknown',
       label: 'Unknown response origin',
@@ -30,6 +30,7 @@ export function summarizeEvidence(report, fingerprint) {
   const currentRecipe = report.evidence?.recipeFingerprint === fingerprint;
   const currentScoring = report.evidence?.scoringRevision === 2;
   const current = currentRecipe && currentScoring;
+  const acceptanceMet = reportedAcceptance(report);
   const provenance = report.evidence?.provenance ?? [];
   const methods = new Set(provenance.map((entry) => entry.method));
   const method = methods.size > 1 ? 'mixed' : ([...methods][0] ?? 'unspecified');
@@ -48,7 +49,7 @@ export function summarizeEvidence(report, fingerprint) {
       currentRecipe && !currentScoring
         ? 'Earlier-evaluator measurement'
         : (labels[kind] ?? labels.unspecified),
-    experimental: !current || report.acceptance?.met !== true,
+    experimental: !current || acceptanceMet !== true,
     measurement: {
       model: report.model,
       date: report.evidence?.evaluatedAt ?? null,
@@ -62,9 +63,27 @@ export function summarizeEvidence(report, fingerprint) {
       readyAccuracy: report.readyAccuracy ?? null,
       failed: report.failed ?? null,
       provenance,
-      acceptanceMet: report.acceptance?.met ?? null,
+      acceptanceMet,
     },
   };
+}
+
+function reportedAcceptance({ evidence, acceptance, ready, readyAccuracy, failed }) {
+  if (!acceptance || evidence?.split !== 'held-out') return null;
+  if (acceptance.met === false) return false;
+  const policy = evidence.policy;
+  if (acceptance.met !== true || policy?.selectedOn?.split !== 'development') return null;
+  if (acceptance.checks) {
+    const checks = Object.values(acceptance.checks);
+    return checks.length > 0 && checks.every((passed) => passed === true);
+  }
+  return (
+    acceptance.minConfidence === policy.minConfidence &&
+    ready >= acceptance.minimumHeldOutReadyCases &&
+    readyAccuracy !== null &&
+    readyAccuracy >= acceptance.minimumReadyAccuracy &&
+    failed <= acceptance.maximumProviderFailures
+  );
 }
 
 async function fingerprintRecipe(compiledRoot, id) {

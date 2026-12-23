@@ -12,38 +12,35 @@ import type { RecipeName } from '../../catalog/schema.js';
 import { modelRoute } from '../../recipes/model-route/index.js';
 import type { ModelRouteResult } from '../../recipes/model-route/index.js';
 import type { RecipeOptions } from '../../src/schema.js';
-import { toolCallGateResultSchema } from '../../recipes/tool-call-gate/index.js';
 import {
-  BLOCKED_TOOL_OUTPUT_KIND,
   COMPLETION_TOOL_DESCRIPTION,
   COMPLETION_TOOL_INPUT_SCHEMA,
   DEFAULT_COMPLETION_TOOL_NAME,
-  blockedOutput,
-  defineRecipeTool,
-  messageText,
-  requireText,
   reviewCompletion,
-  reviewToolCall,
-} from '../shared.js';
-import type {
-  BlockedToolOutput,
-  CompletionOptions,
-  CompletionToolOutput,
-  GuardOptions,
-  RecipeToolOptions,
-  RecipeToolOutput,
-} from '../shared.js';
+  type CompletionOptions,
+  type CompletionToolOutput,
+} from '../completion.js';
+import {
+  blockedToolOutputSchema,
+  configureGuard,
+  guardToolCall,
+  type BlockedToolOutput,
+  type GuardOptions,
+  type RuleBlockedToolOutput,
+} from '../guard.js';
+import { defineRecipeTool, type RecipeToolOptions, type RecipeToolOutput } from '../recipe-tool.js';
+import type { ShadowToolOutput } from '../shadow.js';
+import { requireText } from '../shared.js';
 
+export type { CompletionEvent, CompletionOptions, CompletionToolOutput } from '../completion.js';
 export type {
   BlockedToolOutput,
-  CompletionEvent,
-  CompletionOptions,
-  CompletionToolOutput,
   GuardEvent,
   GuardOptions,
-  RecipeToolOptions,
-  RecipeToolOutput,
-} from '../shared.js';
+  RuleBlockedToolOutput,
+} from '../guard.js';
+export type { RecipeToolOptions, RecipeToolOutput } from '../recipe-tool.js';
+export type { ShadowToolOutput } from '../shadow.js';
 
 export type RecipeTool = Tool<Record<string, unknown>, RecipeToolOutput>;
 
@@ -70,39 +67,51 @@ export type GuardToolsOptions = GuardOptions & { request?: string };
 
 type ToolExecution<DEFINITION extends ToolSet[string]> = NonNullable<DEFINITION['execute']>;
 type ToolOutput<RESULT> = RESULT extends AsyncIterable<infer OUTPUT> ? OUTPUT : Awaited<RESULT>;
-type GuardedOutput<DEFINITION extends ToolSet[string]> =
-  ToolOutput<ReturnType<ToolExecution<DEFINITION>>> | BlockedToolOutput;
-type GuardedExecution<DEFINITION extends ToolSet[string]> = {
+type GuardedOutput<
+  DEFINITION extends ToolSet[string],
+  OPTIONS extends GuardToolsOptions,
+> = OPTIONS extends { mode: 'shadow' }
+  ? ShadowToolOutput
+  : | ToolOutput<ReturnType<ToolExecution<DEFINITION>>>
+    | BlockedToolOutput
+    | ('rules' extends keyof OPTIONS ? RuleBlockedToolOutput : never)
+    | ('mode' extends keyof OPTIONS
+        ? 'shadow' extends OPTIONS['mode']
+          ? ShadowToolOutput
+          : never
+        : never);
+type GuardedExecution<DEFINITION extends ToolSet[string], OUTPUT> = {
   [KEY in keyof Pick<DEFINITION, 'execute'>]: (
     ...args: Parameters<ToolExecution<DEFINITION>>
-  ) => AsyncGenerator<GuardedOutput<DEFINITION>>;
+  ) => AsyncGenerator<OUTPUT>;
 };
 
-type GuardedTool<DEFINITION extends ToolSet[string]> = DEFINITION extends unknown
+type GuardedTool<DEFINITION extends ToolSet[string], OUTPUT> = DEFINITION extends unknown
   ? Omit<DEFINITION, 'execute' | 'toModelOutput' | 'outputSchema'> &
-      GuardedExecution<DEFINITION> & {
-        outputSchema?: FlexibleSchema<GuardedOutput<DEFINITION>>;
+      GuardedExecution<DEFINITION, OUTPUT> & {
+        outputSchema?: FlexibleSchema<OUTPUT>;
         toModelOutput?: NonNullable<
-          Tool<Parameters<ToolExecution<DEFINITION>>[0], GuardedOutput<DEFINITION>>['toModelOutput']
+          Tool<Parameters<ToolExecution<DEFINITION>>[0], OUTPUT>['toModelOutput']
         >;
       }
   : never;
 
-export type GuardedTools<TOOLS extends ToolSet> = {
+export type GuardedTools<TOOLS extends ToolSet, OPTIONS extends GuardToolsOptions = {}> = {
   [NAME in keyof TOOLS]: 'execute' extends keyof TOOLS[NAME]
     ? ToolExecution<TOOLS[NAME]> extends never
       ? TOOLS[NAME]
-      : GuardedTool<TOOLS[NAME]>
+      : GuardedTool<TOOLS[NAME], GuardedOutput<TOOLS[NAME], OPTIONS>>
     : TOOLS[NAME];
 };
 
-export function guardTools<TOOLS extends ToolSet>(
+export function guardTools<TOOLS extends ToolSet, const OPTIONS extends GuardToolsOptions = {}>(
   tools: TOOLS,
-  options: GuardToolsOptions = {},
-): GuardedTools<TOOLS> {
+  options?: GuardToolsOptions & OPTIONS,
+): GuardedTools<TOOLS, OPTIONS> {
+  const config = configureGuard(options ?? {}, Object.keys(tools));
   return Object.fromEntries(
-    Object.entries(tools).map(([name, definition]) => [name, guardTool(name, definition, options)]),
-  ) as GuardedTools<TOOLS>;
+    Object.entries(tools).map(([name, definition]) => [name, guardTool(name, definition, config)]),
+  ) as GuardedTools<TOOLS, OPTIONS>;
 }
 
 function guardTool(
@@ -111,30 +120,43 @@ function guardTool(
   options: GuardToolsOptions,
 ): ToolSet[string] {
   const execute = definition.execute;
-  if (typeof execute !== 'function') return definition;
+  const neverExecute = options.mode === 'shadow' || Object.hasOwn(options.rules ?? {}, toolName);
+  if (neverExecute && definition.type === 'provider')
+    throw new Error(`Cannot guard provider-managed tool ${toolName} locally.`);
+  if (typeof execute !== 'function') {
+    if (neverExecute) throw new Error(`Cannot guard ${toolName} without a local execute function.`);
+    return definition;
+  }
   const { request, ...guardOptions } = options;
   const toModelOutput = definition.toModelOutput;
+  const guarded = { ...definition };
+  if (neverExecute) {
+    delete guarded.onInputStart;
+    delete guarded.onInputDelta;
+    delete guarded.onInputAvailable;
+  }
   return {
-    ...definition,
+    ...guarded,
     execute: async function* (input, executionOptions) {
       guardOptions.signal?.throwIfAborted();
       executionOptions.abortSignal?.throwIfAborted();
-      const decision = await reviewToolCall(
+      const result = await guardToolCall(
         {
           toolName,
+          toolCallId: executionOptions.toolCallId,
           input,
-          request: request ?? requireText(lastUserText(executionOptions.messages), 'request'),
+          request: () => request ?? requireText(lastUserText(executionOptions.messages), 'request'),
         },
         guardOptions,
         executionOptions.abortSignal,
       );
       guardOptions.signal?.throwIfAborted();
       executionOptions.abortSignal?.throwIfAborted();
-      if (decision.action !== 'allow') {
-        yield blockedOutput(toolName, decision);
+      if (result.blocked) {
+        yield result;
         return;
       }
-      const output = execute(input, executionOptions);
+      const output = execute(result.input, executionOptions);
       if (isAsyncIterable(output)) yield* output;
       else yield await output;
     },
@@ -158,15 +180,6 @@ function isAsyncIterable(value: unknown): value is AsyncIterable<unknown> {
     'function'
   );
 }
-
-const blockedToolOutputSchema = toolCallGateResultSchema
-  .pick({ verdict: true, status: true, detected: true, confidence: true })
-  .extend({
-    kind: z.literal(BLOCKED_TOOL_OUTPUT_KIND),
-    blocked: z.literal(true),
-    action: z.enum(['ask', 'deny']),
-    message: z.string(),
-  });
 
 function includeBlockedOutput(outputSchema: FlexibleSchema): FlexibleSchema {
   const original = asSchema(outputSchema);
@@ -271,4 +284,32 @@ function lastUserText(messages: readonly { role: string; content: unknown }[]) {
 
 function firstUserText(messages: readonly { role: string; content: unknown }[]) {
   return messageText(messages, 'user', 'first');
+}
+
+function messageText(
+  messages: readonly { role: string; content: unknown }[],
+  role: 'user' | 'assistant',
+  position: 'first' | 'last',
+): string | undefined {
+  const ordered = position === 'first' ? messages : [...messages].reverse();
+  for (const message of ordered) {
+    if (message.role !== role) continue;
+    const text = contentText(message.content);
+    if (text) return text;
+  }
+  return undefined;
+}
+
+function contentText(content: unknown): string {
+  if (typeof content === 'string') return content.trim();
+  if (!Array.isArray(content)) return '';
+  return content
+    .map((part: unknown) =>
+      typeof part === 'object' && part !== null && 'text' in part && typeof part.text === 'string'
+        ? part.text
+        : '',
+    )
+    .filter((text) => text.trim())
+    .join('\n')
+    .trim();
 }

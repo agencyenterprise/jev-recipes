@@ -146,6 +146,16 @@ The result `status` is `review` when any item is `review`. Items are independent
 
 `usage` sums tokens across all calls. `model` comes from the first response.
 
+## How many tickets would go to the wrong team?
+
+```sh
+npx jev-recipes demo route-many --compare
+```
+
+This offline replay compares three cutoffs on the same 217 tickets. At 90%, every fully ready test case matched its labels. Two individual tickets still went to the wrong team. Each belonged to a case where another ticket needed review.
+
+If your app dispatches each ready item, check `report.tickets.wrongReady` alongside `report.tickets.review`. The accuracy table below scores whole cases. The [evaluation guide](../../docs/evaluation.md) shows how to measure both on your own data.
+
 ## Measured accuracy
 
 <!-- BEGIN GENERATED: accuracy -->

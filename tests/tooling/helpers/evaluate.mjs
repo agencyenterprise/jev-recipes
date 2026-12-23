@@ -19,5 +19,5 @@ export async function evaluateRecipe(
     })),
     { client, concurrency, thresholds },
   );
-  return buildReport(recipe.id, rows, thresholds);
+  return buildReport(recipe.id, rows, thresholds, cases);
 }

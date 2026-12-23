@@ -108,6 +108,14 @@ assert.equal(typeof aiSdk.completionCheck({}).stopWhen, 'function');
 const langchain = await import('jev-recipes/langchain');
 assert.equal((await langchain.recipeTool('route', routeClient).invoke(routeFixture.input)).route, 'billing');
 assert.equal(typeof langchain.guardTools, 'function');
+const { shadowToolCall, summarizeShadow } = await import('jev-recipes/evaluation');
+const preview = await shadowToolCall(
+  { request: 'Prepare the release', toolName: 'publish', input: {} },
+  { rules: { publish: 'ask' } },
+);
+assert.equal(preview.wouldAction, 'ask');
+assert.equal(preview.executed, false);
+assert.equal(summarizeShadow([{ preview, actual: 'deny' }]).disagreements, 1);
 assert.equal(langchain.completionTool({ task: 'x' }).name, 'report_completion');
 const noLegalActions = { gameState: {}, playerState: {}, legalActions: [] };
 const noProviderCalls = {
@@ -165,6 +173,11 @@ console.log('Verified ' + ids.length + ' installed recipe imports, root exports,
     ['describe', 'route'],
     ['example', 'route'],
     ['demo', 'all'],
+    ['demo', 'route', '--compare'],
+    ['demo', 'route-many', '--compare'],
+    ['evidence'],
+    ['evidence', 'tool-call-gate'],
+    ['shadow'],
   ]) {
     const output = await run(process.execPath, [cli, ...args], {
       cwd: consumer,
@@ -308,6 +321,24 @@ import { recipeTool, type RecipeToolOutput } from 'jev-recipes/ai-sdk';
 const noActionResult: InferToolOutput<ReturnType<typeof recipeTool>> = null;
 const recipeOutput: RecipeToolOutput = noActionResult;
 void recipeOutput;
+
+import { shadowToolCall, summarizeShadow, type ShadowObservation } from 'jev-recipes/evaluation';
+const preview = await shadowToolCall(
+  { request: 'Prepare release', toolName: 'publish', input: {} },
+  { rules: { publish: 'ask' } },
+);
+const observed: ShadowObservation[] = [{preview, actual: 'ask'}];
+summarizeShadow(observed);
+
+import { route } from 'jev-recipes/route';
+const decision = await route({ request: 'Invoice needed', routes: { billing: 'Invoices', support: 'Bugs' } });
+const handlers = { billing: () => 'Invoices', support: () => 'Bugs' };
+if (decision.status === 'ready') {
+  handlers[decision.route]();
+} else {
+  // @ts-expect-error A review decision has no route to dispatch.
+  handlers[decision.route]();
+}
 `,
   );
   await run(

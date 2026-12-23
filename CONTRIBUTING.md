@@ -6,7 +6,7 @@ The goal is 1,000 useful, distinct recipes. Before adding one, name its target u
 
 ## Everyday commands
 
-Requires Node.js 22.9 or newer. Make is optional; every task has an npm equivalent. The Makefile works with GNU Make 3.81 and newer and is only for contributors.
+Requires Node.js 22.23.4 or newer. Make is optional; every task has an npm equivalent. The Makefile works with GNU Make 3.81 and newer and is only for contributors.
 
 | Task                               | Make                                   | npm equivalent                                                                          |
 | ---------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------- |

@@ -8,15 +8,13 @@ body:
   - type: input
     id: project
     attributes:
-      label: Public app or repository
-      description: Link to something others can inspect. Do not include private access tokens.
-    validations:
-      required: true
+      label: Public app or repository (optional)
+      description: Leave blank for private projects or unfinished experiments. Issues are public. Omit private data and credentials.
   - type: textarea
     id: decision
     attributes:
       label: What does jev-recipes decide?
-      description: Name the recipes and explain what your application does with ready, review, and failed results.
+      description: Name the recipe you tried and explain what worked or where you got stuck.
     validations:
       required: true
   - type: input

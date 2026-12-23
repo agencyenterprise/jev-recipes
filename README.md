@@ -1,31 +1,75 @@
 # jev-recipes
 
-**Typed AI decisions for agents, RAG, and support flows: route, rerank, gate, grade, compare, and label text with one function call. Plug into Vercel AI SDK or LangChain, or call any recipe directly.**
+**See what your agent would do before you let it act.** Preview tool calls, route requests and rank evidence in JavaScript or TypeScript. Compare decisions with your own examples and set rules for actions that need a person.
 
 [![npm version](https://img.shields.io/npm/v/jev-recipes)](https://www.npmjs.com/package/jev-recipes)
 [![CI](https://github.com/agencyenterprise/jev-recipes/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/agencyenterprise/jev-recipes/actions/workflows/ci.yml)
 [![Node.js version](https://img.shields.io/node/v/jev-recipes)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/agencyenterprise/jev-recipes/blob/main/LICENSE)
 
-[Recipe guides at jev-recipes.com](https://jev-recipes.com/) | [Quickstart](#use-a-recipe) | [Live music app](https://jev-ai-music.com/) | [Coding assistants](https://jev-recipes.com/docs/coding-assistants/) | [Recipe catalog](https://jev-recipes.com/recipes/) | [API vs. SDK vs. recipes](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/api-sdk-recipes.md) | [Agent frameworks](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/framework-adapters.md) | [Contributing](https://github.com/agencyenterprise/jev-recipes/blob/main/CONTRIBUTING.md)
+[Shadow mode](#new-in-this-update) · [Quickstart](#use-a-recipe) · [Recipe catalog](https://jev-recipes.com/recipes/) · [AI SDK and LangChain](#use-inside-an-agent-framework) · [Coding assistants](https://jev-recipes.com/docs/coding-assistants/) · [Contributing](#contributing-and-support)
+
+## New in this update
+
+**Shadow mode lets you see what your AI agent would do while your team stays in control.**
+
+Imagine your support team is considering automating refunds. A customer asks for $120 back. Would the AI wait for a manager to approve it?
+
+Your app sends Jev a copy of the proposed refund for a second opinion. The support rep handles the request as usual. Here’s how they might disagree.
+
+| Your support rep decides | Jev would recommend  | What actually happens    |
+| ------------------------ | -------------------- | ------------------------ |
+| Ask a manager first      | Allow the refund now | The refund stays on hold |
+
+You caught a missed approval before any money moved. Now try a rule that requires approval for every refund. Replay saved decisions to see how many mistakes the rule would catch and how many more requests a manager would need to review.
+
+### Try shadow mode
+
+The offline demo uses five hand-written examples from a coding workflow. Look for `edit_shared_draft`. The first run would let the agent edit a shared draft even though the example calls for approval. The second run adds that rule.
+
+Run these commands from the built repository. Neither needs an API key or executes a tool.
+
+```sh
+node dist/cli/index.js shadow
+node dist/cli/index.js shadow --ask edit_shared_draft
+```
+
+Watch `unexpectedAllows` drop from **1 to 0** and `wouldAsk` rise from **2 to 3**. In this sample, one extra review catches the missed approval.
+
+- **Already have a workflow?** [Compare Jev's recommendations with your team's decisions](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/evaluation.md#preview-tool-calls-in-shadow-mode) using `shadowToolCall`. Your app stays in charge.
+- **Testing an agent?** [Wrap its AI SDK or LangChain tools](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/framework-adapters.md#shadow-mode-and-tool-rules) with `mode: 'shadow'` for a dry run. Even an `allow` leaves the wrapped tool untouched.
+
+Live model reviews use quota. Replaying saved decisions is offline. Run `jev-recipes evidence tool-call-gate` to see what was measured for the tool reviewer.
+
+## Try ticket routing without an API key
+
+With Node.js 22.23.4 or newer, run the following command in any folder. It uses three hand-authored examples and makes no model calls.
+
+```sh
+npx jev-recipes demo route --compare
+```
+
+| Customer message                                                          | Decision at the 80% cutoff                                     |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| “I was charged twice for my subscription. Can someone check the invoice?” | Send to `billing` at 90% confidence.                           |
+| “The payment page froze. Was I charged?”                                  | Ask for review. The `technical` suggestion scored only 60%.    |
+| “Are you hiring designers?”                                               | Ask for review. Neither queue fits, so there is no suggestion. |
+
+Only dispatch when `status` is `ready`. A `review` result always has `route: null`. A provider error throws separately.
+
+**How many mistakes would get through?** Replay 217 ticket decisions from 87 saved cases at three confidence cutoffs.
+
+```sh
+npx jev-recipes demo route-many --compare
+```
+
+Raising the cutoff from 90% to 95% sent 11 more tickets for review and left the same two wrong assignments. These are saved development cases with unverified labels. [Check your own tickets](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/evaluation.md#how-many-tickets-would-go-to-the-wrong-team) before choosing a cutoff.
 
 <!-- BEGIN GENERATED: summary -->
 
 248 focused recipes for JavaScript and TypeScript. Route messages, check evidence, and label model responses with a function call.
 
 <!-- END GENERATED: summary -->
-
-## Documentation versions
-
-Run `npm ls jev-recipes` in your project to check the version you installed, then choose its `v<version>` tag from [all release tags](https://github.com/agencyenterprise/jev-recipes/tags) to browse matching documentation.
-
-The hosted catalog and links to `main` can include unreleased changes. See [release notes](https://github.com/agencyenterprise/jev-recipes/releases) for compatibility and migration changes.
-
-## Help and contributions
-
-[Ask a usage question](https://github.com/agencyenterprise/jev-recipes/issues/new?template=usage-question.yml), [report a software bug](https://github.com/agencyenterprise/jev-recipes/issues/new?template=bug-report.yml), [share an unexpected model decision](https://github.com/agencyenterprise/jev-recipes/issues/new?template=model-decision.yml), or [request a recipe](https://github.com/agencyenterprise/jev-recipes/issues/new?template=recipe-request.yml).
-
-For a reproducible software problem, start with the [standalone reproduction example](https://github.com/agencyenterprise/jev-recipes/tree/main/examples/reproduction). Share sanitized inputs and logs, never credentials or private data. To help improve the project, see [your first contribution](https://github.com/agencyenterprise/jev-recipes/blob/main/CONTRIBUTING.md#your-first-contribution).
 
 ## How it works
 
@@ -41,41 +85,11 @@ Each recipe accepts your data, calls [Jev through TypeSafe's System One API](htt
 
 These demos use saved responses. The [runnable workflow examples](https://github.com/agencyenterprise/jev-recipes/blob/main/examples/getting-started/README.md) show ready decisions, uncertainty, and provider failures. Use [TypeSafe directly or Vercel Gateway](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/integrations.md) for live calls.
 
-For example, give `route` a support message and descriptions of your teams. It returns a team such as `billing`, or a review outcome when the choice is uncertain.
-
 Evaluate your own cases with the [installed evaluator](https://jev-recipes.com/docs/evaluation/), retain model responses, and replay confidence policies offline. The [agent workflow](https://github.com/agencyenterprise/jev-recipes/blob/main/examples/agent-loop/README.md) and [customer queue](https://github.com/agencyenterprise/jev-recipes/blob/main/examples/customer-queue/README.md) show how decisions fit into application code. [Direct and Gateway integrations](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/integrations.md) use the same recipe interface.
-
-## Watch Jev play checkers against Jev using the checkers-move recipe
-
-[![Jev plays checkers against Jev using the checkers-move recipe](https://raw.githubusercontent.com/agencyenterprise/jev-recipes/main/examples/checkers/jev-vs-jev.gif)](https://www.youtube.com/shorts/Z282rGKysTg)
-
-## Build a complete support flow
-
-The [support conversation starter](https://github.com/agencyenterprise/jev-recipes/blob/main/examples/support-routing/README.md) checks for missing details, asks a configured question, and resumes with the customer's answer. It proposes a queue or requests human review when the conversation remains unresolved.
-
-```sh
-cd examples/support-routing
-npm ci --ignore-scripts
-npm run dev
-```
-
-Open `http://localhost:3000` and choose **Ask and continue**. This folder is portable and needs no repository build. Edit `config.mjs` to supply your queues, required information, questions, and review policy. Run `npm run demo` for the command-line version. Saved scenarios work without a key; the starter guide explains live calls and application integration.
-
-The existing [rules/Jev/fallback comparison](https://github.com/agencyenterprise/jev-recipes/blob/main/evals/support-routing/README.md) covers single-turn routing, not this clarification loop. Its evidence remains experimental.
-
-Build the searchable static catalog with `npm run site:build`, then preview it with `npm run site:preview`. It includes fixture exploration, related-recipe comparisons, and saved evaluation evidence. Current measurements and missing, unknown-origin, or older evidence are labeled explicitly. Use `npm run eval:audit` after building to check retained evidence offline; see [evaluation and archive format](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/evaluation.md#archive-format-and-evidence-origin).
-
-## Hear a real application: Jevthoven
-
-[Jevthoven](https://jev-ai-music.com/) is a music app built by this package's maintainer using jev-recipes. Its interface lets listeners choose a style, key, and tempo, and displays Jev's musical decisions alongside a piano roll. Playback requires sign-in.
-
-[Open the music app](https://jev-ai-music.com/) · [Read the integration example](https://github.com/agencyenterprise/jev-recipes/blob/main/examples/jevthoven/README.md)
-
-This is a maintainer-built application, not an independent customer adoption claim or a recipe accuracy benchmark.
 
 ## Use a recipe
 
-Requires **Node.js 22.9 or newer**, ES modules, and a **[TypeSafe API key](https://console.typesafe.ai/keys)**. Live calls send the supplied input to TypeSafe and use API quota.
+Requires **Node.js 22.23.4 or newer**, ES modules, and a **[TypeSafe API key](https://console.typesafe.ai/keys)**. Live calls send the supplied input to TypeSafe and use API quota.
 
 **1. Install** in your project folder.
 
@@ -237,6 +251,8 @@ Batch recipes expose their own summaries, such as `verify.allSupported` and its 
 
 Pass `{ client, model, signal }` as the optional second argument to configure a call. [Shared behavior and limits](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/README.md#shared-options-and-behavior) covers configuration, input limits, and uncertainty.
 
+In TypeScript, `route()` remembers the queue names you supplied. After a `ready` check, you can index your handlers directly. [See the working dispatch example](https://github.com/agencyenterprise/jev-recipes/blob/main/recipes/route/README.md#dispatch-in-typescript).
+
 ## Batch many inputs
 
 A Jev request evaluates every question in parallel, so several inputs that share the same decision can travel together. `route-many` routes up to 500 requests in batches of 20 by default, making one call per batch instead of one per request:
@@ -271,7 +287,7 @@ const done = completionCheck();
 const result = await generateText({
   model: careful,
   prompt: 'Run the account tests and publish release 1.2.0.',
-  tools: { ...guardTools(tools, { policy: 'Ask before publishing.' }), ...done.tools },
+  tools: { ...guardTools(tools, { rules: { publish_release: 'ask' } }), ...done.tools },
   prepareStep: routeModelStep({ candidates: [{ id: 'fast', text: 'Small edits.', model: fast }] }),
   stopWhen: [stepCountIs(8), done.stopWhen],
 });
@@ -296,6 +312,48 @@ const result = await route({ request, routes }, { client, model: 'my-local-model
 ```
 
 The `model` option selects a model name on that server. Recipes validate every response against the same schemas, so a server that returns malformed probabilities fails loudly rather than silently. The tooling tests exercise this path against a local HTTP server.
+
+## Watch Jev play checkers against Jev using the checkers-move recipe
+
+[![Jev plays checkers against Jev using the checkers-move recipe](https://raw.githubusercontent.com/agencyenterprise/jev-recipes/main/examples/checkers/jev-vs-jev.gif)](https://www.youtube.com/shorts/Z282rGKysTg)
+
+## Build a complete support flow
+
+The [support conversation starter](https://github.com/agencyenterprise/jev-recipes/blob/main/examples/support-routing/README.md) checks for missing details, asks a configured question, and resumes with the customer's answer. It proposes a queue or requests human review when the conversation remains unresolved.
+
+```sh
+cd examples/support-routing
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open `http://localhost:3000` and choose **Ask and continue**. This folder is portable and needs no repository build. Edit `config.mjs` to supply your queues, required information, questions, and review policy. Run `npm run demo` for the command-line version. Saved scenarios work without a key; the starter guide explains live calls and application integration.
+
+The existing [rules/Jev/fallback comparison](https://github.com/agencyenterprise/jev-recipes/blob/main/evals/support-routing/README.md) covers single-turn routing, not this clarification loop. Its evidence remains experimental.
+
+Build the searchable static catalog with `npm run site:build`, then preview it with `npm run site:preview`. It includes fixture exploration, related-recipe comparisons, and saved evaluation evidence. Current measurements and missing, unknown-origin, or older evidence are labeled explicitly. Use `npm run eval:audit` after building to check retained evidence offline; see [evaluation and archive format](https://github.com/agencyenterprise/jev-recipes/blob/main/docs/evaluation.md#archive-format-and-evidence-origin).
+
+## Hear a real application: Jevthoven
+
+[Jevthoven](https://jev-ai-music.com/) is a music app built by this package's maintainer using jev-recipes. Its interface lets listeners choose a style, key, and tempo, and displays Jev's musical decisions alongside a piano roll. Playback requires sign-in.
+
+[Open the music app](https://jev-ai-music.com/) · [Read the integration example](https://github.com/agencyenterprise/jev-recipes/blob/main/examples/jevthoven/README.md)
+
+This is a maintainer-built application, not an independent customer adoption claim or a recipe accuracy benchmark.
+
+## Documentation versions
+
+Run `npm ls jev-recipes` in your project to check the version you installed, then choose its `v<version>` tag from [all release tags](https://github.com/agencyenterprise/jev-recipes/tags) to browse matching documentation.
+
+The hosted catalog and links to `main` can include unreleased changes. See [release notes](https://github.com/agencyenterprise/jev-recipes/releases) for compatibility and migration changes.
+
+## Help and contributions
+
+[Share an integration or tell us where you got stuck](https://github.com/agencyenterprise/jev-recipes/issues/new?template=share-integration.yml). You can leave the project link blank. GitHub issues are public.
+
+[Ask a usage question](https://github.com/agencyenterprise/jev-recipes/issues/new?template=usage-question.yml), [report a software bug](https://github.com/agencyenterprise/jev-recipes/issues/new?template=bug-report.yml), [share an unexpected model decision](https://github.com/agencyenterprise/jev-recipes/issues/new?template=model-decision.yml), or [request a recipe](https://github.com/agencyenterprise/jev-recipes/issues/new?template=recipe-request.yml).
+
+For a reproducible software problem, start with the [standalone reproduction example](https://github.com/agencyenterprise/jev-recipes/tree/main/examples/reproduction). Share sanitized inputs and logs, never credentials or private data. To help improve the project, see [your first contribution](https://github.com/agencyenterprise/jev-recipes/blob/main/CONTRIBUTING.md#your-first-contribution).
 
 ## Verification and scope
 

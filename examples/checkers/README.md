@@ -33,7 +33,7 @@ Your application supplies legal moves and applies the selected move. The recipe 
 
 ## Try it locally
 
-From the repository root, using Node.js 22.9 or newer:
+From the repository root, using Node.js 22.23.4 or newer:
 
 ```sh
 npm ci --ignore-scripts

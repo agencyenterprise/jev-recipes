@@ -6235,7 +6235,7 @@ export const recipeMetadata: CatalogRecipe[] = [
     title: 'Route a request',
     description: 'Choose a named handler or return a review decision.',
     category: 'workflow',
-    tags: ['routing', 'intent', 'dispatch'],
+    tags: ['routing', 'intent', 'dispatch', 'support', 'tickets'],
     limitations: [
       'Does not execute handlers or enforce access control.',
       'Provide 1 to 254 routes; __review__ is reserved.',
