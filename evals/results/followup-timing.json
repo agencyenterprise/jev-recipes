@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "99706e80-1e39-4814-bf22-66add67d4afb",
+    "runId": "c95ee8fa-1556-48cd-ba47-d0b254144dca",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:21.226Z",
-    "createdAt": "2026-10-04T20:43:21.226Z",
+    "evaluatedAt": "2026-12-24T00:44:21.629Z",
+    "createdAt": "2026-12-24T00:44:21.629Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "4866c46f354ce9b8856fe256afca3700a757a07e3bdf69be816718bd9dbbeca3",
     "datasetFingerprint": "f0aa47e00012ba0a4749b7a38227b90bb1cabbd9f151eba7f41a7e9ce561984d",
     "split": "development",
@@ -21,7 +21,9 @@
   },
   "recipe": "followup-timing",
   "model": "jev-1.13.0",
-  "models": ["jev-1.13.0"],
+  "models": [
+    "jev-1.13.0"
+  ],
   "cases": 60,
   "completed": 60,
   "failed": 0,
@@ -31,30 +33,63 @@
   "review": 9,
   "accuracy": 0.967,
   "completedAccuracy": 0.967,
-  "accuracyInterval95": [0.8864, 0.9908],
+  "accuracyInterval95": [
+    0.8864,
+    0.9908
+  ],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [0.93, 1],
+  "readyAccuracyInterval95": [
+    0.93,
+    1
+  ],
   "reviewRate": 0.15,
   "contestedAccuracy": 0.8,
   "adversarialAccuracy": null,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 3, "accuracy": 0.333 },
-    { "confidence": "0.5-0.6", "cases": 2, "accuracy": 1 },
-    { "confidence": "0.6-0.7", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.7-0.8", "cases": 1, "accuracy": 1 },
-    { "confidence": "0.8-0.9", "cases": 1, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 50, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 2,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 4,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 51,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
     {
       "minConfidence": 0.5,
-      "deferRate": 0.1,
-      "readyAccuracy": 1,
-      "readyCases": 54,
-      "reviewCases": 6,
+      "deferRate": 0.083,
+      "readyAccuracy": 0.982,
+      "readyCases": 55,
+      "reviewCases": 5,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9336, 1]
+      "readyAccuracyInterval95": [
+        0.9039,
+        0.9968
+      ]
     },
     {
       "minConfidence": 0.55,
@@ -63,16 +98,22 @@
       "readyCases": 54,
       "reviewCases": 6,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9336, 1]
+      "readyAccuracyInterval95": [
+        0.9336,
+        1
+      ]
     },
     {
       "minConfidence": 0.6,
-      "deferRate": 0.133,
+      "deferRate": 0.1,
       "readyAccuracy": 1,
-      "readyCases": 52,
-      "reviewCases": 8,
+      "readyCases": 54,
+      "reviewCases": 6,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9312, 1]
+      "readyAccuracyInterval95": [
+        0.9336,
+        1
+      ]
     },
     {
       "minConfidence": 0.65,
@@ -81,7 +122,10 @@
       "readyCases": 51,
       "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.93, 1]
+      "readyAccuracyInterval95": [
+        0.93,
+        1
+      ]
     },
     {
       "minConfidence": 0.7,
@@ -90,7 +134,10 @@
       "readyCases": 51,
       "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.93, 1]
+      "readyAccuracyInterval95": [
+        0.93,
+        1
+      ]
     },
     {
       "minConfidence": 0.75,
@@ -99,7 +146,10 @@
       "readyCases": 51,
       "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.93, 1]
+      "readyAccuracyInterval95": [
+        0.93,
+        1
+      ]
     },
     {
       "minConfidence": 0.8,
@@ -108,7 +158,10 @@
       "readyCases": 51,
       "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.93, 1]
+      "readyAccuracyInterval95": [
+        0.93,
+        1
+      ]
     },
     {
       "minConfidence": 0.85,
@@ -117,16 +170,22 @@
       "readyCases": 51,
       "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.93, 1]
+      "readyAccuracyInterval95": [
+        0.93,
+        1
+      ]
     },
     {
       "minConfidence": 0.9,
-      "deferRate": 0.167,
+      "deferRate": 0.15,
       "readyAccuracy": 1,
-      "readyCases": 50,
-      "reviewCases": 10,
+      "readyCases": 51,
+      "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9287, 1]
+      "readyAccuracyInterval95": [
+        0.93,
+        1
+      ]
     },
     {
       "minConfidence": 0.95,
@@ -135,48 +194,85 @@
       "readyCases": 49,
       "reviewCases": 11,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9273, 1]
+      "readyAccuracyInterval95": [
+        0.9273,
+        1
+      ]
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 95.27, "p95": 142.93, "totalCaseTime": 6151.73 },
+  "latencyMs": {
+    "p50": 69.86,
+    "p95": 80.6,
+    "totalCaseTime": 4255.89
+  },
   "usage": {
     "requests": 60,
     "input_tokens": 37499,
     "output_tokens": 3811,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": ["jev-1.13.0"]
+    "models": [
+      "jev-1.13.0"
+    ]
   },
   "cost": null,
   "confusion": {
-    "{\"verdict\":\"after_event\"}": { "total": 15, "correct": 15, "misses": {} },
-    "{\"verdict\":\"declined\"}": { "total": 5, "correct": 5, "misses": {} },
+    "{\"verdict\":\"after_event\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
+    "{\"verdict\":\"declined\"}": {
+      "total": 5,
+      "correct": 5,
+      "misses": {}
+    },
     "{\"verdict\":\"later\"}": {
       "total": 15,
       "correct": 14,
-      "misses": { "{\"verdict\":\"after_event\"}": 1 }
+      "misses": {
+        "{\"verdict\":\"after_event\"}": 1
+      }
     },
-    "{\"verdict\":\"not_requested\"}": { "total": 5, "correct": 5, "misses": {} },
-    "{\"verdict\":\"now\"}": { "total": 15, "correct": 15, "misses": {} },
+    "{\"verdict\":\"not_requested\"}": {
+      "total": 5,
+      "correct": 5,
+      "misses": {}
+    },
+    "{\"verdict\":\"now\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
     "{\"verdict\":\"unclear\"}": {
       "total": 5,
       "correct": 4,
-      "misses": { "{\"verdict\":\"after_event\"}": 1 }
+      "misses": {
+        "{\"verdict\":\"after_event\"}": 1
+      }
     }
   },
   "failures": [
     {
       "id": "featured-07-1",
-      "expected": { "verdict": "later" },
-      "actual": { "verdict": "after_event" },
-      "confidence": 0.46
+      "expected": {
+        "verdict": "later"
+      },
+      "actual": {
+        "verdict": "after_event"
+      },
+      "confidence": 0.5
     },
     {
       "id": "featured-08-3",
-      "expected": { "verdict": "unclear" },
-      "actual": { "verdict": "after_event" },
-      "confidence": 0.43,
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "after_event"
+      },
+      "confidence": 0.48,
       "contested": true
     }
   ]

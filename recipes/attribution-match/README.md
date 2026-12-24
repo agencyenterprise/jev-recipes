@@ -101,6 +101,55 @@ These cases document the intended decision policy. They are not human-adjudicate
 | Same statement and speaker. Source says "Speaker 2: The deadline is Friday" but never identifies Speaker 2. | `unclear`        |
 | Same statement and speaker. Source establishes that Speaker 2 is Mira and records Speaker 2 saying it.      | `matched`        |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 94% | 91% | 31% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (adversarial cases 80%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `ec9bebd8adc4fa4a61ab3ef7ab4c75b960e7e4e2e863210a89b2f1b9c400265d`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 11 ready, 5 review, 0 failed. Accuracy among ready cases: 91%.
+
+Latency: p50 70.42 ms, p95 81.95 ms. Usage: 10744 input tokens and 859 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 19% | 92% |
+| 0.6 | 25% | 92% |
+| 0.7 | 25% | 92% |
+| 0.8 | 31% | 91% |
+| 0.9 | 38% | 90% |
+| 0.95 | 50% | 88% |
+
+No threshold reaches 95% accuracy on ready results in this dataset.
+
+See the [full report, including misses](../../evals/results/attribution-match.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 Use this when checking speaker labels in summaries or auditing source attribution in saved model responses. Supply one extracted statement and its claimed speaker per call; extraction and source authenticity remain separate steps. See the [AI alignment research guide](../../docs/ai-alignment-research.md) for evaluator validation.

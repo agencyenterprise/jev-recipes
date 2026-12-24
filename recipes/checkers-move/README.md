@@ -162,32 +162,44 @@ The board is translated into labeled pieces, such as `c3: your man`, and each mo
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 31 | 61% | n/a | 100% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current measurement; labels unspecified; experimental.**
 
-Measured on 31 golden cases against `jev-1.13.0`: **55% accurate** overall (contested cases 20%, adversarial cases 60%).
+Measured on 31 golden cases against `jev-1.13.0`: **61% accurate** overall (contested cases 40%, adversarial cases 60%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `c606550c71285e3e9f0919cfa273553c33ea6b1943640acf14742ae1d7c9dfbf`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `c606550c71285e3e9f0919cfa273553c33ea6b1943640acf14742ae1d7c9dfbf`.
 
 Scoring revision: 2.
 
-17/31 cases correct; 0 ready, 31 review, 0 failed. Accuracy among ready cases: n/a.
+19/31 cases correct; 0 ready, 31 review, 0 failed. Accuracy among ready cases: n/a.
 
-Latency: p50 98.77 ms, p95 151.67 ms. Usage: 25635 input tokens and 1844 output tokens across 31 logical requests.
+Latency: p50 70.2 ms, p95 84.59 ms. Usage: 25635 input tokens and 1842 output tokens across 31 logical requests.
 
 Labels: unspecified (31 cases): Not recorded by the dataset author.
 
 These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
 
-95% case-level accuracy interval: 38% to 71%.
+95% case-level accuracy interval: 44% to 76%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
-| --------------- | ------------------ | ------------------------- |
-| 0.5             | 55%                | 100%                      |
-| 0.6             | 68%                | 100%                      |
-| 0.7             | 87%                | 100%                      |
-| 0.8             | 100%               | n/a                       |
-| 0.9             | 100%               | n/a                       |
-| 0.95            | 100%               | n/a                       |
+| --- | --- | --- |
+| 0.5 | 55% | 100% |
+| 0.6 | 74% | 100% |
+| 0.7 | 90% | 100% |
+| 0.8 | 100% | n/a |
+| 0.9 | 100% | n/a |
+| 0.95 | 100% | n/a |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 

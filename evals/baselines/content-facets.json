@@ -1,0 +1,317 @@
+{
+  "evidence": {
+    "runId": "2edf5ff4-9593-4916-addd-eb9fe1c7837e",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:44:01.667Z",
+    "createdAt": "2026-12-24T00:44:01.667Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "69c9d05305c83841871be6a500e9fbd50a393e9d95ebbe35709d1bdc692b1607",
+    "datasetFingerprint": "2d527b595b72202734e11443fd4e6dd99cc1ac73401e591775470d8db0227941",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "content-facets",
+  "model": "jev-1.13.0",
+  "models": [
+    "jev-1.13.0"
+  ],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 15,
+  "wrong": 1,
+  "ready": 14,
+  "review": 2,
+  "accuracy": 0.938,
+  "completedAccuracy": 0.938,
+  "accuracyInterval95": [
+    0.7167,
+    0.9889
+  ],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [
+    0.7847,
+    1
+  ],
+  "reviewRate": 0.125,
+  "items": 80,
+  "correctItems": 78,
+  "itemAccuracy": 0.975,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": null,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 12,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.938,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7167,
+        0.9889
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7847,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7847,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7847,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7847,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.188,
+      "readyAccuracy": 1,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7719,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7575,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.875,
+      "readyAccuracy": 1,
+      "readyCases": 2,
+      "reviewCases": 14,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.3424,
+        1
+      ]
+    }
+  ],
+  "suggestedMinConfidence": 0.55,
+  "latencyMs": {
+    "p50": 69.55,
+    "p95": 88.98,
+    "totalCaseTime": 1143.42
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 12587,
+    "output_tokens": 1712,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.13.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.statesThesis.verdict\":\"absent\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"absent\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"absent\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"present\",\"labels.signalsExpertise.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"present\",\"labels.signalsExpertise.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"present\",\"labels.signalsExpertise.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"present\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"present\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"present\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"present\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"present\",\"labels.signalsExpertise.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"present\",\"labels.addressesCounterarguments.verdict\":\"absent\",\"labels.includesCallToAction.verdict\":\"present\",\"labels.signalsExpertise.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"present\",\"labels.addressesCounterarguments.verdict\":\"present\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"absent\",\"labels.addressesCounterarguments.verdict\":\"present\",\"labels.includesCallToAction.verdict\":\"absent\",\"labels.signalsExpertise.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.statesThesis.verdict\":\"present\",\"labels.providesEvidence.verdict\":\"present\",\"labels.addressesCounterarguments.verdict\":\"present\",\"labels.includesCallToAction.verdict\":\"present\",\"labels.signalsExpertise.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "meetings-2",
+      "expected": {
+        "labels.statesThesis.verdict": "present",
+        "labels.providesEvidence.verdict": "present",
+        "labels.addressesCounterarguments.verdict": "present",
+        "labels.includesCallToAction.verdict": "absent",
+        "labels.signalsExpertise.verdict": "absent"
+      },
+      "actual": {
+        "labels.statesThesis.verdict": "present",
+        "labels.providesEvidence.verdict": "absent",
+        "labels.addressesCounterarguments.verdict": "present",
+        "labels.includesCallToAction.verdict": "absent",
+        "labels.signalsExpertise.verdict": "present"
+      },
+      "confidence": 0.51
+    }
+  ]
+}

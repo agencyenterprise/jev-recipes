@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "49da844c-e11a-441e-9202-25ddf3f7ef90",
+    "runId": "b75efb31-5b88-42f4-81e9-db3f676d238e",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:52.490Z",
-    "createdAt": "2026-10-04T20:43:52.490Z",
+    "evaluatedAt": "2026-12-24T00:45:23.548Z",
+    "createdAt": "2026-12-24T00:45:23.548Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "32da43478751402b4e6dc643b92a96dfdbf6b467d1299cd29aedf389d4710b8b",
     "datasetFingerprint": "94f9dc8026dbc531ceea082e43eb1517f88aedf16c4c013a18f1ff2ac3a0a8e1",
     "split": "development",
@@ -86,283 +86,434 @@
   },
   "recipe": "text-block-role",
   "model": "jev-1.13.0",
-  "models": ["jev-1.13.0"],
+  "models": [
+    "jev-1.13.0"
+  ],
   "cases": 126,
   "completed": 126,
   "failed": 0,
-  "correct": 104,
-  "wrong": 22,
-  "ready": 92,
-  "review": 34,
-  "accuracy": 0.825,
-  "completedAccuracy": 0.825,
-  "accuracyInterval95": [0.7498, 0.8818],
-  "readyAccuracy": 0.967,
-  "readyAccuracyInterval95": [0.9085, 0.9888],
-  "reviewRate": 0.27,
+  "correct": 105,
+  "wrong": 21,
+  "ready": 95,
+  "review": 31,
+  "accuracy": 0.833,
+  "completedAccuracy": 0.833,
+  "accuracyInterval95": [
+    0.7586,
+    0.8883
+  ],
+  "readyAccuracy": 0.958,
+  "readyAccuracyInterval95": [
+    0.8967,
+    0.9835
+  ],
+  "reviewRate": 0.246,
   "contestedAccuracy": null,
   "adversarialAccuracy": null,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 9, "accuracy": 0.222 },
-    { "confidence": "0.5-0.6", "cases": 4, "accuracy": 0.25 },
-    { "confidence": "0.6-0.7", "cases": 10, "accuracy": 0.7 },
-    { "confidence": "0.7-0.8", "cases": 11, "accuracy": 0.455 },
-    { "confidence": "0.8-0.9", "cases": 8, "accuracy": 0.75 },
-    { "confidence": "0.9-1", "cases": 84, "accuracy": 0.988 }
+    {
+      "confidence": "0-0.5",
+      "cases": 5,
+      "accuracy": 0.6
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 7,
+      "accuracy": 0.286
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 8,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 11,
+      "accuracy": 0.455
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 11,
+      "accuracy": 0.818
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 84,
+      "accuracy": 0.976
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
     {
       "minConfidence": 0.5,
-      "deferRate": 0.071,
-      "readyAccuracy": 0.872,
-      "readyCases": 117,
-      "reviewCases": 9,
+      "deferRate": 0.04,
+      "readyAccuracy": 0.843,
+      "readyCases": 121,
+      "reviewCases": 5,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.7992, 0.9207]
+      "readyAccuracyInterval95": [
+        0.7677,
+        0.8971
+      ]
     },
     {
       "minConfidence": 0.55,
-      "deferRate": 0.087,
-      "readyAccuracy": 0.878,
-      "readyCases": 115,
-      "reviewCases": 11,
+      "deferRate": 0.056,
+      "readyAccuracy": 0.857,
+      "readyCases": 119,
+      "reviewCases": 7,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.806, 0.9261]
+      "readyAccuracyInterval95": [
+        0.7831,
+        0.9089
+      ]
     },
     {
       "minConfidence": 0.6,
-      "deferRate": 0.103,
-      "readyAccuracy": 0.894,
-      "readyCases": 113,
-      "reviewCases": 13,
+      "deferRate": 0.095,
+      "readyAccuracy": 0.877,
+      "readyCases": 114,
+      "reviewCases": 12,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8235, 0.9382]
+      "readyAccuracyInterval95": [
+        0.8044,
+        0.9254
+      ]
     },
     {
       "minConfidence": 0.65,
-      "deferRate": 0.135,
-      "readyAccuracy": 0.899,
-      "readyCases": 109,
-      "reviewCases": 17,
+      "deferRate": 0.143,
+      "readyAccuracy": 0.907,
+      "readyCases": 108,
+      "reviewCases": 18,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8283, 0.9427]
+      "readyAccuracyInterval95": [
+        0.8379,
+        0.9489
+      ]
     },
     {
       "minConfidence": 0.7,
-      "deferRate": 0.183,
-      "readyAccuracy": 0.913,
-      "readyCases": 103,
-      "reviewCases": 23,
+      "deferRate": 0.159,
+      "readyAccuracy": 0.906,
+      "readyCases": 106,
+      "reviewCases": 20,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8422, 0.9533]
+      "readyAccuracyInterval95": [
+        0.835,
+        0.9479
+      ]
     },
     {
       "minConfidence": 0.75,
-      "deferRate": 0.214,
-      "readyAccuracy": 0.939,
-      "readyCases": 99,
-      "reviewCases": 27,
+      "deferRate": 0.206,
+      "readyAccuracy": 0.92,
+      "readyCases": 100,
+      "reviewCases": 26,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.874, 0.9719]
+      "readyAccuracyInterval95": [
+        0.85,
+        0.9589
+      ]
     },
     {
       "minConfidence": 0.8,
-      "deferRate": 0.27,
-      "readyAccuracy": 0.967,
-      "readyCases": 92,
-      "reviewCases": 34,
+      "deferRate": 0.246,
+      "readyAccuracy": 0.958,
+      "readyCases": 95,
+      "reviewCases": 31,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9085, 0.9888]
+      "readyAccuracyInterval95": [
+        0.8967,
+        0.9835
+      ]
     },
     {
       "minConfidence": 0.85,
-      "deferRate": 0.294,
+      "deferRate": 0.302,
       "readyAccuracy": 0.966,
-      "readyCases": 89,
-      "reviewCases": 37,
+      "readyCases": 88,
+      "reviewCases": 38,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9055, 0.9885]
+      "readyAccuracyInterval95": [
+        0.9045,
+        0.9883
+      ]
     },
     {
       "minConfidence": 0.9,
       "deferRate": 0.333,
-      "readyAccuracy": 0.988,
+      "readyAccuracy": 0.976,
       "readyCases": 84,
       "reviewCases": 42,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9356, 0.9979]
+      "readyAccuracyInterval95": [
+        0.9173,
+        0.9934
+      ]
     },
     {
       "minConfidence": 0.95,
-      "deferRate": 0.405,
+      "deferRate": 0.429,
       "readyAccuracy": 1,
-      "readyCases": 75,
-      "reviewCases": 51,
+      "readyCases": 72,
+      "reviewCases": 54,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9513, 1]
+      "readyAccuracyInterval95": [
+        0.9493,
+        1
+      ]
     }
   ],
   "suggestedMinConfidence": 0.8,
-  "latencyMs": { "p50": 97.35, "p95": 131.45, "totalCaseTime": 12979.55 },
+  "latencyMs": {
+    "p50": 71.72,
+    "p95": 103.15,
+    "totalCaseTime": 9535.28
+  },
   "usage": {
     "requests": 126,
     "input_tokens": 92848,
     "output_tokens": 10332,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": ["jev-1.13.0"]
+    "models": [
+      "jev-1.13.0"
+    ]
   },
   "cost": null,
   "confusion": {
     "{\"verdict\":\"body\"}": {
       "total": 42,
-      "correct": 41,
-      "misses": { "{\"verdict\":\"caption\"}": 1 }
+      "correct": 42,
+      "misses": {}
     },
     "{\"verdict\":\"code\"}": {
       "total": 42,
       "correct": 41,
-      "misses": { "{\"verdict\":\"body\"}": 1 }
+      "misses": {
+        "{\"verdict\":\"body\"}": 1
+      }
     },
     "{\"verdict\":\"heading\"}": {
       "total": 42,
       "correct": 22,
-      "misses": { "{\"verdict\":\"body\"}": 14, "{\"verdict\":\"code\"}": 6 }
+      "misses": {
+        "{\"verdict\":\"body\"}": 14,
+        "{\"verdict\":\"code\"}": 6
+      }
     }
   },
   "failures": [
     {
       "id": "node-v22.20.0-assert.md-role-113",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.59
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.62
     },
     {
       "id": "node-v22.20.0-child_process.md-role-113",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.71
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.64
     },
     {
       "id": "node-v22.20.0-child_process.md-role-30",
-      "expected": { "verdict": "code" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.49
+      "expected": {
+        "verdict": "code"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.55
     },
     {
       "id": "node-v22.20.0-crypto.md-role-76",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
       "confidence": 0.76
     },
     {
       "id": "node-v22.20.0-dns.md-role-82",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.49
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.53
     },
     {
       "id": "node-v22.20.0-dns.md-role-135",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "code" },
-      "confidence": 0.43
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "code"
+      },
+      "confidence": 0.56
     },
     {
       "id": "node-v22.20.0-dns.md-role-149",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "code" },
-      "confidence": 0.76
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "code"
+      },
+      "confidence": 0.71
     },
     {
       "id": "node-v22.20.0-errors.md-role-153",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.3
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.26
     },
     {
       "id": "node-v22.20.0-errors.md-role-165",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "code" },
-      "confidence": 0.68
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "code"
+      },
+      "confidence": 0.61
     },
     {
       "id": "node-v22.20.0-process.md-role-24",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.49
-    },
-    {
-      "id": "node-v22.20.0-process.md-role-81",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.75
-    },
-    {
-      "id": "node-v22.20.0-repl.md-role-83",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.89
-    },
-    {
-      "id": "node-v22.20.0-timers.md-role-28",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "code" },
-      "confidence": 0.9
-    },
-    {
-      "id": "node-v22.20.0-timers.md-role-36",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
       "confidence": 0.63
     },
     {
+      "id": "node-v22.20.0-process.md-role-81",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.79
+    },
+    {
+      "id": "node-v22.20.0-repl.md-role-83",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.88
+    },
+    {
+      "id": "node-v22.20.0-timers.md-role-28",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "code"
+      },
+      "confidence": 0.91
+    },
+    {
+      "id": "node-v22.20.0-timers.md-role-36",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.8
+    },
+    {
       "id": "node-v22.20.0-util.md-role-21",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "code" },
-      "confidence": 0.44
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "code"
+      },
+      "confidence": 0.53
     },
     {
       "id": "node-v22.20.0-util.md-role-90",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.65
-    },
-    {
-      "id": "node-v22.20.0-util.md-role-178",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.7
-    },
-    {
-      "id": "node-v22.20.0-vm.md-role-1",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.89
-    },
-    {
-      "id": "node-v22.20.0-vm.md-role-47",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.52
-    },
-    {
-      "id": "node-v22.20.0-vm.md-role-54",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "code" },
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
       "confidence": 0.73
     },
     {
-      "id": "node-v22.20.0-wasi.md-role-121",
-      "expected": { "verdict": "heading" },
-      "actual": { "verdict": "body" },
-      "confidence": 0.55
+      "id": "node-v22.20.0-util.md-role-178",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.79
     },
     {
-      "id": "node-v22.20.0-webcrypto.md-role-310",
-      "expected": { "verdict": "body" },
-      "actual": { "verdict": "caption" },
-      "confidence": 0.41
+      "id": "node-v22.20.0-vm.md-role-1",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.9
+    },
+    {
+      "id": "node-v22.20.0-vm.md-role-47",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.42
+    },
+    {
+      "id": "node-v22.20.0-vm.md-role-54",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "code"
+      },
+      "confidence": 0.75
+    },
+    {
+      "id": "node-v22.20.0-wasi.md-role-121",
+      "expected": {
+        "verdict": "heading"
+      },
+      "actual": {
+        "verdict": "body"
+      },
+      "confidence": 0.56
     }
   ]
 }

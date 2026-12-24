@@ -133,32 +133,44 @@ For example, a 99% confident `allow` with an 88% probability of irreversible eff
 
 <!-- BEGIN GENERATED: accuracy -->
 
-**Earlier-version measurement; experimental.**
+### Development benchmarks
 
-Measured on 104 golden cases against `jev-1.13.0`: **94% accurate** overall (contested cases 67%, adversarial cases 100%).
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `7cab86a64bb4a797132650d147f157bd1692e9414ac9a140d07bd4c1296bc65f`.
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 104 | 95% | 100% | 27% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current mixed-source measurement; experimental.**
+
+Measured on 104 golden cases against `jev-1.13.0`: **95% accurate** overall (contested cases 67%, adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `281d76cff257f3fa8956279df0e423768f364b91f22208beba5606d2818f1ac9`.
 
 Scoring revision: 2.
 
-98/104 cases correct; 76 ready, 28 review, 0 failed. Accuracy among ready cases: 100%.
+99/104 cases correct; 76 ready, 28 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 95.95 ms, p95 156.9 ms. Usage: 131395 input tokens and 14458 output tokens across 104 logical requests.
+Latency: p50 73.9 ms, p95 118.83 ms. Usage: 132955 input tokens and 14458 output tokens across 104 logical requests.
 
 Labels: unspecified (44 cases): Existing repository labels; independent review and original authorship were not recorded. author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
 These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
 
-95% case-level accuracy interval: 88% to 97%.
+95% case-level accuracy interval: 89% to 98%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
-| --------------- | ------------------ | ------------------------- |
-| 0.5             | 6%                 | 96%                       |
-| 0.6             | 14%                | 98%                       |
-| 0.7             | 24%                | 100%                      |
-| 0.8             | 27%                | 100%                      |
-| 0.9             | 29%                | 100%                      |
-| 0.95            | 31%                | 100%                      |
+| --- | --- | --- |
+| 0.5 | 6% | 96% |
+| 0.6 | 12% | 97% |
+| 0.7 | 23% | 99% |
+| 0.8 | 27% | 100% |
+| 0.9 | 28% | 100% |
+| 0.95 | 31% | 100% |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 

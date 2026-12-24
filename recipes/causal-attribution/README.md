@@ -104,6 +104,55 @@ These are authored policy examples, not human-adjudicated labels or measured mod
 | "Sam said Alex was late because Alex forgot." Labels Sam's reported explanation without attributing endorsement to the reporter. | `personal`       |
 | "They did it because of them." Identities and behavior are unresolved.                                                           | `unclear`        |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 94% | 100% | 31% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `1e28611f568d71f27416e8418dcfcb7bfae5f396d34c305be98a287c3cb19b7a`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 11 ready, 5 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 72.98 ms, p95 86.33 ms. Usage: 12401 input tokens and 890 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 13% | 93% |
+| 0.6 | 13% | 93% |
+| 0.7 | 19% | 92% |
+| 0.8 | 31% | 100% |
+| 0.9 | 31% | 100% |
+| 0.95 | 31% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.8.
+
+See the [full report, including misses](../../evals/results/causal-attribution.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 Use this to annotate explanations in interviews or model responses. [Attribution-match](../attribution-match/README.md) checks who made a statement; this recipe classifies the type of cause that statement offers. [Motivation-source](../motivation-source/README.md) distinguishes enjoyment of an activity from pursuing a separate outcome.

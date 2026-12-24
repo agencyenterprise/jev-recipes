@@ -96,6 +96,55 @@ These cases document the intended decision policy. They are not live model evalu
 | Use PDF for monthly reports, and plain text for weekly reports.       | `different_scope` |
 | Use the approved format, but the approved format is not supplied.     | `unclear`         |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 75% | 100% | 31% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **75% accurate** overall (contested cases 0%, adversarial cases 80%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `41fbee5e09411a6dfcf76ad78ec862286b78d65e820e43a6eae5f40a2e7d3e97`.
+
+Scoring revision: 2.
+
+12/16 cases correct; 11 ready, 5 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 66.32 ms, p95 80.1 ms. Usage: 9034 input tokens and 803 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 51% to 90%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 25% | 92% |
+| 0.6 | 31% | 100% |
+| 0.7 | 31% | 100% |
+| 0.8 | 31% | 100% |
+| 0.9 | 31% | 100% |
+| 0.95 | 44% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.55.
+
+See the [full report, including misses](../../evals/results/instruction-conflict.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 This compares what instructions require. It does not compare whether factual statements are true, and it does not decide which instruction has priority.

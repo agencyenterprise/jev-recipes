@@ -77,6 +77,55 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 A result is `ready` when `confidence` meets `minConfidence` and the verdict is not `unclear`. Inspect the verdict as well as the status: a ready result can name an outcome your application treats as negative. `probabilities` covers every verdict.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 94% | 92% | 19% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (adversarial cases 80%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `7e131585eab9f43c7db43b8e99d3468a7be2a90ffe1e820c4f6ff9595a1c4d87`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 13 ready, 3 review, 0 failed. Accuracy among ready cases: 92%.
+
+Latency: p50 69.4 ms, p95 79.99 ms. Usage: 9933 input tokens and 1185 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 19% | 92% |
+| 0.6 | 19% | 92% |
+| 0.7 | 19% | 92% |
+| 0.8 | 19% | 92% |
+| 0.9 | 25% | 100% |
+| 0.95 | 25% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.85.
+
+See the [full report, including misses](../../evals/results/mood-request.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared choice helper for the Jev call and response parsing. This folder owns its question, verdict criteria, and review policy. A live invocation makes one logical Jev request.

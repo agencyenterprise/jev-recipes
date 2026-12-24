@@ -148,6 +148,57 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 An entry is `ready` when its `confidence` meets `minConfidence` and the verdict is not `ambiguous`. The overall `status` is `review` when any finger is. Fingers that are individually `ready` remain usable.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 56% | 100% | 81% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **56% accurate** overall (adversarial cases 50%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `e9cf5c656f9821da66137fd954218b8615308106bb23aa9b537f1646143d71c8`.
+
+Scoring revision: 2.
+
+9/16 cases correct; 3 ready, 13 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 71.25 ms, p95 80.01 ms. Usage: 14124 input tokens and 1710 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 33% to 77%.
+
+A case counts as correct only when every item in it is right. Across the 64 individual items, **75%** were judged correctly.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 69% | 100% |
+| 0.6 | 75% | 100% |
+| 0.7 | 81% | 100% |
+| 0.8 | 81% | 100% |
+| 0.9 | 94% | 100% |
+| 0.95 | 94% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.5.
+
+See the [full report, including misses](../../evals/results/finger-actions.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared assignments helper, which asks one question per finger in a single Jev request, each with that finger's own options plus the reserved `rest` and `ambiguous` outcomes, and maps answers back to your ids. This folder owns the per-finger question wording. A live invocation makes one logical Jev request.

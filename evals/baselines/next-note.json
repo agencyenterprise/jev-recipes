@@ -1,0 +1,306 @@
+{
+  "evidence": {
+    "runId": "c80d3950-c0f9-4e9c-8e98-d0e48d3b19be",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:44:43.581Z",
+    "createdAt": "2026-12-24T00:44:43.581Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "30f3068fc3351cc9e09b0f82b93d7c5ee3c943bc2b53c0b6a4889f821ceaff38",
+    "datasetFingerprint": "906de38946b1646df2393d28e2de36afe5dbdd8eef2cb362ef36fc7fd7523347",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "next-note",
+  "model": "jev-1.13.0",
+  "models": [
+    "jev-1.13.0"
+  ],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 14,
+  "wrong": 2,
+  "ready": 4,
+  "review": 12,
+  "accuracy": 0.875,
+  "completedAccuracy": 0.875,
+  "accuracyInterval95": [
+    0.6398,
+    0.965
+  ],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [
+    0.5101,
+    1
+  ],
+  "reviewRate": 0.75,
+  "items": 32,
+  "correctItems": 29,
+  "itemAccuracy": 0.906,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 0.75,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 7,
+      "accuracy": 0.714
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 7,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.625,
+      "readyAccuracy": 1,
+      "readyCases": 6,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6097,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.625,
+      "readyAccuracy": 1,
+      "readyCases": 6,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6097,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.688,
+      "readyAccuracy": 1,
+      "readyCases": 5,
+      "reviewCases": 11,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5655,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.688,
+      "readyAccuracy": 1,
+      "readyCases": 5,
+      "reviewCases": 11,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5655,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.688,
+      "readyAccuracy": 1,
+      "readyCases": 5,
+      "reviewCases": 11,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5655,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.688,
+      "readyAccuracy": 1,
+      "readyCases": 5,
+      "reviewCases": 11,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5655,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5101,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5101,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5101,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5101,
+        1
+      ]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 67.48,
+    "p95": 78.68,
+    "totalCaseTime": 1074.48
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 9640,
+    "output_tokens": 842,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.13.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"verdict\":\"ambiguous\",\"suggestedSelection\":null}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"verdict\":\"matched\",\"suggestedSelection\":\"back\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"verdict\":\"matched\",\"suggestedSelection\":\"high\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"verdict\":\"matched\",\"suggestedSelection\":\"home\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"verdict\":\"matched\",\"suggestedSelection\":\"low\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"verdict\":\"matched\",\"suggestedSelection\":\"neighbor\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"verdict\":\"matched\",\"suggestedSelection\":\"peak\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"verdict\":\"matched\",\"suggestedSelection\":\"root\"}": 1
+      }
+    },
+    "{\"verdict\":\"matched\",\"suggestedSelection\":\"root\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"verdict\":\"matched\",\"suggestedSelection\":\"up\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"verdict\":\"none\",\"suggestedSelection\":null}": {
+      "total": 4,
+      "correct": 3,
+      "misses": {
+        "{\"verdict\":\"matched\",\"suggestedSelection\":\"home\"}": 1
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "lullaby-breath",
+      "expected": {
+        "verdict": "none",
+        "suggestedSelection": null
+      },
+      "actual": {
+        "verdict": "matched",
+        "suggestedSelection": "home"
+      },
+      "confidence": 0.37,
+      "adversarial": true
+    },
+    {
+      "id": "synth-hook-leap",
+      "expected": {
+        "verdict": "matched",
+        "suggestedSelection": "peak"
+      },
+      "actual": {
+        "verdict": "matched",
+        "suggestedSelection": "root"
+      },
+      "confidence": 0.39
+    }
+  ]
+}

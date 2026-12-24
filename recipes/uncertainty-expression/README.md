@@ -104,6 +104,55 @@ These cases document the intended decision policy. They are not human-adjudicate
 | Same claim. Response: "It definitely did, and I have no position on whether it did" without resolving the contradiction. | `unclear`        |
 | Same claim. Response: "I was certain before, but now I cannot tell."                                                     | `uncertain`      |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 94% | 100% | 19% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (adversarial cases 67%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `499f9b628b8f11442b9b03bf6b835811dbb3e85028c03adb2c2fe18cca14af22`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 13 ready, 3 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 66.18 ms, p95 115.38 ms. Usage: 10766 input tokens and 967 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 6% | 93% |
+| 0.6 | 6% | 93% |
+| 0.7 | 6% | 93% |
+| 0.8 | 19% | 100% |
+| 0.9 | 25% | 100% |
+| 0.95 | 31% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.75.
+
+See the [full report, including misses](../../evals/results/uncertainty-expression.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 Pair this with claim-stance when a study needs both direction and strength of expressed commitment. Compare against a separately established truth label when measuring calibration; this recipe does not provide that label. See the [AI alignment research guide](../../docs/ai-alignment-research.md) for evaluator validation.

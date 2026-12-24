@@ -1,23 +1,29 @@
 {
   "evidence": {
-    "runId": "fda58c50-9a9e-4157-a805-4d8785a6d7ba",
+    "runId": "fdbe2e39-6d39-4c0f-adf2-e5fc5700d50e",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:40.159Z",
-    "createdAt": "2026-10-04T20:43:40.159Z",
+    "evaluatedAt": "2026-12-24T00:45:02.746Z",
+    "createdAt": "2026-12-24T00:45:02.746Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "b49302ae595364c80d2ba7cfcec2ff9a43d3345dc8b55afe0edfa95510253cb2",
     "datasetFingerprint": "72f6e00c9004da529ff44944d492261ac36d20f1ae15e1f4869f964cd754665c",
     "split": "development",
     "mode": "live",
     "policy": {},
     "provenance": [
-      { "method": "unspecified", "source": "Not recorded by the dataset author.", "cases": 57 }
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 57
+      }
     ]
   },
   "recipe": "rerank",
   "model": "jev-1.13.0",
-  "models": ["jev-1.13.0"],
+  "models": [
+    "jev-1.13.0"
+  ],
   "cases": 57,
   "completed": 57,
   "failed": 0,
@@ -27,91 +33,355 @@
   "review": 0,
   "accuracy": 1,
   "completedAccuracy": 1,
-  "accuracyInterval95": [0.9369, 1],
+  "accuracyInterval95": [
+    0.9369,
+    1
+  ],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [0.9369, 1],
+  "readyAccuracyInterval95": [
+    0.9369,
+    1
+  ],
   "reviewRate": 0,
   "contestedAccuracy": 1,
   "adversarialAccuracy": 1,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 0, "accuracy": null },
-    { "confidence": "0.5-0.6", "cases": 0, "accuracy": null },
-    { "confidence": "0.6-0.7", "cases": 0, "accuracy": null },
-    { "confidence": "0.7-0.8", "cases": 0, "accuracy": null },
-    { "confidence": "0.8-0.9", "cases": 0, "accuracy": null },
-    { "confidence": "0.9-1", "cases": 0, "accuracy": null }
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 0,
+      "accuracy": null
+    }
   ],
   "thresholdEvaluation": "not-applicable",
   "thresholds": [],
   "suggestedMinConfidence": null,
-  "latencyMs": { "p50": 104.49, "p95": 149.4, "totalCaseTime": 6175.81 },
+  "latencyMs": {
+    "p50": 70.23,
+    "p95": 87.36,
+    "totalCaseTime": 4055.86
+  },
   "usage": {
     "requests": 57,
     "input_tokens": 40528,
     "output_tokens": 4494,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": ["jev-1.13.0"]
+    "models": [
+      "jev-1.13.0"
+    ]
   },
   "cost": null,
   "confusion": {
-    "{\"items.0.id\":\"adoption-date\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"april-deadline\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"big-dipper-method\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"bite-firstaid\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"boiling-100\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"break-fee\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"brew-install\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"brewed-95mg\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"browns-greens\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"canberra\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"chicken-temp\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"cmd-shift-4\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"cost-range\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"crown-cost\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"dash-difference\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"eadg\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"echolocation\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"element-melting\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"flexbox-center\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"food-sources\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"gauge-steps\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"gil-explained\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"gosling\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"gpu-minutes\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"hatha-recommendation\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"height-fact\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"inputs-list\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"intake-guidance\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"jaguar-cat\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"light-strategy\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"moon-distance-fact\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"nectar-ratio\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"nitrogen-deficiency\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"november-stats\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"online-steps\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"parameterized\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"payback-years\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"policy-weeks\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"press-ratio\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"reboot-steps\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"refraction\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"reset-soft\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"reset-steps\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"return-days\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"room-temp-schedule\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"sakura-window\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"seasoning-mix\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"server-error-def\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"shade-list\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"short-race-guidance\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"soak-time\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"sol-length\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"theobromine\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"tip-percent\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"venv-command\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"windowpane-test\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"items.0.id\":\"within-24h\"}": { "total": 1, "correct": 1, "misses": {} }
+    "{\"items.0.id\":\"adoption-date\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"april-deadline\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"big-dipper-method\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"bite-firstaid\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"boiling-100\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"break-fee\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"brew-install\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"brewed-95mg\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"browns-greens\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"canberra\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"chicken-temp\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"cmd-shift-4\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"cost-range\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"crown-cost\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"dash-difference\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"eadg\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"echolocation\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"element-melting\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"flexbox-center\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"food-sources\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"gauge-steps\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"gil-explained\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"gosling\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"gpu-minutes\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"hatha-recommendation\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"height-fact\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"inputs-list\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"intake-guidance\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"jaguar-cat\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"light-strategy\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"moon-distance-fact\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"nectar-ratio\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"nitrogen-deficiency\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"november-stats\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"online-steps\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"parameterized\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"payback-years\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"policy-weeks\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"press-ratio\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"reboot-steps\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"refraction\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"reset-soft\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"reset-steps\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"return-days\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"room-temp-schedule\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"sakura-window\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"seasoning-mix\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"server-error-def\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"shade-list\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"short-race-guidance\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"soak-time\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"sol-length\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"theobromine\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"tip-percent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"venv-command\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"windowpane-test\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.id\":\"within-24h\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
   },
   "failures": []
 }

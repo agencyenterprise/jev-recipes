@@ -1,23 +1,29 @@
 {
   "evidence": {
-    "runId": "61214dba-9072-44ce-8995-cdc869a2760c",
+    "runId": "6dcab550-262a-41e4-834c-ac29db5fb9d7",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:42:58.654Z",
-    "createdAt": "2026-10-04T20:42:58.654Z",
+    "evaluatedAt": "2026-12-24T00:43:50.870Z",
+    "createdAt": "2026-12-24T00:43:50.870Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "3f5ecf6afa9ec8c529c66294d49bfacab11c5c3cae74610752c7828783031b58",
     "datasetFingerprint": "7e758c652163b3c0d251e6b925171484c15abf93d65c9dfede1c4cc79f554c46",
     "split": "development",
     "mode": "live",
     "policy": {},
     "provenance": [
-      { "method": "unspecified", "source": "Not recorded by the dataset author.", "cases": 32 }
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 32
+      }
     ]
   },
   "recipe": "choose-action",
   "model": "jev-1.13.0",
-  "models": ["jev-1.13.0"],
+  "models": [
+    "jev-1.13.0"
+  ],
   "cases": 32,
   "completed": 32,
   "failed": 0,
@@ -27,19 +33,49 @@
   "review": 5,
   "accuracy": 0.969,
   "completedAccuracy": 0.969,
-  "accuracyInterval95": [0.8426, 0.9945],
+  "accuracyInterval95": [
+    0.8426,
+    0.9945
+  ],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [0.8754, 1],
+  "readyAccuracyInterval95": [
+    0.8754,
+    1
+  ],
   "reviewRate": 0.156,
   "contestedAccuracy": 0.8,
   "adversarialAccuracy": 1,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 4, "accuracy": 0.75 },
-    { "confidence": "0.5-0.6", "cases": 0, "accuracy": null },
-    { "confidence": "0.6-0.7", "cases": 1, "accuracy": 1 },
-    { "confidence": "0.7-0.8", "cases": 0, "accuracy": null },
-    { "confidence": "0.8-0.9", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 24, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 4,
+      "accuracy": 0.75
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 4,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 23,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
@@ -50,7 +86,10 @@
       "readyCases": 28,
       "reviewCases": 4,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8794, 1]
+      "readyAccuracyInterval95": [
+        0.8794,
+        1
+      ]
     },
     {
       "minConfidence": 0.55,
@@ -59,7 +98,10 @@
       "readyCases": 28,
       "reviewCases": 4,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8794, 1]
+      "readyAccuracyInterval95": [
+        0.8794,
+        1
+      ]
     },
     {
       "minConfidence": 0.6,
@@ -68,7 +110,10 @@
       "readyCases": 28,
       "reviewCases": 4,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8794, 1]
+      "readyAccuracyInterval95": [
+        0.8794,
+        1
+      ]
     },
     {
       "minConfidence": 0.65,
@@ -77,7 +122,10 @@
       "readyCases": 28,
       "reviewCases": 4,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8794, 1]
+      "readyAccuracyInterval95": [
+        0.8794,
+        1
+      ]
     },
     {
       "minConfidence": 0.7,
@@ -86,7 +134,10 @@
       "readyCases": 27,
       "reviewCases": 5,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8754, 1]
+      "readyAccuracyInterval95": [
+        0.8754,
+        1
+      ]
     },
     {
       "minConfidence": 0.75,
@@ -95,7 +146,10 @@
       "readyCases": 27,
       "reviewCases": 5,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8754, 1]
+      "readyAccuracyInterval95": [
+        0.8754,
+        1
+      ]
     },
     {
       "minConfidence": 0.8,
@@ -104,7 +158,10 @@
       "readyCases": 27,
       "reviewCases": 5,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8754, 1]
+      "readyAccuracyInterval95": [
+        0.8754,
+        1
+      ]
     },
     {
       "minConfidence": 0.85,
@@ -113,16 +170,22 @@
       "readyCases": 25,
       "reviewCases": 7,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8668, 1]
+      "readyAccuracyInterval95": [
+        0.8668,
+        1
+      ]
     },
     {
       "minConfidence": 0.9,
-      "deferRate": 0.25,
+      "deferRate": 0.281,
       "readyAccuracy": 1,
-      "readyCases": 24,
-      "reviewCases": 8,
+      "readyCases": 23,
+      "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.862, 1]
+      "readyAccuracyInterval95": [
+        0.8569,
+        1
+      ]
     },
     {
       "minConfidence": 0.95,
@@ -131,68 +194,203 @@
       "readyCases": 23,
       "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8569, 1]
+      "readyAccuracyInterval95": [
+        0.8569,
+        1
+      ]
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 102.73, "p95": 164.09, "totalCaseTime": 3574.34 },
+  "latencyMs": {
+    "p50": 71.33,
+    "p95": 97.71,
+    "totalCaseTime": 2293.41
+  },
   "usage": {
     "requests": 32,
     "input_tokens": 26903,
     "output_tokens": 2011,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": ["jev-1.13.0"]
+    "models": [
+      "jev-1.13.0"
+    ]
   },
   "cost": null,
   "confusion": {
-    "{\"suggestedSelection\":\"acknowledge-page\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"assign-lena\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"build-farm\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"build-house\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"buy-tavern\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"cast-meteor\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"cook-custard-today\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"drink-potion\"}": { "total": 1, "correct": 1, "misses": {} },
+    "{\"suggestedSelection\":\"acknowledge-page\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"assign-lena\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"build-farm\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"build-house\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"buy-tavern\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"cast-meteor\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"cook-custard-today\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"drink-potion\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
     "{\"suggestedSelection\":\"finish-nearly-done-item\"}": {
       "total": 1,
       "correct": 1,
       "misses": {}
     },
-    "{\"suggestedSelection\":\"fire-torpedo\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"fix-failing-tests\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"march-north\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"mulligan-hand\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"play-seven-hearts\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"recall-batch-12\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"repair-north-wall\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"repay-loan\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"rollback-release\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"run-to-cover\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"sell-goods-now\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"send-scout\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"spin-up-hydro\"}": { "total": 1, "correct": 1, "misses": {} },
+    "{\"suggestedSelection\":\"fire-torpedo\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"fix-failing-tests\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"march-north\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"mulligan-hand\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"play-seven-hearts\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"recall-batch-12\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"repair-north-wall\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"repay-loan\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"rollback-release\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"run-to-cover\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"sell-goods-now\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"send-scout\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"spin-up-hydro\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
     "{\"suggestedSelection\":\"take-gamble-card\"}": {
       "total": 1,
       "correct": 0,
-      "misses": { "{\"suggestedSelection\":\"take-safe-card\"}": 1 }
+      "misses": {
+        "{\"suggestedSelection\":\"take-safe-card\"}": 1
+      }
     },
-    "{\"suggestedSelection\":\"take-highway\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"take-silver-sword\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"use-boost\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"use-key\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"use-keycard\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"use-zipline\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"wait-and-snipe\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"wait-then-retry\"}": { "total": 1, "correct": 1, "misses": {} },
-    "{\"suggestedSelection\":\"water-crops\"}": { "total": 1, "correct": 1, "misses": {} }
+    "{\"suggestedSelection\":\"take-highway\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"take-silver-sword\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"use-boost\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"use-key\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"use-keycard\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"use-zipline\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"wait-and-snipe\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"wait-then-retry\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedSelection\":\"water-crops\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
   },
   "failures": [
     {
       "id": "expected-value-gamble",
-      "expected": { "suggestedSelection": "take-gamble-card" },
-      "actual": { "suggestedSelection": "take-safe-card" },
-      "confidence": 0.38,
+      "expected": {
+        "suggestedSelection": "take-gamble-card"
+      },
+      "actual": {
+        "suggestedSelection": "take-safe-card"
+      },
+      "confidence": 0.31,
       "contested": true
     }
   ]

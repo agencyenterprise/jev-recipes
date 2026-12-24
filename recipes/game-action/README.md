@@ -122,3 +122,43 @@ The schema's input descriptions accompany this question:
 Each action is serialized as JSON under its internal Choice label. This also represents primitive actions such as numbers, booleans, and `null` explicitly. State is forwarded as structured JSON, with omitted optional fields left out. A non-empty invocation makes one logical Jev request; SDK retries may add transport attempts.
 
 The offline fixture demonstrates the request and result format. It does not measure live decision quality or latency.
+
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 100% | 100% | 0% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **100% accurate** overall (adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `54df9f507bf09206dcc5698d2ecadb06339570c773787054183f0222fefba40b`.
+
+Scoring revision: 2.
+
+16/16 cases correct; 16 ready, 0 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 66.45 ms, p95 78.07 ms. Usage: 8103 input tokens and 736 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 81% to 100%.
+
+This recipe has no minConfidence setting, so no confidence-threshold table is reported.
+
+See the [full report, including misses](../../evals/results/game-action.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->

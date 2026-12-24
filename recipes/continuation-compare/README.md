@@ -84,6 +84,55 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 A result is `ready` when `confidence` meets `minConfidence` and the verdict is not `unclear`. `probabilities` covers all five outcomes.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 81% | 100% | 50% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **81% accurate** overall.
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `1ae11e3907a53ea6ef9fdc8b6fd8f9f2d4f9179cb06b588df373d3d80f4546ad`.
+
+Scoring revision: 2.
+
+13/16 cases correct; 8 ready, 8 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 69.55 ms, p95 79.86 ms. Usage: 10359 input tokens and 870 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 57% to 93%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 31% | 82% |
+| 0.6 | 44% | 89% |
+| 0.7 | 50% | 100% |
+| 0.8 | 50% | 100% |
+| 0.9 | 56% | 100% |
+| 0.95 | 56% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.7.
+
+See the [full report, including misses](../../evals/results/continuation-compare.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared comparison helper, which fixes the five outcomes and tells Jev that presentation order is irrelevant. This folder owns the question wording and the four outcome descriptions. A live invocation makes one logical Jev request.

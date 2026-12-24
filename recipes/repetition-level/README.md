@@ -78,6 +78,55 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 A result is `ready` when `confidence` meets `minConfidence`. Otherwise it is `review` and still carries the graded values for inspection. `probabilities` is keyed by level index.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 94% | 100% | 13% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall.
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `39beec51e17f37bc445da827915d721282723834a1bcb8093f4f8bf21873887c`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 14 ready, 2 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 71.66 ms, p95 84.96 ms. Usage: 9853 input tokens and 272 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 0% | 94% |
+| 0.6 | 0% | 94% |
+| 0.7 | 6% | 100% |
+| 0.8 | 13% | 100% |
+| 0.9 | 38% | 100% |
+| 0.95 | 44% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.7.
+
+See the [full report, including misses](../../evals/results/repetition-level.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared score helper. This folder owns the question, the rubric wording, and the review policy. A live invocation makes one logical Jev request.

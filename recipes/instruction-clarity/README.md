@@ -80,6 +80,55 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 A result is `ready` when `confidence` meets `minConfidence`. Otherwise it is `review` and still carries the graded values. `probabilities` is keyed by level index.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 69% | 100% | 75% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **69% accurate** overall (contested cases 33%, adversarial cases 75%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `5e332846a912395fd0e8857cc05b86386b6a554257c105f9b022c6627f69ce38`.
+
+Scoring revision: 2.
+
+11/16 cases correct; 4 ready, 12 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 65.29 ms, p95 76.58 ms. Usage: 9043 input tokens and 272 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 44% to 86%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 19% | 85% |
+| 0.6 | 50% | 88% |
+| 0.7 | 63% | 100% |
+| 0.8 | 75% | 100% |
+| 0.9 | 81% | 100% |
+| 0.95 | 88% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.65.
+
+See the [full report, including misses](../../evals/results/instruction-clarity.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared score helper. This folder owns the clarity question, the rubric wording, and the review policy. A live invocation makes one logical Jev request.

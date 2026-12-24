@@ -105,6 +105,57 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 Results include model and token usage. Decisions below `minConfidence` require review. Inspect the outcome as well as the status.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 94% | 100% | 19% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (contested cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `e0c62892d07acf8480a4d41b6fcbe67905e124696bfd94ce40701706082c8115`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 13 ready, 3 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 66.96 ms, p95 75.57 ms. Usage: 10540 input tokens and 1583 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+A case counts as correct only when every item in it is right. Across the 32 individual items, **97%** were judged correctly.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 6% | 93% |
+| 0.6 | 13% | 93% |
+| 0.7 | 19% | 100% |
+| 0.8 | 19% | 100% |
+| 0.9 | 44% | 100% |
+| 0.95 | 56% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.65.
+
+See the [full report, including misses](../../evals/results/summary-coverage.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared item-check helper. This folder owns its question, verdict criteria, and aggregate decision. A live invocation makes one logical Jev request; SDK retries can add transport attempts. All item questions are sent in that request.

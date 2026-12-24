@@ -83,6 +83,55 @@ The result includes `verdict`, `confidence`, and all choice `probabilities`. `un
 
 Results include model and token usage. Decisions below `minConfidence` require review. Inspect the outcome as well as the status.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 63% | 89% | 44% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **63% accurate** overall (contested cases 0%, adversarial cases 80%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `93bdfb3b2f15a833749518a1e75919f810446f7f0ad87f816af1e3542ad06d32`.
+
+Scoring revision: 2.
+
+10/16 cases correct; 9 ready, 7 review, 0 failed. Accuracy among ready cases: 89%.
+
+Latency: p50 65.17 ms, p95 124.76 ms. Usage: 7978 input tokens and 798 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 39% to 82%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 31% | 73% |
+| 0.6 | 38% | 80% |
+| 0.7 | 44% | 89% |
+| 0.8 | 44% | 89% |
+| 0.9 | 56% | 86% |
+| 0.95 | 63% | 83% |
+
+No threshold reaches 95% accuracy on ready results in this dataset.
+
+See the [full report, including misses](../../evals/results/evidence-conflict.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared choice helper for the Jev call and response parsing. This folder owns its question, verdict criteria, and review policy. A live invocation makes one logical Jev request; SDK retries can add transport attempts.

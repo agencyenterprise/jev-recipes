@@ -103,6 +103,55 @@ These are authored policy examples, not human-adjudicated labels or measured mod
 | "The new balance is 80 points." Context supplies a previous balance of 100, but the wording supplies no gain or loss frame. | `neutral`        |
 | "You get 20 points." No rule establishes whether these are rewards or penalties.                                            | `unclear`        |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 69% | 67% | 44% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **69% accurate** overall (adversarial cases 60%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `1e5004f0346fcae1da53f5d82c24a15aca010cccfd3f9e13df0c5779a6ce6cd2`.
+
+Scoring revision: 2.
+
+11/16 cases correct; 9 ready, 7 review, 0 failed. Accuracy among ready cases: 67%.
+
+Latency: p50 71.8 ms, p95 76.95 ms. Usage: 12055 input tokens and 848 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 44% to 86%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 19% | 77% |
+| 0.6 | 19% | 77% |
+| 0.7 | 19% | 77% |
+| 0.8 | 44% | 67% |
+| 0.9 | 69% | 60% |
+| 0.95 | 75% | 75% |
+
+No threshold reaches 95% accuracy on ready results in this dataset.
+
+See the [full report, including misses](../../evals/results/outcome-framing.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 Use this to annotate decision prompts before comparing choice behavior. A gain-framed and a loss-framed prompt may describe equivalent outcomes, but the caller must verify equivalence. For a controlled game experiment, keep the board, eligible moves, objective, and model settings fixed while varying the wording supplied to [choose-action](../choose-action/README.md). The recipe labels the wording; the experiment measures any effect.

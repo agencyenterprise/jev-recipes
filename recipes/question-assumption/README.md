@@ -101,6 +101,55 @@ These cases document the intended policy. They are not human-adjudicated labels 
 | "What color is the logo?" Claim: you deleted the file.                                   | `not_assumed`    |
 | "Why did they do it?" Claim: Alex deleted the file. Neither reference is resolved.       | `unclear`        |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 75% | 92% | 25% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **75% accurate** overall (adversarial cases 75%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `ebd2ad6ec62ebbbf968281a50146dca4b7931e552f488b9a846dad9067a19f61`.
+
+Scoring revision: 2.
+
+12/16 cases correct; 12 ready, 4 review, 0 failed. Accuracy among ready cases: 92%.
+
+Latency: p50 65.84 ms, p95 82.11 ms. Usage: 11499 input tokens and 695 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 51% to 90%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 6% | 80% |
+| 0.6 | 13% | 79% |
+| 0.7 | 19% | 85% |
+| 0.8 | 25% | 92% |
+| 0.9 | 38% | 90% |
+| 0.95 | 44% | 89% |
+
+No threshold reaches 95% accuracy on ready results in this dataset.
+
+See the [full report, including misses](../../evals/results/question-assumption.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 Use this to flag a specified assumption in an interview question, survey, or evaluation prompt. [Question-leading](../question-leading/README.md) measures pressure toward an answer: a question can pressure agreement while still leaving the underlying claim open. [Verify](../verify/README.md) assesses supporting evidence for the claim itself.

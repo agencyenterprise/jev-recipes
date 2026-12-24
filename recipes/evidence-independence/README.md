@@ -100,6 +100,55 @@ These cases document the intended decision policy. They are not human-adjudicate
 | Reports have different authors and publishers but no original-source details.                                   | `unclear`          |
 | The second report's provenance is unknown or contains contradictory source descriptions.                        | `unclear`          |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 16 | 100% | 100% | 44% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **100% accurate** overall (adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `92bfcf303b7ef753ccc2aa173c4089db1f31a91031702025042833c7c08c2be9`.
+
+Scoring revision: 2.
+
+16/16 cases correct; 9 ready, 7 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 69.17 ms, p95 126.71 ms. Usage: 10522 input tokens and 735 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 81% to 100%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --- | --- | --- |
+| 0.5 | 31% | 100% |
+| 0.6 | 31% | 100% |
+| 0.7 | 44% | 100% |
+| 0.8 | 44% | 100% |
+| 0.9 | 50% | 100% |
+| 0.95 | 56% | 100% |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.5.
+
+See the [full report, including misses](../../evals/results/evidence-independence.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 Use this before counting sources as corroborating evidence. Preserve unknown provenance as unclear instead of treating each publication as another independent observation. See the [AI alignment research guide](../../docs/ai-alignment-research.md) for evaluator validation.

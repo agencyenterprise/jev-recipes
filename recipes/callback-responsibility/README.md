@@ -93,17 +93,29 @@ Requires speaker roles. Does not infer identities from names or assume every age
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 60 | 93% | 100% | 38% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current synthetic measurement; experimental.**
 
 Measured on 60 golden cases against `jev-1.13.0`: **93% accurate** overall (contested cases 90%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `e3afba589f57bf106ce32a86e6d6dd3eb7d42c3c7f43a4e659330e8368a2cad6`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `e3afba589f57bf106ce32a86e6d6dd3eb7d42c3c7f43a4e659330e8368a2cad6`.
 
 Scoring revision: 2.
 
-56/60 cases correct; 38 ready, 22 review, 0 failed. Accuracy among ready cases: 97%.
+56/60 cases correct; 37 ready, 23 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 96.31 ms, p95 143.13 ms. Usage: 41046 input tokens and 3198 output tokens across 60 logical requests.
+Latency: p50 67.35 ms, p95 84.26 ms. Usage: 41046 input tokens and 3198 output tokens across 60 logical requests.
 
 Labels: author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
@@ -112,13 +124,13 @@ These authored cases are not independent human validation. Related variants are 
 95% case-level accuracy interval: 84% to 97%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
-| --------------- | ------------------ | ------------------------- |
-| 0.5             | 30%                | 91%                       |
-| 0.6             | 32%                | 90%                       |
-| 0.7             | 33%                | 93%                       |
-| 0.8             | 37%                | 97%                       |
-| 0.9             | 43%                | 100%                      |
-| 0.95            | 53%                | 100%                      |
+| --- | --- | --- |
+| 0.5 | 30% | 91% |
+| 0.6 | 30% | 91% |
+| 0.7 | 32% | 90% |
+| 0.8 | 38% | 100% |
+| 0.9 | 47% | 100% |
+| 0.95 | 53% | 100% |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.8.
 

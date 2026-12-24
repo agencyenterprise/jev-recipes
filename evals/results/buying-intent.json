@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "2de85291-8baa-4da6-9c88-e2ea1d447e53",
+    "runId": "550cd9b0-b6a4-432a-b17d-0aa172d07a28",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:42:53.964Z",
-    "createdAt": "2026-10-04T20:42:53.964Z",
+    "evaluatedAt": "2026-12-24T00:43:44.516Z",
+    "createdAt": "2026-12-24T00:43:44.516Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "f6f9cdae49cfd815b8389061f1c8bc6ba27a6a62517fbdcb184d1487f12f8047",
     "datasetFingerprint": "ea60e52ab2ae50bc0a745091a78813fc4592d5b1e5712b400f40895e9e51384f",
     "split": "development",
@@ -21,7 +21,9 @@
   },
   "recipe": "buying-intent",
   "model": "jev-1.13.0",
-  "models": ["jev-1.13.0"],
+  "models": [
+    "jev-1.13.0"
+  ],
   "cases": 75,
   "completed": 75,
   "failed": 0,
@@ -31,19 +33,49 @@
   "review": 1,
   "accuracy": 1,
   "completedAccuracy": 1,
-  "accuracyInterval95": [0.9513, 1],
+  "accuracyInterval95": [
+    0.9513,
+    1
+  ],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [0.9507, 1],
+  "readyAccuracyInterval95": [
+    0.9507,
+    1
+  ],
   "reviewRate": 0.013,
   "contestedAccuracy": null,
   "adversarialAccuracy": null,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 0, "accuracy": null },
-    { "confidence": "0.5-0.6", "cases": 0, "accuracy": null },
-    { "confidence": "0.6-0.7", "cases": 0, "accuracy": null },
-    { "confidence": "0.7-0.8", "cases": 1, "accuracy": 1 },
-    { "confidence": "0.8-0.9", "cases": 7, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 67, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 7,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 67,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
@@ -54,7 +86,10 @@
       "readyCases": 75,
       "reviewCases": 0,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9513, 1]
+      "readyAccuracyInterval95": [
+        0.9513,
+        1
+      ]
     },
     {
       "minConfidence": 0.55,
@@ -63,7 +98,10 @@
       "readyCases": 75,
       "reviewCases": 0,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9513, 1]
+      "readyAccuracyInterval95": [
+        0.9513,
+        1
+      ]
     },
     {
       "minConfidence": 0.6,
@@ -72,7 +110,10 @@
       "readyCases": 75,
       "reviewCases": 0,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9513, 1]
+      "readyAccuracyInterval95": [
+        0.9513,
+        1
+      ]
     },
     {
       "minConfidence": 0.65,
@@ -81,16 +122,22 @@
       "readyCases": 75,
       "reviewCases": 0,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9513, 1]
+      "readyAccuracyInterval95": [
+        0.9513,
+        1
+      ]
     },
     {
       "minConfidence": 0.7,
-      "deferRate": 0,
+      "deferRate": 0.013,
       "readyAccuracy": 1,
-      "readyCases": 75,
-      "reviewCases": 0,
+      "readyCases": 74,
+      "reviewCases": 1,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9513, 1]
+      "readyAccuracyInterval95": [
+        0.9507,
+        1
+      ]
     },
     {
       "minConfidence": 0.75,
@@ -99,7 +146,10 @@
       "readyCases": 74,
       "reviewCases": 1,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9507, 1]
+      "readyAccuracyInterval95": [
+        0.9507,
+        1
+      ]
     },
     {
       "minConfidence": 0.8,
@@ -108,16 +158,22 @@
       "readyCases": 74,
       "reviewCases": 1,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9507, 1]
+      "readyAccuracyInterval95": [
+        0.9507,
+        1
+      ]
     },
     {
       "minConfidence": 0.85,
-      "deferRate": 0.04,
+      "deferRate": 0.053,
       "readyAccuracy": 1,
-      "readyCases": 72,
-      "reviewCases": 3,
+      "readyCases": 71,
+      "reviewCases": 4,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9493, 1]
+      "readyAccuracyInterval95": [
+        0.9487,
+        1
+      ]
     },
     {
       "minConfidence": 0.9,
@@ -126,35 +182,67 @@
       "readyCases": 67,
       "reviewCases": 8,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9458, 1]
+      "readyAccuracyInterval95": [
+        0.9458,
+        1
+      ]
     },
     {
       "minConfidence": 0.95,
-      "deferRate": 0.133,
+      "deferRate": 0.12,
       "readyAccuracy": 1,
-      "readyCases": 65,
-      "reviewCases": 10,
+      "readyCases": 66,
+      "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9442, 1]
+      "readyAccuracyInterval95": [
+        0.945,
+        1
+      ]
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 99.96, "p95": 168.85, "totalCaseTime": 8058.97 },
+  "latencyMs": {
+    "p50": 68.64,
+    "p95": 99.97,
+    "totalCaseTime": 5452.86
+  },
   "usage": {
     "requests": 75,
     "input_tokens": 36142,
     "output_tokens": 1275,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": ["jev-1.13.0"]
+    "models": [
+      "jev-1.13.0"
+    ]
   },
   "cost": null,
   "confusion": {
-    "{\"intent\":\"committed\"}": { "total": 15, "correct": 15, "misses": {} },
-    "{\"intent\":\"curious\"}": { "total": 15, "correct": 15, "misses": {} },
-    "{\"intent\":\"evaluating\"}": { "total": 15, "correct": 15, "misses": {} },
-    "{\"intent\":\"none\"}": { "total": 15, "correct": 15, "misses": {} },
-    "{\"intent\":\"ready\"}": { "total": 15, "correct": 15, "misses": {} }
+    "{\"intent\":\"committed\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
+    "{\"intent\":\"curious\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
+    "{\"intent\":\"evaluating\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
+    "{\"intent\":\"none\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
+    "{\"intent\":\"ready\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    }
   },
   "failures": []
 }

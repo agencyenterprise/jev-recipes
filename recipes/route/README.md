@@ -113,17 +113,29 @@ After the review branch returns, `result.route` is `'billing' | 'technical'`. If
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `jev-1.13.0` | 2026-12-24 | 110 | 100% | 100% | 35% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current mixed-source measurement; experimental.**
 
 Measured on 110 golden cases against `jev-1.13.0`: **100% accurate** overall (contested cases 100%, adversarial cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `47f2015674f4ab7c9498d3ccfbd072384bc90f6c451edadcfe62cf24de2d402d`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `47f2015674f4ab7c9498d3ccfbd072384bc90f6c451edadcfe62cf24de2d402d`.
 
 Scoring revision: 2.
 
-110/110 cases correct; 73 ready, 37 review, 0 failed. Accuracy among ready cases: 100%.
+110/110 cases correct; 72 ready, 38 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 100.99 ms, p95 174.25 ms. Usage: 47484 input tokens and 5416 output tokens across 110 logical requests.
+Latency: p50 70.02 ms, p95 128.37 ms. Usage: 47484 input tokens and 5416 output tokens across 110 logical requests.
 
 Labels: unspecified (50 cases): Existing repository labels; independent review and original authorship were not recorded. author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
@@ -132,13 +144,13 @@ These authored cases are not independent human validation. Related variants are 
 95% case-level accuracy interval: 97% to 100%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
-| --------------- | ------------------ | ------------------------- |
-| 0.5             | 24%                | 100%                      |
-| 0.6             | 28%                | 100%                      |
-| 0.7             | 33%                | 100%                      |
-| 0.8             | 34%                | 100%                      |
-| 0.9             | 38%                | 100%                      |
-| 0.95            | 43%                | 100%                      |
+| --- | --- | --- |
+| 0.5 | 26% | 100% |
+| 0.6 | 28% | 100% |
+| 0.7 | 33% | 100% |
+| 0.8 | 35% | 100% |
+| 0.9 | 38% | 100% |
+| 0.95 | 43% | 100% |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
