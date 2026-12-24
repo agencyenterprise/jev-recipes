@@ -40,6 +40,11 @@ test('the static catalog contains valid source entries, executable fixtures, and
   const evidenceByRecipe = new Map(listRecipes().map((recipe) => [recipe.id, recipe.evidence]));
   const index = await checkPage('/recipes/');
   const homepage = await checkPage('/');
+  const dashboard = await readFile('site/dist/admin/analytics/index.html', 'utf8');
+  assert.ok(dashboard.includes('noindex,nofollow'));
+  assert.ok(dashboard.includes('id="report"'));
+  assert.ok(!dashboard.includes('data-analytics-origin'));
+  assert.ok(!homepage.includes('/admin/analytics'));
   assert.ok(homepage.includes('data-event="install_copied"'));
   assert.ok(index.includes('data-event="recipe_selected"'));
   assert.ok(homepage.includes('href="/docs/changelog/"'));

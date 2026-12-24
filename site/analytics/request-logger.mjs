@@ -1,5 +1,5 @@
 export function writeAnalytics(event) {
-  console.log(JSON.stringify({ message: 'site_analytics', schemaVersion: 1, ...event }));
+  console.log(JSON.stringify({ message: 'site_analytics', ...event }));
 }
 
 export function withMatchLogging(log, handleRequest) {

@@ -1,0 +1,42 @@
+---
+import '../../../style.css';
+import '../../../analytics/dashboard.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Site analytics | Jev recipes</title>
+  </head>
+  <body>
+    <main class="analytics">
+      <header>
+        <a class="brand" href="/">jev<span>recipes</span></a>
+        <nav aria-label="Download events" id="exports" hidden>
+          Export events
+          <a id="csv" download>CSV</a>
+          <a id="json" download>JSON</a>
+        </nav>
+      </header>
+      <h1>Site analytics</h1>
+      <div class="period">
+        <nav aria-label="Reporting period">
+          <a href="?days=7">7 days</a>
+          <a href="?days=30">30 days</a>
+          <a href="?days=365">365 days</a>
+        </nav>
+        <form method="get">
+          <label>From <input type="date" name="from" required /></label>
+          <label>To <input type="date" name="to" required /></label>
+          <button type="submit">Apply</button>
+        </form>
+      </div>
+      <p id="status" role="status">Loading activity…</p>
+      <noscript>Enable JavaScript to read the report.</noscript>
+      <div id="report"></div>
+    </main>
+    <script src="../../../analytics/dashboard.js"></script>
+  </body>
+</html>

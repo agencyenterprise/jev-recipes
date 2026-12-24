@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { createAnalyticsAdmin } from './analytics/admin.mjs';
 import { createSiteAnalytics } from './analytics/collector.mjs';
 import { createFindHandler } from './find.mjs';
 import { canonicalAddress, matchesTag, publicFileHeaders } from './delivery.mjs';
@@ -14,6 +15,12 @@ const { recipes } = JSON.parse(
 const local = process.argv.includes('--local');
 const origin = siteOrigin(process.env.SITE_URL);
 const analytics = await createSiteAnalytics({ root, recipes, origin, local });
+const admin = createAnalyticsAdmin({
+  root,
+  origin,
+  history: analytics.history,
+  password: process.env.JEV_ANALYTICS_PASSWORD,
+});
 const find = createFindHandler({ recipes, log: analytics.log });
 const host = local ? '127.0.0.1' : '0.0.0.0';
 const port = Number(process.env.PORT ?? 4173);
@@ -38,11 +45,15 @@ const securityHeaders = {
 };
 const notFoundPage = await readFile(resolve(root, '404.html')).catch(() => null);
 
-createServer(async (request, response) => {
+const server = createServer(async (request, response) => {
   for (const [name, value] of Object.entries(securityHeaders)) response.setHeader(name, value);
   response.setHeader('cache-control', 'no-store');
   try {
     const url = new URL(request.url, 'http://localhost');
+    if (url.pathname.startsWith('/admin/')) {
+      await admin(request, response, url);
+      return;
+    }
     if (url.pathname === '/api/events') {
       await analytics.collect(request, response);
       return;
@@ -69,9 +80,16 @@ createServer(async (request, response) => {
   }
 }).listen(port, host, () => console.log(`Catalog preview: http://127.0.0.1:${port}`));
 
+if (analytics.history) {
+  process.once('SIGTERM', () => server.close());
+  process.once('SIGINT', () => server.close());
+  server.once('close', () => analytics.history.close().catch(() => {}));
+}
+
 async function serveFile(request, response, url) {
   const path = decodeURIComponent(url.pathname);
   let file = resolve(root, '.' + path);
+  if (relative(root, file).split(sep)[0].toLowerCase() === 'admin') return notFound(response);
   if (file !== resolve(root) && !file.startsWith(root.endsWith(sep) ? root : root + sep))
     return notFound(response);
   let info = await stat(file);

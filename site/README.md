@@ -182,8 +182,9 @@ tool-permission query. The finder uses 25-item batches based on that observation
 
 The website measures which searches lead to recipe selections and code copies,
 which examples people play through, and how reliably live matching works. The npm
-package, CLI and recipes contain no analytics. There is no separate database or
-third-party analytics script.
+package, CLI and recipes contain no analytics. Only the site server writes
+events. It keeps Railway logs and can also save history to a private SQLite file
+using Node's built-in [SQLite module](https://nodejs.org/api/sqlite.html).
 
 Public deployments enable collection by default. The browser only reports on
 the configured `SITE_URL` origin. Local previews with `make site` stay off.
@@ -203,10 +204,75 @@ Ordinary hosting and proxy access logs are separate. Opening a shared explorer
 URL can still send its `q` parameter to the host. Live matching still sends the
 description to TypeSafe.
 
-### Reading the results
+### Saving history on Railway
+
+For `https://jev-recipes.com`, the only new variable to set for the dashboard
+is `JEV_ANALYTICS_PASSWORD`. Saving history requires a persistent volume.
+
+| Variable | Railway setup |
+| --- | --- |
+| `JEV_ANALYTICS_PASSWORD` | Set privately for dashboard access and downloads. The username is `admin`. |
+| `SITE_URL` | Defaults to `https://jev-recipes.com`. Use the same origin at build time and runtime. |
+| `RAILWAY_VOLUME_MOUNT_PATH` | Railway supplies this when a volume is attached. |
+| `JEV_ANALYTICS_ENABLED` | Leave unset for public deployments. Use `false` to switch analytics off. |
+| `JEV_ANALYTICS_DIRECTORY` | Leave unset to use the mounted Railway volume. |
+| `JEV_SITE_VERSION` | Leave unset to group events by the package version. |
+
+1. Attach a [persistent volume](https://docs.railway.com/volumes) to the website
+   service at `/data`. Railway provides `RAILWAY_VOLUME_MOUNT_PATH` at runtime.
+   The server opens `/data/analytics.sqlite` on startup and applies any pending
+   schema updates. Leave the build and start commands unchanged.
+2. To use the private dashboard, set `JEV_ANALYTICS_PASSWORD` in the website
+   service's private variables. Use a unique, randomly generated password of
+   32–256 printable ASCII characters without spaces. Keep it out of source
+   control, public variables, URLs and browser code. The database can record
+   events without a dashboard password.
+3. Deploy, then visit `https://jev-recipes.com/admin/analytics/` on the
+   configured `SITE_URL`. Enter `admin` and the password in the browser prompt.
+   To check the setup, copy the install command on the public homepage and
+   refresh the dashboard. The dashboard itself sends no interaction events.
+4. Enable [volume backups](https://docs.railway.com/volumes/backups) in Railway
+   and monitor free space. The history starts when storage is enabled. There
+   is no import of older logs or automatic event expiration.
+
+Railway [volumes](https://docs.railway.com/volumes/reference) require a single
+service replica and can cause brief downtime during redeploys. Storage and
+backups have usage charges. For another host, point `JEV_ANALYTICS_DIRECTORY`
+at an existing, writable, persistent directory outside `site/dist`. It takes
+precedence over the Railway volume. Without either directory the server
+continues with logs only.
+
+The dashboard, report and downloads use HTTP Basic authentication over HTTPS
+and send `private, no-store`. Keep `/admin/` out of cache rules. Deploy behind
+a trusted HTTPS proxy that sets the original host and protocol and prevents
+direct access to the origin. A missing database, a missing or invalid password,
+or a host or protocol mismatch returns 404. Local previews also return 404.
+Use a private browser window on shared computers and close it after use.
+
+### Reading the private dashboard
+
+Pick a 7, 30 or 365 day window, or choose two inclusive UTC dates up to 366 days
+apart counting both endpoints. Select a metric to change the daily chart.
+Open **Daily counts** to see exact values. The recipe table ranks code copies or
+selections. Gains and drops compare code copies with the preceding period of
+equal length, once recorded history covers that period. Today is a partial day.
+
+The search table counts the first selection and first code copy per result
+list. Playback rates divide completions by starts. Missing events and actions
+across date boundaries can skew both ratios. The site release table uses the
+server's package version when the event arrives. To distinguish deployments of
+the same package, set a short public release label in `JEV_SITE_VERSION`, such
+as `0.10.0-preview.2`. This value also appears in logs. Model versions come
+from completed Jev batches and can be unknown for failed requests.
+
+Choose **CSV** or **JSON** to download the individual events in the selected
+period. Both exports use the same access checks as the dashboard and stream
+up to 500 events per page. Keep exported files private.
+
+### Reading Railway logs
 
 Look for `site_analytics` in [Railway logs](https://docs.railway.com/observability/logs).
-Each line is a JSON object with `schemaVersion`, `source` and `event`. Try these
+Each line includes `timestamp`, `siteVersion`, `schemaVersion`, `source` and `event`. Try these
 filters individually in Observability.
 
 ```text
@@ -246,8 +312,14 @@ Define the allowed event fields in [events.js](analytics/events.js). Mark a
 link or copy control with `data-event` and handle it in
 [reporter.js](analytics/reporter.js), or report a completed interaction where
 it happens. [Search attribution](analytics/search.js) lives only in page memory.
-The [collector](analytics/collector.mjs) validates incoming records and the
-[logger](analytics/request-logger.mjs) owns the output format.
+The [collector](analytics/collector.mjs) validates incoming records. The
+[recorder](analytics/recording.mjs) adds server metadata and sends the same
+event to logs and the [storage worker](analytics/storage/history.mjs). The
+worker keeps database work off the request thread. Writes are best effort.
+Storage failures or a full queue can drop events from history while logging
+continues. After a worker failure, check the volume and restart the service.
+For a new field, append a [migration](analytics/storage/migrations.mjs), update
+the export columns and adapt the [report queries](analytics/storage/queries.mjs).
 
 ## Railway deployment
 
@@ -292,7 +364,7 @@ below. Select **Eligible for cache** and respect origin cache headers.
 ))
 ```
 
-Keep the rule away from `/api/`. After a deploy, purge changed URLs if they
+Keep the rule away from `/api/` and `/admin/`. After a deploy, purge changed URLs if they
 need to refresh immediately. To verify the rule, check repeated requests to
 the same guide in Cloudflare Logs for a cache hit. The site build does not
 change Cloudflare settings.

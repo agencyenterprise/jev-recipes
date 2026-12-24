@@ -1,7 +1,8 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { analyticsEnabled, createEventValidator } from './events.js';
-import { writeAnalytics, writeBestEffort } from './request-logger.mjs';
+import { createRecording } from './recording.mjs';
+import { writeBestEffort } from './request-logger.mjs';
 
 const maxBodyBytes = 1024;
 
@@ -10,10 +11,12 @@ export async function createSiteAnalytics({
   recipes,
   origin,
   local,
-  setting = process.env.JEV_ANALYTICS_ENABLED,
-  log = writeAnalytics,
+  env = process.env,
+  setting = env.JEV_ANALYTICS_ENABLED,
+  log,
 }) {
   if (!analyticsEnabled(origin, setting, local)) return { collect: discardEvent };
+  const recording = await createRecording({ root, env, log });
   try {
     const examples = await readdir(join(root, 'typesafeai-examples'), { withFileTypes: true });
     const index = await readFile(join(root, 'typesafeai-benchmark/index.json'), 'utf8');
@@ -23,10 +26,11 @@ export async function createSiteAnalytics({
       examples: examples.filter((entry) => entry.isDirectory()).map((entry) => entry.name),
       comparisons: JSON.parse(index).comparisons.map(({ id }) => id),
     });
-    return { collect: createEventCollector({ origin, validate, log }), log };
+    const collect = createEventCollector({ origin, validate, log: recording.log });
+    return { collect, ...recording };
   } catch {
     console.warn('Site event collection unavailable. Check the built example and benchmark files.');
-    return { collect: discardEvent, log };
+    return { collect: discardEvent, ...recording };
   }
 }
 
