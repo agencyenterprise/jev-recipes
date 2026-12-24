@@ -18,15 +18,23 @@ test('a mounted volume preserves validated browser and server events across site
   await mkdir(join(root, 'typesafeai-benchmark'));
   await writeFile(join(root, 'typesafeai-benchmark/index.json'), '{"comparisons":[]}');
   const logs = [];
-  const start = (env) => createSiteAnalytics({
-    root, origin, env, recipes: [{ id: 'route' }], log: (record) => logs.push(record),
-  });
+  const start = (env) =>
+    createSiteAnalytics({
+      root,
+      origin,
+      env,
+      recipes: [{ id: 'route' }],
+      log: (record) => logs.push(record),
+    });
   const env = { RAILWAY_VOLUME_MOUNT_PATH: volume, JEV_SITE_VERSION: '0.10.0' };
   const site = await start(env);
   assert.ok(site.history);
   try {
     assert.equal(await send(site.collect), 204);
-    assert.equal(await send(site.collect, { chunks: ['{"event":"install_copied","query":"private"}'] }), 400);
+    assert.equal(
+      await send(site.collect, { chunks: ['{"event":"install_copied","query":"private"}'] }),
+      400,
+    );
     site.log({ source: 'server', event: 'recipe_match_completed', outcome: 'ready', status: 200 });
   } finally {
     await site.history.close();
@@ -35,9 +43,18 @@ test('a mounted volume preserves validated browser and server events across site
   try {
     assert.equal(await send(next.collect), 204);
     const rows = await next.history.page({ start: '2000', end: '9999' });
-    assert.deepEqual(rows, logs.map((record, index) => ({ id: index + 1, ...record })));
-    assert.deepEqual(rows.map((row) => row.siteVersion), ['0.10.0', '0.10.0', '0.10.1']);
-    assert.deepEqual(rows.map((row) => row.source), ['browser', 'server', 'browser']);
+    assert.deepEqual(
+      rows,
+      logs.map((record, index) => ({ id: index + 1, ...record })),
+    );
+    assert.deepEqual(
+      rows.map((row) => row.siteVersion),
+      ['0.10.0', '0.10.0', '0.10.1'],
+    );
+    assert.deepEqual(
+      rows.map((row) => row.source),
+      ['browser', 'server', 'browser'],
+    );
     assert.ok(rows.every((row) => Number.isFinite(Date.parse(row.timestamp))));
   } finally {
     await next.history.close();

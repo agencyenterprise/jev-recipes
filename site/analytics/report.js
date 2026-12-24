@@ -20,12 +20,32 @@ export function renderReport(data) {
     activity(data),
     recipeRanking(data),
     searchPerformance(data.searches),
-    table('Site releases', ['Version', 'Searches', 'Selections', 'Code copies', 'Install copies'],
-      data.releases.map((row) => [row.siteVersion, row.searches, row.selections, row.copies, row.installs])),
-    table('Example playback', ['Example', 'Starts', 'Completions', 'Completion rate'],
-      data.examples.map((row) => [row.example, row.starts, row.completions, rate(row.completions, row.starts)])),
-    table('Benchmark comparisons', ['Comparison', 'Views'],
-      data.comparisons.map((row) => [row.comparison, row.views])),
+    table(
+      'Site releases',
+      ['Version', 'Searches', 'Selections', 'Code copies', 'Install copies'],
+      data.releases.map((row) => [
+        row.siteVersion,
+        row.searches,
+        row.selections,
+        row.copies,
+        row.installs,
+      ]),
+    ),
+    table(
+      'Example playback',
+      ['Example', 'Starts', 'Completions', 'Completion rate'],
+      data.examples.map((row) => [
+        row.example,
+        row.starts,
+        row.completions,
+        rate(row.completions, row.starts),
+      ]),
+    ),
+    table(
+      'Benchmark comparisons',
+      ['Comparison', 'Views'],
+      data.comparisons.map((row) => [row.comparison, row.views]),
+    ),
     liveSearches(data),
     '<p>Rates compare events in this period. Actions can cross date boundaries or go unreported. A copy does not confirm an installation.</p>',
   ].join('');
@@ -33,23 +53,32 @@ export function renderReport(data) {
 
 function activity(data) {
   const { totals } = data;
-  const controls = Object.entries(metrics).map(([key, label]) =>
-    `<button type="button" data-metric="${key}" aria-pressed="${key === 'copies'}">
+  const controls = Object.entries(metrics).map(
+    ([key, label]) =>
+      `<button type="button" data-metric="${key}" aria-pressed="${key === 'copies'}">
        ${label}<strong>${number.format(totals[key])}</strong>
-     </button>`);
+     </button>`,
+  );
   return `<section aria-label="Daily activity">
     <div class="metric-picker" role="group" aria-label="Daily chart metric">${controls.join('')}</div>
     <div id="trend" aria-live="polite">${trendChart(data, 'copies')}</div>
     <details><summary>Daily counts</summary>
-      ${table('Activity by date', ['UTC date', ...Object.values(metrics)], dailyCounts(data).reverse().map(
-        (row) => [row.day, ...Object.keys(metrics).map((key) => row[key] ?? 0)]))}
+      ${table(
+        'Activity by date',
+        ['UTC date', ...Object.values(metrics)],
+        dailyCounts(data)
+          .reverse()
+          .map((row) => [row.day, ...Object.keys(metrics).map((key) => row[key] ?? 0)]),
+      )}
     </details>
     <dl>${[
       ['Evidence views', totals.evidence],
       ['AI prompt copies', totals.prompts],
       ['Case download clicks', totals.downloads],
       ['GitHub clicks', totals.github],
-    ].map(([label, count]) => `<div><dt>${label}</dt><dd>${number.format(count)}</dd></div>`).join('')}</dl>
+    ]
+      .map(([label, count]) => `<div><dt>${label}</dt><dd>${number.format(count)}</dd></div>`)
+      .join('')}</dl>
   </section>`;
 }
 
@@ -57,7 +86,8 @@ export function trendChart(data, metric) {
   const days = dailyCounts(data);
   if (!days.length) return '';
   const peak = Math.max(...days.map((row) => row[metric] ?? 0));
-  if (!peak) return `<p class="empty-plot">No ${html(metrics[metric].toLowerCase())} in this period.</p>`;
+  if (!peak)
+    return `<p class="empty-plot">No ${html(metrics[metric].toLowerCase())} in this period.</p>`;
   const step = 1000 / days.length;
   const width = Math.min(step * 0.8, 80);
   const bars = days.map((row, index) => {
@@ -81,7 +111,10 @@ export function trendChart(data, metric) {
 
 function dailyCounts({ range, daily, firstRecordedAt }) {
   const counts = new Map(daily.map((row) => [row.day, row]));
-  const start = Math.max(Date.parse(range.start), Math.floor(Date.parse(firstRecordedAt) / day) * day);
+  const start = Math.max(
+    Date.parse(range.start),
+    Math.floor(Date.parse(firstRecordedAt) / day) * day,
+  );
   const rows = [];
   for (let time = start; time < Date.parse(range.end); time += day) {
     const date = new Date(time).toISOString().slice(0, 10);
@@ -122,24 +155,73 @@ function recipeRanking({ recipes, range, firstRecordedAt }) {
 }
 
 function searchPerformance(rows) {
-  const note = 'Selections and copies count once per result list. Copy rate includes searches with no results.';
-  return table('Search effectiveness', ['Method', 'Searches', 'Empty', 'Selections', 'Copies', 'Copy rate'],
-    rows.map((row) => [methods[row.method], row.searches, row.empty, row.selections, row.copies, rate(row.copies, row.searches)]),
-    note);
+  const note =
+    'Selections and copies count once per result list. Copy rate includes searches with no results.';
+  return table(
+    'Search effectiveness',
+    ['Method', 'Searches', 'Empty', 'Selections', 'Copies', 'Copy rate'],
+    rows.map((row) => [
+      methods[row.method],
+      row.searches,
+      row.empty,
+      row.selections,
+      row.copies,
+      rate(row.copies, row.searches),
+    ]),
+    note,
+  );
 }
 
 function liveSearches({ models, dailyMatches, outcomes }) {
   if (!models.length) return '';
-  const summary = table('Live Jev searches', ['Model', 'Requests', 'Matches', 'No match', 'Mean time'],
-    models.map((row) => [row.model, row.requests, row.ready, row.review, milliseconds(row.avgDurationMs)]),
-    'No match means the search completed below the relevance threshold. Unknown means no batch reported a model.');
-  const timeline = table('Daily matching performance',
-    ['UTC date', 'Model', 'Matches', 'No match', 'Timeouts', 'Errors', 'Provider limits', 'Mean time'],
-    dailyMatches.map((row) => [row.day, row.model, row.ready, row.review, row.timeouts, row.errors, row.providerLimits, milliseconds(row.responseMs)]),
-    'Daily means cover completed searches only. Rejected and canceled requests appear in the outcomes below.');
-  const requests = table('Live request outcomes', ['Outcome', 'Requests'],
-    outcomes.map((row) => [row.outcome.replaceAll('_', ' '), row.requests]));
-  return summary + (timeline ? `<details><summary>Daily matching performance</summary>${timeline}</details>` : '') + requests;
+  const summary = table(
+    'Live Jev searches',
+    ['Model', 'Requests', 'Matches', 'No match', 'Mean time'],
+    models.map((row) => [
+      row.model,
+      row.requests,
+      row.ready,
+      row.review,
+      milliseconds(row.avgDurationMs),
+    ]),
+    'No match means the search completed below the relevance threshold. Unknown means no batch reported a model.',
+  );
+  const timeline = table(
+    'Daily matching performance',
+    [
+      'UTC date',
+      'Model',
+      'Matches',
+      'No match',
+      'Timeouts',
+      'Errors',
+      'Provider limits',
+      'Mean time',
+    ],
+    dailyMatches.map((row) => [
+      row.day,
+      row.model,
+      row.ready,
+      row.review,
+      row.timeouts,
+      row.errors,
+      row.providerLimits,
+      milliseconds(row.responseMs),
+    ]),
+    'Daily means cover completed searches only. Rejected and canceled requests appear in the outcomes below.',
+  );
+  const requests = table(
+    'Live request outcomes',
+    ['Outcome', 'Requests'],
+    outcomes.map((row) => [row.outcome.replaceAll('_', ' '), row.requests]),
+  );
+  return (
+    summary +
+    (timeline
+      ? `<details><summary>Daily matching performance</summary>${timeline}</details>`
+      : '') +
+    requests
+  );
 }
 
 function milliseconds(value) {
@@ -147,13 +229,15 @@ function milliseconds(value) {
 }
 
 function rate(count, total) {
-  return total ? (100 * count / total).toFixed(1) + '%' : '—';
+  return total ? ((100 * count) / total).toFixed(1) + '%' : '—';
 }
 
 function table(title, headers, data, note) {
   if (!data.length) return '';
   const rows = data.map(([name, ...values]) => {
-    const cells = values.map((value) => `<td>${typeof value === 'number' ? number.format(value) : html(value)}</td>`);
+    const cells = values.map(
+      (value) => `<td>${typeof value === 'number' ? number.format(value) : html(value)}</td>`,
+    );
     return `<tr><th scope="row">${html(name)}</th>${cells.join('')}</tr>`;
   });
   return `<section><h2>${title}</h2>${note ? `<p>${note}</p>` : ''}${grid(title, headers, rows)}</section>`;

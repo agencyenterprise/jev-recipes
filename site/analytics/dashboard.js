@@ -5,7 +5,8 @@ const report = document.querySelector('#report');
 const params = new URLSearchParams(location.search);
 
 loadDashboard().catch(() => {
-  status.textContent = 'Could not load the report. Check the analytics volume and reload this page.';
+  status.textContent =
+    'Could not load the report. Check the analytics volume and reload this page.';
 });
 
 async function loadDashboard() {
@@ -32,7 +33,8 @@ function showPeriod(range, firstRecordedAt) {
   const today = new Date().toISOString().slice(0, 10);
   const days = params.get('days') ?? '30';
   for (const link of document.querySelectorAll('.period a')) {
-    if (!params.has('from') && link.search === '?days=' + days) link.setAttribute('aria-current', 'page');
+    if (!params.has('from') && link.search === '?days=' + days)
+      link.setAttribute('aria-current', 'page');
   }
   for (const input of document.querySelectorAll('.period input')) {
     input.value = input.name === 'from' ? from : to;
@@ -51,7 +53,8 @@ function enableChart(data) {
   const controls = report.querySelectorAll('[data-metric]');
   for (const button of controls) {
     button.addEventListener('click', () => {
-      for (const control of controls) control.setAttribute('aria-pressed', String(button === control));
+      for (const control of controls)
+        control.setAttribute('aria-pressed', String(button === control));
       report.querySelector('#trend').innerHTML = trendChart(data, button.dataset.metric);
     });
   }

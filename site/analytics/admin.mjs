@@ -64,7 +64,9 @@ function validPassword(password) {
 function secureRequest(request, site) {
   const forwarded = request.headers['x-forwarded-proto'] === 'https';
   if (!request.socket.encrypted && !forwarded) return false;
-  const host = forwarded ? request.headers['x-forwarded-host'] ?? request.headers.host : request.headers.host;
+  const host = forwarded
+    ? (request.headers['x-forwarded-host'] ?? request.headers.host)
+    : request.headers.host;
   return host?.toLowerCase() === site.host;
 }
 
@@ -90,8 +92,7 @@ export function reportRange(params, now = Date.now()) {
     start = end - Number(days) * day;
   }
   const duration = end - start;
-  if (!Number.isFinite(duration) || duration <= 0 || duration > 366 * day || end > tomorrow)
-    return;
+  if (!Number.isFinite(duration) || duration <= 0 || duration > 366 * day || end > tomorrow) return;
   return {
     start: new Date(start).toISOString(),
     end: new Date(end).toISOString(),

@@ -47,14 +47,19 @@ test('authenticated reports and exports use the same date range and reject broke
   }
   assert.equal((await request('events.csv?days=10000')).status, 400);
   assert.equal((await request('analytics.sqlite')).status, 404);
-  const broken = { report() { throw new Error('private storage details'); } };
+  const broken = {
+    report() {
+      throw new Error('private storage details');
+    },
+  };
   const failed = await request('report.json', {}, { history: broken });
   assert.equal(failed.status, 503);
   assert.ok(!failed.body.includes('private storage details'));
 });
 
 test('the reporting window includes today in UTC and limits exports to a year', () => {
-  const range = (query) => reportRange(new URLSearchParams(query), Date.parse('2024-03-06T20:00:00Z'));
+  const range = (query) =>
+    reportRange(new URLSearchParams(query), Date.parse('2024-03-06T20:00:00Z'));
   assert.equal(range('days=7').start, '2024-02-29T00:00:00.000Z');
   assert.equal(range('').end, '2024-03-07T00:00:00.000Z');
   assert.equal(range('days=365').start, '2023-03-08T00:00:00.000Z');
@@ -64,7 +69,8 @@ test('the reporting window includes today in UTC and limits exports to a year', 
     'from=2024-02-02&to=2024-02-01',
     'from=2024-03-06&to=2024-03-07',
     'from=2020-01-01&to=2024-01-01',
-  ]) assert.equal(range(query), undefined);
+  ])
+    assert.equal(range(query), undefined);
 });
 
 test('the dashboard hides changes without a baseline and escapes labels in historical results', (t) => {
@@ -73,7 +79,12 @@ test('the dashboard hides changes without a baseline and escapes labels in histo
   const range = reportRange(new URLSearchParams('from=2024-01-10&to=2024-01-10'));
   const page = () => renderReport({ range, ...store.report(range) });
   assert.match(page(), /No events yet/);
-  const base = { source: 'browser', timestamp: range.start, schemaVersion: 1, siteVersion: '0.10.0' };
+  const base = {
+    source: 'browser',
+    timestamp: range.start,
+    schemaVersion: 1,
+    siteVersion: '0.10.0',
+  };
   store.record({ ...base, event: 'search_completed', method: 'jev', results: 3 });
   store.record({ ...base, event: 'search_empty', method: 'jev' });
   store.record({ ...base, event: 'code_copied', recipe: 'route', method: 'jev', firstCopy: true });
@@ -97,12 +108,16 @@ async function request(path, headers = {}, config = {}) {
   };
   const response = {
     headers: {},
-    setHeader(key, value) { this.headers[key] = value; },
+    setHeader(key, value) {
+      this.headers[key] = value;
+    },
     writeHead(status, fields) {
       this.status = status;
       Object.assign(this.headers, fields);
     },
-    end(body) { this.body = body; },
+    end(body) {
+      this.body = body;
+    },
   };
   await handle(request, response, new URL('/admin/analytics/' + path, origin));
   assert.equal(response.headers['cache-control'], 'private, no-store');

@@ -209,14 +209,14 @@ description to TypeSafe.
 For `https://jev-recipes.com`, the only new variable to set for the dashboard
 is `JEV_ANALYTICS_PASSWORD`. Saving history requires a persistent volume.
 
-| Variable | Railway setup |
-| --- | --- |
-| `JEV_ANALYTICS_PASSWORD` | Set privately for dashboard access and downloads. The username is `admin`. |
-| `SITE_URL` | Defaults to `https://jev-recipes.com`. Use the same origin at build time and runtime. |
-| `RAILWAY_VOLUME_MOUNT_PATH` | Railway supplies this when a volume is attached. |
-| `JEV_ANALYTICS_ENABLED` | Leave unset for public deployments. Use `false` to switch analytics off. |
-| `JEV_ANALYTICS_DIRECTORY` | Leave unset to use the mounted Railway volume. |
-| `JEV_SITE_VERSION` | Leave unset to group events by the package version. |
+| Variable                    | Railway setup                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| `JEV_ANALYTICS_PASSWORD`    | Set privately for dashboard access and downloads. The username is `admin`.            |
+| `SITE_URL`                  | Defaults to `https://jev-recipes.com`. Use the same origin at build time and runtime. |
+| `RAILWAY_VOLUME_MOUNT_PATH` | Railway supplies this when a volume is attached.                                      |
+| `JEV_ANALYTICS_ENABLED`     | Leave unset for public deployments. Use `false` to switch analytics off.              |
+| `JEV_ANALYTICS_DIRECTORY`   | Leave unset to use the mounted Railway volume.                                        |
+| `JEV_SITE_VERSION`          | Leave unset to group events by the package version.                                   |
 
 1. Attach a [persistent volume](https://docs.railway.com/volumes) to the website
    service at `/data`. Railway provides `RAILWAY_VOLUME_MOUNT_PATH` at runtime.

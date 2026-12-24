@@ -180,7 +180,8 @@
   color: var(--warning);
 }
 @media (max-width: 680px) {
-  .analytics .metric-picker, .analytics dl {
+  .analytics .metric-picker,
+  .analytics dl {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -93,7 +93,10 @@ test('UTC windows count previous copies separately and exclude the end boundary'
     { siteVersion: '0.10.1', ...activity },
     { siteVersion: '0.10.0', ...activity },
   ]);
-  assert.deepEqual(store.page(period).map(({ id }) => id), [4, 5]);
+  assert.deepEqual(
+    store.page(period).map(({ id }) => id),
+    [4, 5],
+  );
 });
 
 test('search attribution uses first actions while overall counts include repeat copies', (t) => {

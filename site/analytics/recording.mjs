@@ -8,7 +8,9 @@ export async function createRecording({ root, env = process.env, log = writeAnal
   const directory = env.JEV_ANALYTICS_DIRECTORY || env.RAILWAY_VOLUME_MOUNT_PATH;
   const history = await openSiteHistory(root, directory);
   const version = env.JEV_SITE_VERSION ?? '';
-  const siteVersion = /^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,63}$/.test(version) ? version : manifest.version;
+  const siteVersion = /^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,63}$/.test(version)
+    ? version
+    : manifest.version;
   return { history, log: createRecorder({ history, siteVersion, log }) };
 }
 
@@ -35,7 +37,9 @@ async function openSiteHistory(root, directory) {
     const filename = await privateDatabasePath(root, directory);
     return await openHistory(filename);
   } catch {
-    console.warn('Analytics history unavailable. Check the private volume path and write permissions. Logging continues.');
+    console.warn(
+      'Analytics history unavailable. Check the private volume path and write permissions. Logging continues.',
+    );
   }
 }
 
