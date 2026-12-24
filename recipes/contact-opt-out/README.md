@@ -120,6 +120,6 @@ These authored cases are not independent human validation. Related variants are 
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- contact-opt-out` to save new results and update this guide. The full report, including misses, is in [evals/results/contact-opt-out.json](../../evals/results/contact-opt-out.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/contact-opt-out.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

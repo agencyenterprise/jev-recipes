@@ -313,9 +313,9 @@ Every recipe folder contains a `demo.json` file with example input and a hand-wr
 
 ## Agent harness
 
-Recipes for the decision points inside an agent loop: gating a tool call before it runs, choosing a model tier per turn, pruning stale context, deciding whether an event should wake a paused agent, screening a diff, and checking a completion claim against evidence. Several ask every question in one request, so the extra checks add no latency.
+These recipes support decisions inside an AI agent's loop. They check a tool call before it runs, choose a model size, remove stale context, decide when to wake a paused agent, review a code change or check a claim that a task is finished. Several of them combine multiple checks in one request.
 
-Search with `npx jev-recipes list harness`. Run deterministic rules first and send these recipes the gray-zone cases; the [tool-call-gate guide](tool-call-gate/README.md) shows the pattern.
+Search with `npx jev-recipes list harness`. Apply fixed rules in code first, and send these recipes only the cases that the rules cannot decide. The [tool-call-gate guide](tool-call-gate/README.md) shows this pattern.
 
 | Recipe                                                   | Function              | Use when                                                                                                                                                                                                                    |
 | -------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -342,9 +342,9 @@ Search with `npx jev-recipes list harness`. Run deterministic rules first and se
 
 ## Psychology & behavior
 
-Recipes for annotating expressed wording, explanations, and reasons, gathered from the categories above.
+These recipes label how a text is worded, how it explains events and which reasons it states. They are gathered from the categories above.
 
-Search with `npx jev-recipes list psychology`. For research, validate labels against independent human annotations; see the [research guide](../docs/ai-alignment-research.md).
+Search with `npx jev-recipes list psychology`. For research, compare the labels with independent human annotations before relying on them. The [research guide](../docs/ai-alignment-research.md) explains how.
 
 | Recipe                                                                 | Function                    | Use when                                                                                                                                                                                                   |
 | ---------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -369,7 +369,7 @@ Search with `npx jev-recipes list psychology`. For research, validate labels aga
 
 ## Music & sound
 
-Recipes for performance loops, listener steering, and instrument or music-software tooling, gathered from the categories above. Pass musical state as text or JSON; exact theory checks belong in code.
+These recipes support music generation, respond to listener requests and help build instrument or music software. They are gathered from the categories above. Pass musical state as text or JSON, and perform exact music-theory checks in code.
 
 Search with `npx jev-recipes list music`.
 

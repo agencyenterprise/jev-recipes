@@ -130,6 +130,6 @@ A case counts as correct only when every item in it is right. Across the 120 ind
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- field-select` to save new results and update this guide. The full report, including misses, is in [evals/results/field-select.json](../../evals/results/field-select.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/field-select.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

@@ -142,7 +142,7 @@ These authored cases are not independent human validation. Related variants are 
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- route` to save new results and update this guide. The full report, including misses, is in [evals/results/route.json](../../evals/results/route.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/route.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

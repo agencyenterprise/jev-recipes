@@ -147,7 +147,7 @@ A case counts as correct only when every item in it is right. Across the 500 ind
 
 The lowest threshold reaching 95% accuracy on ready results is 0.7.
 
-Run `npm run eval -- action-effects` to save new results and update this guide. The full report, including misses, is in [evals/results/action-effects.json](../../evals/results/action-effects.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/action-effects.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

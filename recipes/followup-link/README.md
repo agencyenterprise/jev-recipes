@@ -129,6 +129,6 @@ A case counts as correct only when every item in it is right. Across the 120 ind
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- followup-link` to save new results and update this guide. The full report, including misses, is in [evals/results/followup-link.json](../../evals/results/followup-link.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/followup-link.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

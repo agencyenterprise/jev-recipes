@@ -113,7 +113,7 @@ These authored cases are not independent human validation. Related variants are 
 
 This recipe has no minConfidence setting, so no confidence-threshold table is reported.
 
-Run `npm run eval -- rerank` to save new results and update this guide. The full report, including misses, is in [evals/results/rerank.json](../../evals/results/rerank.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/rerank.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

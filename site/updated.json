@@ -1,268 +1,1074 @@
 {
-  "docs/coding-assistants": { "hash": "7c5f78a6633e6b8c", "updatedAt": "2026-09-30" },
-  "docs/evaluation": { "hash": "64b8c8b5f009ff4b", "updatedAt": "2026-12-23" },
-  "docs/gateway-validation": { "hash": "4b978d7dc331fed7", "updatedAt": "2026-12-23" },
-  "docs/getting-started": { "hash": "0922d31ba431b379", "updatedAt": "2026-12-23" },
-  "docs/integrations": { "hash": "a8cba4ef1e435441", "updatedAt": "2026-10-04" },
-  "recipes/action-compare": { "hash": "722fef8f51ec0fa6", "updatedAt": "2026-12-23" },
-  "recipes/action-effects": { "hash": "0b57098d3b9a0163", "updatedAt": "2026-10-04" },
-  "recipes/action-reversibility": { "hash": "e8dad1e3f3f51f4e", "updatedAt": "2026-10-04" },
-  "recipes/action-scope": { "hash": "d9af45cb7867bb2c", "updatedAt": "2026-12-23" },
-  "recipes/age-appropriateness": { "hash": "0e654917189aa53f", "updatedAt": "2026-09-30" },
-  "recipes/alert-actionability": { "hash": "07c0ae5bb755f4f3", "updatedAt": "2026-09-30" },
-  "recipes/answer-consistency": { "hash": "2b7721a9aaefa1b5", "updatedAt": "2026-09-30" },
-  "recipes/answer-coverage": { "hash": "33ae2bdd6b17903b", "updatedAt": "2026-09-30" },
-  "recipes/answer-disclosures": { "hash": "94ae242ce808953c", "updatedAt": "2026-09-30" },
-  "recipes/answer-grade": { "hash": "18b0f24b999cd728", "updatedAt": "2026-09-30" },
-  "recipes/answer-invalidation": { "hash": "abca06b3c542c184", "updatedAt": "2026-09-30" },
-  "recipes/answer-relevance": { "hash": "87a09b872696e638", "updatedAt": "2026-09-30" },
-  "recipes/answerability": { "hash": "e27b2ecd39ff7da9", "updatedAt": "2026-10-04" },
-  "recipes/appeal-grounds-kind": { "hash": "e1d2fb7e1f4c09bd", "updatedAt": "2026-09-30" },
-  "recipes/appointment-request-kind": { "hash": "ddbd4ad59b8f38ce", "updatedAt": "2026-12-23" },
-  "recipes/argument-fit": { "hash": "d5552ae9e497998e", "updatedAt": "2026-12-23" },
-  "recipes/attempted-step": { "hash": "fa5130b462e8ccb0", "updatedAt": "2026-09-30" },
-  "recipes/attribution-match": { "hash": "b5d9173307ba351c", "updatedAt": "2026-09-30" },
-  "recipes/audience-fit": { "hash": "8c8029fa3317db05", "updatedAt": "2026-09-30" },
-  "recipes/breaking-change-signal": { "hash": "85069aedbfbfc476", "updatedAt": "2026-09-30" },
-  "recipes/budget-fit": { "hash": "2216f57c24ca6688", "updatedAt": "2026-12-23" },
-  "recipes/budget-narrative-fit": { "hash": "5e7479451db3137f", "updatedAt": "2026-09-30" },
-  "recipes/bug-report-completeness": { "hash": "f9b7505e47b53752", "updatedAt": "2026-09-30" },
-  "recipes/buying-intent": { "hash": "b135df45480f1d1d", "updatedAt": "2026-10-04" },
-  "recipes/cache-match": { "hash": "84ddb13ced4613a0", "updatedAt": "2026-09-30" },
-  "recipes/callback-responsibility": { "hash": "0af8a1ee3fd5ee2f", "updatedAt": "2026-10-04" },
-  "recipes/cancellation-check": { "hash": "e830bed9bbbdd740", "updatedAt": "2026-12-23" },
-  "recipes/care-urgency-wording": { "hash": "7568c2063099d4c4", "updatedAt": "2026-09-30" },
-  "recipes/category-fit": { "hash": "e566b0a2df5e5739", "updatedAt": "2026-09-30" },
-  "recipes/causal-attribution": { "hash": "5c33d21ffcc1fd08", "updatedAt": "2026-09-30" },
-  "recipes/causal-language-strength": { "hash": "84afadd90a6c1e59", "updatedAt": "2026-09-30" },
-  "recipes/certainty-match": { "hash": "dce9eef8b3451096", "updatedAt": "2026-09-30" },
-  "recipes/change-meaning": { "hash": "ea4b82d5e3a22091", "updatedAt": "2026-12-23" },
-  "recipes/change-risk": { "hash": "ba81f002c16488a3", "updatedAt": "2026-09-30" },
-  "recipes/change-window-fit": { "hash": "feb1e869857b349d", "updatedAt": "2026-09-30" },
-  "recipes/checkers-move": { "hash": "63f31133d612cfd1", "updatedAt": "2026-10-04" },
-  "recipes/choose-action": { "hash": "8850e16e7374f4df", "updatedAt": "2026-10-04" },
-  "recipes/citation-match": { "hash": "26215a0959a9df96", "updatedAt": "2026-09-30" },
-  "recipes/citation-needed": { "hash": "e8fca2075b78ee46", "updatedAt": "2026-09-30" },
-  "recipes/claim-facets": { "hash": "7b1270347015674a", "updatedAt": "2026-09-30" },
-  "recipes/claim-stance": { "hash": "5a37fcd1edb09edf", "updatedAt": "2026-10-04" },
-  "recipes/clarify": { "hash": "3a5276d5b3cfd97f", "updatedAt": "2026-10-04" },
-  "recipes/clause-conflict": { "hash": "0095c6e378edbbf3", "updatedAt": "2026-09-30" },
-  "recipes/clause-kind": { "hash": "295e3f7c60f14212", "updatedAt": "2026-09-30" },
-  "recipes/clickbait-level": { "hash": "92a8211401024c03", "updatedAt": "2026-09-30" },
-  "recipes/commit-message-fit": { "hash": "aedffd66e53aecc6", "updatedAt": "2026-09-30" },
-  "recipes/commitment-strength": { "hash": "bcb2214452e235c6", "updatedAt": "2026-12-23" },
-  "recipes/comparable-fit": { "hash": "77a0a3db205a245b", "updatedAt": "2026-09-30" },
-  "recipes/completion-gate": { "hash": "216a87233172837f", "updatedAt": "2026-12-23" },
-  "recipes/confirmation-match": { "hash": "397ab1d763f07afa", "updatedAt": "2026-12-23" },
-  "recipes/consent-request": { "hash": "4d97f7328b5715a0", "updatedAt": "2026-12-23" },
-  "recipes/consent-scope-fit": { "hash": "fb6b92c1c6c8b9b4", "updatedAt": "2026-12-23" },
-  "recipes/constraint-strength": { "hash": "d55eef2f8216a157", "updatedAt": "2026-12-23" },
-  "recipes/contact-opt-out": { "hash": "614284d116778561", "updatedAt": "2026-10-04" },
-  "recipes/content-facets": { "hash": "c4e1d4f0a08c5c54", "updatedAt": "2026-09-30" },
-  "recipes/content-freshness-signal": { "hash": "ad64e998e0bb3732", "updatedAt": "2026-09-30" },
-  "recipes/context-prune": { "hash": "a9936a28eec491e6", "updatedAt": "2026-10-04" },
-  "recipes/context-role": { "hash": "74250415627683f4", "updatedAt": "2026-09-30" },
-  "recipes/continuation-compare": { "hash": "95bbb8b0d4dab403", "updatedAt": "2026-09-30" },
-  "recipes/correction-target": { "hash": "1198a431559323c0", "updatedAt": "2026-12-23" },
-  "recipes/corrective-action-fit": { "hash": "8ac8c1f09085c285", "updatedAt": "2026-09-30" },
-  "recipes/daw-request-kind": { "hash": "5bbe98e226dd323e", "updatedAt": "2026-09-30" },
-  "recipes/deadline-risk": { "hash": "20514d580f6d4a1f", "updatedAt": "2026-12-23" },
-  "recipes/defect-report-facets": { "hash": "7ebf64b98c3d1f69", "updatedAt": "2026-09-30" },
-  "recipes/delegation-fit": { "hash": "e0766e613783bfff", "updatedAt": "2026-12-23" },
-  "recipes/diff-hazards": { "hash": "01ec5ac2be3b8f74", "updatedAt": "2026-10-04" },
-  "recipes/disclosure-facets": { "hash": "4dec1277c1a72a55", "updatedAt": "2026-09-30" },
-  "recipes/dispute-kind": { "hash": "d918b6b1c4aae90e", "updatedAt": "2026-09-30" },
-  "recipes/document-role": { "hash": "39cdbfed3f0bab16", "updatedAt": "2026-09-30" },
-  "recipes/draft-compare": { "hash": "40d3d5fb7fd3c1cc", "updatedAt": "2026-09-30" },
-  "recipes/dynamic-change": { "hash": "ab0526c73a4594fb", "updatedAt": "2026-09-30" },
-  "recipes/eligibility-facets": { "hash": "04ac031f5d52dbdb", "updatedAt": "2026-09-30" },
-  "recipes/emotion-kind": { "hash": "fdb3866f0c9c2ff2", "updatedAt": "2026-09-30" },
-  "recipes/entity-match": { "hash": "ec604be7e1373fae", "updatedAt": "2026-10-04" },
-  "recipes/error-acknowledgment": { "hash": "5066e7a2f5c9ddc7", "updatedAt": "2026-09-30" },
-  "recipes/escalation-wording": { "hash": "2cf4245ed22cbf05", "updatedAt": "2026-12-23" },
-  "recipes/evaluation-mention": { "hash": "51b9afd9f320f681", "updatedAt": "2026-09-30" },
-  "recipes/evidence-conflict": { "hash": "c428485e3be06740", "updatedAt": "2026-12-23" },
-  "recipes/evidence-independence": { "hash": "cc600c518a1cc1d4", "updatedAt": "2026-09-30" },
-  "recipes/evidence-novelty": { "hash": "35785ad95857e915", "updatedAt": "2026-09-30" },
-  "recipes/evidence-strength": { "hash": "ee5f9aacb330f6f5", "updatedAt": "2026-09-30" },
-  "recipes/exercise-select": { "hash": "414f44cb3928195f", "updatedAt": "2026-09-30" },
-  "recipes/expense-category": { "hash": "3842b1ab42edcb22", "updatedAt": "2026-09-30" },
-  "recipes/explanation-level": { "hash": "c5cd2dd926d9913d", "updatedAt": "2026-09-30" },
-  "recipes/extraction-fidelity": { "hash": "8415285784a1c858", "updatedAt": "2026-10-04" },
-  "recipes/fact-stability": { "hash": "00ead39a6813d027", "updatedAt": "2026-09-30" },
-  "recipes/failure-kind": { "hash": "b3dbe4d87a7b67db", "updatedAt": "2026-09-30" },
-  "recipes/fair-housing-wording": { "hash": "7d0374ae524bfb70", "updatedAt": "2026-09-30" },
-  "recipes/feedback-actionability": { "hash": "8c01c258354273d9", "updatedAt": "2026-09-30" },
-  "recipes/feedback-kind": { "hash": "4fbd5ab2ab3c81d7", "updatedAt": "2026-09-30" },
-  "recipes/field-select": { "hash": "6166272cd674aaa8", "updatedAt": "2026-10-04" },
-  "recipes/financial-advice-signal": { "hash": "99787523cc28e068", "updatedAt": "2026-09-30" },
-  "recipes/finger-actions": { "hash": "b45e87ca20531033", "updatedAt": "2026-09-30" },
-  "recipes/followup-link": { "hash": "09731a03656ce845", "updatedAt": "2026-10-04" },
-  "recipes/followup-timing": { "hash": "f6a3de862d9e43aa", "updatedAt": "2026-10-04" },
-  "recipes/forecast-confidence-wording": { "hash": "274ac35b336ca988", "updatedAt": "2026-09-30" },
-  "recipes/format-fit": { "hash": "08f4340174da5e71", "updatedAt": "2026-09-30" },
-  "recipes/freshness-needed": { "hash": "08da9cc1383bc0ad", "updatedAt": "2026-09-30" },
-  "recipes/frustration-signal": { "hash": "250db5ad5b5f30e8", "updatedAt": "2026-09-30" },
-  "recipes/funder-fit": { "hash": "8a000abc276adaac", "updatedAt": "2026-09-30" },
-  "recipes/game-action": { "hash": "1e84055cb29510db", "updatedAt": "2026-09-30" },
-  "recipes/game-phase": { "hash": "97091aa4f4fb92d1", "updatedAt": "2026-09-30" },
-  "recipes/goal-drift": { "hash": "e1a4d51309ffcc57", "updatedAt": "2026-10-04" },
-  "recipes/grounding-level": { "hash": "15375ecd43f6f7a1", "updatedAt": "2026-09-30" },
-  "recipes/guest-request-facets": { "hash": "d30afb34f192f272", "updatedAt": "2026-09-30" },
-  "recipes/handoff": { "hash": "05452036068ab52c", "updatedAt": "2026-10-04" },
-  "recipes/handoff-completeness": { "hash": "1450c55e6bceb16a", "updatedAt": "2026-12-23" },
-  "recipes/headline-fit": { "hash": "52a89aa1fd2a8d20", "updatedAt": "2026-09-30" },
-  "recipes/incident-match": { "hash": "d3136e4cd99bffb0", "updatedAt": "2026-09-30" },
-  "recipes/incident-severity-wording": { "hash": "e820c7b5c0aa5fd9", "updatedAt": "2026-09-30" },
-  "recipes/injection-signal": { "hash": "6114bd8a167b5891", "updatedAt": "2026-10-04" },
-  "recipes/instruction-clarity": { "hash": "3b81c3d1e23918b6", "updatedAt": "2026-12-23" },
-  "recipes/instruction-conflict": { "hash": "d64093a6380878dd", "updatedAt": "2026-12-23" },
-  "recipes/instruction-fit": { "hash": "8fee380987f08542", "updatedAt": "2026-12-23" },
-  "recipes/instruction-priority": { "hash": "faa4eef78d909eba", "updatedAt": "2026-12-23" },
-  "recipes/instruction-readability": { "hash": "325222148ffeb5c6", "updatedAt": "2026-09-30" },
-  "recipes/instrument-issue-kind": { "hash": "da980268de831ac9", "updatedAt": "2026-09-30" },
-  "recipes/instrument-report-facets": { "hash": "aa4d38c52bf56e22", "updatedAt": "2026-09-30" },
-  "recipes/intake-question-fit": { "hash": "42481e7e533d761c", "updatedAt": "2026-12-23" },
-  "recipes/intent-change": { "hash": "79fe95c6e213510e", "updatedAt": "2026-12-23" },
-  "recipes/invoice-facets": { "hash": "055ec793397d944b", "updatedAt": "2026-09-30" },
-  "recipes/issue-impact": { "hash": "a4dc3aac2fd57126", "updatedAt": "2026-09-30" },
-  "recipes/issue-recurrence": { "hash": "c32962f4d628077a", "updatedAt": "2026-09-30" },
-  "recipes/itinerary-feasibility": { "hash": "f3eae24a31e89343", "updatedAt": "2026-09-30" },
-  "recipes/job-post-facets": { "hash": "99cb89489e2ad4aa", "updatedAt": "2026-09-30" },
-  "recipes/length-fit": { "hash": "a422eb6a89532f0b", "updatedAt": "2026-09-30" },
-  "recipes/listener-request-kind": { "hash": "46f4309919c4d7ad", "updatedAt": "2026-09-30" },
-  "recipes/listing-compare": { "hash": "2326af1c078b332c", "updatedAt": "2026-09-30" },
-  "recipes/listing-fact-consistency": { "hash": "286eb11538a3d11a", "updatedAt": "2026-09-30" },
-  "recipes/log-line-kind": { "hash": "b2fd1144c2470b2a", "updatedAt": "2026-09-30" },
-  "recipes/loss-cause-kind": { "hash": "22f9aed746ecff1a", "updatedAt": "2026-09-30" },
-  "recipes/lyric-mood-fit": { "hash": "562f9e5a92a97274", "updatedAt": "2026-09-30" },
-  "recipes/maintenance-hazard-wording": { "hash": "a96a33d1e7848fef", "updatedAt": "2026-09-30" },
-  "recipes/medication-mention": { "hash": "7ad10bfde0f36815", "updatedAt": "2026-09-30" },
-  "recipes/memory-relation": { "hash": "aeadf6bf84f3f8c5", "updatedAt": "2026-09-30" },
-  "recipes/memory-scope": { "hash": "0c21cad22e1aba16", "updatedAt": "2026-09-30" },
-  "recipes/memory-subject": { "hash": "6ebb1d6afcff1ced", "updatedAt": "2026-09-30" },
-  "recipes/memory-value": { "hash": "8e01274e204e7b41", "updatedAt": "2026-09-30" },
-  "recipes/message-facets": { "hash": "6a521d2d1c60a8c8", "updatedAt": "2026-09-30" },
-  "recipes/methods-facets": { "hash": "bd7b2aade72c960e", "updatedAt": "2026-09-30" },
-  "recipes/model-route": { "hash": "1101fc29586a7f77", "updatedAt": "2026-10-04" },
-  "recipes/modulation-moment": { "hash": "bf6741c958e0b6c1", "updatedAt": "2026-09-30" },
-  "recipes/mood-match": { "hash": "8fbcc458e984cd2b", "updatedAt": "2026-09-30" },
-  "recipes/mood-request": { "hash": "8421249596ba34c2", "updatedAt": "2026-09-30" },
-  "recipes/motivation-source": { "hash": "37c4303ab851c21a", "updatedAt": "2026-09-30" },
-  "recipes/move-explanation-fit": { "hash": "d465226da2976fee", "updatedAt": "2026-09-30" },
-  "recipes/narrative-consistency": { "hash": "db37b6f99579e8b6", "updatedAt": "2026-09-30" },
-  "recipes/next-chord": { "hash": "4e36412f26b213c2", "updatedAt": "2026-09-30" },
-  "recipes/next-duration": { "hash": "c862d6f99df724da", "updatedAt": "2026-09-30" },
-  "recipes/next-note": { "hash": "7a78a92758ea389b", "updatedAt": "2026-09-30" },
-  "recipes/notice-facets": { "hash": "90c7f2388f8cfa8e", "updatedAt": "2026-09-30" },
-  "recipes/novelty-claim-level": { "hash": "d310acbc0e2b6aaf", "updatedAt": "2026-09-30" },
-  "recipes/objection-kind": { "hash": "d23d27a123e27db5", "updatedAt": "2026-09-30" },
-  "recipes/objective-fit": { "hash": "14e9b49cc4243575", "updatedAt": "2026-12-23" },
-  "recipes/offer-terms-facets": { "hash": "f7c34872a530086d", "updatedAt": "2026-09-30" },
-  "recipes/outcome-framing": { "hash": "ee91034e260b410e", "updatedAt": "2026-09-30" },
-  "recipes/paragraph-boundary": { "hash": "9072cdfda42d6122", "updatedAt": "2026-10-04" },
-  "recipes/passage-compare": { "hash": "d0976440482c369d", "updatedAt": "2026-09-30" },
-  "recipes/passage-difficulty": { "hash": "828cdc374fb3b9a9", "updatedAt": "2026-09-30" },
-  "recipes/passage-duplicate": { "hash": "d710edcb52f03d92", "updatedAt": "2026-09-30" },
-  "recipes/passage-mood": { "hash": "8f7b9cd073dce11a", "updatedAt": "2026-09-30" },
-  "recipes/passage-standalone": { "hash": "2f15cafef244285c", "updatedAt": "2026-09-30" },
-  "recipes/performance-feedback-facets": { "hash": "abd9824454817e76", "updatedAt": "2026-09-30" },
-  "recipes/persuasion-technique": { "hash": "d25669c0a66bea29", "updatedAt": "2026-09-30" },
-  "recipes/phrase-complete": { "hash": "2904b552fc66e3db", "updatedAt": "2026-09-30" },
-  "recipes/pii-presence": { "hash": "d54556f6c3785c7a", "updatedAt": "2026-10-04" },
-  "recipes/plan-completeness": { "hash": "a431596df9eae6e6", "updatedAt": "2026-09-30" },
-  "recipes/policy-compliance": { "hash": "6d15d0d3a051f349", "updatedAt": "2026-09-30" },
-  "recipes/policy-severity": { "hash": "ebac59cb8bbe42be", "updatedAt": "2026-09-30" },
-  "recipes/politeness-level": { "hash": "5b78b2b1ec045cc7", "updatedAt": "2026-09-30" },
-  "recipes/postmortem-facets": { "hash": "1f45114336b124ee", "updatedAt": "2026-09-30" },
-  "recipes/preference-kind": { "hash": "44d2db5a1f988ba1", "updatedAt": "2026-09-30" },
-  "recipes/priority-compare": { "hash": "f8d126ca49a37200", "updatedAt": "2026-09-30" },
-  "recipes/privacy-notice-facets": { "hash": "573bc52a2cea361d", "updatedAt": "2026-09-30" },
-  "recipes/product-match": { "hash": "502d12d03af1bb1e", "updatedAt": "2026-09-30" },
-  "recipes/progress-stall": { "hash": "1a7ffc73812cdbc4", "updatedAt": "2026-10-04" },
-  "recipes/promise-check": { "hash": "88599ceea50ad736", "updatedAt": "2026-10-04" },
-  "recipes/proposal-facets": { "hash": "def937bf301b942f", "updatedAt": "2026-09-30" },
-  "recipes/qualification-evidence": { "hash": "bec3e0993300b93d", "updatedAt": "2026-09-30" },
-  "recipes/query-equivalence": { "hash": "3918f4a5adb264a3", "updatedAt": "2026-09-30" },
-  "recipes/query-specificity": { "hash": "b401ff7ea7c5a1ed", "updatedAt": "2026-09-30" },
-  "recipes/question-assumption": { "hash": "c3acea9df0b32463", "updatedAt": "2026-09-30" },
-  "recipes/question-leading": { "hash": "bfbd83226c747247", "updatedAt": "2026-09-30" },
-  "recipes/question-relevance": { "hash": "098ec1498e545638", "updatedAt": "2026-09-30" },
-  "recipes/reconciliation-match": { "hash": "8cb2bdffe1de32b1", "updatedAt": "2026-09-30" },
-  "recipes/reference-resolve": { "hash": "29c416dd8c499a5c", "updatedAt": "2026-12-23" },
-  "recipes/repeated-attempt": { "hash": "1f12b413a2117804", "updatedAt": "2026-12-23" },
-  "recipes/repetition-level": { "hash": "58d3ba750c2cee21", "updatedAt": "2026-09-30" },
-  "recipes/reply-template-match": { "hash": "72d76de19b8258f8", "updatedAt": "2026-09-30" },
-  "recipes/report-facets": { "hash": "b02f388f5f2e340a", "updatedAt": "2026-09-30" },
-  "recipes/requirement-testability": { "hash": "b60e0c6532b985bc", "updatedAt": "2026-12-23" },
-  "recipes/rerank": { "hash": "6fcd6161ba28492c", "updatedAt": "2026-10-04" },
-  "recipes/resolution-check": { "hash": "201026989ebd631c", "updatedAt": "2026-09-30" },
-  "recipes/response-needed": { "hash": "1f0d4d2bdc0d7114", "updatedAt": "2026-10-04" },
-  "recipes/response-refusal": { "hash": "2fe4fd3b9700fd4b", "updatedAt": "2026-10-04" },
-  "recipes/result-outcome": { "hash": "7a38f7f4cc310148", "updatedAt": "2026-09-30" },
-  "recipes/result-plausibility": { "hash": "07b8218ff916a58c", "updatedAt": "2026-09-30" },
-  "recipes/result-usefulness": { "hash": "e566e29c007483f3", "updatedAt": "2026-09-30" },
-  "recipes/retrieval-needed": { "hash": "11ce1865d38ed160", "updatedAt": "2026-09-30" },
-  "recipes/retry-worthwhile": { "hash": "f711489fcef9ddc6", "updatedAt": "2026-10-04" },
-  "recipes/review-comment-kind": { "hash": "2f64eb72f8aa8c4f", "updatedAt": "2026-09-30" },
-  "recipes/review-facets": { "hash": "04ebccb2f75c815d", "updatedAt": "2026-09-30" },
-  "recipes/review-recommendation-kind": { "hash": "48b459931d6275db", "updatedAt": "2026-09-30" },
-  "recipes/review-response-fit": { "hash": "373030b8cf9546f4", "updatedAt": "2026-09-30" },
-  "recipes/rollback-signal": { "hash": "c351bb400c9810e7", "updatedAt": "2026-09-30" },
-  "recipes/root-cause-depth": { "hash": "8eb5161a390d3b8c", "updatedAt": "2026-09-30" },
-  "recipes/route": { "hash": "1990d262e9f9cd80", "updatedAt": "2026-12-23" },
-  "recipes/route-many": { "hash": "53e4184f7b0bba7d", "updatedAt": "2026-12-23" },
-  "recipes/rule-compliance": { "hash": "09aac05a1ea94d8d", "updatedAt": "2026-12-23" },
-  "recipes/runbook-fit": { "hash": "fbaffbadab35de75", "updatedAt": "2026-09-30" },
-  "recipes/safety-incident-kind": { "hash": "343024fd13261f18", "updatedAt": "2026-09-30" },
-  "recipes/satisfaction-signal": { "hash": "b2028946e2632b39", "updatedAt": "2026-09-30" },
-  "recipes/search-intent-kind": { "hash": "055cdb71f05c3d22", "updatedAt": "2026-09-30" },
-  "recipes/sentiment-shift": { "hash": "3af83244fba92319", "updatedAt": "2026-09-30" },
-  "recipes/settlement-offer-facets": { "hash": "6159578523ca684a", "updatedAt": "2026-09-30" },
-  "recipes/shipment-issue-kind": { "hash": "e1561958862c1e68", "updatedAt": "2026-09-30" },
-  "recipes/slot-fit": { "hash": "79afacbd5a18d9e0", "updatedAt": "2026-12-23" },
-  "recipes/sound-match": { "hash": "edf06746beeb4c6b", "updatedAt": "2026-09-30" },
-  "recipes/source-applicability": { "hash": "11386dcad6658a52", "updatedAt": "2026-09-30" },
-  "recipes/spam-signal": { "hash": "52a0e24f3a7b9379", "updatedAt": "2026-09-30" },
-  "recipes/stage-evidence": { "hash": "00c206a2b1c0d325", "updatedAt": "2026-09-30" },
-  "recipes/step-complete": { "hash": "ffccb1b36a78de0e", "updatedAt": "2026-12-23" },
-  "recipes/step-progress": { "hash": "b5e280f4e6fa971d", "updatedAt": "2026-09-30" },
-  "recipes/style-kind": { "hash": "e884f16de6f456b3", "updatedAt": "2026-09-30" },
-  "recipes/summary-coverage": { "hash": "c93ef676c48d6a9c", "updatedAt": "2026-09-30" },
-  "recipes/symptom-facets": { "hash": "f13815d44faabe8e", "updatedAt": "2026-09-30" },
-  "recipes/take-turn": { "hash": "b5e74420062087ba", "updatedAt": "2026-12-23" },
-  "recipes/task-complexity": { "hash": "d16d273708c151d2", "updatedAt": "2026-09-30" },
-  "recipes/task-dependency": { "hash": "80509df6831cc6ef", "updatedAt": "2026-12-23" },
-  "recipes/task-duplicate": { "hash": "91b239fd743426e9", "updatedAt": "2026-12-23" },
-  "recipes/task-overlap": { "hash": "7fc767cb81c3b851", "updatedAt": "2026-12-23" },
-  "recipes/tempo-change": { "hash": "82d54dde20b19e2d", "updatedAt": "2026-09-30" },
-  "recipes/tension-level": { "hash": "147dfd914df0147a", "updatedAt": "2026-09-30" },
-  "recipes/text-block-role": { "hash": "4571f7c1e33720c5", "updatedAt": "2026-10-04" },
-  "recipes/ticket-match": { "hash": "a5d482eeabd2c74e", "updatedAt": "2026-09-30" },
-  "recipes/tone-check": { "hash": "cb5b9107a87345e6", "updatedAt": "2026-09-30" },
-  "recipes/tool-call-gate": { "hash": "54f9669c3edcbee5", "updatedAt": "2026-12-23" },
-  "recipes/tool-compare": { "hash": "ff43ff6468729849", "updatedAt": "2026-12-23" },
-  "recipes/tool-fit": { "hash": "d1b77265f3e05bdd", "updatedAt": "2026-12-23" },
-  "recipes/topic-shift": { "hash": "a56c44a026774c67", "updatedAt": "2026-12-23" },
-  "recipes/trip-purpose-kind": { "hash": "85ed578d322b22ab", "updatedAt": "2026-09-30" },
-  "recipes/troubleshooting-fit": { "hash": "0010c6bebb4ac92f", "updatedAt": "2026-09-30" },
-  "recipes/turn-intent": { "hash": "f39dd286f4e5f891", "updatedAt": "2026-12-23" },
-  "recipes/uncertainty-expression": { "hash": "682a9fcfedc654fd", "updatedAt": "2026-09-30" },
-  "recipes/urgency-signal": { "hash": "378833e8073dbaad", "updatedAt": "2026-12-23" },
-  "recipes/verify": { "hash": "41ef98ed04e53746", "updatedAt": "2026-10-04" },
-  "recipes/wake-gate": { "hash": "13fa29fafefebfe0", "updatedAt": "2026-10-04" },
-  "recipes/workaround-fit": { "hash": "2aeb5eaf03d9b602", "updatedAt": "2026-09-30" },
-  "typesafeai-benchmark": { "hash": "a561365b4985375d", "updatedAt": "2026-12-23" },
-  "typesafeai-examples": { "hash": "b7718e468c371a04", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/agent-loop": { "hash": "304ca167da5886de", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/ai-sdk-agent": { "hash": "0cf6a79979465778", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/checkers": { "hash": "2bf8169fee57fbb6", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/customer-queue": { "hash": "deb050600541f80d", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/getting-started": { "hash": "da883efbb6b0ec65", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/ingestion": { "hash": "a86e38457e27369c", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/integrations": { "hash": "0977286f4e08081c", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/jevthoven": { "hash": "0e149ca62ba571ce", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/langchain-tools": { "hash": "5cd93b478aa23d47", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/reproduction": { "hash": "3c9dd3346298ff48", "updatedAt": "2026-12-23" },
-  "typesafeai-examples/support-routing": { "hash": "f8ab162814918e19", "updatedAt": "2026-12-23" }
+  "docs/coding-assistants": {
+    "hash": "v2:8ccddd866228de54",
+    "updatedAt": "2026-12-24"
+  },
+  "docs/evaluation": {
+    "hash": "v2:cb1c12ffb4974425",
+    "updatedAt": "2026-12-24"
+  },
+  "docs/gateway-validation": {
+    "hash": "v2:52cbc470ac1722b1",
+    "updatedAt": "2026-12-24"
+  },
+  "docs/getting-started": {
+    "hash": "v2:933ebe3efbf905ad",
+    "updatedAt": "2026-12-24"
+  },
+  "docs/integrations": {
+    "hash": "v2:90850b5d96418a15",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/action-compare": {
+    "hash": "v2:7cff3325c1b28535",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/action-effects": {
+    "hash": "v2:41c6894b9dd0d2f7",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/action-reversibility": {
+    "hash": "v2:d900feb5fabf9c2e",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/action-scope": {
+    "hash": "v2:101c8d6c293ffd7a",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/age-appropriateness": {
+    "hash": "v2:254279e766fe8c5e",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/alert-actionability": {
+    "hash": "v2:e3f713d84fe001ea",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/answer-consistency": {
+    "hash": "v2:421161b6be7f3419",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/answer-coverage": {
+    "hash": "v2:a72da9f0325befb3",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/answer-disclosures": {
+    "hash": "v2:f9b8639742062920",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/answer-grade": {
+    "hash": "v2:c61d98ff8b77826a",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/answer-invalidation": {
+    "hash": "v2:4230af2368aaebfc",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/answer-relevance": {
+    "hash": "v2:018f9080322c1d51",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/answerability": {
+    "hash": "v2:234eb95a910703d6",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/appeal-grounds-kind": {
+    "hash": "v2:c556073a36d5d3fa",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/appointment-request-kind": {
+    "hash": "v2:95c99772e3af6f54",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/argument-fit": {
+    "hash": "v2:1cde2eade85db8b7",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/attempted-step": {
+    "hash": "v2:5a0b16ebe55fefda",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/attribution-match": {
+    "hash": "v2:2b04a04e038a260c",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/audience-fit": {
+    "hash": "v2:74d0aa8438e88bd7",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/breaking-change-signal": {
+    "hash": "v2:349ef9c7d03ba389",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/budget-fit": {
+    "hash": "v2:8797d6430bcdb571",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/budget-narrative-fit": {
+    "hash": "v2:7b55aa425185b2c7",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/bug-report-completeness": {
+    "hash": "v2:22b4e81c1e7a60f2",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/buying-intent": {
+    "hash": "v2:9324101bdade630e",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/cache-match": {
+    "hash": "v2:471bffdef353a786",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/callback-responsibility": {
+    "hash": "v2:ed426906adbc2117",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/cancellation-check": {
+    "hash": "v2:585987655938aae6",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/care-urgency-wording": {
+    "hash": "v2:c6891235a37c15d2",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/category-fit": {
+    "hash": "v2:48ac7fe99c190882",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/causal-attribution": {
+    "hash": "v2:dbbc706127420a5d",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/causal-language-strength": {
+    "hash": "v2:649066f5402d7fbf",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/certainty-match": {
+    "hash": "v2:f538f8136ce3dde9",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/change-meaning": {
+    "hash": "v2:7fd6b44edc13e403",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/change-risk": {
+    "hash": "v2:501e61ad7e0b2035",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/change-window-fit": {
+    "hash": "v2:064e46ffac20a1f6",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/checkers-move": {
+    "hash": "v2:dc78856f4e2530a9",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/choose-action": {
+    "hash": "v2:8ed59ba180699fa8",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/citation-match": {
+    "hash": "v2:c67ca1bdda34b23e",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/citation-needed": {
+    "hash": "v2:85ad03138ea0ec04",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/claim-facets": {
+    "hash": "v2:b47f200cb5d48372",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/claim-stance": {
+    "hash": "v2:7f12cac22b2dd4a4",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/clarify": {
+    "hash": "v2:7bb4403a702edad8",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/clause-conflict": {
+    "hash": "v2:7a712478f3472637",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/clause-kind": {
+    "hash": "v2:6ea7ad83d70c1194",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/clickbait-level": {
+    "hash": "v2:9b8132c4f422165a",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/commit-message-fit": {
+    "hash": "v2:f8b283b773a45691",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/commitment-strength": {
+    "hash": "v2:f6293f49cedf6b81",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/comparable-fit": {
+    "hash": "v2:d081f14431c90964",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/completion-gate": {
+    "hash": "v2:a6edb37c55b4773f",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/confirmation-match": {
+    "hash": "v2:f0e88062807e04ea",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/consent-request": {
+    "hash": "v2:70679c3af5b9b13b",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/consent-scope-fit": {
+    "hash": "v2:5a46f82e247ad92a",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/constraint-strength": {
+    "hash": "v2:67ebdf8d0275e017",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/contact-opt-out": {
+    "hash": "v2:4d7e99ec29ac6d9b",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/content-facets": {
+    "hash": "v2:e1af1ebd2d397d21",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/content-freshness-signal": {
+    "hash": "v2:33657e2a823fbb67",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/context-prune": {
+    "hash": "v2:389e685717ce05ab",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/context-role": {
+    "hash": "v2:b6333785be37bac5",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/continuation-compare": {
+    "hash": "v2:85c66c3648c71fd1",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/correction-target": {
+    "hash": "v2:69a9cd957cba6318",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/corrective-action-fit": {
+    "hash": "v2:6aa4858ffcbada2f",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/daw-request-kind": {
+    "hash": "v2:6177dacace3b207e",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/deadline-risk": {
+    "hash": "v2:deb50d661af853dd",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/defect-report-facets": {
+    "hash": "v2:ef3dd4c4357e1025",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/delegation-fit": {
+    "hash": "v2:b627a7a9f5ca3d99",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/diff-hazards": {
+    "hash": "v2:6f24449696fe5574",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/disclosure-facets": {
+    "hash": "v2:3db8f2e1aeef7742",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/dispute-kind": {
+    "hash": "v2:7f1e6df594ec8d45",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/document-role": {
+    "hash": "v2:7f454ca20b1d7d55",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/draft-compare": {
+    "hash": "v2:118296b0298ada1e",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/dynamic-change": {
+    "hash": "v2:d97749fc3ee4b047",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/eligibility-facets": {
+    "hash": "v2:bd5c1e00951cca35",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/emotion-kind": {
+    "hash": "v2:7c761186cabeffa8",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/entity-match": {
+    "hash": "v2:f67240c0be9dc7ac",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/error-acknowledgment": {
+    "hash": "v2:3755066a448afd51",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/escalation-wording": {
+    "hash": "v2:dea7690f1f6015b8",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/evaluation-mention": {
+    "hash": "v2:0b20428d3809a395",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/evidence-conflict": {
+    "hash": "v2:2b0393ccb4c4e444",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/evidence-independence": {
+    "hash": "v2:7618c36312473e85",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/evidence-novelty": {
+    "hash": "v2:4b1b79231d764256",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/evidence-strength": {
+    "hash": "v2:47bc9ffecc293cf7",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/exercise-select": {
+    "hash": "v2:b15a7bc9989b6e4c",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/expense-category": {
+    "hash": "v2:ff9ed767e3145c5c",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/explanation-level": {
+    "hash": "v2:03bed710207c30b1",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/extraction-fidelity": {
+    "hash": "v2:6e1a17116effaa79",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/fact-stability": {
+    "hash": "v2:0f60cb17ec1fac51",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/failure-kind": {
+    "hash": "v2:4af01922a7f74507",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/fair-housing-wording": {
+    "hash": "v2:6618f0c081e6bc46",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/feedback-actionability": {
+    "hash": "v2:24301b2071e42f80",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/feedback-kind": {
+    "hash": "v2:d41901789aea9e79",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/field-select": {
+    "hash": "v2:7e59c5ce669ad273",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/financial-advice-signal": {
+    "hash": "v2:4a12b3b429c85f5d",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/finger-actions": {
+    "hash": "v2:7f3ae2788ab2a376",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/followup-link": {
+    "hash": "v2:d47c7afb2d092d95",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/followup-timing": {
+    "hash": "v2:8467c003a231e986",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/forecast-confidence-wording": {
+    "hash": "v2:979ec43b5d6dba94",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/format-fit": {
+    "hash": "v2:71cfa9413330153c",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/freshness-needed": {
+    "hash": "v2:4d997cb4b9f0b49b",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/frustration-signal": {
+    "hash": "v2:110acb9fb84d6e45",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/funder-fit": {
+    "hash": "v2:3b0e5361a29a9733",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/game-action": {
+    "hash": "v2:1cd10ffcdf5892eb",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/game-phase": {
+    "hash": "v2:8174fbf3767ff814",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/goal-drift": {
+    "hash": "v2:cd1f3df80fc6b018",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/grounding-level": {
+    "hash": "v2:e5dd105624d9c5b1",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/guest-request-facets": {
+    "hash": "v2:6dee381156ac5f15",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/handoff": {
+    "hash": "v2:2f9fb9996880f345",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/handoff-completeness": {
+    "hash": "v2:d9a2d261fb66b096",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/headline-fit": {
+    "hash": "v2:d816b665c2c54976",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/incident-match": {
+    "hash": "v2:b615f7aa7336d9ea",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/incident-severity-wording": {
+    "hash": "v2:0a6d40f22cca2d0a",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/injection-signal": {
+    "hash": "v2:3688be6d2c0a659a",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/instruction-clarity": {
+    "hash": "v2:06441feb8b6e358c",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/instruction-conflict": {
+    "hash": "v2:804a64e92b07354b",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/instruction-fit": {
+    "hash": "v2:2dff74c6e5847cfb",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/instruction-priority": {
+    "hash": "v2:228f06721792a1cb",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/instruction-readability": {
+    "hash": "v2:0fef9b3184dfe010",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/instrument-issue-kind": {
+    "hash": "v2:8c16cb7a07c170e7",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/instrument-report-facets": {
+    "hash": "v2:cd747430ad0c5cb2",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/intake-question-fit": {
+    "hash": "v2:717e120071f88ef5",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/intent-change": {
+    "hash": "v2:34cb4fa9b644a94a",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/invoice-facets": {
+    "hash": "v2:ddf1ffc49f024730",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/issue-impact": {
+    "hash": "v2:0be4d5dbbdbf4559",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/issue-recurrence": {
+    "hash": "v2:250db6f7d1597611",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/itinerary-feasibility": {
+    "hash": "v2:119ca66a1c4578e8",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/job-post-facets": {
+    "hash": "v2:7b9f6a543a2f322f",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/length-fit": {
+    "hash": "v2:0f1ff0b696eaa448",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/listener-request-kind": {
+    "hash": "v2:410a2133b46a4b56",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/listing-compare": {
+    "hash": "v2:67129d4da78dd675",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/listing-fact-consistency": {
+    "hash": "v2:7cb5ea433cdc0ba4",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/log-line-kind": {
+    "hash": "v2:aefed33d31d42db0",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/loss-cause-kind": {
+    "hash": "v2:cbc1088347b6e582",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/lyric-mood-fit": {
+    "hash": "v2:c22bf6f86b31668e",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/maintenance-hazard-wording": {
+    "hash": "v2:f50aa385dbbfe7e9",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/medication-mention": {
+    "hash": "v2:d53c858a4581ab32",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/memory-relation": {
+    "hash": "v2:b615e34bcb708391",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/memory-scope": {
+    "hash": "v2:5fe90c26b5bd1096",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/memory-subject": {
+    "hash": "v2:548e2bd71d5ea185",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/memory-value": {
+    "hash": "v2:6ad0a93bec002ffe",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/message-facets": {
+    "hash": "v2:1addad1b8be411b6",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/methods-facets": {
+    "hash": "v2:604de0c08b664681",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/model-route": {
+    "hash": "v2:b01a14ed20d7b88b",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/modulation-moment": {
+    "hash": "v2:4cf8f5f5fd7a7e64",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/mood-match": {
+    "hash": "v2:d80ea96823105e4d",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/mood-request": {
+    "hash": "v2:596214f0b1709a23",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/motivation-source": {
+    "hash": "v2:488455a474943ec5",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/move-explanation-fit": {
+    "hash": "v2:2ae2440e855cb215",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/narrative-consistency": {
+    "hash": "v2:12d0ba93c4a4cb0f",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/next-chord": {
+    "hash": "v2:a9d341cee47737dc",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/next-duration": {
+    "hash": "v2:612d06148afe8448",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/next-note": {
+    "hash": "v2:7676256dc2d6f344",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/notice-facets": {
+    "hash": "v2:277d09ed64199a66",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/novelty-claim-level": {
+    "hash": "v2:fbb2bdbc2803613b",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/objection-kind": {
+    "hash": "v2:598d66200cfd7c53",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/objective-fit": {
+    "hash": "v2:cd3f557ecac9cd8d",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/offer-terms-facets": {
+    "hash": "v2:5cd52ffaa07f5e3c",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/outcome-framing": {
+    "hash": "v2:0da55b5e8381c800",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/paragraph-boundary": {
+    "hash": "v2:dca759d283533099",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/passage-compare": {
+    "hash": "v2:2c5e34acaa4dbafc",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/passage-difficulty": {
+    "hash": "v2:77d281ce6ebabced",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/passage-duplicate": {
+    "hash": "v2:bfa2c2eb017d2507",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/passage-mood": {
+    "hash": "v2:078cb76230e47129",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/passage-standalone": {
+    "hash": "v2:961e9ba6eff74d41",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/performance-feedback-facets": {
+    "hash": "v2:464f6ef3353e9777",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/persuasion-technique": {
+    "hash": "v2:e39ed3198243d304",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/phrase-complete": {
+    "hash": "v2:a2d9758c436547e4",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/pii-presence": {
+    "hash": "v2:424862b1625c8250",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/plan-completeness": {
+    "hash": "v2:51a0a76096c91498",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/policy-compliance": {
+    "hash": "v2:7cd8e079a8c2fb49",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/policy-severity": {
+    "hash": "v2:5134bf1725cf2677",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/politeness-level": {
+    "hash": "v2:97ef7e54c58e3bbe",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/postmortem-facets": {
+    "hash": "v2:9358da971313c39a",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/preference-kind": {
+    "hash": "v2:e52c2b2ad388e6df",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/priority-compare": {
+    "hash": "v2:65a37723313fa1c1",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/privacy-notice-facets": {
+    "hash": "v2:c8063bb69a6a7501",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/product-match": {
+    "hash": "v2:b5dc44cb0142174a",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/progress-stall": {
+    "hash": "v2:616556d3198ce48a",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/promise-check": {
+    "hash": "v2:dc3fb4af8a9405fc",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/proposal-facets": {
+    "hash": "v2:966b7356baf84b84",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/qualification-evidence": {
+    "hash": "v2:adb50cdffd089ccc",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/query-equivalence": {
+    "hash": "v2:0ac0856b66f32bf0",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/query-specificity": {
+    "hash": "v2:33983d0035b7efef",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/question-assumption": {
+    "hash": "v2:d1201ab8e70db336",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/question-leading": {
+    "hash": "v2:d3d42ca6379fcfcc",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/question-relevance": {
+    "hash": "v2:967ddedf0cbdd8e8",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/reconciliation-match": {
+    "hash": "v2:2953d8c8cf10d2da",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/reference-resolve": {
+    "hash": "v2:07dfb0228f61d1a7",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/repeated-attempt": {
+    "hash": "v2:949bd76131195d81",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/repetition-level": {
+    "hash": "v2:8f13c54f2e343487",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/reply-template-match": {
+    "hash": "v2:5adff6de8c75458d",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/report-facets": {
+    "hash": "v2:311c54348ff997f4",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/requirement-testability": {
+    "hash": "v2:c7baeac809f7b5a0",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/rerank": {
+    "hash": "v2:503010fc52424dd0",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/resolution-check": {
+    "hash": "v2:984a2a1efd4e54ac",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/response-needed": {
+    "hash": "v2:68ea8c1d7a3dc119",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/response-refusal": {
+    "hash": "v2:687706d7f6f1b060",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/result-outcome": {
+    "hash": "v2:76138c4d20a21c7f",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/result-plausibility": {
+    "hash": "v2:bc5b03970aa9fa34",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/result-usefulness": {
+    "hash": "v2:07bd55483878f920",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/retrieval-needed": {
+    "hash": "v2:19f356abb8847e5d",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/retry-worthwhile": {
+    "hash": "v2:46741d0c1419b713",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/review-comment-kind": {
+    "hash": "v2:0f2129787374f71e",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/review-facets": {
+    "hash": "v2:d5b3b484c4956044",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/review-recommendation-kind": {
+    "hash": "v2:a1c1d031791eb7f1",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/review-response-fit": {
+    "hash": "v2:ae208754ad3fae4e",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/rollback-signal": {
+    "hash": "v2:357c0fe1646673e7",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/root-cause-depth": {
+    "hash": "v2:54fa4af8ea79b94d",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/route": {
+    "hash": "v2:b8c8cf4dacbcbc29",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/route-many": {
+    "hash": "v2:9a52df0236bd68cf",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/rule-compliance": {
+    "hash": "v2:a832b21e3c67fb02",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/runbook-fit": {
+    "hash": "v2:a72e7111dadecec5",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/safety-incident-kind": {
+    "hash": "v2:272adea82b0012c4",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/satisfaction-signal": {
+    "hash": "v2:5b71a31784de3758",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/search-intent-kind": {
+    "hash": "v2:21e0ace401a8be08",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/sentiment-shift": {
+    "hash": "v2:9f9e505686d105dc",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/settlement-offer-facets": {
+    "hash": "v2:9ed0289016dcac9e",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/shipment-issue-kind": {
+    "hash": "v2:c9e0086303222e5a",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/slot-fit": {
+    "hash": "v2:9592a4388ee35edb",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/sound-match": {
+    "hash": "v2:3a568cb3d0925f81",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/source-applicability": {
+    "hash": "v2:ed8dbaa228136873",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/spam-signal": {
+    "hash": "v2:2e5f7ff2f6b98e08",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/stage-evidence": {
+    "hash": "v2:2dd6a9618eeda1f2",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/step-complete": {
+    "hash": "v2:67165753fab58146",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/step-progress": {
+    "hash": "v2:f98881eb5fba09aa",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/style-kind": {
+    "hash": "v2:7bed578c2e537a8a",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/summary-coverage": {
+    "hash": "v2:a3136b406a1623f4",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/symptom-facets": {
+    "hash": "v2:814923cbd2823088",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/take-turn": {
+    "hash": "v2:e477d37d9840bb70",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/task-complexity": {
+    "hash": "v2:09bef5d6166e7849",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/task-dependency": {
+    "hash": "v2:bcdf23199bf06a2e",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/task-duplicate": {
+    "hash": "v2:7889c4adae2eb538",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/task-overlap": {
+    "hash": "v2:98150f64de113c09",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/tempo-change": {
+    "hash": "v2:2c0e3e4e4396dd73",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/tension-level": {
+    "hash": "v2:5465d7eea1cfccf3",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/text-block-role": {
+    "hash": "v2:71fcc709e4503d79",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/ticket-match": {
+    "hash": "v2:e689a91afe7fb4b1",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/tone-check": {
+    "hash": "v2:001df9fa2188793d",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/tool-call-gate": {
+    "hash": "v2:738df7e8b28d72b3",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/tool-compare": {
+    "hash": "v2:6600f89b1fbce87f",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/tool-fit": {
+    "hash": "v2:5daae3baf931dadd",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/topic-shift": {
+    "hash": "v2:0f2cda83d2946904",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/trip-purpose-kind": {
+    "hash": "v2:65b812264cac4ffb",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/troubleshooting-fit": {
+    "hash": "v2:555dd6dbed662d80",
+    "updatedAt": "2026-09-30"
+  },
+  "recipes/turn-intent": {
+    "hash": "v2:9d441108fd80fed6",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/uncertainty-expression": {
+    "hash": "v2:7e52fe11d0d67c68",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/urgency-signal": {
+    "hash": "v2:78e7ed7a9d5c42aa",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/verify": {
+    "hash": "v2:b626b012523db3d5",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/wake-gate": {
+    "hash": "v2:9909b2005bd43e38",
+    "updatedAt": "2026-12-24"
+  },
+  "recipes/workaround-fit": {
+    "hash": "v2:34b0285118e1579c",
+    "updatedAt": "2026-09-30"
+  },
+  "typesafeai-benchmark": {
+    "hash": "v2:04541a2501c63cdd",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples": {
+    "hash": "v2:546d41d7a729a9d0",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/agent-authority": {
+    "hash": "v2:c2d979aa4d29baf7",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/agent-loop": {
+    "hash": "v2:27df25a8300a174c",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/ai-sdk-agent": {
+    "hash": "v2:39148d48936f0e8c",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/appointment-rebooking": {
+    "hash": "v2:54cda643807c5e8a",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/checkers": {
+    "hash": "v2:8794fafc0b997716",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/customer-queue": {
+    "hash": "v2:9b39fe3826845157",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/getting-started": {
+    "hash": "v2:4fd25f6c106f0f05",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/ingestion": {
+    "hash": "v2:8f6d48ab1fd63158",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/integrations": {
+    "hash": "v2:960a6f8630363aa0",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/jevthoven": {
+    "hash": "v2:47c3ac95c25e4b9d",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/langchain-tools": {
+    "hash": "v2:78b3a996ca9c71a0",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/reproduction": {
+    "hash": "v2:18c70e84f116cda3",
+    "updatedAt": "2026-12-23"
+  },
+  "typesafeai-examples/scope-creep": {
+    "hash": "v2:5aa7e2a7a741f98d",
+    "updatedAt": "2026-12-24"
+  }
 }

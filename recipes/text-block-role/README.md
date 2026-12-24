@@ -127,7 +127,7 @@ These authored cases are not independent human validation. Related variants are 
 
 The lowest threshold reaching 95% accuracy on ready results is 0.8.
 
-Run `npm run eval -- text-block-role` to save new results and update this guide. The full report, including misses, is in [evals/results/text-block-role.json](../../evals/results/text-block-role.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/text-block-role.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

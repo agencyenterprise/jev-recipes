@@ -144,7 +144,7 @@ A case counts as correct only when every item in it is right. Across the 179 ind
 
 The lowest threshold reaching 95% accuracy on ready results is 0.65.
 
-Run `npm run eval -- model-route` to save new results and update this guide. The full report, including misses, is in [evals/results/model-route.json](../../evals/results/model-route.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/model-route.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 
