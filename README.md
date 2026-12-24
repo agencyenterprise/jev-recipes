@@ -298,20 +298,6 @@ const result = await route({ request, routes }, { client, model: 'my-local-model
 
 The `model` option selects a model on that server. Recipes check every response against the same schemas, so a server that returns malformed data causes an error rather than a silent wrong answer.
 
-### Build a complete support conversation
-
-The [support conversation starter](https://github.com/agencyenterprise/jev-recipes/blob/main/examples/support-routing/README.md) is a small web application. It checks a customer message for missing details, asks a follow-up question and continues with the customer's answer. It then proposes a team or asks a person to review the conversation.
-
-```sh
-cd examples/support-routing
-npm ci --ignore-scripts
-npm run dev
-```
-
-Open `http://localhost:3000` and choose **Ask and continue**. This folder works on its own and does not need the rest of the repository to be built. Edit `config.mjs` to set your teams, required details, questions and review policy. Run `npm run demo` for a command-line version. Saved scenarios work without an API key; the starter's guide explains live calls.
-
-A separate, experimental [comparison of rules, Jev and a fallback](https://github.com/agencyenterprise/jev-recipes/blob/main/evals/support-routing/README.md) covers single-message routing only, not this conversation flow.
-
 ## Examples and applications
 
 <a id="play-a-simulation"></a>

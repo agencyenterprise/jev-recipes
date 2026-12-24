@@ -1,6 +1,6 @@
 # Build something with Jev
 
-Start with a simulation to see a decision change what an application does. To try the code in your own project, copy the [support starter](support-routing/README.md) or the [version-pinned reproduction](reproduction/README.md). Both have their own package and setup instructions.
+Start with a simulation to see a decision change what an application does. The simulations and workflows below use the package built from this checkout. To reproduce a problem with a specific npm release, use the [standalone reproduction](reproduction/README.md). It has its own pinned dependency and setup instructions.
 
 ## Play a simulation
 

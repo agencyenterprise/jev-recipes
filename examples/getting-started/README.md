@@ -12,9 +12,9 @@ To inspect a single saved decision, run `npx jev-recipes demo route`. Use `npx j
 
 ## Route work
 
-For a complete conversation, start with the [portable support starter](../support-routing/README.md). It uses `clarify` to ask for missing details, resumes with the customer's answer, and uses `route` when the required information is present. An unresolved answer goes to review. Configuration and workflow code are included, with no repository build required.
-
 Supply the incoming request and descriptions of the teams you can route to. Dispatch only a ready result. Send uncertainty or provider failure to your review queue.
+
+If you need more information before routing, the [customer queue example](../customer-queue/README.md#ask-only-for-missing-information) shows how to use `clarify` to choose a follow-up question. Keep the original request and the customer's answer together for the next decision.
 
 ## Select evidence
 

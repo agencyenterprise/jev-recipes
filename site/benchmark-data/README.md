@@ -68,7 +68,7 @@ Keep the existing snapshots. Record each model again on the expanded dataset. A 
 
 ## How a benchmark is built
 
-1. The [dataset loader](../../evals/lib/harness.mjs) finds every single-recipe dataset and validates all cases before the first request. Only development cases are scored. The workflow dataset in `evals/support-routing/` is not included.
+1. The [dataset loader](../../evals/lib/harness.mjs) finds every single-recipe dataset and validates all cases before the first request. Only development cases are scored.
 2. The [benchmark runner](../../evals/benchmark.mjs) looks for saved evidence from a focused evaluation or a previous attempt under `evals/runs/benchmarks/<model>/<date>/<recipe>/`. A run is reused only if it has no failed cases and matches on UTC date, model, package version, recipe implementation, development cases, scoring revision and the default confidence policy. Any recipe without a match is run live.
 3. The [importer](import.mjs) checks that every request named the model and every response came from it. It replays each recording offline and confirms the cases match the public dataset before any guide or baseline changes.
 4. The [results writer](../../evals/lib/results.mjs) uses those recordings to update evidence, guides and regression baselines. It saves the snapshot in `records/` and reads it back to verify it. The snapshot stores the model, date, package version, scoring revision, split, fingerprints, per-case outcomes and `route-many` ticket counts. Raw requests and responses stay out of the site.

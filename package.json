@@ -1055,7 +1055,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "clean": "rimraf dist",
+    "clean": "node scripts/clean.mjs",
     "generate": "node scripts/generate.mjs",
     "generate:check": "node scripts/generate.mjs --check",
     "docs": "node scripts/generate.mjs --docs",
@@ -1108,7 +1108,6 @@
     "ai": "^7.0.137",
     "marked": "^18.1.0",
     "prettier": "3.9.10",
-    "rimraf": "6.1.3",
     "typescript": "~6.0.3",
     "vite": "8.3.4",
     "vitest": "5.0.3"

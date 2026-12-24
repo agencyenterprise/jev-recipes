@@ -552,10 +552,6 @@ For the featured recipes `action-effects`, `completion-gate` and `context-prune`
 
 Catalog and CLI descriptions include an `evidence` object built from the same saved reports as the website. Its `kind` describes where the labels came from and whether the measurement is current, for example `synthetic`, `public-dataset`, `human-reviewed`, `earlier` or `fixture`. The separate `experimental` flag is `true` when no current acceptance policy exists or when it was not met. A current report on a public dataset does not mean that the labels were independently reviewed.
 
-## Compare an application workflow
-
-The [support-routing comparison](../evals/support-routing/README.md) evaluates a whole application workflow rather than a single recipe. It uses `workflow-cases.jsonl` to compare strategies for routing a single message: keyword rules, Jev alone, and Jev with a fallback to a larger model. It records both stages, reuses the same primary Jev response for both model strategies, reports review and failure separately, and refuses to replay when a required fallback response was never recorded. Its runner is separate from the single-recipe commands.
-
 ## Independent calibration study
 
 A model is **calibrated** when its stated confidence matches how often it is right: answers given with 90% confidence should be correct about 90% of the time. Jev is reported to be trained on undisclosed synthetic data and is claimed to return calibrated probabilities. An independent study tested this claim with a synthetic dataset of emails whose statistical properties were known in advance.

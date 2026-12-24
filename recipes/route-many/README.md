@@ -211,4 +211,4 @@ If one batch fails, the whole call rejects. Retry at the caller level, or split 
 
 ## Build a conversation
 
-Use this recipe for independent requests, not consecutive turns in one conversation. For questions that gather missing details before routing, see the [support conversation starter](../../examples/support-routing/README.md).
+Each request in a batch should stand on its own. If a customer answers a follow-up question, combine the answer with the original request and send them to [`route`](../route/README.md#build-a-conversation) as a single request.

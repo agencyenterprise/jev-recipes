@@ -134,7 +134,7 @@ console.log('Verified ' + ids.length + ' installed recipe imports, root exports,
     filter: (source) => {
       const name = basename(source);
       return (
-        !['node_modules', '.next', 'next-env.d.ts'].includes(name) &&
+        name !== 'node_modules' &&
         !(name.startsWith('.env') && name !== '.env.example') &&
         !name.endsWith('.tsbuildinfo')
       );
@@ -147,25 +147,11 @@ console.log('Verified ' + ids.length + ' installed recipe imports, root exports,
     'agent-loop',
     'ai-sdk-agent',
     'langchain-tools',
-    'support-routing',
   ])
     await run(process.execPath, [`examples/${example}/run.mjs`], {
       cwd: consumer,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
-  await run(
-    process.execPath,
-    [
-      '--test',
-      'examples/support-routing/tests/conversation.test.mjs',
-      'examples/support-routing/tests/web.test.mjs',
-    ],
-    {
-      cwd: consumer,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    },
-  );
-  console.log('Verified the support conversation starter against the installed package.');
   const cli = join(packageRoot, 'dist/cli/index.js');
   for (const args of [
     ['--version'],

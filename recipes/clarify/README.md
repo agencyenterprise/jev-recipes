@@ -157,4 +157,4 @@ Your application supplies the requirements and maps their IDs to follow-up quest
 
 ## Build a conversation
 
-Requirements and question text belong to the application. The starter asks the first unresolved requirement, includes the answer on the next turn, and sends an unresolved answer to review instead of asking again. See the [support conversation starter](../../examples/support-routing/README.md).
+The [customer queue example](../../examples/customer-queue/README.md#ask-only-for-missing-information) pairs each requirement with a question and proposes the first one the customer still needs to answer. Keep the original request and the answer together on the next turn. If the answer leaves the same requirement unresolved, send it to review.

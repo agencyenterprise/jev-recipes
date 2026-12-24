@@ -160,4 +160,4 @@ Routes with overlapping descriptions can be difficult to distinguish. Describe t
 
 ## Build a conversation
 
-Use `route` for one request. Use `route-many` for independent requests in a batch. When the application needs missing details before routing, compose `clarify` with `route` as shown in the [support conversation starter](../../examples/support-routing/README.md).
+Use `route` for one request and [`route-many`](../route-many/README.md) for a batch of independent requests. If a request needs more detail, use [`clarify`](../clarify/README.md#build-a-conversation) to identify what to ask. Pass the original request and the customer's answer to `route` once you have the required information.

@@ -7,48 +7,6 @@ export const examples = [
   scopeCreep,
   appointmentRebooking,
   {
-    id: 'support-routing',
-    title: 'Route a vague support request',
-    summary: 'See how one follow-up answer changes who should handle a ticket.',
-    kind: 'Saved example',
-    model: 'Offline fixture',
-    source: 'examples/support-routing/conversation.mjs',
-    recipes: ['clarify', 'route'],
-    scenarios: [
-      {
-        label: 'Clear answer',
-        input: '“Something is wrong. Can you help?”',
-        steps: [
-          { recipe: 'clarify', decision: 'The issue is missing. The app asks what happened.' },
-          {
-            recipe: 'clarify',
-            decision: '“The app crashes when I export a report” explains the issue.',
-          },
-          { recipe: 'route', decision: 'An export crash fits the technical queue.' },
-        ],
-        outcome: 'The app suggests sending the ticket to technical support.',
-      },
-      {
-        label: 'Still unclear',
-        input: '“Something is wrong. Can you help?”',
-        steps: [
-          { recipe: 'clarify', decision: 'The issue is missing. The app asks what happened.' },
-          { recipe: 'clarify', decision: '“It just does not work” leaves the issue unclear.' },
-        ],
-        outcome: 'The app requests human review and skips a repeat question.',
-      },
-      {
-        label: 'Two issues',
-        input: '“Please refund the duplicate charge. Separately, exports crash.”',
-        steps: [
-          { recipe: 'clarify', decision: 'The customer describes both problems clearly.' },
-          { recipe: 'route', decision: 'No single queue covers both requests.' },
-        ],
-        outcome: 'A support rep can split the ticket between billing and technical support.',
-      },
-    ],
-  },
-  {
     id: 'ai-sdk-agent',
     title: 'Require approval before a release',
     summary:

@@ -162,8 +162,6 @@ Before you describe another model as compatible, follow these steps:
 
 Keep compatibility separate from accuracy and calibration. An alias alone does not establish that the model version is stable.
 
-The [support routing evaluator](../evals/support-routing/README.md) uses Gateway structured chat completions for its [fallback step](../evals/support-routing/fallback.mjs). The primary recipe still requires a System One client. See [Vercel structured outputs](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/structured-outputs).
-
 ## Observe calls without logging customer content
 
 The [shared example recorder](../examples/shared/decisions.mjs) supports client injection, cancellation, elapsed time, model and token metadata, and an optional `onDecision` observer. The [customer queue](../examples/customer-queue/README.md#observe-decisions) shows how to use it. By default, its events omit raw inputs, outputs and provider error text. An observer that fails does not change the decision. The recorder is example code. It is not a runtime dependency of the package or a hosted telemetry service.

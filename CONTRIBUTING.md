@@ -32,7 +32,7 @@ Contributions are accepted under the project's [MIT license](LICENSE).
 
 ## Set up
 
-Use Node.js 22.23.4 or newer. From the repository root, run `make setup` once, or run the two `npm ci` commands it wraps if you do not have Make.
+Use Node.js 22.23.4 or newer. From the repository root, run `make setup` once to install the locked development packages. Without Make, run `npm ci --ignore-scripts`.
 
 Make is optional. Each target is a shortcut for an npm script or Node command; `make help` lists the targets and the [Makefile](Makefile) shows what each one runs. GNU Make 3.81 or newer works. On Windows without Make, run the matching [package script](package.json) directly, for example `npm run ci` for `make ci`.
 
@@ -51,7 +51,7 @@ Make is optional. Each target is a shortcut for an npm script or Node command; `
 | Check the installable npm archive     | `make pack-check`             |
 | Run the full verification pipeline    | `make ci`                     |
 
-`make setup` installs the root dependencies and the standalone support starter's locked dependencies. Run `make build` before commands that consume `dist/`, including dataset validation, [live evaluations](#model-evaluation) and individual tooling tests. `make site` and `make ci` handle their own builds.
+`make build` clears `dist/` before compiling the library and copying its assets. Run it before commands that consume `dist/`, including dataset validation, [live evaluations](#model-evaluation) and individual tooling tests. `make site` and `make ci` handle their own builds.
 
 `make ci` checks generated files, formatting, types and coverage. It builds the package, runs tooling tests, validates datasets, audits saved evidence and checks the npm archive. It makes no live Jev calls. The tooling tests build the site, which installs Astro under `site/` on first run, so a clean checkout needs registry access.
 
@@ -222,7 +222,7 @@ To detect a regression, use `--check` before refreshing the baseline. For a focu
 
 After saving results, run `make docs` to refresh the catalog and page dates. Include the supporting `evals/evidence/<recipe>/development-<run-id>/run.json.gz` with each new development report. Use `npm run eval:audit` after building for an offline evidence audit.
 
-See the [evaluation guide](docs/evaluation.md#repository-evaluation) for regression checks, failure handling and held-out policies. The separate [support-routing workflow](evals/support-routing/README.md) compares application strategies using its own case format.
+See the [evaluation guide](docs/evaluation.md#repository-evaluation) for regression checks, failure handling and held-out policies.
 
 ## Share an application
 
