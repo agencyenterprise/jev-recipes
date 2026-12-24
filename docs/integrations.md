@@ -162,7 +162,7 @@ Before you describe another model as compatible, follow these steps:
 
 Keep compatibility separate from accuracy and calibration. An alias alone does not establish that the model version is stable.
 
-The [support-routing fallback](../examples/support-routing/fallback.mjs) uses Gateway structured chat completions as a separate application step. It does not turn arbitrary chat models into System One clients. See [Vercel structured outputs](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/structured-outputs).
+The [support routing evaluator](../evals/support-routing/README.md) uses Gateway structured chat completions for its [fallback step](../evals/support-routing/fallback.mjs). The primary recipe still requires a System One client. See [Vercel structured outputs](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/structured-outputs).
 
 ## Observe calls without logging customer content
 

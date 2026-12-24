@@ -556,8 +556,6 @@ Catalog and CLI descriptions include an `evidence` object built from the same sa
 
 The [support-routing comparison](../evals/support-routing/README.md) evaluates a whole application workflow rather than a single recipe. It uses `workflow-cases.jsonl` to compare strategies for routing a single message: keyword rules, Jev alone, and Jev with a fallback to a larger model. It records both stages, reuses the same primary Jev response for both model strategies, reports review and failure separately, and refuses to replay when a required fallback response was never recorded. Its runner is separate from the single-recipe commands.
 
-The [web starter](../examples/support-routing/web/README.md) can also ask a follow-up question and resume the conversation. The single-message comparison does not measure that loop.
-
 ## Independent calibration study
 
 A model is **calibrated** when its stated confidence matches how often it is right: answers given with 90% confidence should be correct about 90% of the time. Jev is reported to be trained on undisclosed synthetic data and is claimed to return calibrated probabilities. An independent study tested this claim with a synthetic dataset of emails whose statistical properties were known in advance.

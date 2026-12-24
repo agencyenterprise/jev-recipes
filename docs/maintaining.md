@@ -20,7 +20,6 @@ The [CI workflow](../.github/workflows/ci.yml) runs on every push and pull reque
 | Consumer package    | Ubuntu, Node.js 24                                                      | Builds one npm package file (`.tgz`) for the consumer jobs                                                                                  |
 | Consumer            | Linux at the minimum Node.js version, Windows and macOS with Node.js 24 | Installs that package into an empty project, then runs the command-line demo, the standalone reproduction and the international-input tests |
 | Reproduction        | Ubuntu, Node.js 24                                                      | Runs the [standalone reproduction](../examples/reproduction/README.md) against its pinned version and against the latest published version  |
-| Support routing web | Ubuntu, Node.js 22                                                      | Builds and type-checks the [support conversation starter](../examples/support-routing/README.md)                                            |
 
 The consumer jobs show that the package installs and runs on each platform. They do not show that it works with every framework or runtime.
 

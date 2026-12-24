@@ -176,6 +176,6 @@ The [integration guide](integrations.md) explains how to call TypeSafe directly 
 For further examples:
 
 - The [getting-started examples](../examples/getting-started/README.md) show ready, review and failure paths for `route`, `rerank` and `tool-call-gate` in runnable code.
-- The [support-routing starter](../examples/support-routing/README.md) is a small web application. It asks the customer for missing details before it proposes a team.
+- The [customer queue](../examples/customer-queue/README.md#ask-only-for-missing-information) shows how to use `clarify` to ask only for details the customer has yet to provide.
 - The [framework adapter guide](framework-adapters.md) connects recipes to the Vercel AI SDK and LangChain.js.
 - The [coding assistant guide](coding-assistants.md) explains how to ask an AI coding tool to add a recipe to your project.
