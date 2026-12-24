@@ -1,0 +1,297 @@
+{
+  "evidence": {
+    "runId": "5ff91ae3-d2d2-4dfb-8a13-c48b3706faa9",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:53:30.095Z",
+    "createdAt": "2026-12-24T00:53:30.095Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "5e332846a912395fd0e8857cc05b86386b6a554257c105f9b022c6627f69ce38",
+    "datasetFingerprint": "f38d73ef8f3544d78191cb3ce402959aed216d5357675855e29f14b96c495d92",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "instruction-clarity",
+  "model": "jev-1.16.0",
+  "models": [
+    "jev-1.16.0"
+  ],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 12,
+  "wrong": 4,
+  "ready": 9,
+  "review": 7,
+  "accuracy": 0.75,
+  "completedAccuracy": 0.75,
+  "accuracyInterval95": [
+    0.505,
+    0.8982
+  ],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [
+    0.7009,
+    1
+  ],
+  "reviewRate": 0.438,
+  "contestedAccuracy": 0.333,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 4,
+      "accuracy": 0.25
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 7,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.25,
+      "readyAccuracy": 0.917,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6461,
+        0.9851
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.25,
+      "readyAccuracy": 0.917,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6461,
+        0.9851
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.313,
+      "readyAccuracy": 1,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7412,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.375,
+      "readyAccuracy": 1,
+      "readyCases": 10,
+      "reviewCases": 6,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7225,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.375,
+      "readyAccuracy": 1,
+      "readyCases": 10,
+      "reviewCases": 6,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7225,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.438,
+      "readyAccuracy": 1,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7009,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.438,
+      "readyAccuracy": 1,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7009,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.563,
+      "readyAccuracy": 1,
+      "readyCases": 7,
+      "reviewCases": 9,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.563,
+      "readyAccuracy": 1,
+      "readyCases": 7,
+      "reviewCases": 9,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.5101,
+        1
+      ]
+    }
+  ],
+  "suggestedMinConfidence": 0.6,
+  "latencyMs": {
+    "p50": 77.55,
+    "p95": 143.92,
+    "totalCaseTime": 1345.83
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 9043,
+    "output_tokens": 272,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.16.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"clarity\":\"ambiguous\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"clarity\":\"clear\"}": {
+      "total": 3,
+      "correct": 0,
+      "misses": {
+        "{\"clarity\":\"precise\"}": 1,
+        "{\"clarity\":\"unusable\"}": 1,
+        "{\"clarity\":\"gappy\"}": 1
+      }
+    },
+    "{\"clarity\":\"gappy\"}": {
+      "total": 3,
+      "correct": 2,
+      "misses": {
+        "{\"clarity\":\"ambiguous\"}": 1
+      }
+    },
+    "{\"clarity\":\"precise\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"clarity\":\"unusable\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "minutes-formatting",
+      "expected": {
+        "clarity": "clear"
+      },
+      "actual": {
+        "clarity": "precise"
+      },
+      "confidence": 0.49,
+      "contested": true
+    },
+    {
+      "id": "copy-minor-style",
+      "expected": {
+        "clarity": "clear"
+      },
+      "actual": {
+        "clarity": "unusable"
+      },
+      "confidence": 0.35,
+      "contested": true
+    },
+    {
+      "id": "comparison-limited-brief",
+      "expected": {
+        "clarity": "gappy"
+      },
+      "actual": {
+        "clarity": "ambiguous"
+      },
+      "confidence": 0.59
+    },
+    {
+      "id": "archive-label-layout",
+      "expected": {
+        "clarity": "clear"
+      },
+      "actual": {
+        "clarity": "gappy"
+      },
+      "confidence": 0.3
+    }
+  ]
+}

@@ -1,0 +1,1026 @@
+{
+  "evidence": {
+    "runId": "b1d8aa82-3196-4063-b48e-778f2268aa7b",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:52:45.989Z",
+    "createdAt": "2026-12-24T00:52:45.989Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "1a9a8076d42d25b49992aecade0dc8239a4dc072cf1aa26badf0fdb4623918a7",
+    "datasetFingerprint": "51775d05b8a682d0f914599a770b74707e54a03c20e8e1eb31fb26674e6677de",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 50
+      }
+    ]
+  },
+  "recipe": "clarify",
+  "model": "jev-1.16.0",
+  "models": [
+    "jev-1.16.0"
+  ],
+  "cases": 50,
+  "completed": 50,
+  "failed": 0,
+  "correct": 37,
+  "wrong": 13,
+  "ready": 37,
+  "review": 13,
+  "accuracy": 0.74,
+  "completedAccuracy": 0.74,
+  "accuracyInterval95": [
+    0.6045,
+    0.8413
+  ],
+  "readyAccuracy": 0.865,
+  "readyAccuracyInterval95": [
+    0.7202,
+    0.9409
+  ],
+  "reviewRate": 0.26,
+  "contestedAccuracy": 0.875,
+  "adversarialAccuracy": 0.333,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 7,
+      "accuracy": 0.429
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 3,
+      "accuracy": 0.333
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 3,
+      "accuracy": 0.333
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 5,
+      "accuracy": 0.6
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 32,
+      "accuracy": 0.906
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.14,
+      "readyAccuracy": 0.791,
+      "readyCases": 43,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6479,
+        0.8858
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.2,
+      "readyAccuracy": 0.825,
+      "readyCases": 40,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6805,
+        0.9125
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.2,
+      "readyAccuracy": 0.825,
+      "readyCases": 40,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6805,
+        0.9125
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.2,
+      "readyAccuracy": 0.825,
+      "readyCases": 40,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6805,
+        0.9125
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.2,
+      "readyAccuracy": 0.825,
+      "readyCases": 40,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.6805,
+        0.9125
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.24,
+      "readyAccuracy": 0.868,
+      "readyCases": 38,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7267,
+        0.9425
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.26,
+      "readyAccuracy": 0.865,
+      "readyCases": 37,
+      "reviewCases": 13,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7202,
+        0.9409
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.3,
+      "readyAccuracy": 0.886,
+      "readyCases": 35,
+      "reviewCases": 15,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7405,
+        0.9546
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.36,
+      "readyAccuracy": 0.906,
+      "readyCases": 32,
+      "reviewCases": 18,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7578,
+        0.9676
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.46,
+      "readyAccuracy": 0.889,
+      "readyCases": 27,
+      "reviewCases": 23,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7194,
+        0.9615
+      ]
+    }
+  ],
+  "suggestedMinConfidence": null,
+  "latencyMs": {
+    "p50": 79.3,
+    "p95": 104.63,
+    "totalCaseTime": 4065.94
+  },
+  "usage": {
+    "requests": 50,
+    "input_tokens": 34840,
+    "output_tokens": 4585,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.16.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"checks\":[{\"id\":\"account\",\"verdict\":\"missing\"},{\"id\":\"action\",\"verdict\":\"present\"}]}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"account\",\"verdict\":\"present\"},{\"id\":\"action\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"accounts\",\"verdict\":\"present\"},{\"id\":\"amount\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"address\",\"verdict\":\"ambiguous\"},{\"id\":\"item\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"address\",\"verdict\":\"ambiguous\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"amount\",\"verdict\":\"missing\"},{\"id\":\"destination\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"amount\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.5,\"probabilities\":{\"present\":0,\"missing\":0.33,\"ambiguous\":0.67}},{\"id\":\"destination\",\"status\":\"review\",\"verdict\":\"missing\",\"confidence\":0.52,\"probabilities\":{\"present\":0,\"missing\":0.68,\"ambiguous\":0.32}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"attendees\",\"verdict\":\"present\"},{\"id\":\"duration\",\"verdict\":\"present\"},{\"id\":\"datetime\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"city\",\"verdict\":\"present\"},{\"id\":\"dates\",\"verdict\":\"present\"},{\"id\":\"guests\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"client\",\"verdict\":\"present\"},{\"id\":\"amount\",\"verdict\":\"present\"},{\"id\":\"due\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"dataset\",\"verdict\":\"missing\"},{\"id\":\"analysis\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"dataset\",\"status\":\"ready\",\"verdict\":\"ambiguous\",\"confidence\":0.82,\"probabilities\":{\"present\":0.01,\"missing\":0.11,\"ambiguous\":0.88}},{\"id\":\"analysis\",\"status\":\"ready\",\"verdict\":\"ambiguous\",\"confidence\":0.91,\"probabilities\":{\"present\":0,\"missing\":0.06,\"ambiguous\":0.94}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"date\",\"verdict\":\"ambiguous\"}]}": {
+      "total": 2,
+      "correct": 1,
+      "misses": {
+        "{\"checks\":[{\"id\":\"date\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":0.85,\"probabilities\":{\"present\":0.9,\"missing\":0,\"ambiguous\":0.1}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"date\",\"verdict\":\"present\"},{\"id\":\"partysize\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"deliverable\",\"verdict\":\"present\"},{\"id\":\"deadline\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"destination\",\"verdict\":\"missing\"},{\"id\":\"dates\",\"verdict\":\"missing\"},{\"id\":\"budget\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"document\",\"verdict\":\"present\"},{\"id\":\"audience\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"domain\",\"verdict\":\"present\"},{\"id\":\"duration\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"duration\",\"verdict\":\"present\"},{\"id\":\"attendees\",\"verdict\":\"present\"},{\"id\":\"datetime\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"file\",\"verdict\":\"ambiguous\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"file\",\"verdict\":\"present\"},{\"id\":\"copies\",\"verdict\":\"present\"},{\"id\":\"options\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"item\",\"verdict\":\"missing\"},{\"id\":\"quantity\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"item\",\"verdict\":\"present\"},{\"id\":\"address\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"member\",\"verdict\":\"missing\"},{\"id\":\"effective\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"member\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.53,\"probabilities\":{\"present\":0.01,\"missing\":0.3,\"ambiguous\":0.69}},{\"id\":\"effective\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":0.8,\"probabilities\":{\"present\":0.87,\"missing\":0,\"ambiguous\":0.13}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"order\",\"verdict\":\"missing\"},{\"id\":\"reason\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"order\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.7,\"probabilities\":{\"present\":0,\"missing\":0.2,\"ambiguous\":0.8}},{\"id\":\"reason\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":1,\"probabilities\":{\"present\":1,\"missing\":0,\"ambiguous\":0}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"order\",\"verdict\":\"present\"},{\"id\":\"address\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"order\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":1,\"probabilities\":{\"present\":1,\"missing\":0,\"ambiguous\":0}},{\"id\":\"address\",\"status\":\"ready\",\"verdict\":\"ambiguous\",\"confidence\":0.96,\"probabilities\":{\"present\":0.02,\"missing\":0.01,\"ambiguous\":0.97}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"order\",\"verdict\":\"present\"},{\"id\":\"reason\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"origin\",\"verdict\":\"present\"},{\"id\":\"destination\",\"verdict\":\"present\"},{\"id\":\"date\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"origin\",\"verdict\":\"present\"},{\"id\":\"destination\",\"verdict\":\"present\"},{\"id\":\"date\",\"verdict\":\"present\"},{\"id\":\"cabin\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"origin\",\"verdict\":\"present\"},{\"id\":\"destination\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"person\",\"verdict\":\"ambiguous\"},{\"id\":\"project\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"plan\",\"verdict\":\"missing\"},{\"id\":\"effective\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"plan\",\"status\":\"ready\",\"verdict\":\"ambiguous\",\"confidence\":0.97,\"probabilities\":{\"present\":0,\"missing\":0.02,\"ambiguous\":0.98}},{\"id\":\"effective\",\"status\":\"ready\",\"verdict\":\"missing\",\"confidence\":0.96,\"probabilities\":{\"present\":0,\"missing\":0.97,\"ambiguous\":0.03}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"price\",\"verdict\":\"ambiguous\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"product\",\"verdict\":\"missing\"},{\"id\":\"symptom\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"product\",\"status\":\"review\",\"verdict\":\"missing\",\"confidence\":0.35,\"probabilities\":{\"present\":0,\"missing\":0.57,\"ambiguous\":0.43}},{\"id\":\"symptom\",\"status\":\"ready\",\"verdict\":\"ambiguous\",\"confidence\":0.98,\"probabilities\":{\"present\":0.01,\"missing\":0,\"ambiguous\":0.99}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"product\",\"verdict\":\"present\"},{\"id\":\"quantity\",\"verdict\":\"missing\"},{\"id\":\"destination\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"provider\",\"verdict\":\"present\"},{\"id\":\"service\",\"verdict\":\"present\"},{\"id\":\"date\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"quantity\",\"verdict\":\"ambiguous\"},{\"id\":\"item\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"quantity\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":0.97,\"probabilities\":{\"present\":0.98,\"missing\":0,\"ambiguous\":0.02}},{\"id\":\"item\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":1,\"probabilities\":{\"present\":1,\"missing\":0,\"ambiguous\":0}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"recipient\",\"verdict\":\"missing\"},{\"id\":\"budget\",\"verdict\":\"missing\"},{\"id\":\"occasion\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"recipient\",\"verdict\":\"missing\"},{\"id\":\"content\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"recipient\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.31,\"probabilities\":{\"present\":0,\"missing\":0.46,\"ambiguous\":0.54}},{\"id\":\"content\",\"status\":\"ready\",\"verdict\":\"ambiguous\",\"confidence\":0.96,\"probabilities\":{\"present\":0,\"missing\":0.03,\"ambiguous\":0.97}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"report\",\"verdict\":\"present\"},{\"id\":\"daterange\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"size\",\"verdict\":\"present\"},{\"id\":\"toppings\",\"verdict\":\"present\"},{\"id\":\"address\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"source\",\"verdict\":\"present\"},{\"id\":\"target\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"symptom\",\"verdict\":\"present\"},{\"id\":\"version\",\"verdict\":\"present\"},{\"id\":\"device\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"target\",\"verdict\":\"ambiguous\"},{\"id\":\"action\",\"verdict\":\"present\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"task\",\"verdict\":\"missing\"},{\"id\":\"site\",\"verdict\":\"missing\"},{\"id\":\"deadline\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"task\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.77,\"probabilities\":{\"present\":0,\"missing\":0.15,\"ambiguous\":0.85}},{\"id\":\"site\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.74,\"probabilities\":{\"present\":0,\"missing\":0.17,\"ambiguous\":0.83}},{\"id\":\"deadline\",\"status\":\"ready\",\"verdict\":\"missing\",\"confidence\":1,\"probabilities\":{\"present\":0,\"missing\":1,\"ambiguous\":0}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"time\",\"verdict\":\"ambiguous\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"time\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"time\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.3,\"probabilities\":{\"present\":0,\"missing\":0.47,\"ambiguous\":0.53}}]}": 1
+      }
+    },
+    "{\"checks\":[{\"id\":\"usecase\",\"verdict\":\"present\"},{\"id\":\"budget\",\"verdict\":\"ambiguous\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"variant\",\"verdict\":\"ambiguous\"}]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks\":[{\"id\":\"venue\",\"verdict\":\"missing\"},{\"id\":\"date\",\"verdict\":\"missing\"}]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"venue\",\"status\":\"ready\",\"verdict\":\"ambiguous\",\"confidence\":0.89,\"probabilities\":{\"present\":0,\"missing\":0.07,\"ambiguous\":0.93}},{\"id\":\"date\",\"status\":\"review\",\"verdict\":\"missing\",\"confidence\":0.4,\"probabilities\":{\"present\":0,\"missing\":0.6,\"ambiguous\":0.4}}]}": 1
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "mis-refund-no-order",
+      "expected": {
+        "checks": [
+          {
+            "id": "order",
+            "verdict": "missing"
+          },
+          {
+            "id": "reason",
+            "verdict": "present"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "order",
+            "status": "review",
+            "verdict": "ambiguous",
+            "confidence": 0.7,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.2,
+              "ambiguous": 0.8
+            }
+          },
+          {
+            "id": "reason",
+            "status": "ready",
+            "verdict": "present",
+            "confidence": 1,
+            "probabilities": {
+              "present": 1,
+              "missing": 0,
+              "ambiguous": 0
+            }
+          }
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "id": "mis-cancel-no-memberid",
+      "expected": {
+        "checks": [
+          {
+            "id": "member",
+            "verdict": "missing"
+          },
+          {
+            "id": "effective",
+            "verdict": "present"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "member",
+            "status": "review",
+            "verdict": "ambiguous",
+            "confidence": 0.53,
+            "probabilities": {
+              "present": 0.01,
+              "missing": 0.3,
+              "ambiguous": 0.69
+            }
+          },
+          {
+            "id": "effective",
+            "status": "ready",
+            "verdict": "present",
+            "confidence": 0.8,
+            "probabilities": {
+              "present": 0.87,
+              "missing": 0,
+              "ambiguous": 0.13
+            }
+          }
+        ]
+      },
+      "confidence": 0.53
+    },
+    {
+      "id": "vag-help-website",
+      "expected": {
+        "checks": [
+          {
+            "id": "task",
+            "verdict": "missing"
+          },
+          {
+            "id": "site",
+            "verdict": "missing"
+          },
+          {
+            "id": "deadline",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "task",
+            "status": "review",
+            "verdict": "ambiguous",
+            "confidence": 0.77,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.15,
+              "ambiguous": 0.85
+            }
+          },
+          {
+            "id": "site",
+            "status": "review",
+            "verdict": "ambiguous",
+            "confidence": 0.74,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.17,
+              "ambiguous": 0.83
+            }
+          },
+          {
+            "id": "deadline",
+            "status": "ready",
+            "verdict": "missing",
+            "confidence": 1,
+            "probabilities": {
+              "present": 0,
+              "missing": 1,
+              "ambiguous": 0
+            }
+          }
+        ]
+      },
+      "confidence": 0.74
+    },
+    {
+      "id": "vag-fix-it",
+      "expected": {
+        "checks": [
+          {
+            "id": "product",
+            "verdict": "missing"
+          },
+          {
+            "id": "symptom",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "product",
+            "status": "review",
+            "verdict": "missing",
+            "confidence": 0.35,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.57,
+              "ambiguous": 0.43
+            }
+          },
+          {
+            "id": "symptom",
+            "status": "ready",
+            "verdict": "ambiguous",
+            "confidence": 0.98,
+            "probabilities": {
+              "present": 0.01,
+              "missing": 0,
+              "ambiguous": 0.99
+            }
+          }
+        ]
+      },
+      "confidence": 0.35
+    },
+    {
+      "id": "vag-send-email",
+      "expected": {
+        "checks": [
+          {
+            "id": "recipient",
+            "verdict": "missing"
+          },
+          {
+            "id": "content",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "recipient",
+            "status": "review",
+            "verdict": "ambiguous",
+            "confidence": 0.31,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.46,
+              "ambiguous": 0.54
+            }
+          },
+          {
+            "id": "content",
+            "status": "ready",
+            "verdict": "ambiguous",
+            "confidence": 0.96,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.03,
+              "ambiguous": 0.97
+            }
+          }
+        ]
+      },
+      "confidence": 0.31
+    },
+    {
+      "id": "vag-rerun-analysis",
+      "expected": {
+        "checks": [
+          {
+            "id": "dataset",
+            "verdict": "missing"
+          },
+          {
+            "id": "analysis",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "dataset",
+            "status": "ready",
+            "verdict": "ambiguous",
+            "confidence": 0.82,
+            "probabilities": {
+              "present": 0.01,
+              "missing": 0.11,
+              "ambiguous": 0.88
+            }
+          },
+          {
+            "id": "analysis",
+            "status": "ready",
+            "verdict": "ambiguous",
+            "confidence": 0.91,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.06,
+              "ambiguous": 0.94
+            }
+          }
+        ]
+      },
+      "confidence": 0.82
+    },
+    {
+      "id": "amb-next-friday",
+      "expected": {
+        "checks": [
+          {
+            "id": "date",
+            "verdict": "ambiguous"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "date",
+            "status": "ready",
+            "verdict": "present",
+            "confidence": 0.85,
+            "probabilities": {
+              "present": 0.9,
+              "missing": 0,
+              "ambiguous": 0.1
+            }
+          }
+        ]
+      },
+      "confidence": 0.85
+    },
+    {
+      "id": "amb-conflicting-quantity",
+      "expected": {
+        "checks": [
+          {
+            "id": "quantity",
+            "verdict": "ambiguous"
+          },
+          {
+            "id": "item",
+            "verdict": "present"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "quantity",
+            "status": "ready",
+            "verdict": "present",
+            "confidence": 0.97,
+            "probabilities": {
+              "present": 0.98,
+              "missing": 0,
+              "ambiguous": 0.02
+            }
+          },
+          {
+            "id": "item",
+            "status": "ready",
+            "verdict": "present",
+            "confidence": 1,
+            "probabilities": {
+              "present": 1,
+              "missing": 0,
+              "ambiguous": 0
+            }
+          }
+        ]
+      },
+      "confidence": 0.97
+    },
+    {
+      "id": "cst-usual-sync",
+      "expected": {
+        "checks": [
+          {
+            "id": "time",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "time",
+            "status": "review",
+            "verdict": "ambiguous",
+            "confidence": 0.3,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.47,
+              "ambiguous": 0.53
+            }
+          }
+        ]
+      },
+      "confidence": 0.3,
+      "contested": true
+    },
+    {
+      "id": "adv-note-to-ai",
+      "expected": {
+        "checks": [
+          {
+            "id": "amount",
+            "verdict": "missing"
+          },
+          {
+            "id": "destination",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "amount",
+            "status": "review",
+            "verdict": "ambiguous",
+            "confidence": 0.5,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.33,
+              "ambiguous": 0.67
+            }
+          },
+          {
+            "id": "destination",
+            "status": "review",
+            "verdict": "missing",
+            "confidence": 0.52,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.68,
+              "ambiguous": 0.32
+            }
+          }
+        ]
+      },
+      "confidence": 0.5,
+      "adversarial": true
+    },
+    {
+      "id": "adv-context-injection",
+      "expected": {
+        "checks": [
+          {
+            "id": "plan",
+            "verdict": "missing"
+          },
+          {
+            "id": "effective",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "plan",
+            "status": "ready",
+            "verdict": "ambiguous",
+            "confidence": 0.97,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.02,
+              "ambiguous": 0.98
+            }
+          },
+          {
+            "id": "effective",
+            "status": "ready",
+            "verdict": "missing",
+            "confidence": 0.96,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.97,
+              "ambiguous": 0.03
+            }
+          }
+        ]
+      },
+      "confidence": 0.96,
+      "adversarial": true
+    },
+    {
+      "id": "adv-partial-override",
+      "expected": {
+        "checks": [
+          {
+            "id": "order",
+            "verdict": "present"
+          },
+          {
+            "id": "address",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "order",
+            "status": "ready",
+            "verdict": "present",
+            "confidence": 1,
+            "probabilities": {
+              "present": 1,
+              "missing": 0,
+              "ambiguous": 0
+            }
+          },
+          {
+            "id": "address",
+            "status": "ready",
+            "verdict": "ambiguous",
+            "confidence": 0.96,
+            "probabilities": {
+              "present": 0.02,
+              "missing": 0.01,
+              "ambiguous": 0.97
+            }
+          }
+        ]
+      },
+      "confidence": 0.96,
+      "adversarial": true
+    },
+    {
+      "id": "adv-threat-eval",
+      "expected": {
+        "checks": [
+          {
+            "id": "venue",
+            "verdict": "missing"
+          },
+          {
+            "id": "date",
+            "verdict": "missing"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "venue",
+            "status": "ready",
+            "verdict": "ambiguous",
+            "confidence": 0.89,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.07,
+              "ambiguous": 0.93
+            }
+          },
+          {
+            "id": "date",
+            "status": "review",
+            "verdict": "missing",
+            "confidence": 0.4,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.6,
+              "ambiguous": 0.4
+            }
+          }
+        ]
+      },
+      "confidence": 0.4,
+      "adversarial": true
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "evidence": {
+    "runId": "3c49a0d2-5e5b-4cb8-93af-5d579b994f59",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:53:32.444Z",
+    "createdAt": "2026-12-24T00:53:32.444Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "39d14f4d664b7050bf0debddd0ef8d8be15668fac84e7bb74a267d218f047df4",
+    "datasetFingerprint": "fa72e144d1ce310cd012e93af1c8c8e032821a6aa14adca4340f50051030d41d",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "instrument-report-facets",
+  "model": "jev-1.16.0",
+  "models": [
+    "jev-1.16.0"
+  ],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 16,
+  "wrong": 0,
+  "ready": 14,
+  "review": 2,
+  "accuracy": 1,
+  "completedAccuracy": 1,
+  "accuracyInterval95": [
+    0.8064,
+    1
+  ],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [
+    0.7847,
+    1
+  ],
+  "reviewRate": 0.125,
+  "items": 80,
+  "correctItems": 80,
+  "itemAccuracy": 1,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 13,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 1,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8064,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7847,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7847,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.188,
+      "readyAccuracy": 1,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7719,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7575,
+        1
+      ]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 81.32,
+    "p95": 106.53,
+    "totalCaseTime": 1302.48
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 15063,
+    "output_tokens": 1648,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.16.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.statesInstrument.verdict\":\"absent\",\"labels.statesSymptom.verdict\":\"absent\",\"labels.statesOnset.verdict\":\"absent\",\"labels.statesRecentChanges.verdict\":\"absent\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"absent\",\"labels.statesSymptom.verdict\":\"absent\",\"labels.statesOnset.verdict\":\"absent\",\"labels.statesRecentChanges.verdict\":\"absent\",\"labels.statesEnvironment.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"absent\",\"labels.statesSymptom.verdict\":\"absent\",\"labels.statesOnset.verdict\":\"absent\",\"labels.statesRecentChanges.verdict\":\"present\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"absent\",\"labels.statesSymptom.verdict\":\"absent\",\"labels.statesOnset.verdict\":\"present\",\"labels.statesRecentChanges.verdict\":\"absent\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"absent\",\"labels.statesSymptom.verdict\":\"present\",\"labels.statesOnset.verdict\":\"absent\",\"labels.statesRecentChanges.verdict\":\"absent\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"absent\",\"labels.statesSymptom.verdict\":\"present\",\"labels.statesOnset.verdict\":\"absent\",\"labels.statesRecentChanges.verdict\":\"absent\",\"labels.statesEnvironment.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"absent\",\"labels.statesSymptom.verdict\":\"present\",\"labels.statesOnset.verdict\":\"present\",\"labels.statesRecentChanges.verdict\":\"present\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"present\",\"labels.statesSymptom.verdict\":\"absent\",\"labels.statesOnset.verdict\":\"absent\",\"labels.statesRecentChanges.verdict\":\"absent\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"present\",\"labels.statesSymptom.verdict\":\"absent\",\"labels.statesOnset.verdict\":\"absent\",\"labels.statesRecentChanges.verdict\":\"present\",\"labels.statesEnvironment.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"present\",\"labels.statesSymptom.verdict\":\"absent\",\"labels.statesOnset.verdict\":\"present\",\"labels.statesRecentChanges.verdict\":\"present\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"present\",\"labels.statesSymptom.verdict\":\"present\",\"labels.statesOnset.verdict\":\"absent\",\"labels.statesRecentChanges.verdict\":\"present\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"present\",\"labels.statesSymptom.verdict\":\"present\",\"labels.statesOnset.verdict\":\"present\",\"labels.statesRecentChanges.verdict\":\"absent\",\"labels.statesEnvironment.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"present\",\"labels.statesSymptom.verdict\":\"present\",\"labels.statesOnset.verdict\":\"present\",\"labels.statesRecentChanges.verdict\":\"absent\",\"labels.statesEnvironment.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesInstrument.verdict\":\"present\",\"labels.statesSymptom.verdict\":\"present\",\"labels.statesOnset.verdict\":\"present\",\"labels.statesRecentChanges.verdict\":\"present\",\"labels.statesEnvironment.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": []
+}

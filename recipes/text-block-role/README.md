@@ -106,6 +106,7 @@ Latest comparable run per model on the same labeled development cases. Ready acc
 | --- | --- | ---: | ---: | ---: | ---: |
 | `jev-1.13.0` | 2026-12-24 | 126 | 83% | 96% | 25% |
 | `jev-1.14.0` | 2026-12-24 | 126 | 90% | 98% | 21% |
+| `jev-1.16.0` | 2026-12-24 | 126 | 98% | 100% | 11% |
 
 [Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
 
