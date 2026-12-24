@@ -7,29 +7,28 @@ import {
   COMPLETION_TOOL_DESCRIPTION,
   COMPLETION_TOOL_INPUT_SCHEMA,
   DEFAULT_COMPLETION_TOOL_NAME,
-  blockedOutput,
-  defineRecipeTool,
-  requireText,
   reviewCompletion,
-  reviewToolCall,
-} from '../shared.js';
-import type {
-  CompletionOptions,
-  CompletionToolOutput,
-  GuardOptions,
-  RecipeToolOptions,
-} from '../shared.js';
+  type CompletionOptions,
+  type CompletionToolOutput,
+} from '../completion.js';
+import {
+  configureGuard,
+  guardToolCall,
+  type GuardOptions,
+  type SkippedToolOutput,
+} from '../guard.js';
+import { defineRecipeTool, type RecipeToolOptions } from '../recipe-tool.js';
+import { ensureInvocationIsActive, requireText } from '../shared.js';
 
+export type { CompletionEvent, CompletionOptions, CompletionToolOutput } from '../completion.js';
 export type {
   BlockedToolOutput,
-  CompletionEvent,
-  CompletionOptions,
-  CompletionToolOutput,
   GuardEvent,
   GuardOptions,
-  RecipeToolOptions,
-  RecipeToolOutput,
-} from '../shared.js';
+  RuleBlockedToolOutput,
+} from '../guard.js';
+export type { RecipeToolOptions, RecipeToolOutput } from '../recipe-tool.js';
+export type { ShadowToolOutput } from '../shadow.js';
 
 type JsonSchema = Record<string, unknown>;
 
@@ -71,7 +70,11 @@ export function guardTools(
   tools: readonly GuardableTool[],
   options: GuardToolsOptions,
 ): DynamicStructuredTool[] {
-  return tools.map((original) => new GuardedTool(original, options));
+  const config = configureGuard(
+    options,
+    tools.map((tool) => tool.name),
+  );
+  return tools.map((original) => new GuardedTool(original, config));
 }
 
 class GuardedTool extends DynamicStructuredTool {
@@ -89,33 +92,21 @@ class GuardedTool extends DynamicStructuredTool {
   }
 
   override async invoke(input: unknown, config?: ToolRunnableConfig): Promise<any> {
-    const { request, ...options } = this.guardOptions;
-    const args = isToolCall(input) ? input.args : input;
-    const requestConfig = isToolCall(input) ? { ...config, toolCall: input } : config;
-    options.signal?.throwIfAborted();
-    config?.signal?.throwIfAborted();
-    const decision = await reviewToolCall(
-      {
-        toolName: this.name,
-        input: args,
-        request: typeof request === 'function' ? request(args, requestConfig) : request,
-      },
-      options,
-      config?.signal,
-    );
-    options.signal?.throwIfAborted();
-    config?.signal?.throwIfAborted();
-    if (decision.action === 'allow') return this.original.invoke(input, config);
+    const { signal, request } = this.guardOptions;
+    const invocationSignal = config?.signal;
+    ensureInvocationIsActive(signal, invocationSignal);
 
-    const output = blockedOutput(this.name, decision);
-    const toolCallId = requestConfig?.toolCall?.id;
-    return toolCallId === undefined
-      ? output
-      : new ToolMessage({
-          name: this.name,
-          tool_call_id: toolCallId,
-          content: JSON.stringify(output),
-        });
+    const invocation = captureInvocation(this.name, input, config, request);
+    const guardResult = await guardToolCall(
+      invocation.proposal,
+      this.guardOptions,
+      invocationSignal,
+    );
+    ensureInvocationIsActive(signal, invocationSignal);
+
+    if (guardResult.blocked)
+      return blockedResponse(this.name, invocation.proposal.toolCallId, guardResult);
+    return invokeReviewedTool(this.original, invocation, guardResult.input);
   }
 
   override call(input: unknown, config?: ToolRunnableConfig, tags?: string[]): Promise<any> {
@@ -126,10 +117,58 @@ class GuardedTool extends DynamicStructuredTool {
   }
 }
 
+function captureInvocation(
+  toolName: string,
+  input: unknown,
+  config: ToolRunnableConfig | undefined,
+  request: GuardRequest,
+) {
+  const invocationConfig = config && { ...config };
+  const inputIsToolCall = isToolCall(input);
+  const args = inputIsToolCall ? input.args : input;
+  const requestConfig = inputIsToolCall ? { ...config, toolCall: input } : config;
+  const envelope = requestConfig?.toolCall && { ...requestConfig.toolCall };
+  return {
+    inputIsToolCall,
+    config: invocationConfig,
+    envelope,
+    proposal: {
+      toolName,
+      toolCallId: envelope?.id,
+      input: args,
+      request: () => (typeof request === 'function' ? request(args, requestConfig) : request),
+    },
+  };
+}
+
 function isToolCall(input: unknown): input is ToolCall {
   return (
     typeof input === 'object' && input !== null && 'type' in input && input.type === 'tool_call'
   );
+}
+
+function blockedResponse(
+  toolName: string,
+  toolCallId: string | undefined,
+  guardResult: SkippedToolOutput,
+) {
+  if (toolCallId === undefined) return guardResult;
+  return new ToolMessage({
+    name: toolName,
+    tool_call_id: toolCallId,
+    content: JSON.stringify(guardResult),
+  });
+}
+
+function invokeReviewedTool(
+  tool: GuardableTool,
+  invocation: ReturnType<typeof captureInvocation>,
+  reviewedInput: unknown,
+) {
+  const { inputIsToolCall, envelope, config } = invocation;
+  const reviewedCall = envelope && { ...envelope, args: reviewedInput };
+  const reviewedConfig = config?.toolCall ? { ...config, toolCall: reviewedCall } : config;
+  return tool.invoke(inputIsToolCall ? reviewedCall : reviewedInput, reviewedConfig);
 }
 
 export function completionTool(

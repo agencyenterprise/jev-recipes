@@ -99,17 +99,31 @@ Chooses among caller-supplied candidates. Extract candidates with a parser or ge
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    60 |     100% |           100% |         27% |
+| `jev-1.14.0` | 2026-12-24 |    60 |     100% |           100% |         25% |
+| `jev-1.16.0` | 2026-12-24 |    60 |     100% |           100% |         25% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current synthetic measurement; experimental.**
 
 Measured on 60 golden cases against `jev-1.13.0`: **100% accurate** overall (contested cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `3410c4137a54287f299baf2ea79eca4e6fe0c84ce9f3a15629f076db7b7dde5c`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `3410c4137a54287f299baf2ea79eca4e6fe0c84ce9f3a15629f076db7b7dde5c`.
 
 Scoring revision: 2.
 
 60/60 cases correct; 44 ready, 16 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 100.63 ms, p95 137.4 ms. Usage: 30173 input tokens and 3015 output tokens across 60 logical requests.
+Latency: p50 69.91 ms, p95 90.52 ms. Usage: 30173 input tokens and 3015 output tokens across 60 logical requests.
 
 Labels: author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
@@ -125,11 +139,11 @@ A case counts as correct only when every item in it is right. Across the 120 ind
 | 0.6             | 25%                | 100%                      |
 | 0.7             | 25%                | 100%                      |
 | 0.8             | 27%                | 100%                      |
-| 0.9             | 27%                | 100%                      |
-| 0.95            | 32%                | 100%                      |
+| 0.9             | 28%                | 100%                      |
+| 0.95            | 30%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- field-select` to save new results and update this guide. The full report, including misses, is in [evals/results/field-select.json](../../evals/results/field-select.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/field-select.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

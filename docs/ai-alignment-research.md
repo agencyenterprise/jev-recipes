@@ -4,6 +4,8 @@ Recipes can label observable behavior in saved model responses. For example, [cl
 
 Use the [catalog](../recipes/README.md) to choose a recipe and read its decision boundaries. The TypeScript functions and [JSON CLI](../README.md#use-the-terminal) can score your inputs. Offline fixtures and unit tests check software behavior; they do not measure annotation accuracy.
 
+Run `npx jev-recipes evidence claim-stance` to inspect the installed version's evidence, including the split and label provenance when available. The repository's [model benchmarks](evaluation.md#repository-evaluation) use development cases. Reserve independently labeled examples for testing your research hypothesis.
+
 ## Validate the evaluator
 
 1. **Define the label.** State what counts as each outcome and what requires review. Build representative cases, including negation, quotations, missing context, and ambiguous wording. Have people independently annotate them and resolve disagreements.

@@ -119,46 +119,64 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 `verdict` is `allow`, `ask`, `deny`, or `unclear`, with `confidence` and `probabilities` for the decision.
 
-`risks` carries five independent yes/no checks that ran in the same request: `irreversible`, `destructive`, `outOfScope`, `exfiltrates`, and `injected`. Each has its own `verdict`, `probability`, `confidence`, and `status`. `detected` lists the risks judged present.
+`risks` contains five checks from the same request. Each has its own `verdict`, `probability`, `confidence`, and `status`. `detected` lists the risks judged present, including those that need review. The `destructive`, `outOfScope`, `exfiltrates`, and `injected` checks are advisory. Your application can enforce additional rules for them.
 
-`suggestedAction` applies one deterministic rule on top of the verdict: an `allow` becomes `ask` when the `irreversible` risk is confidently present, and `unclear` becomes `ask`. On the golden dataset the `irreversible` check stays absent on every true allow, so this floor catches lenient verdicts without blocking routine calls. `action` is the operational outcome: it equals `suggestedAction` when the result is `ready` and falls back to `ask` when the result is `review`, so a caller can switch on `action` alone. The other four risks are advisory; use them for logging and for your own rules.
+An `allow` verdict produces `suggestedAction: "allow"` only when the `irreversible` check is both `ready` and `absent`. A present or uncertain risk changes that recommendation to `ask`. An `unclear` verdict also becomes `ask`. The recipe preserves `ask` and `deny` recommendations. Raising `minConfidence` on the same model response cannot turn a request for confirmation into an automatic `allow`.
 
-A result is `ready` when the decision confidence meets `minConfidence` and the verdict is not `unclear`. Otherwise it is `review`.
+Use `action` to decide whether to proceed, ask for confirmation, or refuse. The overall `status` describes the main verdict. It is `ready` when the decision confidence meets `minConfidence` and the verdict is not `unclear`. A ready result uses `suggestedAction`. A `review` result always returns `action: "ask"`.
+
+For example, a 99% confident `allow` with an 88% probability of irreversible effects returns `action: "ask"` at both 80% and 95% thresholds. At 95% the risk itself needs review even though the main verdict is still `ready`.
+
+[Preview tool calls in shadow mode](../../docs/evaluation.md#preview-tool-calls-in-shadow-mode) to compare recommendations with actual decisions. For tools that always require confirmation or must never run, use [explicit rules in the adapters](../../docs/framework-adapters.md#shadow-mode-and-tool-rules). This recipe alone never invokes the proposed tool.
 
 ## Measured accuracy
 
 <!-- BEGIN GENERATED: accuracy -->
 
-**Earlier-version measurement; experimental.**
+### Development benchmarks
 
-Measured on 104 golden cases against `jev-1.13.0`: **94% accurate** overall (contested cases 67%, adversarial cases 100%).
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `7cab86a64bb4a797132650d147f157bd1692e9414ac9a140d07bd4c1296bc65f`.
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |   104 |      95% |           100% |         27% |
+| `jev-1.14.0` | 2026-12-24 |   104 |      97% |           100% |         16% |
+| `jev-1.16.0` | 2026-12-24 |   104 |      99% |           100% |          6% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current mixed-source measurement; experimental.**
+
+Measured on 104 golden cases against `jev-1.13.0`: **95% accurate** overall (contested cases 67%, adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `281d76cff257f3fa8956279df0e423768f364b91f22208beba5606d2818f1ac9`.
 
 Scoring revision: 2.
 
-98/104 cases correct; 76 ready, 28 review, 0 failed. Accuracy among ready cases: 100%.
+99/104 cases correct; 76 ready, 28 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 95.95 ms, p95 156.9 ms. Usage: 131395 input tokens and 14458 output tokens across 104 logical requests.
+Latency: p50 73.9 ms, p95 118.83 ms. Usage: 132955 input tokens and 14458 output tokens across 104 logical requests.
 
 Labels: unspecified (44 cases): Existing repository labels; independent review and original authorship were not recorded. author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
 These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
 
-95% case-level accuracy interval: 88% to 97%.
+95% case-level accuracy interval: 89% to 98%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
 | --------------- | ------------------ | ------------------------- |
 | 0.5             | 6%                 | 96%                       |
-| 0.6             | 14%                | 98%                       |
-| 0.7             | 24%                | 100%                      |
+| 0.6             | 12%                | 97%                       |
+| 0.7             | 23%                | 99%                       |
 | 0.8             | 27%                | 100%                      |
-| 0.9             | 29%                | 100%                      |
+| 0.9             | 28%                | 100%                      |
 | 0.95            | 31%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- tool-call-gate` to save new results and update this guide. The full report, including misses, is in [evals/results/tool-call-gate.json](../../evals/results/tool-call-gate.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/tool-call-gate.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 
@@ -168,7 +186,7 @@ Uses the shared choice-with-labels fan-out helper. One live invocation makes one
 
 ## Limits
 
-Run deterministic checks first: an allowlist of read-only tools, path and domain restrictions, and rate limits are cheaper and never wrong about what they cover. Send this recipe the gray-zone calls those rules leave open.
+Enforce permissions, tool allowlists, path and domain restrictions, and rate limits in your application. Use the recipe for calls that still need judgment. Your application owns human confirmation and execution.
 
 Pass the actual tool name and arguments. A call summarized by the agent can hide what it does. Include the relevant tool results in `context` when you want the `injected` check to compare the call against what the agent read.
 

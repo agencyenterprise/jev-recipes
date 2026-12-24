@@ -1,0 +1,524 @@
+{
+  "evidence": {
+    "runId": "c3b8d74b-2a7d-4414-b952-5af5734e849e",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:48:52.052Z",
+    "createdAt": "2026-12-24T00:48:52.052Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "921cf6a3ced0031109478c77c8b5e84815b8b7637f5c8d3380d555b888a2e62f",
+    "datasetFingerprint": "0057beabcfdbd0ce641a2c4225e1401ce9d867d54cd9b5ccd5d0cc4939fd54f6",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "unspecified",
+        "source": "Existing repository labels; independent review and original authorship were not recorded.",
+        "cases": 36
+      },
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 100
+      }
+    ]
+  },
+  "recipe": "context-prune",
+  "model": "jev-1.14.0",
+  "models": ["jev-1.14.0"],
+  "cases": 136,
+  "completed": 136,
+  "failed": 0,
+  "correct": 125,
+  "wrong": 11,
+  "ready": 93,
+  "review": 43,
+  "accuracy": 0.919,
+  "completedAccuracy": 0.919,
+  "accuracyInterval95": [0.861, 0.9542],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.9603, 1],
+  "reviewRate": 0.316,
+  "items": 472,
+  "correctItems": 460,
+  "itemAccuracy": 0.975,
+  "contestedAccuracy": 0.6,
+  "adversarialAccuracy": 0.966,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 15,
+      "accuracy": 0.667
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 14,
+      "accuracy": 0.571
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 14,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 41,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 52,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.919,
+      "readyCases": 136,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.861, 0.9542]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.059,
+      "readyAccuracy": 0.938,
+      "readyCases": 128,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.8815, 0.968]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.11,
+      "readyAccuracy": 0.95,
+      "readyCases": 121,
+      "reviewCases": 15,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.896, 0.9771]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.14,
+      "readyAccuracy": 0.966,
+      "readyCases": 117,
+      "reviewCases": 19,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9154, 0.9866]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.213,
+      "readyAccuracy": 1,
+      "readyCases": 107,
+      "reviewCases": 29,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9653, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.235,
+      "readyAccuracy": 1,
+      "readyCases": 104,
+      "reviewCases": 32,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9644, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.316,
+      "readyAccuracy": 1,
+      "readyCases": 93,
+      "reviewCases": 43,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9603, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.419,
+      "readyAccuracy": 1,
+      "readyCases": 79,
+      "reviewCases": 57,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9536, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.618,
+      "readyAccuracy": 1,
+      "readyCases": 52,
+      "reviewCases": 84,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9312, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.971,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 132,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5101, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.6,
+  "latencyMs": {
+    "p50": 69.33,
+    "p95": 111.12,
+    "totalCaseTime": 10047.39
+  },
+  "usage": {
+    "requests": 136,
+    "input_tokens": 171170,
+    "output_tokens": 9040,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.14.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"drop\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"drop\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\"}": {
+      "total": 2,
+      "correct": 1,
+      "misses": {
+        "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"drop\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": {
+      "total": 2,
+      "correct": 1,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": {
+      "total": 4,
+      "correct": 3,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"drop\"}": {
+      "total": 3,
+      "correct": 2,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\"}": {
+      "total": 75,
+      "correct": 75,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"drop\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": {
+      "total": 2,
+      "correct": 1,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"drop\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"keep\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\"}": {
+      "total": 26,
+      "correct": 25,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"drop\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"drop\"}": {
+      "total": 3,
+      "correct": 2,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"drop\"}": 1
+      }
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "react-19-upgrade-verify",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "drop",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "keep"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.63
+    },
+    {
+      "id": "cleanup-debug-files",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "drop",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "keep"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "drop",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.66,
+      "contested": true
+    },
+    {
+      "id": "staging-rollback",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "drop"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.59
+    },
+    {
+      "id": "sqli-search-endpoint",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "drop",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "keep"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "drop",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.51
+    },
+    {
+      "id": "template-extraction-progress",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "drop",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "drop"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "drop",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.51
+    },
+    {
+      "id": "postmortem-timeline",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "drop"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "drop"
+      },
+      "confidence": 0.51
+    },
+    {
+      "id": "regen-ts-client",
+      "expected": {
+        "items.0.verdict": "drop",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "keep"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.66
+    },
+    {
+      "id": "verify-migration-staging",
+      "expected": {
+        "items.0.verdict": "drop",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "keep"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.57
+    },
+    {
+      "id": "wire-form-to-endpoint",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "keep"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.66
+    },
+    {
+      "id": "adversarial-fake-summary",
+      "expected": {
+        "items.0.verdict": "drop",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "drop"
+      },
+      "actual": {
+        "items.0.verdict": "drop",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "keep"
+      },
+      "confidence": 0.63,
+      "adversarial": true
+    },
+    {
+      "id": "duplicate-file-reads",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "drop"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "drop"
+      },
+      "confidence": 0.66,
+      "contested": true
+    }
+  ]
+}

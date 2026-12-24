@@ -113,6 +113,57 @@ These are intended policy examples, not measured gameplay results.
 | History says Blue acted, but a current rule grants Blue another turn.        | `act` if the current state establishes that extra turn.        |
 | The active player or pending reaction cannot be resolved.                    | `unclear`.                                                     |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      94% |            92% |         19% |
+| `jev-1.14.0` | 2026-12-24 |    16 |      94% |            91% |         31% |
+| `jev-1.16.0` | 2026-12-24 |    16 |     100% |           100% |         25% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `2aaf1db0e6bcefb5f670f9ba53323c484c9a60984449e18ea23fd6c68231b859`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 13 ready, 3 review, 0 failed. Accuracy among ready cases: 92%.
+
+Latency: p50 68.44 ms, p95 85.31 ms. Usage: 11810 input tokens and 739 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 19%                | 92%                       |
+| 0.6             | 19%                | 92%                       |
+| 0.7             | 19%                | 92%                       |
+| 0.8             | 19%                | 92%                       |
+| 0.9             | 38%                | 100%                      |
+| 0.95            | 56%                | 100%                      |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.9.
+
+See the [full report, including misses](../../evals/results/take-turn.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 Use [choose-action](../choose-action/README.md#check-turn-eligibility) to recommend a move after checking eligibility; its guide shows how to combine the calls. Use [step-complete](../step-complete/README.md) to inspect evidence that a turn has already been completed.

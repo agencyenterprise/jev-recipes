@@ -1,11 +1,11 @@
-import { listGoldenRecipeIds, readGoldenCases } from './lib/harness.mjs';
-import { loadEvaluationRecipe, validateCases } from '../dist/evaluation/dataset.js';
+import { listGoldenRecipeIds, loadValidatedCases } from './lib/harness.mjs';
 
 const ids = await listGoldenRecipeIds();
+if (!ids.length) throw new Error('No single-recipe datasets found.');
 const problems = [];
 for (const id of ids) {
   try {
-    validateCases(await loadEvaluationRecipe(id), await readGoldenCases(id));
+    await loadValidatedCases(id);
   } catch (error) {
     problems.push(`${id}: ${error.message}`);
   }

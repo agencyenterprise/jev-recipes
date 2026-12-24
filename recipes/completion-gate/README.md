@@ -116,36 +116,50 @@ A result is `ready` when the decision confidence meets `minConfidence` and the v
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |   144 |      97% |           100% |         38% |
+| `jev-1.14.0` | 2026-12-24 |   144 |      97% |           100% |         33% |
+| `jev-1.16.0` | 2026-12-24 |   144 |      97% |            98% |         25% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current mixed-source measurement; experimental.**
 
-Measured on 144 golden cases against `jev-1.13.0`: **98% accurate** overall (contested cases 100%, adversarial cases 100%).
+Measured on 144 golden cases against `jev-1.13.0`: **97% accurate** overall (contested cases 97%, adversarial cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `07af7ca742bf9c8de291687ddb75cb999d01c4ce643a10ac88459553127d4644`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `73db65dbf74b5b5f141197a6a8ccadd194b837962d8db29ecefc03b14c5c231f`.
 
 Scoring revision: 2.
 
-141/144 cases correct; 91 ready, 53 review, 0 failed. Accuracy among ready cases: 100%.
+140/144 cases correct; 90 ready, 54 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 99.77 ms, p95 177.67 ms. Usage: 148543 input tokens and 19626 output tokens across 144 logical requests.
+Latency: p50 68.62 ms, p95 85.29 ms. Usage: 148543 input tokens and 19626 output tokens across 144 logical requests.
 
 Labels: unspecified (44 cases): Existing repository labels; independent review and original authorship were not recorded. author-synthetic (100 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
 These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
 
-95% case-level accuracy interval: 94% to 99%.
+95% case-level accuracy interval: 93% to 99%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
 | --------------- | ------------------ | ------------------------- |
-| 0.5             | 25%                | 100%                      |
-| 0.6             | 31%                | 100%                      |
+| 0.5             | 24%                | 100%                      |
+| 0.6             | 29%                | 100%                      |
 | 0.7             | 33%                | 100%                      |
-| 0.8             | 37%                | 100%                      |
-| 0.9             | 48%                | 100%                      |
-| 0.95            | 56%                | 100%                      |
+| 0.8             | 38%                | 100%                      |
+| 0.9             | 49%                | 100%                      |
+| 0.95            | 54%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- completion-gate` to save new results and update this guide. The full report, including misses, is in [evals/results/completion-gate.json](../../evals/results/completion-gate.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/completion-gate.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

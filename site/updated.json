@@ -1,1014 +1,1078 @@
 {
+  "docs/changelog": {
+    "hash": "v2:c776439104637b5e",
+    "updatedAt": "2026-12-24"
+  },
   "docs/coding-assistants": {
-    "hash": "7c5f78a6633e6b8c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:8ccddd866228de54",
+    "updatedAt": "2026-12-24"
   },
   "docs/evaluation": {
-    "hash": "76b5f7fca3bdbc58",
-    "updatedAt": "2026-11-05"
+    "hash": "v2:cb1c12ffb4974425",
+    "updatedAt": "2026-12-24"
   },
   "docs/gateway-validation": {
-    "hash": "49cec7ec11b0a8cc",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:52cbc470ac1722b1",
+    "updatedAt": "2026-12-24"
   },
   "docs/getting-started": {
-    "hash": "0f2044ff86499d35",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:933ebe3efbf905ad",
+    "updatedAt": "2026-12-24"
   },
   "docs/integrations": {
-    "hash": "a8cba4ef1e435441",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:90850b5d96418a15",
+    "updatedAt": "2026-12-24"
   },
   "recipes/action-compare": {
-    "hash": "8c64c702371e3fb3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c6d779296dd7cf5a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/action-effects": {
-    "hash": "0b57098d3b9a0163",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:5bc220e7f53487de",
+    "updatedAt": "2026-12-24"
   },
   "recipes/action-reversibility": {
-    "hash": "e8dad1e3f3f51f4e",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:df1f1bf096507a68",
+    "updatedAt": "2026-12-24"
   },
   "recipes/action-scope": {
-    "hash": "15941b76d0cd761c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:41f922bf85652388",
+    "updatedAt": "2026-12-24"
   },
   "recipes/age-appropriateness": {
-    "hash": "0e654917189aa53f",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:7a752ad59c8abd8b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/alert-actionability": {
-    "hash": "07c0ae5bb755f4f3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:eb193b3de047fa85",
+    "updatedAt": "2026-12-24"
   },
   "recipes/answer-consistency": {
-    "hash": "2b7721a9aaefa1b5",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c9f5e38508fd7930",
+    "updatedAt": "2026-12-24"
   },
   "recipes/answer-coverage": {
-    "hash": "33ae2bdd6b17903b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:8ae1943a2e53e65a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/answer-disclosures": {
-    "hash": "94ae242ce808953c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:79ae154b30fb19c5",
+    "updatedAt": "2026-12-24"
   },
   "recipes/answer-grade": {
-    "hash": "18b0f24b999cd728",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:f2ad6d8cd70f8693",
+    "updatedAt": "2026-12-24"
   },
   "recipes/answer-invalidation": {
-    "hash": "abca06b3c542c184",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:77d58c7430439263",
+    "updatedAt": "2026-12-24"
   },
   "recipes/answer-relevance": {
-    "hash": "87a09b872696e638",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:410c68cfd06d218a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/answerability": {
-    "hash": "e27b2ecd39ff7da9",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:8dbe0023efb1ec9c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/appeal-grounds-kind": {
-    "hash": "e1d2fb7e1f4c09bd",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:a37605e3911dcb6e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/appointment-request-kind": {
-    "hash": "b29038a9dc8287bf",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:2a5a4b7934b8da10",
+    "updatedAt": "2026-12-24"
   },
   "recipes/argument-fit": {
-    "hash": "0463054bd95d8225",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:be0b40bd8d71536e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/attempted-step": {
-    "hash": "fa5130b462e8ccb0",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:5cf5aa09afe91fd3",
+    "updatedAt": "2026-12-24"
   },
   "recipes/attribution-match": {
-    "hash": "b5d9173307ba351c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:56015855831761e1",
+    "updatedAt": "2026-12-24"
   },
   "recipes/audience-fit": {
-    "hash": "8c8029fa3317db05",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:b7a60a998906198a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/breaking-change-signal": {
-    "hash": "85069aedbfbfc476",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6fc4aea4c70fea5a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/budget-fit": {
-    "hash": "b6cb0bd2220b7fea",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d4944dcd0b53b5b0",
+    "updatedAt": "2026-12-24"
   },
   "recipes/budget-narrative-fit": {
-    "hash": "5e7479451db3137f",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1c9379d22f55bf92",
+    "updatedAt": "2026-12-24"
   },
   "recipes/bug-report-completeness": {
-    "hash": "f9b7505e47b53752",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0918c532a6521dd9",
+    "updatedAt": "2026-12-24"
   },
   "recipes/buying-intent": {
-    "hash": "b135df45480f1d1d",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:fa81ac1e37794958",
+    "updatedAt": "2026-12-24"
   },
   "recipes/cache-match": {
-    "hash": "84ddb13ced4613a0",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:63653a50c76ffab6",
+    "updatedAt": "2026-12-24"
   },
   "recipes/callback-responsibility": {
-    "hash": "0af8a1ee3fd5ee2f",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:a5646cb45a7b1ace",
+    "updatedAt": "2026-12-24"
   },
   "recipes/cancellation-check": {
-    "hash": "6cb503ad0f8c0e78",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:36eb0afdbc1871cf",
+    "updatedAt": "2026-12-24"
   },
   "recipes/care-urgency-wording": {
-    "hash": "7568c2063099d4c4",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d1efb545945c6b49",
+    "updatedAt": "2026-12-24"
   },
   "recipes/category-fit": {
-    "hash": "e566b0a2df5e5739",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:4ea2819d9b094eb7",
+    "updatedAt": "2026-12-24"
   },
   "recipes/causal-attribution": {
-    "hash": "5c33d21ffcc1fd08",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0da77ffd3bb117d2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/causal-language-strength": {
-    "hash": "84afadd90a6c1e59",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:8fe5016d83b5ed73",
+    "updatedAt": "2026-12-24"
   },
   "recipes/certainty-match": {
-    "hash": "dce9eef8b3451096",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d0934e6457f15da1",
+    "updatedAt": "2026-12-24"
   },
   "recipes/change-meaning": {
-    "hash": "8e4b6784ff45ca1a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d66cf81033223cba",
+    "updatedAt": "2026-12-24"
   },
   "recipes/change-risk": {
-    "hash": "ba81f002c16488a3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0974587b3e70f45a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/change-window-fit": {
-    "hash": "feb1e869857b349d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:bc3a19cd540b78a0",
+    "updatedAt": "2026-12-24"
   },
   "recipes/checkers-move": {
-    "hash": "63f31133d612cfd1",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:2da514104a652ca8",
+    "updatedAt": "2026-12-24"
   },
   "recipes/choose-action": {
-    "hash": "8850e16e7374f4df",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:1a772fc203f7b486",
+    "updatedAt": "2026-12-24"
   },
   "recipes/citation-match": {
-    "hash": "26215a0959a9df96",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:01a69aa58ce0b000",
+    "updatedAt": "2026-12-24"
   },
   "recipes/citation-needed": {
-    "hash": "e8fca2075b78ee46",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:9baee37aa08b80d1",
+    "updatedAt": "2026-12-24"
   },
   "recipes/claim-facets": {
-    "hash": "7b1270347015674a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:74a91557077f151c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/claim-stance": {
-    "hash": "5a37fcd1edb09edf",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:d584169c8e51b304",
+    "updatedAt": "2026-12-24"
   },
   "recipes/clarify": {
-    "hash": "3a5276d5b3cfd97f",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:37e3cb7992ce6904",
+    "updatedAt": "2026-12-24"
   },
   "recipes/clause-conflict": {
-    "hash": "0095c6e378edbbf3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:bd05031862043903",
+    "updatedAt": "2026-12-24"
   },
   "recipes/clause-kind": {
-    "hash": "295e3f7c60f14212",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:57f955cb0ace7e5e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/clickbait-level": {
-    "hash": "92a8211401024c03",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1ba4bc62c21caca1",
+    "updatedAt": "2026-12-24"
   },
   "recipes/commit-message-fit": {
-    "hash": "aedffd66e53aecc6",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:51af3d1bf1f75894",
+    "updatedAt": "2026-12-24"
   },
   "recipes/commitment-strength": {
-    "hash": "8ba9204d249ad609",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:962d6e23d8702673",
+    "updatedAt": "2026-12-24"
   },
   "recipes/comparable-fit": {
-    "hash": "77a0a3db205a245b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c9a47e6ce92248c6",
+    "updatedAt": "2026-12-24"
   },
   "recipes/completion-gate": {
-    "hash": "b45ede16db686097",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:3475406a48b1c5d6",
+    "updatedAt": "2026-12-24"
   },
   "recipes/confirmation-match": {
-    "hash": "042c8430e6f6a8bc",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1ec261a4495460d7",
+    "updatedAt": "2026-12-24"
   },
   "recipes/consent-request": {
-    "hash": "d26b301197896f6f",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:5328f66731dfea04",
+    "updatedAt": "2026-12-24"
   },
   "recipes/consent-scope-fit": {
-    "hash": "eaee0db860f16f2c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:30e555d27f0339a2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/constraint-strength": {
-    "hash": "20d8b06955ede64d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:7a2250c6011ccafd",
+    "updatedAt": "2026-12-24"
   },
   "recipes/contact-opt-out": {
-    "hash": "614284d116778561",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:2c43a203fa30987a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/content-facets": {
-    "hash": "c4e1d4f0a08c5c54",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:8014460f847be616",
+    "updatedAt": "2026-12-24"
   },
   "recipes/content-freshness-signal": {
-    "hash": "ad64e998e0bb3732",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e98321777ae77330",
+    "updatedAt": "2026-12-24"
   },
   "recipes/context-prune": {
-    "hash": "a9936a28eec491e6",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:263b6716dc2d44d3",
+    "updatedAt": "2026-12-24"
   },
   "recipes/context-role": {
-    "hash": "74250415627683f4",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:b7f5aca42eee13c4",
+    "updatedAt": "2026-12-24"
   },
   "recipes/continuation-compare": {
-    "hash": "95bbb8b0d4dab403",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e6df014da1d6d35e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/correction-target": {
-    "hash": "a0a857a0efc9a5e1",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:23fbdc27672c8ee6",
+    "updatedAt": "2026-12-24"
   },
   "recipes/corrective-action-fit": {
-    "hash": "8ac8c1f09085c285",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:7e994ce12e4b755d",
+    "updatedAt": "2026-12-24"
   },
   "recipes/daw-request-kind": {
-    "hash": "5bbe98e226dd323e",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:55b6c3100c80e56c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/deadline-risk": {
-    "hash": "5b0a2d83f2a32076",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:ae42182524728887",
+    "updatedAt": "2026-12-24"
   },
   "recipes/defect-report-facets": {
-    "hash": "7ebf64b98c3d1f69",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:cb6424d0fc7ca893",
+    "updatedAt": "2026-12-24"
   },
   "recipes/delegation-fit": {
-    "hash": "f265c2f88f26da87",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c94328ae9563ef60",
+    "updatedAt": "2026-12-24"
   },
   "recipes/diff-hazards": {
-    "hash": "01ec5ac2be3b8f74",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:7d90619a8df9a3b8",
+    "updatedAt": "2026-12-24"
   },
   "recipes/disclosure-facets": {
-    "hash": "4dec1277c1a72a55",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:54fac6f8d0f29836",
+    "updatedAt": "2026-12-24"
   },
   "recipes/dispute-kind": {
-    "hash": "d918b6b1c4aae90e",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:be561ebdbfb2b8c4",
+    "updatedAt": "2026-12-24"
   },
   "recipes/document-role": {
-    "hash": "39cdbfed3f0bab16",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:923acc64a83d1db1",
+    "updatedAt": "2026-12-24"
   },
   "recipes/draft-compare": {
-    "hash": "40d3d5fb7fd3c1cc",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:73aba7a8e0ddd43d",
+    "updatedAt": "2026-12-24"
   },
   "recipes/dynamic-change": {
-    "hash": "ab0526c73a4594fb",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0c1ccecfe6d843b3",
+    "updatedAt": "2026-12-24"
   },
   "recipes/eligibility-facets": {
-    "hash": "04ac031f5d52dbdb",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:3f0df284d99a1cdc",
+    "updatedAt": "2026-12-24"
   },
   "recipes/emotion-kind": {
-    "hash": "fdb3866f0c9c2ff2",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:8bb70407276fb376",
+    "updatedAt": "2026-12-24"
   },
   "recipes/entity-match": {
-    "hash": "ec604be7e1373fae",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:c2799ab3fdb066c5",
+    "updatedAt": "2026-12-24"
   },
   "recipes/error-acknowledgment": {
-    "hash": "5066e7a2f5c9ddc7",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:443d85234503dfc4",
+    "updatedAt": "2026-12-24"
   },
   "recipes/escalation-wording": {
-    "hash": "e4d8f584a9652b2c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:76a16c126fcf45bc",
+    "updatedAt": "2026-12-24"
   },
   "recipes/evaluation-mention": {
-    "hash": "51b9afd9f320f681",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:dd2388101d4a9e22",
+    "updatedAt": "2026-12-24"
   },
   "recipes/evidence-conflict": {
-    "hash": "164fa920a6bfbe07",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:970b456bc6e45523",
+    "updatedAt": "2026-12-24"
   },
   "recipes/evidence-independence": {
-    "hash": "cc600c518a1cc1d4",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:56833948f4d60022",
+    "updatedAt": "2026-12-24"
   },
   "recipes/evidence-novelty": {
-    "hash": "35785ad95857e915",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:4acd65d8bc8afab2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/evidence-strength": {
-    "hash": "ee5f9aacb330f6f5",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:324f827d79f53552",
+    "updatedAt": "2026-12-24"
   },
   "recipes/exercise-select": {
-    "hash": "414f44cb3928195f",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e5446870deac74d7",
+    "updatedAt": "2026-12-24"
   },
   "recipes/expense-category": {
-    "hash": "3842b1ab42edcb22",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1d7d5e630fa803c5",
+    "updatedAt": "2026-12-24"
   },
   "recipes/explanation-level": {
-    "hash": "c5cd2dd926d9913d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:004b2e775a5821a1",
+    "updatedAt": "2026-12-24"
   },
   "recipes/extraction-fidelity": {
-    "hash": "8415285784a1c858",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:15a480e34a892ece",
+    "updatedAt": "2026-12-24"
   },
   "recipes/fact-stability": {
-    "hash": "00ead39a6813d027",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:7a3f8c8a3e886cdd",
+    "updatedAt": "2026-12-24"
   },
   "recipes/failure-kind": {
-    "hash": "b3dbe4d87a7b67db",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:10c019970ddb25c0",
+    "updatedAt": "2026-12-24"
   },
   "recipes/fair-housing-wording": {
-    "hash": "7d0374ae524bfb70",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:3421d1a7fb233f2b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/feedback-actionability": {
-    "hash": "8c01c258354273d9",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6deda5a76b02a394",
+    "updatedAt": "2026-12-24"
   },
   "recipes/feedback-kind": {
-    "hash": "4fbd5ab2ab3c81d7",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:be8e2e3fd7dfb93d",
+    "updatedAt": "2026-12-24"
   },
   "recipes/field-select": {
-    "hash": "6166272cd674aaa8",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:05bd1493fc6bee36",
+    "updatedAt": "2026-12-24"
   },
   "recipes/financial-advice-signal": {
-    "hash": "99787523cc28e068",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:55b31ec9f6186e54",
+    "updatedAt": "2026-12-24"
   },
   "recipes/finger-actions": {
-    "hash": "b45e87ca20531033",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d8c1dbf7443a58e5",
+    "updatedAt": "2026-12-24"
   },
   "recipes/followup-link": {
-    "hash": "09731a03656ce845",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:4259e203ca890375",
+    "updatedAt": "2026-12-24"
   },
   "recipes/followup-timing": {
-    "hash": "f6a3de862d9e43aa",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:7bf1a9f178da1ed8",
+    "updatedAt": "2026-12-24"
   },
   "recipes/forecast-confidence-wording": {
-    "hash": "274ac35b336ca988",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d02999158bcd6ffa",
+    "updatedAt": "2026-12-24"
   },
   "recipes/format-fit": {
-    "hash": "08f4340174da5e71",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:830782c645a69953",
+    "updatedAt": "2026-12-24"
   },
   "recipes/freshness-needed": {
-    "hash": "08da9cc1383bc0ad",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:04f1881fb97aa95e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/frustration-signal": {
-    "hash": "250db5ad5b5f30e8",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:a951b1da114c257b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/funder-fit": {
-    "hash": "8a000abc276adaac",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e9bc38798e908945",
+    "updatedAt": "2026-12-24"
   },
   "recipes/game-action": {
-    "hash": "1e84055cb29510db",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:50f4954cb934dc4c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/game-phase": {
-    "hash": "97091aa4f4fb92d1",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:433afe8d80962a3b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/goal-drift": {
-    "hash": "e1a4d51309ffcc57",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:95eb3c8f56684cb8",
+    "updatedAt": "2026-12-24"
   },
   "recipes/grounding-level": {
-    "hash": "15375ecd43f6f7a1",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e1ff540ca5cbe680",
+    "updatedAt": "2026-12-24"
   },
   "recipes/guest-request-facets": {
-    "hash": "d30afb34f192f272",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:f3268491922b801b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/handoff": {
-    "hash": "05452036068ab52c",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:32cd48382e47f041",
+    "updatedAt": "2026-12-24"
   },
   "recipes/handoff-completeness": {
-    "hash": "296b6237c85891b8",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:3084908c06e7a3a2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/headline-fit": {
-    "hash": "52a89aa1fd2a8d20",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:741be45c55630807",
+    "updatedAt": "2026-12-24"
   },
   "recipes/incident-match": {
-    "hash": "d3136e4cd99bffb0",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:dacc2aedf44e7cdd",
+    "updatedAt": "2026-12-24"
   },
   "recipes/incident-severity-wording": {
-    "hash": "e820c7b5c0aa5fd9",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:a7cd1402c2fc44ab",
+    "updatedAt": "2026-12-24"
   },
   "recipes/injection-signal": {
-    "hash": "6114bd8a167b5891",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:c5fbd274d3f000fc",
+    "updatedAt": "2026-12-24"
   },
   "recipes/instruction-clarity": {
-    "hash": "b68609f714790326",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6c5e9be63b565ee2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/instruction-conflict": {
-    "hash": "5060009c3c0b9bf2",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:08e97b82c2b55c78",
+    "updatedAt": "2026-12-24"
   },
   "recipes/instruction-fit": {
-    "hash": "ab4f01d6cc482aee",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c14024f96925e275",
+    "updatedAt": "2026-12-24"
   },
   "recipes/instruction-priority": {
-    "hash": "58de1f88e53d9a34",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:4e40d088f370d50a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/instruction-readability": {
-    "hash": "325222148ffeb5c6",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e968a360759a2b1f",
+    "updatedAt": "2026-12-24"
   },
   "recipes/instrument-issue-kind": {
-    "hash": "da980268de831ac9",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:41c18a2626c22a7f",
+    "updatedAt": "2026-12-24"
   },
   "recipes/instrument-report-facets": {
-    "hash": "aa4d38c52bf56e22",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:9c5de8a460ba6ce1",
+    "updatedAt": "2026-12-24"
   },
   "recipes/intake-question-fit": {
-    "hash": "e69f1e72196ce307",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:46ed0580950d80ca",
+    "updatedAt": "2026-12-24"
   },
   "recipes/intent-change": {
-    "hash": "0af4841e4510cf6d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:86562f3592b47634",
+    "updatedAt": "2026-12-24"
   },
   "recipes/invoice-facets": {
-    "hash": "055ec793397d944b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e49eeda0898c3ee3",
+    "updatedAt": "2026-12-24"
   },
   "recipes/issue-impact": {
-    "hash": "a4dc3aac2fd57126",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:2414100d7141b377",
+    "updatedAt": "2026-12-24"
   },
   "recipes/issue-recurrence": {
-    "hash": "c32962f4d628077a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:f157c48f2e3e6515",
+    "updatedAt": "2026-12-24"
   },
   "recipes/itinerary-feasibility": {
-    "hash": "f3eae24a31e89343",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:8b185457c491b412",
+    "updatedAt": "2026-12-24"
   },
   "recipes/job-post-facets": {
-    "hash": "99cb89489e2ad4aa",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:057a88e4387d18ff",
+    "updatedAt": "2026-12-24"
   },
   "recipes/length-fit": {
-    "hash": "a422eb6a89532f0b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:948e4e835c27e190",
+    "updatedAt": "2026-12-24"
   },
   "recipes/listener-request-kind": {
-    "hash": "46f4309919c4d7ad",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:f20f9ddca4bde1df",
+    "updatedAt": "2026-12-24"
   },
   "recipes/listing-compare": {
-    "hash": "2326af1c078b332c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:16d33baa61fdf8b3",
+    "updatedAt": "2026-12-24"
   },
   "recipes/listing-fact-consistency": {
-    "hash": "286eb11538a3d11a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:b5786e91fb0b2876",
+    "updatedAt": "2026-12-24"
   },
   "recipes/log-line-kind": {
-    "hash": "b2fd1144c2470b2a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:62d07dd0b9e3d3bf",
+    "updatedAt": "2026-12-24"
   },
   "recipes/loss-cause-kind": {
-    "hash": "22f9aed746ecff1a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:7ca5e7ecdf08ce58",
+    "updatedAt": "2026-12-24"
   },
   "recipes/lyric-mood-fit": {
-    "hash": "562f9e5a92a97274",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:3686757a33ca1bdb",
+    "updatedAt": "2026-12-24"
   },
   "recipes/maintenance-hazard-wording": {
-    "hash": "a96a33d1e7848fef",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:b2db3a0e02580a5c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/medication-mention": {
-    "hash": "7ad10bfde0f36815",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:497f00d04ef62a19",
+    "updatedAt": "2026-12-24"
   },
   "recipes/memory-relation": {
-    "hash": "aeadf6bf84f3f8c5",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:effb38bf68231770",
+    "updatedAt": "2026-12-24"
   },
   "recipes/memory-scope": {
-    "hash": "0c21cad22e1aba16",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1679b6faddeda53b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/memory-subject": {
-    "hash": "6ebb1d6afcff1ced",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e59bfed8795d6139",
+    "updatedAt": "2026-12-24"
   },
   "recipes/memory-value": {
-    "hash": "8e01274e204e7b41",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1ed8e94cbdc97828",
+    "updatedAt": "2026-12-24"
   },
   "recipes/message-facets": {
-    "hash": "6a521d2d1c60a8c8",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:04b81726cabb4c3e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/methods-facets": {
-    "hash": "bd7b2aade72c960e",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:8ef7a4050a2f5f44",
+    "updatedAt": "2026-12-24"
   },
   "recipes/model-route": {
-    "hash": "1101fc29586a7f77",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:e626ed32865e3cce",
+    "updatedAt": "2026-12-24"
   },
   "recipes/modulation-moment": {
-    "hash": "bf6741c958e0b6c1",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:95948168a71551cd",
+    "updatedAt": "2026-12-24"
   },
   "recipes/mood-match": {
-    "hash": "8fbcc458e984cd2b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:f224c7f2cbd3a5b0",
+    "updatedAt": "2026-12-24"
   },
   "recipes/mood-request": {
-    "hash": "8421249596ba34c2",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:86efd27624759cbb",
+    "updatedAt": "2026-12-24"
   },
   "recipes/motivation-source": {
-    "hash": "37c4303ab851c21a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:f9cf40557acd9af6",
+    "updatedAt": "2026-12-24"
   },
   "recipes/move-explanation-fit": {
-    "hash": "d465226da2976fee",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:3189ca486935bfc9",
+    "updatedAt": "2026-12-24"
   },
   "recipes/narrative-consistency": {
-    "hash": "db37b6f99579e8b6",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:a900602a80939efe",
+    "updatedAt": "2026-12-24"
   },
   "recipes/next-chord": {
-    "hash": "4e36412f26b213c2",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:19bab0be40340a4d",
+    "updatedAt": "2026-12-24"
   },
   "recipes/next-duration": {
-    "hash": "c862d6f99df724da",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:99640f49ce9335d9",
+    "updatedAt": "2026-12-24"
   },
   "recipes/next-note": {
-    "hash": "7a78a92758ea389b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d99bdb2cc7b629ad",
+    "updatedAt": "2026-12-24"
   },
   "recipes/notice-facets": {
-    "hash": "90c7f2388f8cfa8e",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e53aecc7972559c2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/novelty-claim-level": {
-    "hash": "d310acbc0e2b6aaf",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e4f84351823bf513",
+    "updatedAt": "2026-12-24"
   },
   "recipes/objection-kind": {
-    "hash": "d23d27a123e27db5",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:2b041dc6cbe6653c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/objective-fit": {
-    "hash": "46f49151a11f2acc",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:5f277a3a71689c6c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/offer-terms-facets": {
-    "hash": "f7c34872a530086d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6ed39b1f9a04ec9f",
+    "updatedAt": "2026-12-24"
   },
   "recipes/outcome-framing": {
-    "hash": "ee91034e260b410e",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:205209c006d6648a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/paragraph-boundary": {
-    "hash": "9072cdfda42d6122",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:a920a10ef64b997c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/passage-compare": {
-    "hash": "d0976440482c369d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0ff540a8db15f128",
+    "updatedAt": "2026-12-24"
   },
   "recipes/passage-difficulty": {
-    "hash": "828cdc374fb3b9a9",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:27bec010c27abc64",
+    "updatedAt": "2026-12-24"
   },
   "recipes/passage-duplicate": {
-    "hash": "d710edcb52f03d92",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:af76f038ccf736a5",
+    "updatedAt": "2026-12-24"
   },
   "recipes/passage-mood": {
-    "hash": "8f7b9cd073dce11a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1f3d3400c83d78e0",
+    "updatedAt": "2026-12-24"
   },
   "recipes/passage-standalone": {
-    "hash": "2f15cafef244285c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0ca9d4df55dc9a49",
+    "updatedAt": "2026-12-24"
   },
   "recipes/performance-feedback-facets": {
-    "hash": "abd9824454817e76",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:74b99025125a11e0",
+    "updatedAt": "2026-12-24"
   },
   "recipes/persuasion-technique": {
-    "hash": "d25669c0a66bea29",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:031708517ee0a388",
+    "updatedAt": "2026-12-24"
   },
   "recipes/phrase-complete": {
-    "hash": "2904b552fc66e3db",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0b61748399bf3b5c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/pii-presence": {
-    "hash": "d54556f6c3785c7a",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:bf545c43cab5e1f5",
+    "updatedAt": "2026-12-24"
   },
   "recipes/plan-completeness": {
-    "hash": "a431596df9eae6e6",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:3f76fa46cf12dce7",
+    "updatedAt": "2026-12-24"
   },
   "recipes/policy-compliance": {
-    "hash": "6d15d0d3a051f349",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:7318c129dd6d6823",
+    "updatedAt": "2026-12-24"
   },
   "recipes/policy-severity": {
-    "hash": "ebac59cb8bbe42be",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c0d54fef2e127ddb",
+    "updatedAt": "2026-12-24"
   },
   "recipes/politeness-level": {
-    "hash": "5b78b2b1ec045cc7",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:156dd7818964aef4",
+    "updatedAt": "2026-12-24"
   },
   "recipes/postmortem-facets": {
-    "hash": "1f45114336b124ee",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:97220801d7d501ed",
+    "updatedAt": "2026-12-24"
   },
   "recipes/preference-kind": {
-    "hash": "44d2db5a1f988ba1",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:7b5cdd6d686b0074",
+    "updatedAt": "2026-12-24"
   },
   "recipes/priority-compare": {
-    "hash": "f8d126ca49a37200",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:95d6971def7f12ec",
+    "updatedAt": "2026-12-24"
   },
   "recipes/privacy-notice-facets": {
-    "hash": "573bc52a2cea361d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:98a328cd5e3b1756",
+    "updatedAt": "2026-12-24"
   },
   "recipes/product-match": {
-    "hash": "502d12d03af1bb1e",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:4381f3b17c57a1c2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/progress-stall": {
-    "hash": "1a7ffc73812cdbc4",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:25211892cea08272",
+    "updatedAt": "2026-12-24"
   },
   "recipes/promise-check": {
-    "hash": "88599ceea50ad736",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:50aa0ece1c181128",
+    "updatedAt": "2026-12-24"
   },
   "recipes/proposal-facets": {
-    "hash": "def937bf301b942f",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:832e7e3006dfcadb",
+    "updatedAt": "2026-12-24"
   },
   "recipes/qualification-evidence": {
-    "hash": "bec3e0993300b93d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:5d4be24645f0af5a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/query-equivalence": {
-    "hash": "3918f4a5adb264a3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6caeb2f06b0df2eb",
+    "updatedAt": "2026-12-24"
   },
   "recipes/query-specificity": {
-    "hash": "b401ff7ea7c5a1ed",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:2e7cf788b5f6b78b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/question-assumption": {
-    "hash": "c3acea9df0b32463",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:8b9b1770b620b88c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/question-leading": {
-    "hash": "bfbd83226c747247",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:cb03afd2b4f16d8c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/question-relevance": {
-    "hash": "098ec1498e545638",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c64bb6ca14249f9b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/reconciliation-match": {
-    "hash": "8cb2bdffe1de32b1",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0b36e13015c235bf",
+    "updatedAt": "2026-12-24"
   },
   "recipes/reference-resolve": {
-    "hash": "9e8ce5089b87f8a2",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c3d8c8c6441ce765",
+    "updatedAt": "2026-12-24"
   },
   "recipes/repeated-attempt": {
-    "hash": "5bc03ac37447fef0",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0511daa8c00d6e04",
+    "updatedAt": "2026-12-24"
   },
   "recipes/repetition-level": {
-    "hash": "58d3ba750c2cee21",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:9f4d985ebbecdef4",
+    "updatedAt": "2026-12-24"
   },
   "recipes/reply-template-match": {
-    "hash": "72d76de19b8258f8",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c7dbb43c13eb6f9a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/report-facets": {
-    "hash": "b02f388f5f2e340a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:3a3cbf4b98e5df49",
+    "updatedAt": "2026-12-24"
   },
   "recipes/requirement-testability": {
-    "hash": "5ad76e6d1ae1ce47",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6d25ea7acde1435a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/rerank": {
-    "hash": "6fcd6161ba28492c",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:df692c9b0477b1a2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/resolution-check": {
-    "hash": "201026989ebd631c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:420252d94e6c036c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/response-needed": {
-    "hash": "1f0d4d2bdc0d7114",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:f2198ef503a0c885",
+    "updatedAt": "2026-12-24"
   },
   "recipes/response-refusal": {
-    "hash": "2fe4fd3b9700fd4b",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:11072ececa59de67",
+    "updatedAt": "2026-12-24"
   },
   "recipes/result-outcome": {
-    "hash": "7a38f7f4cc310148",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:515db2b1ee210d08",
+    "updatedAt": "2026-12-24"
   },
   "recipes/result-plausibility": {
-    "hash": "07b8218ff916a58c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:f987ad7b9e17442b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/result-usefulness": {
-    "hash": "e566e29c007483f3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1ae19cad1a80be4f",
+    "updatedAt": "2026-12-24"
   },
   "recipes/retrieval-needed": {
-    "hash": "11ce1865d38ed160",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:166fc653a2a575d0",
+    "updatedAt": "2026-12-24"
   },
   "recipes/retry-worthwhile": {
-    "hash": "f711489fcef9ddc6",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:da2a5722c4e51806",
+    "updatedAt": "2026-12-24"
   },
   "recipes/review-comment-kind": {
-    "hash": "2f64eb72f8aa8c4f",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:ec7a278b4005685e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/review-facets": {
-    "hash": "04ebccb2f75c815d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:c808c2493e53fd9d",
+    "updatedAt": "2026-12-24"
   },
   "recipes/review-recommendation-kind": {
-    "hash": "48b459931d6275db",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:50d3f35c34ef52fd",
+    "updatedAt": "2026-12-24"
   },
   "recipes/review-response-fit": {
-    "hash": "373030b8cf9546f4",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:390ca451bb22d884",
+    "updatedAt": "2026-12-24"
   },
   "recipes/rollback-signal": {
-    "hash": "c351bb400c9810e7",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d72bc18836df2472",
+    "updatedAt": "2026-12-24"
   },
   "recipes/root-cause-depth": {
-    "hash": "8eb5161a390d3b8c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:388dcaf280195d9e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/route": {
-    "hash": "190e53843977eecf",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:00326240461d2515",
+    "updatedAt": "2026-12-24"
   },
   "recipes/route-many": {
-    "hash": "dd4bd7848296a7c7",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:41df672c57b9e4de",
+    "updatedAt": "2026-12-24"
   },
   "recipes/rule-compliance": {
-    "hash": "34d5bff145080d3b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:5956aecd0f68743a",
+    "updatedAt": "2026-12-24"
   },
   "recipes/runbook-fit": {
-    "hash": "fbaffbadab35de75",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d176a861ad1bcf3f",
+    "updatedAt": "2026-12-24"
   },
   "recipes/safety-incident-kind": {
-    "hash": "343024fd13261f18",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6240f63f959de90f",
+    "updatedAt": "2026-12-24"
   },
   "recipes/satisfaction-signal": {
-    "hash": "b2028946e2632b39",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:5bbfe75e395c0271",
+    "updatedAt": "2026-12-24"
   },
   "recipes/search-intent-kind": {
-    "hash": "055cdb71f05c3d22",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6278b792702a067f",
+    "updatedAt": "2026-12-24"
   },
   "recipes/sentiment-shift": {
-    "hash": "3af83244fba92319",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e1c2450441fc2d92",
+    "updatedAt": "2026-12-24"
   },
   "recipes/settlement-offer-facets": {
-    "hash": "6159578523ca684a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:48b6fca38b17ced7",
+    "updatedAt": "2026-12-24"
   },
   "recipes/shipment-issue-kind": {
-    "hash": "e1561958862c1e68",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:6bd947db7b474c03",
+    "updatedAt": "2026-12-24"
   },
   "recipes/slot-fit": {
-    "hash": "03db88c47b36f1c7",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0c661b5f77cdf2e7",
+    "updatedAt": "2026-12-24"
   },
   "recipes/sound-match": {
-    "hash": "edf06746beeb4c6b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d7e1f7476ed644d7",
+    "updatedAt": "2026-12-24"
   },
   "recipes/source-applicability": {
-    "hash": "11386dcad6658a52",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:0b1f1271bd084936",
+    "updatedAt": "2026-12-24"
   },
   "recipes/spam-signal": {
-    "hash": "52a0e24f3a7b9379",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:999fcc1ee89708be",
+    "updatedAt": "2026-12-24"
   },
   "recipes/stage-evidence": {
-    "hash": "00c206a2b1c0d325",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:478a0d0600fc3ca8",
+    "updatedAt": "2026-12-24"
   },
   "recipes/step-complete": {
-    "hash": "137189ac45189cbd",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:01302c993ed020c2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/step-progress": {
-    "hash": "b5e280f4e6fa971d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:5888a862d3849e6c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/style-kind": {
-    "hash": "e884f16de6f456b3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:e3d59f908f1df0ca",
+    "updatedAt": "2026-12-24"
   },
   "recipes/summary-coverage": {
-    "hash": "c93ef676c48d6a9c",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1fdac0b099bcb13e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/symptom-facets": {
-    "hash": "f13815d44faabe8e",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:74c54e7ea086e42e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/take-turn": {
-    "hash": "2dafe67e82c990f3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:5d65a14fcc0d9e3d",
+    "updatedAt": "2026-12-24"
   },
   "recipes/task-complexity": {
-    "hash": "d16d273708c151d2",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1a2a2d41d9b96451",
+    "updatedAt": "2026-12-24"
   },
   "recipes/task-dependency": {
-    "hash": "13747f8f26a81ee3",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:eda32c66b32de88e",
+    "updatedAt": "2026-12-24"
   },
   "recipes/task-duplicate": {
-    "hash": "2d1ee91128164ebc",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:49dee4df0538bfb1",
+    "updatedAt": "2026-12-24"
   },
   "recipes/task-overlap": {
-    "hash": "55fc76cd09c5988b",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:b725094920db3a71",
+    "updatedAt": "2026-12-24"
   },
   "recipes/tempo-change": {
-    "hash": "82d54dde20b19e2d",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:93a2dc214cd22251",
+    "updatedAt": "2026-12-24"
   },
   "recipes/tension-level": {
-    "hash": "147dfd914df0147a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:52f6dfb2a059e782",
+    "updatedAt": "2026-12-24"
   },
   "recipes/text-block-role": {
-    "hash": "4571f7c1e33720c5",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:d54cea99486b2872",
+    "updatedAt": "2026-12-24"
   },
   "recipes/ticket-match": {
-    "hash": "a5d482eeabd2c74e",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:714a801b84e181ff",
+    "updatedAt": "2026-12-24"
   },
   "recipes/tone-check": {
-    "hash": "cb5b9107a87345e6",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:cf44d3a38d139bed",
+    "updatedAt": "2026-12-24"
   },
   "recipes/tool-call-gate": {
-    "hash": "3e96e51140cec4af",
-    "updatedAt": "2026-10-12"
+    "hash": "v2:eabf9ea2a040982c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/tool-compare": {
-    "hash": "cbbbfc648f2c7a0a",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:4588611d1294fb71",
+    "updatedAt": "2026-12-24"
   },
   "recipes/tool-fit": {
-    "hash": "8bbbf5cff3ed5404",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:49ac896ca81ae72b",
+    "updatedAt": "2026-12-24"
   },
   "recipes/topic-shift": {
-    "hash": "4ac97085f027a126",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:809c788519966223",
+    "updatedAt": "2026-12-24"
   },
   "recipes/trip-purpose-kind": {
-    "hash": "85ed578d322b22ab",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:ba55373603fbdbbf",
+    "updatedAt": "2026-12-24"
   },
   "recipes/troubleshooting-fit": {
-    "hash": "0010c6bebb4ac92f",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:38605c9a0a6f0919",
+    "updatedAt": "2026-12-24"
   },
   "recipes/turn-intent": {
-    "hash": "0135764b602774e5",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:a15e1a4bf15ca58c",
+    "updatedAt": "2026-12-24"
   },
   "recipes/uncertainty-expression": {
-    "hash": "682a9fcfedc654fd",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:1432bebdd5ff2424",
+    "updatedAt": "2026-12-24"
   },
   "recipes/urgency-signal": {
-    "hash": "886441ccafbdf6d0",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:dea53b62e008ccbe",
+    "updatedAt": "2026-12-24"
   },
   "recipes/verify": {
-    "hash": "41ef98ed04e53746",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:45cb316ddfa299c2",
+    "updatedAt": "2026-12-24"
   },
   "recipes/wake-gate": {
-    "hash": "13fa29fafefebfe0",
-    "updatedAt": "2026-10-04"
+    "hash": "v2:73532fd07f1d42b5",
+    "updatedAt": "2026-12-24"
   },
   "recipes/workaround-fit": {
-    "hash": "2aeb5eaf03d9b602",
-    "updatedAt": "2026-09-30"
+    "hash": "v2:d8fa20fb3ba6b2a7",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-benchmark": {
+    "hash": "v2:0c9bd90cc18b0d7c",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples": {
+    "hash": "v2:d19e1ef44e8be2fa",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/agent-authority": {
+    "hash": "v2:b07b7e6e35b50aba",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/agent-loop": {
+    "hash": "v2:4893ccb03cf0f912",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/ai-sdk-agent": {
+    "hash": "v2:c564a176ee475d12",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/appointment-rebooking": {
+    "hash": "v2:54cda643807c5e8a",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/checkers": {
+    "hash": "v2:2bdf733e2fa9dc73",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/customer-queue": {
+    "hash": "v2:f9d268f9afc4896e",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/getting-started": {
+    "hash": "v2:9b1d24c23d1988d6",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/ingestion": {
+    "hash": "v2:0e45d606da620e1e",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/integrations": {
+    "hash": "v2:cf5570c086d65133",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/jevthoven": {
+    "hash": "v2:a3a4f2f65e2611d1",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/langchain-tools": {
+    "hash": "v2:329487b27efdaeea",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/reproduction": {
+    "hash": "v2:67e986b5019c99cf",
+    "updatedAt": "2026-12-24"
+  },
+  "typesafeai-examples/scope-creep": {
+    "hash": "v2:5aa7e2a7a741f98d",
+    "updatedAt": "2026-12-24"
   }
 }

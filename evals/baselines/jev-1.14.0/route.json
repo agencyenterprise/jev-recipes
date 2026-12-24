@@ -1,0 +1,498 @@
+{
+  "evidence": {
+    "runId": "e701f80e-5df2-473d-a258-3f350b3676d1",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:50:02.433Z",
+    "createdAt": "2026-12-24T00:50:02.433Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "47f2015674f4ab7c9498d3ccfbd072384bc90f6c451edadcfe62cf24de2d402d",
+    "datasetFingerprint": "dd552262e538fa494bed93467d79da2c2f8dc3efb1017c0766428f547f1ccf93",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "unspecified",
+        "source": "Existing repository labels; independent review and original authorship were not recorded.",
+        "cases": 50
+      },
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 60
+      }
+    ]
+  },
+  "recipe": "route",
+  "model": "jev-1.14.0",
+  "models": ["jev-1.14.0"],
+  "cases": 110,
+  "completed": 110,
+  "failed": 0,
+  "correct": 110,
+  "wrong": 0,
+  "ready": 74,
+  "review": 36,
+  "accuracy": 1,
+  "completedAccuracy": 1,
+  "accuracyInterval95": [0.9663, 1],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.9507, 1],
+  "reviewRate": 0.327,
+  "contestedAccuracy": 1,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 5,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 5,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 8,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 86,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.236,
+      "readyAccuracy": 1,
+      "readyCases": 84,
+      "reviewCases": 26,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9563, 1]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.236,
+      "readyAccuracy": 1,
+      "readyCases": 84,
+      "reviewCases": 26,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9563, 1]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.264,
+      "readyAccuracy": 1,
+      "readyCases": 81,
+      "reviewCases": 29,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9547, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.3,
+      "readyAccuracy": 1,
+      "readyCases": 77,
+      "reviewCases": 33,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9525, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.309,
+      "readyAccuracy": 1,
+      "readyCases": 76,
+      "reviewCases": 34,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9519, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.318,
+      "readyAccuracy": 1,
+      "readyCases": 75,
+      "reviewCases": 35,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9513, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.327,
+      "readyAccuracy": 1,
+      "readyCases": 74,
+      "reviewCases": 36,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9507, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.336,
+      "readyAccuracy": 1,
+      "readyCases": 73,
+      "reviewCases": 37,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.95, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.4,
+      "readyAccuracy": 1,
+      "readyCases": 66,
+      "reviewCases": 44,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.945, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.473,
+      "readyAccuracy": 1,
+      "readyCases": 58,
+      "reviewCases": 52,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9379, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 66.46,
+    "p95": 96.18,
+    "totalCaseTime": 7778.35
+  },
+  "usage": {
+    "requests": 110,
+    "input_tokens": 47484,
+    "output_tokens": 5416,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.14.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"suggestedRoute\":\"access\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"accessibility\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"account\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"api\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"baggage\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"billing\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"bookings\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"business\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"cancellation\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"catering\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"claims\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"criminal_defense\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"deletion\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"emergency\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"employment_law\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"export\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"family_law\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"financial_aid\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"fraud\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"hardware\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"housing\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"installation\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"invitations\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"latency\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"loans\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"login\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"mental_health\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"migration\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"mobile\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"network\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"orders\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"outage\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"payroll\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"permissions\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"pharmacy\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"policy_changes\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"primary_care\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"product_questions\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"profile\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"quota\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"quotes\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"real_estate_law\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"receipt\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"refund\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"renewal\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"reservations\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"returns\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"sales\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"security\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"shipping\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"software\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"spares\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"special_assistance\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"sports\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"support\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"technical\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"tracking\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"training\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"translation\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"warranty\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":\"waste\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"suggestedRoute\":null}": {
+      "total": 21,
+      "correct": 21,
+      "misses": {}
+    }
+  },
+  "failures": []
+}

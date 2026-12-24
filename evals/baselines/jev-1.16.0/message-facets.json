@@ -1,0 +1,382 @@
+{
+  "evidence": {
+    "runId": "995a2c59-4a4a-4704-b8fd-291b1d7f3b1b",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:53:40.300Z",
+    "createdAt": "2026-12-24T00:53:40.300Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "755a90f0e964ce13d2bbbe73fdb57e84caa7ffd69313a4ab18f5d262e27dbd16",
+    "datasetFingerprint": "7ed8fb25e164817ebd7d2ce263b45085944973ae1a97cb427e0c488bdd741399",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "message-facets",
+  "model": "jev-1.16.0",
+  "models": ["jev-1.16.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 10,
+  "wrong": 6,
+  "ready": 13,
+  "review": 3,
+  "accuracy": 0.625,
+  "completedAccuracy": 0.625,
+  "accuracyInterval95": [0.3864, 0.8152],
+  "readyAccuracy": 0.692,
+  "readyAccuracyInterval95": [0.4237, 0.8732],
+  "reviewRate": 0.188,
+  "items": 80,
+  "correctItems": 74,
+  "itemAccuracy": 0.925,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 2,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 11,
+      "accuracy": 0.727
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.625,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.3864, 0.8152]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.063,
+      "readyAccuracy": 0.667,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4171, 0.8482]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.063,
+      "readyAccuracy": 0.667,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4171, 0.8482]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.063,
+      "readyAccuracy": 0.667,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4171, 0.8482]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.063,
+      "readyAccuracy": 0.667,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4171, 0.8482]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.125,
+      "readyAccuracy": 0.714,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4535, 0.8828]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.692,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4237, 0.8732]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.692,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4237, 0.8732]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.313,
+      "readyAccuracy": 0.727,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4344, 0.9025]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.5,
+      "readyAccuracy": 0.875,
+      "readyCases": 8,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5291, 0.9776]
+    }
+  ],
+  "suggestedMinConfidence": null,
+  "latencyMs": {
+    "p50": 80.44,
+    "p95": 128.97,
+    "totalCaseTime": 1370.99
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 11297,
+    "output_tokens": 1648,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.16.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"present\",\"labels.referencesPriorContact.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"present\",\"labels.referencesPriorContact.verdict\":\"absent\"}": 1
+      }
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"present\",\"labels.referencesPriorContact.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"present\",\"labels.referencesPriorContact.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.asksQuestion.verdict\":\"absent\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"present\",\"labels.referencesPriorContact.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"absent\"}": 1
+      }
+    },
+    "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"absent\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"absent\"}": 1
+      }
+    },
+    "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"absent\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"absent\",\"labels.referencesPriorContact.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.asksQuestion.verdict\":\"present\",\"labels.reportsProblem.verdict\":\"present\",\"labels.requestsAction.verdict\":\"present\",\"labels.statesDeadline.verdict\":\"present\",\"labels.referencesPriorContact.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "order-delivery-lost",
+      "expected": {
+        "labels.asksQuestion.verdict": "present",
+        "labels.reportsProblem.verdict": "present",
+        "labels.requestsAction.verdict": "absent",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "absent"
+      },
+      "actual": {
+        "labels.asksQuestion.verdict": "present",
+        "labels.reportsProblem.verdict": "present",
+        "labels.requestsAction.verdict": "present",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "absent"
+      },
+      "confidence": 0.91
+    },
+    {
+      "id": "team-meeting-room",
+      "expected": {
+        "labels.asksQuestion.verdict": "present",
+        "labels.reportsProblem.verdict": "absent",
+        "labels.requestsAction.verdict": "absent",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "absent"
+      },
+      "actual": {
+        "labels.asksQuestion.verdict": "present",
+        "labels.reportsProblem.verdict": "absent",
+        "labels.requestsAction.verdict": "present",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "absent"
+      },
+      "confidence": 0.86
+    },
+    {
+      "id": "app-crash-history",
+      "expected": {
+        "labels.asksQuestion.verdict": "present",
+        "labels.reportsProblem.verdict": "present",
+        "labels.requestsAction.verdict": "absent",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "present"
+      },
+      "actual": {
+        "labels.asksQuestion.verdict": "present",
+        "labels.reportsProblem.verdict": "present",
+        "labels.requestsAction.verdict": "present",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "present"
+      },
+      "confidence": 0.97
+    },
+    {
+      "id": "app-crash-deadline",
+      "expected": {
+        "labels.asksQuestion.verdict": "absent",
+        "labels.reportsProblem.verdict": "absent",
+        "labels.requestsAction.verdict": "absent",
+        "labels.statesDeadline.verdict": "present",
+        "labels.referencesPriorContact.verdict": "absent"
+      },
+      "actual": {
+        "labels.asksQuestion.verdict": "absent",
+        "labels.reportsProblem.verdict": "absent",
+        "labels.requestsAction.verdict": "present",
+        "labels.statesDeadline.verdict": "present",
+        "labels.referencesPriorContact.verdict": "absent"
+      },
+      "confidence": 0.91
+    },
+    {
+      "id": "billing-copy",
+      "expected": {
+        "labels.asksQuestion.verdict": "absent",
+        "labels.reportsProblem.verdict": "absent",
+        "labels.requestsAction.verdict": "present",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "present"
+      },
+      "actual": {
+        "labels.asksQuestion.verdict": "absent",
+        "labels.reportsProblem.verdict": "present",
+        "labels.requestsAction.verdict": "present",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "present"
+      },
+      "confidence": 0.5
+    },
+    {
+      "id": "billing-charge",
+      "expected": {
+        "labels.asksQuestion.verdict": "present",
+        "labels.reportsProblem.verdict": "absent",
+        "labels.requestsAction.verdict": "absent",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "present"
+      },
+      "actual": {
+        "labels.asksQuestion.verdict": "present",
+        "labels.reportsProblem.verdict": "absent",
+        "labels.requestsAction.verdict": "present",
+        "labels.statesDeadline.verdict": "absent",
+        "labels.referencesPriorContact.verdict": "present"
+      },
+      "confidence": 0.74
+    }
+  ]
+}

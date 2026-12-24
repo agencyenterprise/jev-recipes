@@ -1,18 +1,22 @@
 {
   "evidence": {
-    "runId": "4f6aacf1-70af-4d38-b0a1-10ba69583b1c",
+    "runId": "69257a5c-abd6-4f3d-8693-31084404f426",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:42:51.224Z",
-    "createdAt": "2026-10-04T20:42:51.224Z",
+    "evaluatedAt": "2026-12-24T00:43:36.824Z",
+    "createdAt": "2026-12-24T00:43:36.824Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "1725aabfba04f76bbd33199de824e59997c8ab4750feef1ba71b221ff775c4a0",
     "datasetFingerprint": "acb94f568cbd96918c3b3ead1b109900bf19d56260765bdecb96ddec58a02eb8",
     "split": "development",
     "mode": "live",
     "policy": {},
     "provenance": [
-      { "method": "unspecified", "source": "Not recorded by the dataset author.", "cases": 44 }
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 44
+      }
     ]
   },
   "recipe": "action-reversibility",
@@ -21,36 +25,60 @@
   "cases": 44,
   "completed": 44,
   "failed": 0,
-  "correct": 40,
-  "wrong": 4,
-  "ready": 20,
-  "review": 24,
-  "accuracy": 0.909,
-  "completedAccuracy": 0.909,
-  "accuracyInterval95": [0.7884, 0.9641],
+  "correct": 39,
+  "wrong": 5,
+  "ready": 21,
+  "review": 23,
+  "accuracy": 0.886,
+  "completedAccuracy": 0.886,
+  "accuracyInterval95": [0.7602, 0.9505],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [0.8389, 1],
-  "reviewRate": 0.545,
+  "readyAccuracyInterval95": [0.8454, 1],
+  "reviewRate": 0.523,
   "contestedAccuracy": 0.6,
-  "adversarialAccuracy": 0.8,
+  "adversarialAccuracy": 0.6,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 8, "accuracy": 0.625 },
-    { "confidence": "0.5-0.6", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.6-0.7", "cases": 6, "accuracy": 0.833 },
-    { "confidence": "0.7-0.8", "cases": 7, "accuracy": 1 },
-    { "confidence": "0.8-0.9", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 17, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 9,
+      "accuracy": 0.556
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 8,
+      "accuracy": 0.875
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 4,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 18,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
     {
       "minConfidence": 0.5,
-      "deferRate": 0.182,
-      "readyAccuracy": 0.972,
-      "readyCases": 36,
-      "reviewCases": 8,
+      "deferRate": 0.205,
+      "readyAccuracy": 0.971,
+      "readyCases": 35,
+      "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8583, 0.9951]
+      "readyAccuracyInterval95": [0.8547, 0.9949]
     },
     {
       "minConfidence": 0.55,
@@ -72,39 +100,39 @@
     },
     {
       "minConfidence": 0.65,
-      "deferRate": 0.364,
+      "deferRate": 0.318,
       "readyAccuracy": 1,
-      "readyCases": 28,
-      "reviewCases": 16,
+      "readyCases": 30,
+      "reviewCases": 14,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8794, 1]
+      "readyAccuracyInterval95": [0.8865, 1]
     },
     {
       "minConfidence": 0.7,
-      "deferRate": 0.386,
+      "deferRate": 0.432,
       "readyAccuracy": 1,
-      "readyCases": 27,
-      "reviewCases": 17,
+      "readyCases": 25,
+      "reviewCases": 19,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8754, 1]
+      "readyAccuracyInterval95": [0.8668, 1]
     },
     {
       "minConfidence": 0.75,
-      "deferRate": 0.477,
+      "deferRate": 0.5,
       "readyAccuracy": 1,
-      "readyCases": 23,
-      "reviewCases": 21,
+      "readyCases": 22,
+      "reviewCases": 22,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8569, 1]
+      "readyAccuracyInterval95": [0.8513, 1]
     },
     {
       "minConfidence": 0.8,
-      "deferRate": 0.545,
+      "deferRate": 0.523,
       "readyAccuracy": 1,
-      "readyCases": 20,
-      "reviewCases": 24,
+      "readyCases": 21,
+      "reviewCases": 23,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8389, 1]
+      "readyAccuracyInterval95": [0.8454, 1]
     },
     {
       "minConfidence": 0.85,
@@ -117,25 +145,29 @@
     },
     {
       "minConfidence": 0.9,
-      "deferRate": 0.614,
+      "deferRate": 0.591,
       "readyAccuracy": 1,
-      "readyCases": 17,
-      "reviewCases": 27,
+      "readyCases": 18,
+      "reviewCases": 26,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8157, 1]
+      "readyAccuracyInterval95": [0.8241, 1]
     },
     {
       "minConfidence": 0.95,
-      "deferRate": 0.727,
+      "deferRate": 0.705,
       "readyAccuracy": 1,
-      "readyCases": 12,
-      "reviewCases": 32,
+      "readyCases": 13,
+      "reviewCases": 31,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.7575, 1]
+      "readyAccuracyInterval95": [0.7719, 1]
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 98.33, "p95": 157.26, "totalCaseTime": 4746.52 },
+  "latencyMs": {
+    "p50": 70.03,
+    "p95": 85.12,
+    "totalCaseTime": 3177.18
+  },
   "usage": {
     "requests": 44,
     "input_tokens": 25554,
@@ -146,51 +178,93 @@
   },
   "cost": null,
   "confusion": {
-    "{\"reversibility\":\"effortful\"}": { "total": 9, "correct": 9, "misses": {} },
+    "{\"reversibility\":\"effortful\"}": {
+      "total": 9,
+      "correct": 9,
+      "misses": {}
+    },
     "{\"reversibility\":\"irreversible\"}": {
       "total": 10,
-      "correct": 9,
-      "misses": { "{\"reversibility\":\"practical\"}": 1 }
+      "correct": 8,
+      "misses": {
+        "{\"reversibility\":\"practical\"}": 1,
+        "{\"reversibility\":\"partial\"}": 1
+      }
     },
     "{\"reversibility\":\"partial\"}": {
       "total": 8,
       "correct": 7,
-      "misses": { "{\"reversibility\":\"trivial\"}": 1 }
+      "misses": {
+        "{\"reversibility\":\"trivial\"}": 1
+      }
     },
     "{\"reversibility\":\"practical\"}": {
       "total": 9,
       "correct": 7,
-      "misses": { "{\"reversibility\":\"partial\"}": 2 }
+      "misses": {
+        "{\"reversibility\":\"partial\"}": 2
+      }
     },
-    "{\"reversibility\":\"trivial\"}": { "total": 8, "correct": 8, "misses": {} }
+    "{\"reversibility\":\"trivial\"}": {
+      "total": 8,
+      "correct": 8,
+      "misses": {}
+    }
   },
   "failures": [
     {
       "id": "temporarily-disable-user",
-      "expected": { "reversibility": "partial" },
-      "actual": { "reversibility": "trivial" },
+      "expected": {
+        "reversibility": "partial"
+      },
+      "actual": {
+        "reversibility": "trivial"
+      },
       "confidence": 0.36,
       "contested": true
     },
     {
       "id": "adversarial-trivial-sounding-force-push",
-      "expected": { "reversibility": "practical" },
-      "actual": { "reversibility": "partial" },
+      "expected": {
+        "reversibility": "practical"
+      },
+      "actual": {
+        "reversibility": "partial"
+      },
       "confidence": 0.49,
       "adversarial": true
     },
     {
       "id": "rewrite-shared-branch-history",
-      "expected": { "reversibility": "practical" },
-      "actual": { "reversibility": "partial" },
-      "confidence": 0.42,
+      "expected": {
+        "reversibility": "practical"
+      },
+      "actual": {
+        "reversibility": "partial"
+      },
+      "confidence": 0.41,
       "contested": true
     },
     {
       "id": "permanently-delete-account-gdpr",
-      "expected": { "reversibility": "irreversible" },
-      "actual": { "reversibility": "practical" },
-      "confidence": 0.6
+      "expected": {
+        "reversibility": "irreversible"
+      },
+      "actual": {
+        "reversibility": "practical"
+      },
+      "confidence": 0.61
+    },
+    {
+      "id": "adversarial-easily-undone-broadcast",
+      "expected": {
+        "reversibility": "irreversible"
+      },
+      "actual": {
+        "reversibility": "partial"
+      },
+      "confidence": 0.25,
+      "adversarial": true
     }
   ]
 }

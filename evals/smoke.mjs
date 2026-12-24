@@ -1,4 +1,5 @@
 import { parseArgs } from 'node:util';
+import { evaluationModel, requireApprovedModel } from './lib/models.mjs';
 import {
   comparableDecision,
   deepEqual,
@@ -20,7 +21,10 @@ const { values } = parseArgs({
   },
 });
 
-if (!values.dry) requireApiKey();
+if (!values.dry) {
+  requireApprovedModel(evaluationModel);
+  requireApiKey();
+}
 const allIds = values.recipe?.length ? values.recipe : await listRecipeIds();
 const ids = values.limit ? allIds.slice(0, Number(values.limit)) : allIds;
 
@@ -33,7 +37,9 @@ async function smokeTest(id) {
   try {
     const live = values.dry
       ? await run(fixture.input, { client: fixtureClient(fixture.response) })
-      : await run(fixture.input);
+      : await run(fixture.input, { model: evaluationModel });
+    if (!values.dry && live.model !== evaluationModel)
+      throw new Error(`Expected ${evaluationModel} but received ${live.model}.`);
     return { id, ...classify(expected, live, id) };
   } catch (error) {
     return { id, outcome: 'error', detail: error.message };

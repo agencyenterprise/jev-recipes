@@ -26,6 +26,13 @@ test('catalog descriptions remain synchronous and independent of mutations by ca
   assert.ok(listRecipes()[0].related.length > 0);
 });
 
+test('support ticket searches distinguish routing one ticket, routing a batch, and matching tickets', () => {
+  assert.equal(listRecipes({ query: 'support ticket routing', limit: 1 })[0].id, 'route');
+  assert.equal(listRecipes({ query: 'route a support ticket', limit: 1 })[0].id, 'route');
+  assert.equal(listRecipes({ query: 'classify tickets in bulk', limit: 1 })[0].id, 'route-many');
+  assert.equal(listRecipes({ query: 'compare support tickets', limit: 1 })[0].id, 'ticket-match');
+});
+
 test('search finds task wording and supports category and limit without truncating the default list', () => {
   assert.equal(listRecipes({ query: 'route', limit: 1 })[0].id, 'route');
   assert.equal(listRecipes({ query: 'enough evidence', limit: 1 })[0].id, 'answerability');

@@ -98,17 +98,31 @@ Selects from the supplied earlier requests. Supply enough conversation context t
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    60 |     100% |           100% |         25% |
+| `jev-1.14.0` | 2026-12-24 |    60 |     100% |           100% |         25% |
+| `jev-1.16.0` | 2026-12-24 |    60 |     100% |           100% |         25% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current synthetic measurement; experimental.**
 
 Measured on 60 golden cases against `jev-1.13.0`: **100% accurate** overall (contested cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `77fc95ddff5d802d6341d747e754da620513c23205a4bb31bcdfe9ad44efea4c`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `77fc95ddff5d802d6341d747e754da620513c23205a4bb31bcdfe9ad44efea4c`.
 
 Scoring revision: 2.
 
 60/60 cases correct; 45 ready, 15 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 93.92 ms, p95 147.14 ms. Usage: 30966 input tokens and 3150 output tokens across 60 logical requests.
+Latency: p50 68.67 ms, p95 91.49 ms. Usage: 30966 input tokens and 3150 output tokens across 60 logical requests.
 
 Labels: author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
@@ -129,6 +143,6 @@ A case counts as correct only when every item in it is right. Across the 120 ind
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- followup-link` to save new results and update this guide. The full report, including misses, is in [evals/results/followup-link.json](../../evals/results/followup-link.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/followup-link.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

@@ -91,17 +91,31 @@ This is a language decision, not a consent registry. Never treat none as permiss
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    60 |     100% |           100% |         17% |
+| `jev-1.14.0` | 2026-12-24 |    60 |     100% |           100% |         15% |
+| `jev-1.16.0` | 2026-12-24 |    60 |     100% |           100% |         13% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current synthetic measurement; experimental.**
 
 Measured on 60 golden cases against `jev-1.13.0`: **100% accurate** overall (contested cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `cf942449ed8153c6445d9bf776146328e9d17bffef15889a4280357e0e83d640`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `cf942449ed8153c6445d9bf776146328e9d17bffef15889a4280357e0e83d640`.
 
 Scoring revision: 2.
 
 60/60 cases correct; 50 ready, 10 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 101.96 ms, p95 140.69 ms. Usage: 37041 input tokens and 3261 output tokens across 60 logical requests.
+Latency: p50 68.8 ms, p95 119.79 ms. Usage: 37041 input tokens and 3261 output tokens across 60 logical requests.
 
 Labels: author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
@@ -112,7 +126,7 @@ These authored cases are not independent human validation. Related variants are 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
 | --------------- | ------------------ | ------------------------- |
 | 0.5             | 10%                | 100%                      |
-| 0.6             | 12%                | 100%                      |
+| 0.6             | 13%                | 100%                      |
 | 0.7             | 13%                | 100%                      |
 | 0.8             | 17%                | 100%                      |
 | 0.9             | 20%                | 100%                      |
@@ -120,6 +134,6 @@ These authored cases are not independent human validation. Related variants are 
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- contact-opt-out` to save new results and update this guide. The full report, including misses, is in [evals/results/contact-opt-out.json](../../evals/results/contact-opt-out.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/contact-opt-out.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

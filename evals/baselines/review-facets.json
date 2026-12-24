@@ -1,0 +1,267 @@
+{
+  "evidence": {
+    "runId": "6a984107-dd7d-428d-9132-cdfaeb7ac6f4",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:45:08.967Z",
+    "createdAt": "2026-12-24T00:45:08.967Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "5cc5ad15f80aad4acbc9791c3d6fc86d6998cae677d2e2a86da8511d58bc8c85",
+    "datasetFingerprint": "672992e1aa1b0390721391bd16ed222c5861c3f8c94290ba31c832e61d2db2f9",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "review-facets",
+  "model": "jev-1.13.0",
+  "models": ["jev-1.13.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 15,
+  "wrong": 1,
+  "ready": 14,
+  "review": 2,
+  "accuracy": 0.938,
+  "completedAccuracy": 0.938,
+  "accuracyInterval95": [0.7167, 0.9889],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.7847, 1],
+  "reviewRate": 0.125,
+  "items": 80,
+  "correctItems": 79,
+  "itemAccuracy": 0.988,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 12,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.938,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7167, 0.9889]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0,
+      "readyAccuracy": 0.938,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7167, 0.9889]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7961, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7961, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7961, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7847, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7847, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.438,
+      "readyAccuracy": 1,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7009, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.6,
+  "latencyMs": {
+    "p50": 70.79,
+    "p95": 112.78,
+    "totalCaseTime": 1173.57
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 12227,
+    "output_tokens": 1616,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.13.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.mentionsQuality.verdict\":\"absent\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"absent\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"present\",\"labels.reportsDefect.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"absent\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"present\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 1,
+      "misses": {
+        "{\"labels.mentionsQuality.verdict\":\"absent\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"present\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.mentionsQuality.verdict\":\"absent\",\"labels.mentionsPrice.verdict\":\"present\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"absent\",\"labels.mentionsPrice.verdict\":\"present\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"present\",\"labels.reportsDefect.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"present\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"present\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"present\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"present\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"present\",\"labels.reportsDefect.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"present\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"present\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"present\",\"labels.mentionsPrice.verdict\":\"absent\",\"labels.mentionsShipping.verdict\":\"present\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"present\",\"labels.mentionsPrice.verdict\":\"present\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.mentionsQuality.verdict\":\"present\",\"labels.mentionsPrice.verdict\":\"present\",\"labels.mentionsShipping.verdict\":\"absent\",\"labels.mentionsService.verdict\":\"absent\",\"labels.reportsDefect.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "parcel-2",
+      "expected": {
+        "labels.mentionsQuality.verdict": "absent",
+        "labels.mentionsPrice.verdict": "absent",
+        "labels.mentionsShipping.verdict": "present",
+        "labels.mentionsService.verdict": "absent",
+        "labels.reportsDefect.verdict": "absent"
+      },
+      "actual": {
+        "labels.mentionsQuality.verdict": "absent",
+        "labels.mentionsPrice.verdict": "absent",
+        "labels.mentionsShipping.verdict": "present",
+        "labels.mentionsService.verdict": "absent",
+        "labels.reportsDefect.verdict": "present"
+      },
+      "confidence": 0.56
+    }
+  ]
+}

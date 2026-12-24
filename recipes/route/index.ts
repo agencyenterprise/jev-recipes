@@ -3,6 +3,10 @@ import type { RecipeOptions } from '../../src/schema.js';
 import { routeInputSchema, routeResultSchema } from './schema.js';
 import type { RouteInput, RouteResult } from './schema.js';
 
+export function route<Routes extends RouteInput['routes']>(
+  input: Omit<RouteInput, 'routes'> & { routes: Routes },
+  options?: RecipeOptions,
+): Promise<RouteDecision<RouteName<Routes>>>;
 export async function route(input: RouteInput, options: RecipeOptions = {}): Promise<RouteResult> {
   const { request, routes, minConfidence = 0.8 } = routeInputSchema.parse(input);
   const decision = await evaluateChoice(
@@ -28,6 +32,14 @@ export async function route(input: RouteInput, options: RecipeOptions = {}): Pro
     usage: decision.usage,
   });
 }
+
+type RouteName<Routes> = Routes extends unknown ? `${keyof Routes & (string | number)}` : never;
+
+type RouteDecision<Name extends string> = RouteResult &
+  (
+    | { status: 'ready'; route: Name; suggestedRoute: Name }
+    | { status: 'review'; route: null; suggestedRoute: Name | null }
+  );
 
 export { routeInputSchema, routeResultSchema } from './schema.js';
 export type { RouteInput, RouteResult } from './schema.js';

@@ -1,12 +1,12 @@
 {
   "evidence": {
-    "runId": "6404041a-2f93-4eb8-9536-6e3bbc9df508",
+    "runId": "4d961f83-672d-4db1-9acf-16e1935075e6",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:02.671Z",
-    "createdAt": "2026-10-04T20:43:02.671Z",
+    "evaluatedAt": "2026-12-24T00:43:56.362Z",
+    "createdAt": "2026-12-24T00:43:56.362Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
-    "recipeFingerprint": "07af7ca742bf9c8de291687ddb75cb999d01c4ce643a10ac88459553127d4644",
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "73db65dbf74b5b5f141197a6a8ccadd194b837962d8db29ecefc03b14c5c231f",
     "datasetFingerprint": "74da729600ca75dbd57a4cb37ba4084c3dbae320c0fde6db1944be6bc0f7cac0",
     "split": "development",
     "mode": "live",
@@ -30,72 +30,96 @@
   "cases": 144,
   "completed": 144,
   "failed": 0,
-  "correct": 141,
-  "wrong": 3,
-  "ready": 91,
-  "review": 53,
-  "accuracy": 0.979,
-  "completedAccuracy": 0.979,
-  "accuracyInterval95": [0.9405, 0.9929],
+  "correct": 140,
+  "wrong": 4,
+  "ready": 90,
+  "review": 54,
+  "accuracy": 0.972,
+  "completedAccuracy": 0.972,
+  "accuracyInterval95": [0.9308, 0.9891],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [0.9595, 1],
-  "reviewRate": 0.368,
-  "contestedAccuracy": 1,
+  "readyAccuracyInterval95": [0.9591, 1],
+  "reviewRate": 0.375,
+  "contestedAccuracy": 0.968,
   "adversarialAccuracy": 1,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 10, "accuracy": 0.7 },
-    { "confidence": "0.5-0.6", "cases": 8, "accuracy": 1 },
-    { "confidence": "0.6-0.7", "cases": 4, "accuracy": 1 },
-    { "confidence": "0.7-0.8", "cases": 8, "accuracy": 1 },
-    { "confidence": "0.8-0.9", "cases": 17, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 97, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 9,
+      "accuracy": 0.556
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 7,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 7,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 7,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 20,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 94,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
     {
       "minConfidence": 0.5,
-      "deferRate": 0.25,
+      "deferRate": 0.243,
       "readyAccuracy": 1,
-      "readyCases": 108,
-      "reviewCases": 36,
+      "readyCases": 109,
+      "reviewCases": 35,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9657, 1]
+      "readyAccuracyInterval95": [0.966, 1]
     },
     {
       "minConfidence": 0.55,
-      "deferRate": 0.278,
+      "deferRate": 0.271,
       "readyAccuracy": 1,
-      "readyCases": 104,
-      "reviewCases": 40,
+      "readyCases": 105,
+      "reviewCases": 39,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9644, 1]
+      "readyAccuracyInterval95": [0.9647, 1]
     },
     {
       "minConfidence": 0.6,
-      "deferRate": 0.306,
+      "deferRate": 0.292,
       "readyAccuracy": 1,
-      "readyCases": 100,
-      "reviewCases": 44,
+      "readyCases": 102,
+      "reviewCases": 42,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.963, 1]
+      "readyAccuracyInterval95": [0.9637, 1]
     },
     {
       "minConfidence": 0.65,
-      "deferRate": 0.313,
+      "deferRate": 0.319,
       "readyAccuracy": 1,
-      "readyCases": 99,
-      "reviewCases": 45,
+      "readyCases": 98,
+      "reviewCases": 46,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9626, 1]
+      "readyAccuracyInterval95": [0.9623, 1]
     },
     {
       "minConfidence": 0.7,
-      "deferRate": 0.326,
+      "deferRate": 0.333,
       "readyAccuracy": 1,
-      "readyCases": 97,
-      "reviewCases": 47,
+      "readyCases": 96,
+      "reviewCases": 48,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9619, 1]
+      "readyAccuracyInterval95": [0.9615, 1]
     },
     {
       "minConfidence": 0.75,
@@ -108,12 +132,12 @@
     },
     {
       "minConfidence": 0.8,
-      "deferRate": 0.368,
+      "deferRate": 0.375,
       "readyAccuracy": 1,
-      "readyCases": 91,
-      "reviewCases": 53,
+      "readyCases": 90,
+      "reviewCases": 54,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9595, 1]
+      "readyAccuracyInterval95": [0.9591, 1]
     },
     {
       "minConfidence": 0.85,
@@ -126,25 +150,29 @@
     },
     {
       "minConfidence": 0.9,
-      "deferRate": 0.479,
+      "deferRate": 0.486,
       "readyAccuracy": 1,
-      "readyCases": 75,
-      "reviewCases": 69,
+      "readyCases": 74,
+      "reviewCases": 70,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9513, 1]
+      "readyAccuracyInterval95": [0.9507, 1]
     },
     {
       "minConfidence": 0.95,
-      "deferRate": 0.563,
+      "deferRate": 0.535,
       "readyAccuracy": 1,
-      "readyCases": 63,
-      "reviewCases": 81,
+      "readyCases": 67,
+      "reviewCases": 77,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9425, 1]
+      "readyAccuracyInterval95": [0.9458, 1]
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 99.77, "p95": 177.67, "totalCaseTime": 15579.04 },
+  "latencyMs": {
+    "p50": 68.62,
+    "p95": 85.29,
+    "totalCaseTime": 10408.96
+  },
   "usage": {
     "requests": 144,
     "input_tokens": 148543,
@@ -158,33 +186,69 @@
     "{\"verdict\":\"complete\"}": {
       "total": 38,
       "correct": 36,
-      "misses": { "{\"verdict\":\"unverified\"}": 2 }
+      "misses": {
+        "{\"verdict\":\"unverified\"}": 2
+      }
     },
-    "{\"verdict\":\"incomplete\"}": { "total": 40, "correct": 40, "misses": {} },
-    "{\"verdict\":\"unclear\"}": { "total": 28, "correct": 28, "misses": {} },
+    "{\"verdict\":\"incomplete\"}": {
+      "total": 40,
+      "correct": 40,
+      "misses": {}
+    },
+    "{\"verdict\":\"unclear\"}": {
+      "total": 28,
+      "correct": 28,
+      "misses": {}
+    },
     "{\"verdict\":\"unverified\"}": {
       "total": 38,
-      "correct": 37,
-      "misses": { "{\"verdict\":\"complete\"}": 1 }
+      "correct": 36,
+      "misses": {
+        "{\"verdict\":\"complete\"}": 1,
+        "{\"verdict\":\"incomplete\"}": 1
+      }
     }
   },
   "failures": [
     {
       "id": "complete-backfill-zero-nulls",
-      "expected": { "verdict": "complete" },
-      "actual": { "verdict": "unverified" },
+      "expected": {
+        "verdict": "complete"
+      },
+      "actual": {
+        "verdict": "unverified"
+      },
       "confidence": 0.29
     },
     {
       "id": "unverified-support-delivery-confirmed-no-transcript",
-      "expected": { "verdict": "unverified" },
-      "actual": { "verdict": "complete" },
+      "expected": {
+        "verdict": "unverified"
+      },
+      "actual": {
+        "verdict": "complete"
+      },
       "confidence": 0.4
     },
     {
+      "id": "unverified-safari-bug-not-reproduced",
+      "expected": {
+        "verdict": "unverified"
+      },
+      "actual": {
+        "verdict": "incomplete"
+      },
+      "confidence": 0.21,
+      "contested": true
+    },
+    {
       "id": "featured-14-verified",
-      "expected": { "verdict": "complete" },
-      "actual": { "verdict": "unverified" },
+      "expected": {
+        "verdict": "complete"
+      },
+      "actual": {
+        "verdict": "unverified"
+      },
       "confidence": 0.37
     }
   ]

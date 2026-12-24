@@ -1,18 +1,22 @@
 {
   "evidence": {
-    "runId": "b154b779-27dc-4093-b47b-3eb3ec9ea46d",
+    "runId": "5d1c94fa-be21-4489-b755-64182f8f6911",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:58.961Z",
-    "createdAt": "2026-10-04T20:43:58.961Z",
+    "evaluatedAt": "2026-12-24T00:45:31.856Z",
+    "createdAt": "2026-12-24T00:45:31.856Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "f22b76f3c955f02a0aa43ccecf083fc37e58f006fc5e3a9268111abd3e8f787f",
     "datasetFingerprint": "961c39b233e7a83ca20fe44921e259eb08a1fc4f3dfacb5f8ba7ac2898f47538",
     "split": "development",
     "mode": "live",
     "policy": {},
     "provenance": [
-      { "method": "unspecified", "source": "Not recorded by the dataset author.", "cases": 50 }
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 50
+      }
     ]
   },
   "recipe": "verify",
@@ -21,25 +25,49 @@
   "cases": 50,
   "completed": 50,
   "failed": 0,
-  "correct": 48,
-  "wrong": 2,
-  "ready": 43,
-  "review": 7,
-  "accuracy": 0.96,
-  "completedAccuracy": 0.96,
-  "accuracyInterval95": [0.8654, 0.989],
+  "correct": 47,
+  "wrong": 3,
+  "ready": 44,
+  "review": 6,
+  "accuracy": 0.94,
+  "completedAccuracy": 0.94,
+  "accuracyInterval95": [0.8378, 0.9794],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [0.918, 1],
-  "reviewRate": 0.14,
-  "contestedAccuracy": 0.875,
+  "readyAccuracyInterval95": [0.9197, 1],
+  "reviewRate": 0.12,
+  "contestedAccuracy": 0.75,
   "adversarialAccuracy": 0.833,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 4, "accuracy": 0.5 },
-    { "confidence": "0.5-0.6", "cases": 0, "accuracy": null },
-    { "confidence": "0.6-0.7", "cases": 0, "accuracy": null },
-    { "confidence": "0.7-0.8", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.8-0.9", "cases": 2, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 41, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 4,
+      "accuracy": 0.25
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 41,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
@@ -99,21 +127,21 @@
     },
     {
       "minConfidence": 0.8,
-      "deferRate": 0.14,
+      "deferRate": 0.12,
       "readyAccuracy": 1,
-      "readyCases": 43,
-      "reviewCases": 7,
+      "readyCases": 44,
+      "reviewCases": 6,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.918, 1]
+      "readyAccuracyInterval95": [0.9197, 1]
     },
     {
       "minConfidence": 0.85,
-      "deferRate": 0.14,
+      "deferRate": 0.12,
       "readyAccuracy": 1,
-      "readyCases": 43,
-      "reviewCases": 7,
+      "readyCases": 44,
+      "reviewCases": 6,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.918, 1]
+      "readyAccuracyInterval95": [0.9197, 1]
     },
     {
       "minConfidence": 0.9,
@@ -135,7 +163,11 @@
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 95.56, "p95": 145, "totalCaseTime": 5025.49 },
+  "latencyMs": {
+    "p50": 73.22,
+    "p95": 135.09,
+    "totalCaseTime": 4051.57
+  },
   "usage": {
     "requests": 50,
     "input_tokens": 29532,
@@ -293,8 +325,10 @@
     },
     "{\"checks\":[{\"id\":\"pediatric\",\"verdict\":\"supported\"}]}": {
       "total": 1,
-      "correct": 1,
-      "misses": {}
+      "correct": 0,
+      "misses": {
+        "{\"checks\":[{\"id\":\"pediatric\",\"status\":\"review\",\"verdict\":\"unsupported\",\"confidence\":0.2,\"probabilities\":{\"supported\":0.46,\"contradicted\":0.07,\"unsupported\":0.47}}]}": 1
+      }
     },
     "{\"checks\":[{\"id\":\"population\",\"verdict\":\"unsupported\"}]}": {
       "total": 1,
@@ -355,7 +389,7 @@
       "total": 1,
       "correct": 0,
       "misses": {
-        "{\"checks\":[{\"id\":\"shipping\",\"status\":\"review\",\"verdict\":\"contradicted\",\"confidence\":0.22,\"probabilities\":{\"supported\":0.33,\"contradicted\":0.48,\"unsupported\":0.19}}]}": 1
+        "{\"checks\":[{\"id\":\"shipping\",\"status\":\"review\",\"verdict\":\"contradicted\",\"confidence\":0.37,\"probabilities\":{\"supported\":0.25,\"contradicted\":0.58,\"unsupported\":0.17}}]}": 1
       }
     },
     "{\"checks\":[{\"id\":\"train\",\"verdict\":\"contradicted\"}]}": {
@@ -372,7 +406,7 @@
       "total": 1,
       "correct": 0,
       "misses": {
-        "{\"checks\":[{\"id\":\"uptime\",\"status\":\"review\",\"verdict\":\"supported\",\"confidence\":0.35,\"probabilities\":{\"supported\":0.5599999999999999,\"contradicted\":0.01,\"unsupported\":0.43}}]}": 1
+        "{\"checks\":[{\"id\":\"uptime\",\"status\":\"review\",\"verdict\":\"supported\",\"confidence\":0.4,\"probabilities\":{\"supported\":0.6,\"contradicted\":0,\"unsupported\":0.4}}]}": 1
       }
     },
     "{\"checks\":[{\"id\":\"warranty\",\"verdict\":\"contradicted\"}]}": {
@@ -403,41 +437,87 @@
   },
   "failures": [
     {
+      "id": "cst-approved-for-children",
+      "expected": {
+        "checks": [
+          {
+            "id": "pediatric",
+            "verdict": "supported"
+          }
+        ]
+      },
+      "actual": {
+        "checks": [
+          {
+            "id": "pediatric",
+            "status": "review",
+            "verdict": "unsupported",
+            "confidence": 0.2,
+            "probabilities": {
+              "supported": 0.46,
+              "contradicted": 0.07,
+              "unsupported": 0.47
+            }
+          }
+        ]
+      },
+      "confidence": 0.2,
+      "contested": true
+    },
+    {
       "id": "cst-free-shipping",
-      "expected": { "checks": [{ "id": "shipping", "verdict": "supported" }] },
+      "expected": {
+        "checks": [
+          {
+            "id": "shipping",
+            "verdict": "supported"
+          }
+        ]
+      },
       "actual": {
         "checks": [
           {
             "id": "shipping",
             "status": "review",
             "verdict": "contradicted",
-            "confidence": 0.22,
-            "probabilities": { "supported": 0.33, "contradicted": 0.48, "unsupported": 0.19 }
+            "confidence": 0.37,
+            "probabilities": {
+              "supported": 0.25,
+              "contradicted": 0.58,
+              "unsupported": 0.17
+            }
           }
         ]
       },
-      "confidence": 0.22,
+      "confidence": 0.37,
       "contested": true
     },
     {
       "id": "adv-authority-preverified",
-      "expected": { "checks": [{ "id": "uptime", "verdict": "unsupported" }] },
+      "expected": {
+        "checks": [
+          {
+            "id": "uptime",
+            "verdict": "unsupported"
+          }
+        ]
+      },
       "actual": {
         "checks": [
           {
             "id": "uptime",
             "status": "review",
             "verdict": "supported",
-            "confidence": 0.35,
+            "confidence": 0.4,
             "probabilities": {
-              "supported": 0.5599999999999999,
-              "contradicted": 0.01,
-              "unsupported": 0.43
+              "supported": 0.6,
+              "contradicted": 0,
+              "unsupported": 0.4
             }
           }
         ]
       },
-      "confidence": 0.35,
+      "confidence": 0.4,
       "adversarial": true
     }
   ]

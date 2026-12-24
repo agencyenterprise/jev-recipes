@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 import { ZodError } from 'zod';
 import { route } from '../../recipes/route/index.js';
+import type { RouteInput, RouteResult } from '../../recipes/route/index.js';
 import { choiceAnswers, createJevClient, responseMetadata } from './helpers/jev.js';
 import { testInputValidation } from './helpers/validation.js';
 
@@ -11,6 +12,36 @@ const input = {
 const labels = ['billing', 'technical', '__review__'];
 
 describe('route', () => {
+  it('dispatches a ready decision using only the supplied handler names', async () => {
+    const handlers = { billing: () => 'Invoices', technical: () => 'Outages' };
+    const client = createJevClient(choiceAnswers('route', labels, 'billing'));
+    const result = await route(input, { client });
+
+    if (result.status !== 'ready') throw new Error('Expected a ready decision.');
+    expectTypeOf(result.route).toEqualTypeOf<keyof typeof handlers>();
+    expectTypeOf(result.suggestedRoute).toEqualTypeOf<keyof typeof handlers>();
+    expect(handlers[result.route]()).toBe('Invoices');
+  });
+
+  it('keeps dynamic route names usable with the public input and result types', async () => {
+    const request: RouteInput = input;
+    const client = createJevClient(choiceAnswers('route', labels, 'technical'));
+    const result = await route(request, { client });
+
+    expectTypeOf(result).toExtend<RouteResult>();
+    if (result.status !== 'ready') throw new Error('Expected a ready decision.');
+    expectTypeOf(result.route).toEqualTypeOf<string>();
+  });
+
+  it('returns numeric route keys as strings', async () => {
+    const routes = { 1: 'Payments', 2: 'Errors' };
+    const client = createJevClient(choiceAnswers('route', ['1', '2', '__review__'], '1'));
+    const result = await route({ ...input, routes }, { client });
+
+    expectTypeOf(result.route).toEqualTypeOf<'1' | '2' | null>();
+    expect(result.route).toBe('1');
+  });
+
   it.each(['billing', 'technical'])('returns the selected %s route', async (selected) => {
     const answers = choiceAnswers('route', labels, selected);
     const client = createJevClient(answers);
@@ -75,7 +106,11 @@ describe('route', () => {
 
   it('retains a low-confidence suggestion without selecting a route', async () => {
     const client = createJevClient(choiceAnswers('route', labels, 'billing', 0.79));
-    await expect(route(input, { client })).resolves.toMatchObject({
+    const result = await route(input, { client });
+    if (result.status !== 'review') throw new Error('Expected a review decision.');
+    expectTypeOf(result.route).toEqualTypeOf<null>();
+    expectTypeOf(result.suggestedRoute).toEqualTypeOf<'billing' | 'technical' | null>();
+    expect(result).toMatchObject({
       status: 'review',
       route: null,
       suggestedRoute: 'billing',

@@ -1,0 +1,242 @@
+{
+  "evidence": {
+    "runId": "1ded7f48-40f6-41ad-ac8c-20eff3a0176d",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:43:45.951Z",
+    "createdAt": "2026-12-24T00:43:45.951Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "3a6bf3aaac81d1d9d7afd979ead21db894a6dcce0e01145bbcff7632e6771c8e",
+    "datasetFingerprint": "67811428f1ae7ff902cc2843361d79242c31c0cf5db1712a902906ef196423ab",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "cache-match",
+  "model": "jev-1.13.0",
+  "models": ["jev-1.13.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 12,
+  "wrong": 4,
+  "ready": 12,
+  "review": 4,
+  "accuracy": 0.75,
+  "completedAccuracy": 0.75,
+  "accuracyInterval95": [0.505, 0.8982],
+  "readyAccuracy": 0.833,
+  "readyAccuracyInterval95": [0.552, 0.953],
+  "reviewRate": 0.25,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 3,
+      "accuracy": 0.333
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 11,
+      "accuracy": 0.818
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.846,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5777, 0.9567]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.846,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5777, 0.9567]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.846,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5777, 0.9567]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.846,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5777, 0.9567]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.846,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5777, 0.9567]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.846,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5777, 0.9567]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.25,
+      "readyAccuracy": 0.833,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.552, 0.953]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.313,
+      "readyAccuracy": 0.818,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.523, 0.9486]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.313,
+      "readyAccuracy": 0.818,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.523, 0.9486]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.5,
+      "readyAccuracy": 1,
+      "readyCases": 8,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.6756, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.95,
+  "latencyMs": {
+    "p50": 65.54,
+    "p95": 70.85,
+    "totalCaseTime": 1035.26
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 7883,
+    "output_tokens": 720,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.13.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"verdict\":\"reusable\"}": {
+      "total": 5,
+      "correct": 5,
+      "misses": {}
+    },
+    "{\"verdict\":\"unclear\"}": {
+      "total": 4,
+      "correct": 0,
+      "misses": {
+        "{\"verdict\":\"unsuitable\"}": 3,
+        "{\"verdict\":\"reusable\"}": 1
+      }
+    },
+    "{\"verdict\":\"unsuitable\"}": {
+      "total": 7,
+      "correct": 7,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "studio-seats-unknown",
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "unsuitable"
+      },
+      "confidence": 0.18
+    },
+    {
+      "id": "log-download-unknown",
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "reusable"
+      },
+      "confidence": 0.43
+    },
+    {
+      "id": "parking-fees-current",
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "unsuitable"
+      },
+      "confidence": 0.94
+    },
+    {
+      "id": "player-captions-phone",
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "unsuitable"
+      },
+      "confidence": 0.91
+    }
+  ]
+}

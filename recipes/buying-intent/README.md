@@ -96,17 +96,31 @@ The rubric grades what the message expresses about buying. It does not estimate 
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    75 |     100% |           100% |          1% |
+| `jev-1.14.0` | 2026-12-24 |    75 |      99% |           100% |          3% |
+| `jev-1.16.0` | 2026-12-24 |    75 |     100% |           100% |          4% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current synthetic measurement; experimental.**
 
 Measured on 75 golden cases against `jev-1.13.0`: **100% accurate** overall.
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `f6f9cdae49cfd815b8389061f1c8bc6ba27a6a62517fbdcb184d1487f12f8047`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `f6f9cdae49cfd815b8389061f1c8bc6ba27a6a62517fbdcb184d1487f12f8047`.
 
 Scoring revision: 2.
 
 75/75 cases correct; 74 ready, 1 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 99.96 ms, p95 168.85 ms. Usage: 36142 input tokens and 1275 output tokens across 75 logical requests.
+Latency: p50 68.64 ms, p95 99.97 ms. Usage: 36142 input tokens and 1275 output tokens across 75 logical requests.
 
 Labels: author-synthetic (75 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
@@ -118,13 +132,13 @@ These authored cases are not independent human validation. Related variants are 
 | --------------- | ------------------ | ------------------------- |
 | 0.5             | 0%                 | 100%                      |
 | 0.6             | 0%                 | 100%                      |
-| 0.7             | 0%                 | 100%                      |
+| 0.7             | 1%                 | 100%                      |
 | 0.8             | 1%                 | 100%                      |
 | 0.9             | 11%                | 100%                      |
-| 0.95            | 13%                | 100%                      |
+| 0.95            | 12%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- buying-intent` to save new results and update this guide. The full report, including misses, is in [evals/results/buying-intent.json](../../evals/results/buying-intent.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/buying-intent.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

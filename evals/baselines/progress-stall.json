@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "c64d0560-6d3c-4edc-bd56-c4ddadd577d9",
+    "runId": "cf30ad35-d8e2-45d3-a826-b3c9ef89e9fe",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:34.650Z",
-    "createdAt": "2026-10-04T20:43:34.650Z",
+    "evaluatedAt": "2026-12-24T00:44:54.224Z",
+    "createdAt": "2026-12-24T00:44:54.224Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "cd8c13f10bddc73e3eee93efc0f14fe54eef3d28c6e651e224e6b13a449df296",
     "datasetFingerprint": "35981792515eea8c39d6038846b7f44a71a9e9f46d970fe48af261ad3d075785",
     "split": "development",
@@ -43,12 +43,36 @@
   "contestedAccuracy": 1,
   "adversarialAccuracy": 1,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 0, "accuracy": null },
-    { "confidence": "0.5-0.6", "cases": 0, "accuracy": null },
-    { "confidence": "0.6-0.7", "cases": 0, "accuracy": null },
-    { "confidence": "0.7-0.8", "cases": 0, "accuracy": null },
-    { "confidence": "0.8-0.9", "cases": 4, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 98, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 4,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 98,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
@@ -135,16 +159,20 @@
     },
     {
       "minConfidence": 0.95,
-      "deferRate": 0.265,
+      "deferRate": 0.255,
       "readyAccuracy": 1,
-      "readyCases": 75,
-      "reviewCases": 27,
+      "readyCases": 76,
+      "reviewCases": 26,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9513, 1]
+      "readyAccuracyInterval95": [0.9519, 1]
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 94.67, "p95": 126.94, "totalCaseTime": 10005.71 },
+  "latencyMs": {
+    "p50": 67.18,
+    "p95": 82.93,
+    "totalCaseTime": 7083.58
+  },
   "usage": {
     "requests": 102,
     "input_tokens": 54501,
@@ -155,8 +183,16 @@
   },
   "cost": null,
   "confusion": {
-    "{\"verdict\":\"progressing\"}": { "total": 51, "correct": 51, "misses": {} },
-    "{\"verdict\":\"stalled\"}": { "total": 51, "correct": 51, "misses": {} }
+    "{\"verdict\":\"progressing\"}": {
+      "total": 51,
+      "correct": 51,
+      "misses": {}
+    },
+    "{\"verdict\":\"stalled\"}": {
+      "total": 51,
+      "correct": 51,
+      "misses": {}
+    }
   },
   "failures": []
 }

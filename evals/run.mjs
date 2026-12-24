@@ -1,27 +1,21 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { format as formatFile, resolveConfig } from 'prettier';
-import { renderMeasuredAccuracy } from '../scripts/lib/docs.mjs';
-import { randomUUID } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
 import { evaluate } from '../dist/evaluation/index.js';
 import { scoringRevision } from '../dist/evaluation/comparison.js';
-import { loadEvaluationRecipe, validateCases } from '../dist/evaluation/dataset.js';
-import { readDevelopmentBaseline, readReport, saveDevelopmentBaseline } from './lib/baselines.mjs';
-import {
-  listGoldenRecipeIds,
-  projectRoot,
-  readGoldenCases,
-  requireApiKey,
-} from './lib/harness.mjs';
+import { checkAgainstBaseline, readDevelopmentBaseline } from './lib/baselines.mjs';
+import { loadValidatedCases, projectRoot, requireApiKey } from './lib/harness.mjs';
+import { evaluationModel, requireApprovedModel, verifyPinnedRun } from './lib/models.mjs';
+import { saveDevelopmentResults } from './lib/results.mjs';
 
-const REGRESSION_TOLERANCE = 0.05;
-
-const { values, positionals } = parseArgs({
+const { values, positionals, tokens } = parseArgs({
   allowPositionals: true,
   allowNegative: true,
+  tokens: true,
   options: {
+    'benchmark-model': { type: 'string' },
+    model: { type: 'string' },
     write: { type: 'boolean' },
     check: { type: 'boolean', default: false },
     concurrency: { type: 'string', default: '4' },
@@ -30,55 +24,90 @@ const { values, positionals } = parseArgs({
     'replace-held-out': { type: 'boolean', default: false },
   },
 });
-const saveResults = values.write ?? !values.check;
+const benchmark = benchmarkOptions();
+const recordRuns = values.write ?? !values.check;
 
 if (values.featured && positionals.length)
   throw new Error('Use --featured or recipe names, not both.');
+if (values.model !== undefined) {
+  if (!values.check) throw new Error('Use --model with --check to select a regression baseline.');
+  requireApprovedModel(values.model);
+}
 const ids = values.featured
   ? Object.values(
       JSON.parse(await readFile(join(projectRoot, 'evals/featured.json'), 'utf8')),
     ).flat()
-  : positionals.length
-    ? positionals
-    : await listGoldenRecipeIds();
-if (!ids.length) {
-  console.error('No golden datasets found under evals/<recipe>/cases.jsonl.');
-  process.exit(1);
-}
+  : positionals;
+if (!ids.length)
+  throw new Error(
+    'Specify recipe names or --featured. For all recipes, run make evals-benchmark-<model>.',
+  );
 
 const plannedRuns = [];
 for (const id of ids) {
-  const cases = validateCases(await loadEvaluationRecipe(id), await readGoldenCases(id));
+  const cases = await loadValidatedCases(id);
   const baseline = values.check
-    ? await readDevelopmentBaseline(id, cases, { expectedScoringRevision: scoringRevision })
+    ? await readDevelopmentBaseline(id, cases, {
+        expectedScoringRevision: scoringRevision,
+        model: values.model,
+      })
     : undefined;
-  plannedRuns.push({ id, cases, baseline });
+  const model = benchmark?.model ?? requireApprovedModel(baseline?.model ?? evaluationModel);
+  plannedRuns.push({ id, cases, baseline, model });
 }
 requireApiKey();
 let regressed = false;
 let withheld = false;
-for (const { id, cases, baseline } of plannedRuns) {
-  const archive = saveResults
-    ? join(projectRoot, 'evals/runs', `${id}-${Date.now()}-${randomUUID().slice(0, 8)}`)
+for (const { id, cases, baseline, model } of plannedRuns) {
+  const archive = recordRuns
+    ? join(
+        projectRoot,
+        'evals/runs',
+        `${id}-${benchmark?.batch ?? Date.now()}-${randomUUID().slice(0, 8)}`,
+      )
     : undefined;
   const run = await evaluate(id, cases, {
+    model,
     concurrency: Number(values.concurrency),
     ...(archive ? { out: archive } : {}),
-    ...(baseline ? { model: baseline.model, policy: baseline.evidence.policy } : {}),
+    ...(baseline ? { policy: baseline.evidence.policy } : {}),
   });
+  verifyPinnedRun(run, model);
   const { report } = run;
   if (archive) console.log(`  Recorded responses: ${archive}`);
   printReport(report);
+  if (benchmark) {
+    if (report.failed)
+      throw new Error(
+        `${id} benchmark failed on ${report.failed} of ${report.cases} cases. Stopped the batch.`,
+      );
+    continue;
+  }
   if (baseline) regressed = checkAgainstBaseline(report, baseline) || regressed;
-  if (!saveResults) continue;
+  if (!recordRuns) continue;
   if (failuresWithholdSaving(report)) {
     withheld = true;
     continue;
   }
-  await saveEvaluation(run);
+  await saveDevelopmentResults([run], { replaceHeldOut: values['replace-held-out'] });
 }
-if (!saveResults && !values.check) console.log('Results were not saved (--no-write).');
+if (benchmark) console.log(`Benchmark archives ready for import with --batch ${benchmark.batch}.`);
+if (!recordRuns && !values.check) console.log('Results were not saved (--no-write).');
 if (regressed || withheld) process.exitCode = 1;
+
+function benchmarkOptions() {
+  const model = values['benchmark-model'];
+  if (model === undefined) return;
+  const flags = tokens.filter((token) => token.kind === 'option').map((token) => token.name);
+  if (flags.filter((name) => name === 'benchmark-model').length !== 1)
+    throw new Error('Specify --benchmark-model exactly once.');
+  if (flags.some((name) => name !== 'benchmark-model' && name !== 'concurrency'))
+    throw new Error('Only --concurrency can accompany --benchmark-model.');
+  if (!positionals.length) throw new Error('--benchmark-model requires explicit recipe names.');
+  if (new Set(positionals).size !== positionals.length)
+    throw new Error('Duplicate recipe names in benchmark batch.');
+  return { model: requireApprovedModel(model), batch: Date.now() };
+}
 
 function printReport(report) {
   console.log(
@@ -104,10 +133,6 @@ function format(accuracy) {
   return accuracy === null ? 'n/a' : accuracy.toFixed(3);
 }
 
-function snapshotPath(id) {
-  return join(projectRoot, 'evals/results', `${id}.json`);
-}
-
 function failuresWithholdSaving(report) {
   if (report.failed === 0) return false;
   if (report.failed === report.cases) {
@@ -123,47 +148,4 @@ function failuresWithholdSaving(report) {
       'Rerun with --allow-failures to save a measurement that includes provider failures.',
   );
   return true;
-}
-
-async function saveEvaluation(run) {
-  const { report } = run;
-  const evidence = join(projectRoot, 'evals/evidence', run.recipe, `${run.split}-${run.runId}`);
-  await mkdir(evidence, { recursive: true });
-  await writeFile(join(evidence, 'run.json.gz'), gzipSync(JSON.stringify(run) + '\n'), {
-    flag: 'wx',
-  });
-  await saveDevelopmentBaseline(report);
-  const reportPath = snapshotPath(report.recipe);
-  const previous = await readReport(reportPath);
-  if (previous?.evidence?.split === 'held-out' && !values['replace-held-out']) {
-    console.log(
-      `  Kept the held-out summary in evals/results/${report.recipe}.json and its guide; ` +
-        'pass --replace-held-out to replace them with this development run.',
-    );
-    return;
-  }
-  const config = await resolveConfig(join(projectRoot, 'package.json'));
-  await mkdir(join(projectRoot, 'evals/results'), { recursive: true });
-  await writeFile(
-    reportPath,
-    await formatFile(JSON.stringify(report), { ...config, filepath: reportPath }),
-  );
-  console.log(`  Snapshot written to evals/results/${report.recipe}.json`);
-
-  const guidePath = join(projectRoot, 'recipes', report.recipe, 'README.md');
-  const originalGuide = await readFile(guidePath, 'utf8');
-  const updatedGuide = renderMeasuredAccuracy(report.recipe, originalGuide, report);
-  await writeFile(guidePath, await formatFile(updatedGuide, { ...config, filepath: guidePath }));
-  console.log(`  Guide updated: recipes/${report.recipe}/README.md`);
-}
-
-function checkAgainstBaseline(report, previous) {
-  const drop = previous.accuracy - report.accuracy;
-  if (drop > REGRESSION_TOLERANCE) {
-    console.error(
-      `  REGRESSION ${report.recipe}: accuracy fell from ${previous.accuracy} to ${report.accuracy}.`,
-    );
-    return true;
-  }
-  return false;
 }

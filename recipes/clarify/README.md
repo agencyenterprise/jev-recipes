@@ -110,17 +110,31 @@ The result includes model and token usage. Inspect the outcome as well as its re
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    50 |      90% |           100% |         40% |
+| `jev-1.14.0` | 2026-12-24 |    50 |      76% |           100% |         44% |
+| `jev-1.16.0` | 2026-12-24 |    50 |      74% |            86% |         26% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current measurement; labels unspecified; experimental.**
 
 Measured on 50 golden cases against `jev-1.13.0`: **90% accurate** overall (contested cases 88%, adversarial cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `1a9a8076d42d25b49992aecade0dc8239a4dc072cf1aa26badf0fdb4623918a7`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `1a9a8076d42d25b49992aecade0dc8239a4dc072cf1aa26badf0fdb4623918a7`.
 
 Scoring revision: 2.
 
 45/50 cases correct; 30 ready, 20 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 99.65 ms, p95 148.72 ms. Usage: 34840 input tokens and 4559 output tokens across 50 logical requests.
+Latency: p50 70.1 ms, p95 90.31 ms. Usage: 34840 input tokens and 4559 output tokens across 50 logical requests.
 
 Labels: unspecified (50 cases): Not recorded by the dataset author.
 
@@ -130,16 +144,16 @@ These authored cases are not independent human validation. Related variants are 
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
 | --------------- | ------------------ | ------------------------- |
-| 0.5             | 18%                | 95%                       |
-| 0.6             | 30%                | 97%                       |
-| 0.7             | 36%                | 97%                       |
+| 0.5             | 16%                | 93%                       |
+| 0.6             | 24%                | 95%                       |
+| 0.7             | 32%                | 97%                       |
 | 0.8             | 40%                | 100%                      |
-| 0.9             | 46%                | 100%                      |
-| 0.95            | 52%                | 100%                      |
+| 0.9             | 50%                | 100%                      |
+| 0.95            | 50%                | 100%                      |
 
-The lowest threshold reaching 95% accuracy on ready results is 0.5.
+The lowest threshold reaching 95% accuracy on ready results is 0.55.
 
-Run `npm run eval -- clarify` to save new results and update this guide. The full report, including misses, is in [evals/results/clarify.json](../../evals/results/clarify.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/clarify.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 
@@ -157,4 +171,4 @@ Your application supplies the requirements and maps their IDs to follow-up quest
 
 ## Build a conversation
 
-Requirements and question text belong to the application. The starter asks the first unresolved requirement, includes the answer on the next turn, and sends an unresolved answer to review instead of asking again. See the [support conversation starter](../../examples/support-routing/README.md).
+The [customer queue example](../../examples/customer-queue/README.md#ask-only-for-missing-information) pairs each requirement with a question and proposes the first one the customer still needs to answer. Keep the original request and the answer together on the next turn. If the answer leaves the same requirement unresolved, send it to review.

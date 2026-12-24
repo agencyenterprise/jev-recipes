@@ -71,6 +71,57 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 A result is `ready` when `confidence` meets `minConfidence`. Otherwise it is `review`. Treat a review result as unknown and fall back to your safe default.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      88% |           100% |         25% |
+| `jev-1.14.0` | 2026-12-24 |    16 |      94% |           100% |         25% |
+| `jev-1.16.0` | 2026-12-24 |    16 |     100% |           100% |          0% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **88% accurate** overall (adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `6f0222ac594e689b873fb965ac6c80730f09db311436fcb1cfcd2685bd934fa4`.
+
+Scoring revision: 2.
+
+14/16 cases correct; 12 ready, 4 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 61.27 ms, p95 106.98 ms. Usage: 8045 input tokens and 320 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 64% to 97%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 0%                 | 88%                       |
+| 0.6             | 13%                | 100%                      |
+| 0.7             | 19%                | 100%                      |
+| 0.8             | 25%                | 100%                      |
+| 0.9             | 50%                | 100%                      |
+| 0.95            | 69%                | 100%                      |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.6.
+
+See the [full report, including misses](../../evals/results/headline-fit.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared gate helper, a single yes/no question. This folder owns the question wording, the outcome descriptions, and the review policy. A live invocation makes one logical Jev request.

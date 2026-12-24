@@ -1,0 +1,33 @@
+---
+import catalog from 'virtual:jev-catalog';
+import Guide from '../../layouts/Guide.astro';
+
+const { recipes, latestRecipeUpdate } = catalog;
+const categories = Object.entries(Object.groupBy(recipes, recipe => recipe.category));
+---
+<Guide
+  title="TypeScript recipe catalog | Jev recipes"
+  summary="Browse Jev recipe guides with TypeScript examples, input contracts, evaluation evidence, and limitations."
+  updatedAt={latestRecipeUpdate}
+  alternates={[{ type: 'application/json', href: Astro.site.origin + '/catalog.json' }]}
+  type="CollectionPage"
+>
+  <h1>Jev recipe catalog</h1>
+  <p>Browse {recipes.length} TypeScript recipes for bounded decisions. Each guide includes an input contract, a saved example, evaluation evidence, and limitations.</p>
+  <p class="note">Last updated <time datetime={latestRecipeUpdate}>{latestRecipeUpdate}</time>.</p>
+  <p>Use the <a href="../#explorer">interactive explorer</a> to compare recipes or download the <a href="/catalog.json">catalog as JSON</a>.</p>
+  {categories.map(([category, entries]) => (
+    <section>
+      <h2>{category}</h2>
+      <ul class="catalog-links">
+        {entries.map(recipe => (
+          <li>
+            <a href={`./${recipe.id}/`} data-event="recipe_selected" data-method="catalog" data-recipe={recipe.id}>{recipe.title}</a>
+            <p>{recipe.description}</p>
+            <span class="note">{recipe.evidenceDetails.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Guide>

@@ -8,7 +8,7 @@ All three approaches below ask Jev to route the same support message. They use t
 
 ## Shared inputs
 
-Use Node.js 22.9 or newer and set `TYPESAFE_API_KEY` in your environment. Choose one of the three approaches and include these shared inputs. Use your existing app's JavaScript or TypeScript setup, or save a standalone `.mjs` file and run it with `node <filename>.mjs`.
+Use Node.js 22.23.4 or newer and set `TYPESAFE_API_KEY` in your environment. Choose one of the three approaches and include these shared inputs. Use your existing app's JavaScript or TypeScript setup, or save a standalone `.mjs` file and run it with `node <filename>.mjs`.
 
 `.mjs` is a convenience for standalone Node examples, not a package requirement. A `.js` file works in a project with `"type": "module"` in `package.json`; `.ts` works with your usual TypeScript setup. See [Node's module formats](https://nodejs.org/api/packages.html#type).
 
@@ -26,7 +26,7 @@ const model = 'jev-latest';
 
 <!-- END GENERATED: comparison-input -->
 
-You supply the message, team descriptions, and threshold in every approach. Those are your application's choices.
+You supply the message, team descriptions, and threshold in every approach. The examples use the `jev-latest` alias. For a reproducible comparison, set `model` to the same versioned ID in all three examples and record the model returned with each response. See the [integration guide](integrations.md#typesafe-direct).
 
 ## 1. Raw API
 

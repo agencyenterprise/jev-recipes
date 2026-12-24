@@ -88,17 +88,31 @@ The recipe reads the failure as text and asks only whether repeating the same at
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    60 |     100% |           100% |          0% |
+| `jev-1.14.0` | 2026-12-24 |    60 |     100% |           100% |          0% |
+| `jev-1.16.0` | 2026-12-24 |    60 |     100% |           100% |          0% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current synthetic measurement; experimental.**
 
 Measured on 60 golden cases against `jev-1.13.0`: **100% accurate** overall.
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `4325f3b69b7412e092d660cb8a88b35faf53642a1310dff64aabd0557ca88f46`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `4325f3b69b7412e092d660cb8a88b35faf53642a1310dff64aabd0557ca88f46`.
 
 Scoring revision: 2.
 
 60/60 cases correct; 60 ready, 0 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 95.01 ms, p95 142.84 ms. Usage: 28263 input tokens and 1200 output tokens across 60 logical requests.
+Latency: p50 71.48 ms, p95 129 ms. Usage: 28263 input tokens and 1200 output tokens across 60 logical requests.
 
 Labels: author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
@@ -113,10 +127,10 @@ These authored cases are not independent human validation. Related variants are 
 | 0.7             | 0%                 | 100%                      |
 | 0.8             | 0%                 | 100%                      |
 | 0.9             | 7%                 | 100%                      |
-| 0.95            | 33%                | 100%                      |
+| 0.95            | 37%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- retry-worthwhile` to save new results and update this guide. The full report, including misses, is in [evals/results/retry-worthwhile.json](../../evals/results/retry-worthwhile.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/retry-worthwhile.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

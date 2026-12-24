@@ -1,0 +1,217 @@
+{
+  "evidence": {
+    "runId": "772f0e22-2e35-4460-a455-55a0a0e88eba",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:52:31.015Z",
+    "createdAt": "2026-12-24T00:52:31.015Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "f31c23b38f2f307f91db63617db6b2bb2f6a2119e156cb4abcff329b1ccdfbef",
+    "datasetFingerprint": "a386fde0473387eab9bb6be040d99246d07f36da7ad59b72d7c6019979ae76ef",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 50
+      }
+    ]
+  },
+  "recipe": "answerability",
+  "model": "jev-1.16.0",
+  "models": ["jev-1.16.0"],
+  "cases": 50,
+  "completed": 50,
+  "failed": 0,
+  "correct": 49,
+  "wrong": 1,
+  "ready": 44,
+  "review": 6,
+  "accuracy": 0.98,
+  "completedAccuracy": 0.98,
+  "accuracyInterval95": [0.895, 0.9965],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.9197, 1],
+  "reviewRate": 0.12,
+  "contestedAccuracy": 0.875,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 2,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 44,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.98,
+      "readyCases": 50,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.895, 0.9965]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0,
+      "readyAccuracy": 0.98,
+      "readyCases": 50,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.895, 0.9965]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.04,
+      "readyAccuracy": 1,
+      "readyCases": 48,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9259, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.04,
+      "readyAccuracy": 1,
+      "readyCases": 48,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9259, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.06,
+      "readyAccuracy": 1,
+      "readyCases": 47,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9244, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.12,
+      "readyAccuracy": 1,
+      "readyCases": 44,
+      "reviewCases": 6,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9197, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.12,
+      "readyAccuracy": 1,
+      "readyCases": 44,
+      "reviewCases": 6,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9197, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.12,
+      "readyAccuracy": 1,
+      "readyCases": 44,
+      "reviewCases": 6,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9197, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.12,
+      "readyAccuracy": 1,
+      "readyCases": 44,
+      "reviewCases": 6,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9197, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.16,
+      "readyAccuracy": 1,
+      "readyCases": 42,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9162, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 74.06,
+    "p95": 92.93,
+    "totalCaseTime": 3902.94
+  },
+  "usage": {
+    "requests": 50,
+    "input_tokens": 25688,
+    "output_tokens": 2903,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.16.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"verdict\":\"conflicting\"}": {
+      "total": 11,
+      "correct": 11,
+      "misses": {}
+    },
+    "{\"verdict\":\"insufficient\"}": {
+      "total": 12,
+      "correct": 12,
+      "misses": {}
+    },
+    "{\"verdict\":\"partial\"}": {
+      "total": 13,
+      "correct": 12,
+      "misses": {
+        "{\"verdict\":\"sufficient\"}": 1
+      }
+    },
+    "{\"verdict\":\"sufficient\"}": {
+      "total": 14,
+      "correct": 14,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "sysreq-missing-disk",
+      "expected": {
+        "verdict": "partial"
+      },
+      "actual": {
+        "verdict": "sufficient"
+      },
+      "confidence": 0.56,
+      "contested": true
+    }
+  ]
+}

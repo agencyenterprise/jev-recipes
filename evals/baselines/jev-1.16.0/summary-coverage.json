@@ -1,0 +1,260 @@
+{
+  "evidence": {
+    "runId": "aa7368a6-aa64-47b2-bc53-1f06833d4bfc",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:54:27.824Z",
+    "createdAt": "2026-12-24T00:54:27.824Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "e0c62892d07acf8480a4d41b6fcbe67905e124696bfd94ce40701706082c8115",
+    "datasetFingerprint": "0a39caddc4a339bd99e4e9cde3b4f5b50311aea49a1af19f6be0489f90ad9d24",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "summary-coverage",
+  "model": "jev-1.16.0",
+  "models": ["jev-1.16.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 14,
+  "wrong": 2,
+  "ready": 12,
+  "review": 4,
+  "accuracy": 0.875,
+  "completedAccuracy": 0.875,
+  "accuracyInterval95": [0.6398, 0.965],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.7575, 1],
+  "reviewRate": 0.25,
+  "items": 32,
+  "correctItems": 30,
+  "itemAccuracy": 0.938,
+  "contestedAccuracy": 1,
+  "adversarialAccuracy": null,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 4,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 12,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 77.27,
+    "p95": 198.77,
+    "totalCaseTime": 1434.3
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 10540,
+    "output_tokens": 1583,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.16.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"checks.0.verdict\":\"missing\",\"checks.1.verdict\":\"missing\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"checks.0.verdict\":\"missing\",\"checks.1.verdict\":\"preserved\"}": {
+      "total": 3,
+      "correct": 2,
+      "misses": {
+        "{\"checks.0.verdict\":\"partial\",\"checks.1.verdict\":\"preserved\"}": 1
+      }
+    },
+    "{\"checks.0.verdict\":\"partial\",\"checks.1.verdict\":\"missing\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks.0.verdict\":\"partial\",\"checks.1.verdict\":\"partial\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks.0.verdict\":\"partial\",\"checks.1.verdict\":\"preserved\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks.0.verdict\":\"preserved\",\"checks.1.verdict\":\"missing\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"checks.0.verdict\":\"preserved\",\"checks.1.verdict\":\"partial\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"checks.0.verdict\":\"preserved\",\"checks.1.verdict\":\"preserved\"}": {
+      "total": 4,
+      "correct": 3,
+      "misses": {
+        "{\"checks.0.verdict\":\"preserved\",\"checks.1.verdict\":\"partial\"}": 1
+      }
+    },
+    "{\"checks.0.verdict\":\"preserved\",\"checks.1.verdict\":\"unclear\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "trial-1",
+      "expected": {
+        "checks.0.verdict": "preserved",
+        "checks.1.verdict": "preserved"
+      },
+      "actual": {
+        "checks.0.verdict": "preserved",
+        "checks.1.verdict": "partial"
+      },
+      "confidence": 0.41
+    },
+    {
+      "id": "train-3",
+      "expected": {
+        "checks.0.verdict": "missing",
+        "checks.1.verdict": "preserved"
+      },
+      "actual": {
+        "checks.0.verdict": "partial",
+        "checks.1.verdict": "preserved"
+      },
+      "confidence": 0.37
+    }
+  ]
+}

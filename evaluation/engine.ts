@@ -52,6 +52,7 @@ export async function evaluateCases(
   cases: EvaluationCase[],
   options: EngineOptions = {},
 ): Promise<EvaluationRow[]> {
+  const recordedById = options.recorded && indexRowsById(options.recorded);
   let requests = 0;
   let client = options.client;
   const limitedClient: DecisionClient = {
@@ -64,7 +65,7 @@ export async function evaluateCases(
     },
   };
   return mapWithConcurrencyLimit(cases, options.concurrency ?? 4, async (goldenCase, index) => {
-    const recorded = options.recorded?.find((row) => row.id === goldenCase.id);
+    const recorded = recordedById?.get(goldenCase.id);
     if (options.recorded && !recorded) throw new Error(`Missing archived case: ${goldenCase.id}`);
     const playback = recorded ? replayResponses(recorded.exchanges) : undefined;
     const row = await evaluateCase(recipe, goldenCase, playback?.client ?? limitedClient, options);
@@ -76,6 +77,15 @@ export async function evaluateCases(
     await options.onCase?.(row, index);
     return row;
   });
+}
+
+export function indexRowsById(rows: readonly EvaluationRow[]) {
+  const byId = new Map<string, EvaluationRow>();
+  for (const row of rows) {
+    if (byId.has(row.id)) throw new Error(`Duplicate archived case ID: ${row.id}`);
+    byId.set(row.id, row);
+  }
+  return byId;
 }
 
 async function evaluateCase(

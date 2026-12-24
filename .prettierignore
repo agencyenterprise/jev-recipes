@@ -7,6 +7,7 @@ package-lock.json
 coverage/
 evals/runs/
 site/dist/
+site/.astro/
 .next/
 *.tsbuildinfo
 

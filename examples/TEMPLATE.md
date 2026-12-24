@@ -1,10 +1,10 @@
 # Project name
 
-Replace these prompts with your project's details. This template is optional. Submit `examples/your-project/README.md`; adding a folder does not deploy an application.
+Replace these prompts with your project's details. Save the result as `examples/your-project/README.md`. See [how to add your project](README.md#add-your-project) for gallery and simulation instructions.
 
 ## Try it
 
-Describe what people can do. Link to a hosted app and public source when available. State sign-in, payment, and browser requirements. Credit the owner and disclose whether this is a maintainer-built or independent project.
+Describe what people can do and one outcome they should see. Link to a hosted app and public source when available. State sign-in, payment and browser requirements.
 
 ## What Jev decides
 
@@ -12,12 +12,12 @@ Name the exact recipes and tested package version. Show one real input and its s
 
 ## Run it
 
-Give installation and run commands, Node/framework requirements, provider/model IDs, and placeholder environment variable names. Keep credentials server-side. Describe offline fixture mode separately from live calls. Keep framework dependencies in the example's own manifest and lockfile.
+Give commands with their working directory. From the new example folder, link to the shared setup using `../README.md#run-a-workflow` and give the example command. For a standalone project, include its own installation steps, manifest and lockfile. List runtime requirements, provider and model IDs, and environment variables with placeholder values. Keep credentials server-side. Separate offline playback from live calls.
 
 ## Verify it
 
-Link to tests and retained responses where shareable. Identify the date, input/label provenance, development and held-out separation, policy, and limitations. Fixture success establishes behavior, not accuracy. Label experiments as experiments and avoid adoption or savings claims without measurements.
+Give a reproducible demonstration or test and describe its limits. Fixtures demonstrate behavior. For measured results, link to shareable responses and record the date, inputs, label sources, policy, and how development and held-out cases were separated.
 
 ## Ownership
 
-Name the maintainer and support location. Explain who hosts the app and maintains dependencies. Include only code, data, and assets you have permission to share. Link back to the recipe source and [example guide](README.md).
+Credit the maintainer and explain their relationship to jev-recipes. Link to support and the recipe source. Say who hosts the app and maintains dependencies.

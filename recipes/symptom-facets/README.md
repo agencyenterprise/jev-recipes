@@ -100,6 +100,59 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 The overall `status` is `review` when any single label falls below `minConfidence`. Labels that are individually `ready` remain usable in that case.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      94% |           100% |         25% |
+| `jev-1.14.0` | 2026-12-24 |    16 |      88% |           100% |         31% |
+| `jev-1.16.0` | 2026-12-24 |    16 |      94% |           100% |         19% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `6f256c0d96a686c0f8a66909d4df6771c3a7417bd0f59893df8c548ff1cc9193`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 12 ready, 4 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 67.87 ms, p95 84.65 ms. Usage: 12343 input tokens and 1648 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+A case counts as correct only when every item in it is right. Across the 80 individual items, **99%** were judged correctly.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 0%                 | 94%                       |
+| 0.6             | 13%                | 100%                      |
+| 0.7             | 19%                | 100%                      |
+| 0.8             | 25%                | 100%                      |
+| 0.9             | 56%                | 100%                      |
+| 0.95            | 69%                | 100%                      |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.55.
+
+See the [full report, including misses](../../evals/results/symptom-facets.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared labels helper, which places one yes/no question per label in a single Jev request. This folder owns the questions and their outcome descriptions. A live invocation makes one logical Jev request.

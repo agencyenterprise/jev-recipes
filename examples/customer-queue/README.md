@@ -1,6 +1,6 @@
 # A customer queue that proposes the next step
 
-Build the package, then run `node examples/customer-queue/run.mjs`. It uses offline fixtures unless you add `--live` and provide `TYPESAFE_API_KEY`. Both modes return proposals and traces. Neither sends messages, places calls, changes an external subscription, or assigns work in another system.
+From the repository root, run [`make build`](../README.md#run-a-workflow) followed by `node examples/customer-queue/run.mjs`. It uses offline fixtures unless you add `--live` and provide `TYPESAFE_API_KEY`. Both modes return proposals and traces. Neither sends messages, places calls, changes an external subscription, or assigns work in another system.
 
 Read [workflow.mjs](workflow.mjs) in processing order. Route the batch, recognize contact restrictions, link short follow-ups, decide whether a reply is needed, preserve the current owner, check handover rules, identify follow-up timing and callback responsibility, then check any proposed reply for unsupported promises.
 
@@ -14,7 +14,7 @@ The tests cover short follow-ups, duplicate delivery, opt-outs, unsupported call
 
 [clarification.mjs](clarification.mjs) composes the existing `clarify` recipe with application-owned questions. Requirements are ordered by application priority. A confident missing or ambiguous requirement selects its predefined question; already-supplied information is skipped. Uncertain decisions, missing question text, and provider errors return review. All requirements present returns `continue`. The example proposes a question without sending it.
 
-`node examples/customer-queue/run.mjs` includes an offline already-answered scenario. Fixture tests cover missing, answered, uncertain, and failed checks. They verify control flow, not whether the model correctly understands a real conversation.
+In the included invoice scenario, the customer already supplied both the invoice number and the problem. The fixture returns `continue` without asking another question.
 
 ## Observe decisions
 

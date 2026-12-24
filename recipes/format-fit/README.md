@@ -72,6 +72,57 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 A result is `ready` when `confidence` meets `minConfidence`. Otherwise it is `review`. A sensible default for review is to regenerate or route the response to a person rather than send it.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      94% |           100% |          6% |
+| `jev-1.14.0` | 2026-12-24 |    16 |     100% |           100% |          6% |
+| `jev-1.16.0` | 2026-12-24 |    16 |     100% |           100% |          6% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `3caab8779c697125903887f411993b6c5cbf432d75e158f64ce7714517abb4c9`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 15 ready, 1 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 68.01 ms, p95 195.27 ms. Usage: 7011 input tokens and 320 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 0%                 | 94%                       |
+| 0.6             | 6%                 | 100%                      |
+| 0.7             | 6%                 | 100%                      |
+| 0.8             | 6%                 | 100%                      |
+| 0.9             | 19%                | 100%                      |
+| 0.95            | 38%                | 100%                      |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.55.
+
+See the [full report, including misses](../../evals/results/format-fit.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared gate helper, a single yes/no question. This folder owns the question wording, the outcome descriptions, and the review policy. A live invocation makes one logical Jev request.

@@ -1,15 +1,16 @@
 # An AI SDK agent with Jev decisions
 
-Build the package, then run `node examples/ai-sdk-agent/run.mjs`. It needs no key: the text model is a scripted `MockLanguageModelV3` from `ai/test`, and Jev decisions come from saved fixtures. Add `--live` with `TYPESAFE_API_KEY` to make the same decisions with Jev while keeping the scripted text model.
+From the repository root, run [`make build`](../README.md#run-a-workflow) followed by `node examples/ai-sdk-agent/run.mjs`. The offline example needs no API key. A scripted agent attempts two tasks in order, running the account tests and publishing version 1.2.0. The tests pass. Publishing requires a person's approval, so the host returns `pending_approval`.
 
-Read [run.mjs](run.mjs) from top to bottom. One `generateText` call uses three adapters from `jev-recipes/ai-sdk`:
+Both tools are simulated. The text model uses `MockLanguageModelV3` from `ai/test`. Add `--live` with `TYPESAFE_API_KEY` to use API quota for Jev decisions. The text model and tools remain simulated, and the publishing rule still applies.
 
-| Adapter           | Recipe            | What happens in the example                                                                              |
-| ----------------- | ----------------- | -------------------------------------------------------------------------------------------------------- |
-| `routeModelStep`  | `model-route`     | Picks the `fast` candidate for the request once, and every step uses it.                                 |
-| `guardTools`      | `tool-call-gate`  | Lets `run_tests` run; returns a blocked result for `publish_release` so a person can confirm.            |
-| `completionCheck` | `completion-gate` | Rejects a completion claim without evidence, then accepts the claim with test output and stops the loop. |
+## Follow the four steps
 
-The application still owns the tools, the policy text, and what happens with a blocked call. The output lists each step's model, tool calls, and tool outputs plus a trace of the Jev decisions. Fixtures demonstrate control flow, not accuracy.
+In [run.mjs](run.mjs), `routeModelStep` selects the `fast` candidate once for the offline run. A single `generateText` call then takes four steps.
 
-To run a real agent, replace the scripted models with provider models and keep the rest. See the [framework adapter guide](../../docs/framework-adapters.md).
+1. `guardTools` asks Jev to review `run_tests`. The fixture allows it, and the tool records the test results in the host's `execution` object.
+2. The local rule `{ publish_release: 'ask' }` blocks publishing before any model review. The blocked result appears in `steps`. Only model decisions appear in `trace`.
+3. `completionCheck` marks the claim that both tasks succeeded as `unverified` because the agent supplied no evidence.
+4. The agent supplies test output and acknowledges that publishing is pending. The fixture returns `incomplete`. The loop reaches its step limit.
+
+The host checks the tool results and its own execution record. The release tool never ran, so `execution.publishedVersion` remains `null`. The application owns approval and any later execution. See the [framework adapter guide](../../docs/framework-adapters.md).

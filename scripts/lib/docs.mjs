@@ -1,17 +1,12 @@
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { format } from 'prettier';
+import { recipeBenchmarks } from '../../site/benchmark-data/compare.mjs';
+import { readRecords } from '../../site/benchmark-data/records.mjs';
 import { replaceSection } from './generate.mjs';
+import { readPageDates, updateLedgerPath } from './page-dates.mjs';
+import { siteDocs } from './site-docs.mjs';
 
-export const siteDocs = [
-  'getting-started',
-  'evaluation',
-  'integrations',
-  'gateway-validation',
-  'coding-assistants',
-];
-export const updateLedgerPath = 'site/updated.json';
+export { siteDocs, updateLedgerPath };
 
 const categoryTitles = {
   'answer-quality': 'Answer quality',
@@ -28,21 +23,21 @@ export const collections = [
     tag: 'harness',
     title: 'Agent harness',
     intro:
-      'Recipes for the decision points inside an agent loop: gating a tool call before it runs, choosing a model tier per turn, pruning stale context, deciding whether an event should wake a paused agent, screening a diff, and checking a completion claim against evidence. Several ask every question in one request, so the extra checks add no latency.\n\n' +
-      'Search with `npx jev-recipes list harness`. Run deterministic rules first and send these recipes the gray-zone cases; the [tool-call-gate guide](tool-call-gate/README.md) shows the pattern.',
+      "These recipes support decisions inside an AI agent's loop. They check a tool call before it runs, choose a model size, remove stale context, decide when to wake a paused agent, review a code change or check a claim that a task is finished. Several of them combine multiple checks in one request.\n\n" +
+      'Search with `npx jev-recipes list harness`. Apply fixed rules in code first, and send these recipes only the cases that the rules cannot decide. The [tool-call-gate guide](tool-call-gate/README.md) shows this pattern.',
   },
   {
     tag: 'psychology',
     title: 'Psychology & behavior',
     intro:
-      'Recipes for annotating expressed wording, explanations, and reasons, gathered from the categories above.\n\n' +
-      'Search with `npx jev-recipes list psychology`. For research, validate labels against independent human annotations; see the [research guide](../docs/ai-alignment-research.md).',
+      'These recipes label how a text is worded, how it explains events and which reasons it states. They are gathered from the categories above.\n\n' +
+      'Search with `npx jev-recipes list psychology`. For research, compare the labels with independent human annotations before relying on them. The [research guide](../docs/ai-alignment-research.md) explains how.',
   },
   {
     tag: 'music',
     title: 'Music & sound',
     intro:
-      'Recipes for performance loops, listener steering, and instrument or music-software tooling, gathered from the categories above. Pass musical state as text or JSON; exact theory checks belong in code.\n\n' +
+      'These recipes support music generation, respond to listener requests and help build instrument or music software. They are gathered from the categories above. Pass musical state as text or JSON, and perform exact music-theory checks in code.\n\n' +
       'Search with `npx jev-recipes list music`.',
   },
 ];
@@ -56,15 +51,20 @@ export async function renderDocs(root, records) {
   let rootReadme = replaceSection(readme, 'summary', summary);
   if (route) {
     const { minConfidence: _minConfidence, ...input } = route.fixture.input;
-    const snippet = await format(
-      `import { ${route.functionName} } from 'jev-recipes/route';\n\nconst result = await ${route.functionName}(${JSON.stringify(input)});\n\nif (result.status === 'ready') {\n  console.log('Send this message to:', result.route);\n} else {\n  console.log('Needs review: ask for more detail or send to a person.');\n}\n`,
-      { parser: 'babel', singleQuote: true },
-    );
-    rootReadme = replaceSection(rootReadme, 'quickstart', `\`\`\`js\n${snippet.trim()}\n\`\`\``);
+    const snippet = `import { ${route.functionName} } from 'jev-recipes/route';
+
+const result = await ${route.functionName}(${JSON.stringify(input, null, 2)});
+
+if (result.status === 'ready') {
+  console.log('Send this message to:', result.route);
+} else {
+  console.log('Needs review: ask for more detail or send to a person.');
+}`;
+    rootReadme = replaceSection(rootReadme, 'quickstart', `\`\`\`js\n${snippet}\n\`\`\``);
     const comparisonPath = 'docs/api-sdk-recipes.md';
     files.set(
       comparisonPath,
-      await renderComparison(await readFile(join(root, comparisonPath), 'utf8'), route),
+      renderComparison(await readFile(join(root, comparisonPath), 'utf8'), route),
     );
   }
   files.set('README.md', rootReadme);
@@ -86,83 +86,139 @@ export async function renderDocs(root, records) {
       `${count} recipes. Each guide includes a working call, input reference, result behavior, and nearby alternatives.\n\n${sections.filter(Boolean).join('\n\n')}`,
     ),
   );
+  const benchmarks = await readRecipeBenchmarks(root);
+  const dates = await readPageDates(root);
   for (const recipe of records) {
-    const path = `recipes/${recipe.id}/README.md`;
-    const original = await readFile(join(root, path), 'utf8');
-    const code = await format(
-      `import { ${recipe.functionName} } from 'jev-recipes/${recipe.id}';\n\nconst result = await ${recipe.functionName}(${JSON.stringify(recipe.fixture.input)});\nconsole.log(result);\n`,
-      { parser: 'typescript', singleQuote: true, printWidth: 90 },
-    );
-    const alternatives = recipe.metadata.related.length
-      ? `\n\nRelated recipes:\n\n${recipe.metadata.related.map(({ id, reason }) => `- [\`${id}\`](../${id}/README.md): ${reason}`).join('\n')}`
-      : '';
-    const usage = `${recipe.metadata.description}\n\nUse when: ${recipe.metadata.useWhen}\n\nInstall \`jev-recipes\` and set \`TYPESAFE_API_KEY\` in your server environment. See the [quick start](../../README.md#use-a-recipe).\n\n\`\`\`ts\n${code.trim()}\n\`\`\`\n\nTry the saved example without an API key: \`npx jev-recipes demo ${recipe.id}\`.\n\n<details>\n<summary>Illustrative result from the offline fixture</summary>\n\n\`\`\`json\n${JSON.stringify(recipe.result, null, 2)}\n\`\`\`\n\nThis saved response illustrates behavior; it is not a model accuracy measurement.\n\n</details>${alternatives}`;
-    let updated = replaceSection(original, 'usage', usage);
-    updated = replaceSection(updated, 'input', schemaTable(recipe.inputSchema));
-    const snapshot = await readSnapshot(root, recipe.id);
-    if (snapshot) {
-      updated = renderMeasuredAccuracy(recipe.id, updated, snapshot, recipe.evidence);
-    } else if (original.includes('<!-- BEGIN GENERATED: accuracy -->')) {
-      updated = replaceSection(
-        updated,
-        'accuracy',
-        `No golden dataset has been run for this recipe yet. Add cases under \`evals/${recipe.id}/cases.jsonl\` and run \`npm run eval -- ${recipe.id}\` to save results and update this guide.`,
-      );
-    }
-    files.set(path, updated);
+    const guide = await prepareRecipeGuide(root, recipe.id, {
+      recipe,
+      report: await readSnapshot(root, recipe.id),
+      evidence: recipe.evidence,
+      benchmarks: benchmarks.get(recipe.id),
+    });
+    files.set(guide.path, guide.content);
+    dates.addRecipe(recipe, guide);
   }
-  files.set(updateLedgerPath, await renderUpdateLedger(root, records, files));
+  files.set(updateLedgerPath, await dates.render(siteDocs));
   return files;
 }
 
-async function renderUpdateLedger(root, records, files) {
-  const previous = await readFile(join(root, updateLedgerPath), 'utf8')
-    .then(JSON.parse)
-    .catch((error) => {
-      if (error.code === 'ENOENT') return {};
-      throw error;
-    });
-  const pages = new Map();
-  for (const { id, metadata, inputSchema, resultSchema, evidence } of records)
-    pages.set(
-      `recipes/${id}`,
-      JSON.stringify({
-        readme: files.get(`recipes/${id}/README.md`),
-        metadata,
-        inputSchema,
-        resultSchema,
-        evidence,
-      }),
+export async function prepareRecipeGuide(
+  root,
+  id,
+  { recipe, report, evidence, benchmarks = [], firstMeasurement = false },
+) {
+  const path = `recipes/${id}/README.md`;
+  const original = await readFile(join(root, path), 'utf8');
+  let content = recipe ? renderRecipeDetails(original, recipe) : original;
+  if (report || benchmarks.length) {
+    if (firstMeasurement || benchmarks.length) content = prepareFirstMeasurement(content);
+    content = renderMeasuredAccuracy(id, content, report, evidence, benchmarks);
+  } else if (content.includes('<!-- BEGIN GENERATED: accuracy -->')) {
+    content = replaceSection(
+      content,
+      'accuracy',
+      'This guide has no saved accuracy report. [Run a model benchmark](../../site/benchmark-data/README.md#record-a-benchmark) to measure the development cases.',
     );
-  for (const name of siteDocs)
-    pages.set(`docs/${name}`, await readFile(join(root, 'docs', `${name}.md`), 'utf8'));
-  const today = new Date().toISOString().slice(0, 10);
-  const ledger = {};
-  for (const [page, content] of [...pages].sort(([a], [b]) => a.localeCompare(b, 'en'))) {
-    const hash = createHash('sha256').update(content).digest('hex').slice(0, 16);
-    ledger[page] = previous[page]?.hash === hash ? previous[page] : { hash, updatedAt: today };
   }
-  return JSON.stringify(ledger, null, 2);
+  return { path, original, content };
 }
 
-export function renderMeasuredAccuracy(id, guide, report, evidence) {
+function renderRecipeDetails(original, recipe) {
+  const guide = replaceSection(original, 'usage', recipeUsage(recipe));
+  return replaceSection(guide, 'input', schemaTable(recipe.inputSchema));
+}
+
+function recipeUsage({ id, functionName, fixture, result, metadata }) {
+  const example = `import { ${functionName} } from 'jev-recipes/${id}';
+
+const result = await ${functionName}(${JSON.stringify(fixture.input, null, 2)});
+console.log(result);`;
+  const sections = [
+    metadata.description,
+    `Use when: ${metadata.useWhen}`,
+    'Install `jev-recipes` and set `TYPESAFE_API_KEY` in your server environment. See the [quick start](../../README.md#use-a-recipe).',
+    `\`\`\`ts\n${example}\n\`\`\``,
+    `Try the saved example without an API key: \`npx jev-recipes demo ${id}\`.`,
+    '<details>\n<summary>Illustrative result from the offline fixture</summary>',
+    `\`\`\`json\n${JSON.stringify(result, null, 2)}\n\`\`\``,
+    'This saved response illustrates behavior; it is not a model accuracy measurement.',
+    '</details>',
+  ];
+  if (metadata.related.length) {
+    const links = metadata.related.map(
+      ({ id, reason }) => `- [\`${id}\`](../${id}/README.md): ${reason}`,
+    );
+    sections.push('Related recipes:', links.join('\n'));
+  }
+  return sections.join('\n\n');
+}
+
+export async function readRecipeBenchmarks(root, pending) {
+  const records = await readRecords(join(root, 'site/benchmark-data/records'));
+  if (pending) records.push(pending);
+  return recipeBenchmarks(records);
+}
+
+export function renderMeasuredAccuracy(id, guide, report, evidence, benchmarks = []) {
   if (!guide.includes('<!-- BEGIN GENERATED: accuracy -->'))
     throw new Error(
       `recipes/${id}/README.md: evals/results/${id}.json exists, so add a "## Measured accuracy" heading with accuracy markers.`,
     );
+  const sections = [];
+  if (benchmarks.length) sections.push(benchmarkTable(benchmarks));
+  if (report) {
+    if (benchmarks.length) {
+      const heldOut = report.evidence?.split === 'held-out';
+      sections.push(heldOut ? '### Held-out results' : '### Detailed report');
+    }
+    sections.push(reportSummary(id, report, evidence));
+  }
+  return replaceSection(guide, 'accuracy', sections.join('\n\n'));
+}
+
+function prepareFirstMeasurement(guide) {
+  if (guide.includes('<!-- BEGIN GENERATED: accuracy -->')) return guide;
+  const section = [
+    '## Measured accuracy',
+    '',
+    '<!-- BEGIN GENERATED: accuracy -->',
+    '',
+    '<!-- END GENERATED: accuracy -->',
+  ].join('\n');
+  const reuse = guide.search(/^## Reuse\b/m);
+  if (reuse < 0) return `${guide.trimEnd()}\n\n${section}\n`;
+  return `${guide.slice(0, reuse)}${section}\n\n${guide.slice(reuse)}`;
+}
+
+function benchmarkTable(rows) {
+  return [
+    '### Development benchmarks',
+    '',
+    'Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.',
+    '',
+    '| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |',
+    '| --- | --- | ---: | ---: | ---: | ---: |',
+    ...rows.map(
+      (row) =>
+        `| \`${row.model}\` | ${row.date} | ${row.cases} | ${pct(row.accuracy)} | ${pct(row.readyAccuracy)} | ${pct(row.reviewRate)} |`,
+    ),
+    '',
+    '[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)',
+  ].join('\n');
+}
+
+function reportSummary(id, report, evidence) {
   const status = evidence
     ? `**${evidence.label}${evidence.experimental ? '; experimental' : ''}.**\n\n`
     : '';
   const origin = report.evidence?.sourceMode ?? report.evidence?.mode;
   const unmeasured = evidence?.measurement === null || !['live', 'fixture'].includes(origin);
   if (origin === 'fixture' || unmeasured)
-    return replaceSection(
-      guide,
-      'accuracy',
+    return (
       status +
-        'No verified live measurement is available. Saved fixture or unknown-origin results do not establish model accuracy.',
+      'No verified live measurement is available. Saved fixture or unknown-origin results do not establish model accuracy.'
     );
-  return replaceSection(guide, 'accuracy', status + accuracySection(id, report));
+  return status + accuracySection(id, report);
 }
 
 async function readSnapshot(root, id) {
@@ -176,9 +232,11 @@ async function readSnapshot(root, id) {
 
 const REPORTED_THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95];
 
+function pct(value) {
+  return value == null ? 'n/a' : `${Math.round(value * 100)}%`;
+}
+
 function accuracySection(id, snapshot) {
-  const pct = (value) =>
-    value === null || value === undefined ? 'n/a' : `${Math.round(value * 100)}%`;
   const breakdown = [
     snapshot.contestedAccuracy === null ? '' : `contested cases ${pct(snapshot.contestedAccuracy)}`,
     snapshot.adversarialAccuracy === null
@@ -251,8 +309,10 @@ function accuracySection(id, snapshot) {
   }
   lines.push(
     '',
-    `Run \`npm run eval -- ${id}\` to save new results and update this guide. The full report, including misses, is in [evals/results/${id}.json](../../evals/results/${id}.json). Accuracy on your own data may differ.`,
+    `See the [full report, including misses](../../evals/results/${id}.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.`,
   );
+  if (snapshot.evidence?.split === 'held-out')
+    lines.push('', 'Standard development runs preserve this held-out report by default.');
   return lines.join('\n');
 }
 
@@ -268,7 +328,7 @@ function recipeTable(records) {
   );
 }
 
-async function renderComparison(original, route) {
+function renderComparison(original, route) {
   if (route.requests.length !== 1 || route.requests[0].questions.route?.type !== 'choice') {
     throw new Error('The API/SDK comparison expects one route choice request.');
   }
@@ -319,10 +379,8 @@ const result = await ${route.functionName}({ request, routes, minConfidence }, {
 console.log({ status: result.status, route: result.route, confidence: result.confidence });`,
   };
   let updated = original;
-  for (const [marker, source] of Object.entries(snippets)) {
-    const code = await format(source, { parser: 'babel', singleQuote: true, printWidth: 90 });
-    updated = replaceSection(updated, marker, `\`\`\`js\n${code.trim()}\n\`\`\``);
-  }
+  for (const [marker, source] of Object.entries(snippets))
+    updated = replaceSection(updated, marker, `\`\`\`js\n${source}\n\`\`\``);
   const { status, route: selection, confidence } = route.result;
   return replaceSection(
     updated,

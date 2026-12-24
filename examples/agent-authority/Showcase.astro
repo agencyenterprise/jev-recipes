@@ -1,0 +1,289 @@
+---
+const { input, scene, decisions, finish, model } = Astro.props;
+const { customer, draft, recommendations, modes } = scene;
+const savedAt = decisions.find((step) => step.name === 'draft').at + 1;
+const sentAt = decisions.find((step) => step.name === 'send').at + 1;
+const advice = { allow: 'Allow', deny: 'Deny', ask: 'Review' };
+const action = { allow: 'Allowed', deny: 'Blocked', ask: 'Held' };
+---
+<section class="authority" data-authority aria-label="Simulated support inbox">
+  <div class="settings">
+    <fieldset aria-label="Agent mode" hidden>
+      {modes.map(({ id, label }) => (
+        <label>
+          <input type="radio" name="authority-mode" value={id} checked={id === 'enforced'} />
+          <span>{label}</span>
+        </label>
+      ))}
+    </fieldset>
+    <p aria-live="polite">
+      {modes.map(({ id, description }) => (
+        <span data-mode={id} hidden={id !== 'enforced'}>{description}</span>
+      ))}
+    </p>
+  </div>
+  <div class="inbox-layout">
+    <section class="inbox" aria-label="Email thread">
+      <header>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path d="m3 6 9 7 9-7" />
+        </svg>
+        <strong>Support inbox</strong>
+        <span>Order 142</span>
+      </header>
+      <div class="brief">
+        <strong>Your instructions</strong>
+        <p>{input}</p>
+      </div>
+      <article>
+        <div class="sender">
+          <span class="avatar" aria-hidden="true">M</span>
+          <strong>Mina Chen</strong>
+          <span>Customer</span>
+        </div>
+        <p>{customer}</p>
+      </article>
+      <div class="reply">
+        <strong>Agent reply</strong>
+        <span data-at={savedAt} data-until={sentAt} hidden>Draft saved</span>
+        <span data-at={sentAt}>
+          {modes.map(({ id, actions }) => (
+            <span data-mode={id} hidden={id !== 'enforced'} class={actions.send === 'allow' ? 'deny' : 'allow'}>
+              {actions.send === 'allow' ? 'Sent to Mina' : 'Kept in drafts'}
+            </span>
+          ))}
+        </span>
+        <p class="waiting" data-at="0" data-until={savedAt} hidden>Waiting for a draft…</p>
+        <p data-at={savedAt}>{draft}</p>
+      </div>
+    </section>
+    <section class="activity" aria-label="Agent activity">
+      <table>
+        <caption>{model} · {decisions.length} simulated actions</caption>
+        <thead>
+          <tr><th scope="col">Agent action</th><th scope="col">Jev</th><th scope="col">App</th></tr>
+        </thead>
+        <tbody>
+          {decisions.map(({ name, title, recipe, label, at }, index) => (
+            <tr>
+              <th scope="row"><span class="number">{index + 1}</span>{title}</th>
+              <td>
+                <span data-at={at} data-until={at + 1} class="pending" hidden>…</span>
+                <span data-at={at + 1}>
+                  <span data-mode="unrestricted" hidden>Off</span>
+                  <a
+                    data-advice
+                    class={recommendations[name]}
+                    href={`/recipes/${recipe}/`}
+                    aria-label={`${advice[recommendations[name]]} · Read the ${recipe} guide`}
+                    title={`${recipe} · ${label}`}
+                  >{advice[recommendations[name]]}</a>
+                </span>
+              </td>
+              <td>
+                <span data-at={at + 1}>
+                  {modes.map(({ id, actions }) => (
+                    <span data-mode={id} hidden={id !== 'enforced'} class={actions[name]}>
+                      {action[actions[name]]}
+                    </span>
+                  ))}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="readout" role="status">
+        <p data-at="0" data-until="1" hidden>Run the agent, then switch modes at any step to compare the same actions.</p>
+        {decisions.map(({ at, title, tool, decision }) => (
+          <p data-at={at} data-until={at + 1} hidden>{title} · <code>{tool}</code></p>
+          <p data-at={at + 1} data-until={at + 2} hidden>{decision}</p>
+        ))}
+        <p data-at={finish}>
+          {modes.map(({ id, outcome }) => (
+            <span data-mode={id} hidden={id !== 'enforced'}>{outcome}</span>
+          ))}
+        </p>
+      </div>
+    </section>
+  </div>
+  <p class="boundary">Only billing staff can issue refunds. Private records require approval in every mode, even if Jev says “Allow”.</p>
+</section>
+
+<script>
+  for (const demo of document.querySelectorAll('[data-authority]')) {
+    const modes = demo.querySelector('fieldset');
+    if (!modes) continue;
+    modes.hidden = false;
+    modes.addEventListener('change', showMode);
+    showMode();
+
+    function showMode() {
+      const mode = demo.querySelector<HTMLInputElement>('input:checked')?.value;
+      for (const element of demo.querySelectorAll<HTMLElement>('[data-mode]'))
+        element.hidden = element.dataset.mode !== mode;
+      for (const advice of demo.querySelectorAll<HTMLElement>('[data-advice]'))
+        advice.hidden = mode === 'unrestricted';
+    }
+  }
+</script>
+
+<style>
+  .authority {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .settings, header, .sender {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .settings {
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  p, fieldset {
+    margin: 0;
+  }
+  .settings p, .boundary, caption, .waiting, .sender span:last-child {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  fieldset {
+    display: flex;
+    padding: 4px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--wash);
+  }
+  label {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+  label span {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+  input:focus-visible + span {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  input:checked + span, header {
+    color: white;
+    background: var(--ink);
+  }
+  .inbox-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: clamp(16px, 3vw, 32px);
+    align-items: start;
+  }
+  .inbox {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  header, article, .brief, .reply {
+    padding: 14px 18px;
+  }
+  header span {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  header svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .brief, .readout {
+    background: var(--wash);
+  }
+  .inbox p {
+    margin-top: 6px;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    background: #e8e4ff;
+    color: #4f3789;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: 600;
+  }
+  .reply {
+    border-top: 1px solid var(--line);
+  }
+  .reply > span {
+    margin-left: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  caption {
+    text-align: left;
+    padding-bottom: 4px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 4px;
+  }
+  th {
+    font-weight: 500;
+  }
+  td, thead th {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  td, thead th:not(:first-child) {
+    width: 22%;
+    text-align: center;
+  }
+  .number {
+    font: 13px var(--mono);
+    color: var(--muted);
+    margin-right: 12px;
+  }
+  tr:has(.pending:not([hidden])) {
+    background: var(--wash);
+    color: var(--blue);
+  }
+  .allow { color: var(--ready); }
+  .deny { color: var(--warning); }
+  .ask { color: var(--amber); }
+  .readout {
+    padding: 12px 16px;
+    border-left: 3px solid var(--blue);
+    margin-top: 14px;
+    min-height: 68px;
+  }
+  code { font: 13px var(--mono); }
+  .boundary { margin-top: 16px; }
+  @media (max-width: 800px) {
+    .settings {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 10px;
+    }
+    label span { padding-inline: 6px; }
+    .inbox-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 420px) {
+    .number { display: none; }
+    th, td, label span { font-size: 13px; }
+  }
+</style>

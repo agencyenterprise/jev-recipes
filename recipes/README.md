@@ -1,6 +1,28 @@
 # Recipe catalog
 
-Search with `npx jev-recipes list "your task" --limit 5`, then inspect one with `npx jev-recipes describe <recipe>`. These commands need no API key.
+A recipe is a single function that asks Jev one bounded question and returns a typed result. The result's `status` is `ready` when Jev is confident enough to act on, or `review` when a person or a follow-up question should decide. This page lists every recipe by category, followed by collections that regroup recipes by theme. Each table gives the recipe ID, the exported function name and the situation it is meant for. Import a recipe from `jev-recipes/<recipe-id>`.
+
+## Find and try a recipe
+
+The following commands work in any folder, make no model calls and need no API key. Replace `"your task"` with a short description and `route` with any recipe ID.
+
+```sh
+npx jev-recipes list "your task" --limit 5
+npx jev-recipes describe route
+npx jev-recipes example route
+npx jev-recipes demo route
+npx jev-recipes evidence route
+```
+
+| Command    | What it shows                                                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `list`     | Recipes that match the search, with short descriptions                                                                  |
+| `describe` | The recipe's metadata, such as its limitations and related recipes, with its input and result schemas and example input |
+| `example`  | Example input as JSON, which you can edit and pass to `npx jev-recipes run` for a live call                             |
+| `demo`     | The result produced from a saved, hand-written response                                                                 |
+| `evidence` | Which accuracy measurements exist for the recipe and where they came from                                               |
+
+Every recipe folder contains a `demo.json` file with example input and a hand-written response. A demo shows how the recipe behaves; it does not measure accuracy. The [evaluation guide](../docs/evaluation.md#inspect-the-evidence-behind-a-recipe) explains the difference between a saved example, a current measurement and historical evidence.
 
 <!-- BEGIN GENERATED: catalog -->
 
@@ -291,9 +313,9 @@ Search with `npx jev-recipes list "your task" --limit 5`, then inspect one with 
 
 ## Agent harness
 
-Recipes for the decision points inside an agent loop: gating a tool call before it runs, choosing a model tier per turn, pruning stale context, deciding whether an event should wake a paused agent, screening a diff, and checking a completion claim against evidence. Several ask every question in one request, so the extra checks add no latency.
+These recipes support decisions inside an AI agent's loop. They check a tool call before it runs, choose a model size, remove stale context, decide when to wake a paused agent, review a code change or check a claim that a task is finished. Several of them combine multiple checks in one request.
 
-Search with `npx jev-recipes list harness`. Run deterministic rules first and send these recipes the gray-zone cases; the [tool-call-gate guide](tool-call-gate/README.md) shows the pattern.
+Search with `npx jev-recipes list harness`. Apply fixed rules in code first, and send these recipes only the cases that the rules cannot decide. The [tool-call-gate guide](tool-call-gate/README.md) shows this pattern.
 
 | Recipe                                                   | Function              | Use when                                                                                                                                                                                                                    |
 | -------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -320,9 +342,9 @@ Search with `npx jev-recipes list harness`. Run deterministic rules first and se
 
 ## Psychology & behavior
 
-Recipes for annotating expressed wording, explanations, and reasons, gathered from the categories above.
+These recipes label how a text is worded, how it explains events and which reasons it states. They are gathered from the categories above.
 
-Search with `npx jev-recipes list psychology`. For research, validate labels against independent human annotations; see the [research guide](../docs/ai-alignment-research.md).
+Search with `npx jev-recipes list psychology`. For research, compare the labels with independent human annotations before relying on them. The [research guide](../docs/ai-alignment-research.md) explains how.
 
 | Recipe                                                                 | Function                    | Use when                                                                                                                                                                                                   |
 | ---------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -347,7 +369,7 @@ Search with `npx jev-recipes list psychology`. For research, validate labels aga
 
 ## Music & sound
 
-Recipes for performance loops, listener steering, and instrument or music-software tooling, gathered from the categories above. Pass musical state as text or JSON; exact theory checks belong in code.
+These recipes support music generation, respond to listener requests and help build instrument or music software. They are gathered from the categories above. Pass musical state as text or JSON, and perform exact music-theory checks in code.
 
 Search with `npx jev-recipes list music`.
 
@@ -382,29 +404,54 @@ Search with `npx jev-recipes list music`.
 
 ## Shared options and behavior
 
-- Pass `{ client, model, signal }` as an optional second argument to any recipe. The default client reads `TYPESAFE_API_KEY` from the process environment. Build your own with `createClient` from `jev-recipes/client`, which loads no recipe code.
-- Recipes that accept `minConfidence` default it to `0.8`. Rerank uses `minRelevance`, defaulting to `0.5`. Each guide explains which outcomes require review and how individual checks affect the overall decision.
-- `ready` describes confidence in the assessment. Inspect the verdict too: a ready result can describe a conflict, missing information, or an unsuitable candidate.
-- Recipes using the candidate-selection helper return `selection` only for a ready match. `suggestedSelection` preserves a low-confidence suggestion. Candidate probabilities use your supplied IDs; no candidate match and ambiguity are separate outcomes. [game-action](game-action/README.md) returns the original selected JSON action and Jev's confidence directly, with probabilities keyed by internal labels.
-- Item checks preserve each item's ID, verdict, confidence, and status. The coverage and tone recipes also provide `allAnswered`, `allPreserved`, or `allPassed` as appropriate.
-- Score recipes return `score`, Jev's expected value over an ordered rubric, with `level`, the most likely rubric index, and a named label such as `strength` or `severity`. `probabilities` is keyed by level index.
-- Gate recipes ask one yes/no question and return `probability` for the yes outcome, a two-way `verdict`, and `confidence` equal to the probability of the chosen side.
-- Comparison recipes return a `verdict` of `first`, `second`, `tie`, `neither`, or `unclear`. Jev is told that presentation order is irrelevant; `unclear` always requires review.
-- Label recipes ask several independent yes/no questions in one request. `labels` holds one check per label with its own `verdict`, `probability`, `confidence`, and `status`; `detected` lists the present labels in declaration order, and the overall `status` is `review` when any label is.
-- Assignment recipes give each caller-supplied slot its own option list and decide every slot in one request. `assignments` holds one entry per slot with `verdict` `chosen`, `rest`, or `ambiguous`, `action` for a ready choice, `suggestedAction` for a low-confidence one, and probabilities keyed by your option ids; the overall `status` is `review` when any slot is.
-- Fan-out recipes such as `tool-call-gate` and `completion-gate` ask one choice question plus several yes/no labels in the same request. `verdict`, `confidence`, and `probabilities` describe the choice; the labels arrive under a named field such as `risks` or `signals` with `detected` listing the present ones. Labels are advisory and do not change the overall `status`.
-- Batch recipes such as `route-many` split their inputs into chunks of `batchSize` and make one request per chunk concurrently. `items` preserves input order, `usage` sums tokens across requests, `requestsMade` reports the call count, and the overall `status` is `review` when any item is.
-- Model and token usage accompany model-backed results. An empty `game-action` action list returns `null` without a model call. Inputs and model responses are validated with Zod 4. Invalid input, malformed answers, and provider failures throw.
-- Shared `{ id, text }` lists accept 1 to 50 items with unique non-empty IDs. Route accepts up to 254 routes; rerank and verify accept up to 100 items. Each guide documents its input limits. Provider context limits may require smaller inputs; content is not silently truncated.
+Every recipe follows the same conventions. This section describes them once; each recipe guide adds its own input limits and review rules.
 
-## Reuse and side effects
+### Options
 
-Recipes share small helpers for choices, candidate selection, item checks, rubric scores, yes/no gates, pairwise comparisons, independent labels, per-slot assignments, a choice-plus-labels fan-out, and a chunked batch runner. Rerank uses independent yes/no relevance scores. Each recipe owns its question and decision rules. `citation-match` composes the public `verify` function; its guide and catalog `uses` field name that dependency.
+Every recipe takes its input as the first argument and an optional options object as the second.
 
-A model-backed invocation makes one logical Jev request, except batch recipes, which make one request per chunk. Batch checks place their questions in that request. SDK retries can add transport attempts. The recipes return decisions without executing application actions. Applications compose recipes and decide which calls are needed.
+| Option   | Purpose                                                                                                                                                                                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `client` | The TypeSafe client to use. By default, a client is created that reads `TYPESAFE_API_KEY` from the process environment. To configure your own, use `createClient` from `jev-recipes/client`, which loads no recipe code.                                                       |
+| `model`  | The Jev version to request, such as `jev-1.13.0`. If you omit it, the request names no model and the service chooses its default version. Your application's choice is independent of the model the [repository evaluations](../docs/evaluation.md#repository-evaluation) use. |
+| `signal` | An `AbortSignal` that cancels the request.                                                                                                                                                                                                                                     |
 
-## Examples and limits
+### Confidence threshold and status
 
-Every `demo.json` includes input and a hand-authored response. These examples illustrate behavior; they are not model accuracy results. Use `example <recipe>` to obtain editable input and `demo <recipe>` to inspect an offline illustration when desired.
+A confidence threshold is the minimum probability Jev must give its answer before the result is `ready`. Recipes that accept a `minConfidence` input default it to `0.8`. The `rerank` recipe uses `minRelevance` instead, which defaults to `0.5`. Each guide explains which outcomes require review and how individual checks combine into the overall `status`.
 
-Application code owns exact arithmetic, dates, identifiers, access controls, consent, and storage. Recipe guides describe the limits of each semantic decision. Applications combine recipes in caller code.
+`ready` means Jev is confident in its assessment. It does not mean the outcome is favourable. Always read the verdict as well: a ready result can report a conflict, missing information or an unsuitable candidate.
+
+### Result shapes by recipe type
+
+Recipes of the same type share a small internal helper and therefore return the same result shape.
+
+| Recipe type                                             | What it decides                                                      | Result fields                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Candidate selection                                     | Which of your candidates matches, if any                             | `selection` is set only for a ready match. `suggestedSelection` keeps a low-confidence suggestion. Probabilities are keyed by your candidate IDs. Matching no candidate and an ambiguous match are separate outcomes.                                                                                                                                                                                             |
+| Item checks                                             | A verdict for each item in a list                                    | Each item keeps its ID, verdict, confidence and status. The coverage and tone recipes also return `allAnswered`, `allPreserved` or `allPassed`.                                                                                                                                                                                                                                                                   |
+| Score                                                   | A level on an ordered rubric                                         | `score` is Jev's expected value across the rubric levels. `level` is the most likely level index. A named label, such as `strength` or `severity`, gives that level's name. `probabilities` is keyed by level index.                                                                                                                                                                                              |
+| Gate                                                    | One yes/no question                                                  | `probability` is the probability of yes. `verdict` takes one of two values. `confidence` is the probability of the chosen side.                                                                                                                                                                                                                                                                                   |
+| Comparison                                              | How two items relate, for example which one better meets a criterion | `verdict` is `first`, `second`, `tie`, `neither` or `unclear`. Jev is told that the order of presentation is irrelevant. `unclear` always requires review.                                                                                                                                                                                                                                                        |
+| Labels                                                  | Several independent yes/no questions in one request                  | `labels` holds one check per label, each with its own `verdict`, `probability`, `confidence` and `status`. `detected` lists the labels found present, in declaration order. The overall `status` is `review` when any label is.                                                                                                                                                                                   |
+| Assignment                                              | One choice for each of several slots, each with its own options      | `assignments` holds one entry per slot. Its `verdict` is `chosen`, `rest` or `ambiguous`. `action` holds a ready choice and `suggestedAction` a low-confidence one. Probabilities are keyed by your option IDs. The overall `status` is `review` when any slot is.                                                                                                                                                |
+| Fan-out, such as `tool-call-gate` and `completion-gate` | One choice plus several yes/no labels in the same request            | `verdict`, `confidence` and `probabilities` describe the choice. The labels appear under a named field such as `risks` or `signals`, with `detected` listing those present. Labels do not change the overall `status`. A guide states when a label affects another field. For example, when the verdict is `allow`, `tool-call-gate` suggests asking first unless its `irreversible` label is confidently absent. |
+| Batch, such as `route-many`                             | The same decision for many inputs                                    | Inputs are split into chunks of `batchSize`, with one request per chunk, sent concurrently. `items` keeps the input order, `usage` sums tokens across requests, `requestsMade` counts the requests, and the overall `status` is `review` when any item is.                                                                                                                                                        |
+
+[`game-action`](game-action/README.md) differs from the candidate-selection recipes. It returns the original selected JSON action and Jev's confidence directly, and its probabilities are keyed by internal labels. An empty action list returns `null` without a model call.
+
+### Validation, errors and limits
+
+Results from model calls include the model name and token usage. Inputs and model responses are validated with Zod 4. A recipe throws an error, rather than returning a result, when the input is invalid, the model's answer is malformed or the provider fails.
+
+Shared `{ id, text }` lists accept 1 to 50 items with unique, non-empty IDs. `route` accepts up to 254 routes. `rerank` and `verify` accept up to 100 items. Each guide documents its own input limits. The provider's context limit may require smaller inputs. Recipes never shorten content silently.
+
+## Requests and side effects
+
+A recipe call that uses the model makes one logical Jev request. Batch recipes are the exception and make one request per chunk. Recipes that check several items or labels place all their questions in that single request. The SDK may retry a failed connection, which can add transport attempts.
+
+Recipes return decisions; they never carry out actions in your application. Each recipe defines its own question and decision rules. `rerank` scores the relevance of each item with independent yes/no questions. `citation-match` calls the public `verify` recipe; its guide and the `uses` field in its catalog entry name that dependency.
+
+## What stays in your application
+
+Your application code remains responsible for exact arithmetic, dates, identifiers, access control, consent and storage. It also decides which recipes to call and how to combine their results. Each recipe guide describes the limits of the judgment that recipe makes.

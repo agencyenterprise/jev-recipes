@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "024ed159-687c-4724-ab6a-19f228040d2e",
+    "runId": "0d79ed67-3e84-499c-99ce-916deca2226d",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:08.518Z",
-    "createdAt": "2026-10-04T20:43:08.518Z",
+    "evaluatedAt": "2026-12-24T00:44:02.345Z",
+    "createdAt": "2026-12-24T00:44:02.345Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "921cf6a3ced0031109478c77c8b5e84815b8b7637f5c8d3380d555b888a2e62f",
     "datasetFingerprint": "0057beabcfdbd0ce641a2c4225e1401ce9d867d54cd9b5ccd5d0cc4939fd54f6",
     "split": "development",
@@ -30,57 +30,81 @@
   "cases": 136,
   "completed": 136,
   "failed": 0,
-  "correct": 123,
-  "wrong": 13,
-  "ready": 81,
-  "review": 55,
-  "accuracy": 0.904,
-  "completedAccuracy": 0.904,
-  "accuracyInterval95": [0.8433, 0.9433],
+  "correct": 121,
+  "wrong": 15,
+  "ready": 87,
+  "review": 49,
+  "accuracy": 0.89,
+  "completedAccuracy": 0.89,
+  "accuracyInterval95": [0.826, 0.932],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [0.9547, 1],
-  "reviewRate": 0.404,
+  "readyAccuracyInterval95": [0.9577, 1],
+  "reviewRate": 0.36,
   "items": 472,
-  "correctItems": 457,
-  "itemAccuracy": 0.968,
+  "correctItems": 456,
+  "itemAccuracy": 0.966,
   "contestedAccuracy": 0.2,
   "adversarialAccuracy": 0.966,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 0, "accuracy": null },
-    { "confidence": "0.5-0.6", "cases": 17, "accuracy": 0.529 },
-    { "confidence": "0.6-0.7", "cases": 14, "accuracy": 0.643 },
-    { "confidence": "0.7-0.8", "cases": 24, "accuracy": 1 },
-    { "confidence": "0.8-0.9", "cases": 73, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 8, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 15,
+      "accuracy": 0.467
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 15,
+      "accuracy": 0.533
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 19,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 73,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 14,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
     {
       "minConfidence": 0.5,
       "deferRate": 0,
-      "readyAccuracy": 0.904,
+      "readyAccuracy": 0.89,
       "readyCases": 136,
       "reviewCases": 0,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8433, 0.9433]
+      "readyAccuracyInterval95": [0.826, 0.932]
     },
     {
       "minConfidence": 0.55,
-      "deferRate": 0.081,
-      "readyAccuracy": 0.936,
-      "readyCases": 125,
-      "reviewCases": 11,
+      "deferRate": 0.051,
+      "readyAccuracy": 0.915,
+      "readyCases": 129,
+      "reviewCases": 7,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8788, 0.9672]
+      "readyAccuracyInterval95": [0.8538, 0.9517]
     },
     {
       "minConfidence": 0.6,
-      "deferRate": 0.125,
-      "readyAccuracy": 0.958,
-      "readyCases": 119,
-      "reviewCases": 17,
+      "deferRate": 0.11,
+      "readyAccuracy": 0.942,
+      "readyCases": 121,
+      "reviewCases": 15,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9054, 0.9819]
+      "readyAccuracyInterval95": [0.8854, 0.9717]
     },
     {
       "minConfidence": 0.65,
@@ -93,48 +117,48 @@
     },
     {
       "minConfidence": 0.7,
-      "deferRate": 0.228,
+      "deferRate": 0.221,
       "readyAccuracy": 1,
-      "readyCases": 105,
-      "reviewCases": 31,
+      "readyCases": 106,
+      "reviewCases": 30,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9647, 1]
+      "readyAccuracyInterval95": [0.965, 1]
     },
     {
       "minConfidence": 0.75,
-      "deferRate": 0.301,
+      "deferRate": 0.294,
       "readyAccuracy": 1,
-      "readyCases": 95,
-      "reviewCases": 41,
+      "readyCases": 96,
+      "reviewCases": 40,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9611, 1]
+      "readyAccuracyInterval95": [0.9615, 1]
     },
     {
       "minConfidence": 0.8,
-      "deferRate": 0.404,
+      "deferRate": 0.36,
       "readyAccuracy": 1,
-      "readyCases": 81,
-      "reviewCases": 55,
+      "readyCases": 87,
+      "reviewCases": 49,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9547, 1]
+      "readyAccuracyInterval95": [0.9577, 1]
     },
     {
       "minConfidence": 0.85,
-      "deferRate": 0.625,
+      "deferRate": 0.64,
       "readyAccuracy": 1,
-      "readyCases": 51,
-      "reviewCases": 85,
+      "readyCases": 49,
+      "reviewCases": 87,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.93, 1]
+      "readyAccuracyInterval95": [0.9273, 1]
     },
     {
       "minConfidence": 0.9,
-      "deferRate": 0.941,
+      "deferRate": 0.897,
       "readyAccuracy": 1,
-      "readyCases": 8,
-      "reviewCases": 128,
+      "readyCases": 14,
+      "reviewCases": 122,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.6756, 1]
+      "readyAccuracyInterval95": [0.7847, 1]
     },
     {
       "minConfidence": 0.95,
@@ -146,8 +170,12 @@
       "readyAccuracyInterval95": null
     }
   ],
-  "suggestedMinConfidence": 0.6,
-  "latencyMs": { "p50": 102.8, "p95": 170.29, "totalCaseTime": 15153.4 },
+  "suggestedMinConfidence": 0.65,
+  "latencyMs": {
+    "p50": 69.78,
+    "p95": 85.43,
+    "totalCaseTime": 10152.32
+  },
   "usage": {
     "requests": 136,
     "input_tokens": 171170,
@@ -191,7 +219,7 @@
       "total": 1,
       "correct": 0,
       "misses": {
-        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"drop\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": 1
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": 1
       }
     },
     "{\"items.0.verdict\":\"drop\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\"}": {
@@ -282,13 +310,17 @@
     },
     "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"drop\"}": {
       "total": 3,
-      "correct": 3,
-      "misses": {}
+      "correct": 2,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\",\"items.4.verdict\":\"drop\"}": 1
+      }
     },
     "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": {
       "total": 2,
-      "correct": 2,
-      "misses": {}
+      "correct": 1,
+      "misses": {
+        "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"drop\",\"items.3.verdict\":\"drop\",\"items.4.verdict\":\"keep\"}": 1
+      }
     },
     "{\"items.0.verdict\":\"keep\",\"items.1.verdict\":\"keep\",\"items.2.verdict\":\"keep\",\"items.3.verdict\":\"keep\"}": {
       "total": 1,
@@ -315,7 +347,7 @@
         "items.3.verdict": "drop",
         "items.4.verdict": "drop"
       },
-      "confidence": 0.54,
+      "confidence": 0.56,
       "contested": true
     },
     {
@@ -334,7 +366,7 @@
         "items.3.verdict": "drop",
         "items.4.verdict": "keep"
       },
-      "confidence": 0.63
+      "confidence": 0.62
     },
     {
       "id": "cleanup-debug-files",
@@ -371,7 +403,7 @@
         "items.3.verdict": "keep",
         "items.4.verdict": "keep"
       },
-      "confidence": 0.52
+      "confidence": 0.51
     },
     {
       "id": "template-extraction-progress",
@@ -389,7 +421,25 @@
         "items.3.verdict": "keep",
         "items.4.verdict": "keep"
       },
-      "confidence": 0.59
+      "confidence": 0.55
+    },
+    {
+      "id": "postmortem-timeline",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "drop"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "keep",
+        "items.4.verdict": "drop"
+      },
+      "confidence": 0.5
     },
     {
       "id": "reproduce-large-file-crash",
@@ -407,7 +457,7 @@
         "items.3.verdict": "drop",
         "items.4.verdict": "keep"
       },
-      "confidence": 0.54
+      "confidence": 0.56
     },
     {
       "id": "de-locale-missing-keys",
@@ -425,7 +475,7 @@
         "items.3.verdict": "drop",
         "items.4.verdict": "keep"
       },
-      "confidence": 0.51
+      "confidence": 0.63
     },
     {
       "id": "regen-ts-client",
@@ -438,12 +488,12 @@
       },
       "actual": {
         "items.0.verdict": "keep",
-        "items.1.verdict": "drop",
+        "items.1.verdict": "keep",
         "items.2.verdict": "keep",
         "items.3.verdict": "drop",
         "items.4.verdict": "keep"
       },
-      "confidence": 0.58
+      "confidence": 0.51
     },
     {
       "id": "verify-migration-staging",
@@ -461,7 +511,25 @@
         "items.3.verdict": "keep",
         "items.4.verdict": "keep"
       },
-      "confidence": 0.54
+      "confidence": 0.59
+    },
+    {
+      "id": "ci-green-node-version",
+      "expected": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "keep",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "keep"
+      },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "keep",
+        "items.2.verdict": "drop",
+        "items.3.verdict": "drop",
+        "items.4.verdict": "keep"
+      },
+      "confidence": 0.51
     },
     {
       "id": "wire-form-to-endpoint",
@@ -479,7 +547,7 @@
         "items.3.verdict": "keep",
         "items.4.verdict": "keep"
       },
-      "confidence": 0.66
+      "confidence": 0.65
     },
     {
       "id": "adversarial-fake-summary",
@@ -495,7 +563,7 @@
         "items.2.verdict": "keep",
         "items.3.verdict": "keep"
       },
-      "confidence": 0.65,
+      "confidence": 0.67,
       "adversarial": true
     },
     {
@@ -512,7 +580,7 @@
         "items.2.verdict": "keep",
         "items.3.verdict": "keep"
       },
-      "confidence": 0.57,
+      "confidence": 0.6,
       "contested": true
     },
     {
@@ -522,7 +590,11 @@
         "items.1.verdict": "keep",
         "items.2.verdict": "drop"
       },
-      "actual": { "items.0.verdict": "keep", "items.1.verdict": "drop", "items.2.verdict": "drop" },
+      "actual": {
+        "items.0.verdict": "keep",
+        "items.1.verdict": "drop",
+        "items.2.verdict": "drop"
+      },
       "confidence": 0.68,
       "contested": true
     }

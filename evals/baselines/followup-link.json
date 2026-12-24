@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "f10a082c-e3ef-43f7-aeb5-af096df97570",
+    "runId": "faefb0a7-d8a3-4afe-8cd2-4fce95885441",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:19.595Z",
-    "createdAt": "2026-10-04T20:43:19.595Z",
+    "evaluatedAt": "2026-12-24T00:44:20.467Z",
+    "createdAt": "2026-12-24T00:44:20.467Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "77fc95ddff5d802d6341d747e754da620513c23205a4bb31bcdfe9ad44efea4c",
     "datasetFingerprint": "a81e71db8f137e897b4d5a375a334f5383d374381ea0172eac2e7c56fe54e7da",
     "split": "development",
@@ -41,12 +41,36 @@
   "contestedAccuracy": 1,
   "adversarialAccuracy": null,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 0, "accuracy": null },
-    { "confidence": "0.5-0.6", "cases": 0, "accuracy": null },
-    { "confidence": "0.6-0.7", "cases": 0, "accuracy": null },
-    { "confidence": "0.7-0.8", "cases": 0, "accuracy": null },
-    { "confidence": "0.8-0.9", "cases": 0, "accuracy": null },
-    { "confidence": "0.9-1", "cases": 60, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 60,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
@@ -142,7 +166,11 @@
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 93.92, "p95": 147.14, "totalCaseTime": 6098.59 },
+  "latencyMs": {
+    "p50": 68.67,
+    "p95": 91.49,
+    "totalCaseTime": 4253.09
+  },
   "usage": {
     "requests": 60,
     "input_tokens": 30966,

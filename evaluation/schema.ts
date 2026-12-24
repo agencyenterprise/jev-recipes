@@ -34,6 +34,8 @@ export const evaluationPolicySchema = z.object({
       recipeFingerprint: nonEmptyText,
       model: nonEmptyText,
       split: z.literal('development'),
+      developmentKeys: z.array(nonEmptyText).nonempty().optional(),
+      policyFingerprint: nonEmptyText.optional(),
     })
     .optional(),
 });

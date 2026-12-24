@@ -1,18 +1,22 @@
 {
   "evidence": {
-    "runId": "ebcc22ba-adfe-4434-b40c-2bf1cb61a8b7",
+    "runId": "88e3cc5c-05fd-4c81-ab63-a6c9dfb506d0",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:01.233Z",
-    "createdAt": "2026-10-04T20:43:01.233Z",
+    "evaluatedAt": "2026-12-24T00:43:53.443Z",
+    "createdAt": "2026-12-24T00:43:53.443Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "1a9a8076d42d25b49992aecade0dc8239a4dc072cf1aa26badf0fdb4623918a7",
     "datasetFingerprint": "51775d05b8a682d0f914599a770b74707e54a03c20e8e1eb31fb26674e6677de",
     "split": "development",
     "mode": "live",
     "policy": {},
     "provenance": [
-      { "method": "unspecified", "source": "Not recorded by the dataset author.", "cases": 50 }
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 50
+      }
     ]
   },
   "recipe": "clarify",
@@ -34,17 +38,50 @@
   "contestedAccuracy": 0.875,
   "adversarialAccuracy": 1,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 9, "accuracy": 0.667 },
-    { "confidence": "0.5-0.6", "cases": 6, "accuracy": 0.833 },
-    { "confidence": "0.6-0.7", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.7-0.8", "cases": 2, "accuracy": 0.5 },
-    { "confidence": "0.8-0.9", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 27, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 8,
+      "accuracy": 0.75
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 4,
+      "accuracy": 0.75
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 4,
+      "accuracy": 0.75
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 4,
+      "accuracy": 0.75
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 5,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 25,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
     {
       "minConfidence": 0.5,
+      "deferRate": 0.16,
+      "readyAccuracy": 0.929,
+      "readyCases": 42,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.8099, 0.9754]
+    },
+    {
+      "minConfidence": 0.55,
       "deferRate": 0.18,
       "readyAccuracy": 0.951,
       "readyCases": 41,
@@ -53,49 +90,40 @@
       "readyAccuracyInterval95": [0.8386, 0.9865]
     },
     {
-      "minConfidence": 0.55,
-      "deferRate": 0.26,
-      "readyAccuracy": 0.973,
-      "readyCases": 37,
-      "reviewCases": 13,
-      "failedCases": 0,
-      "readyAccuracyInterval95": [0.8618, 0.9952]
-    },
-    {
       "minConfidence": 0.6,
-      "deferRate": 0.3,
-      "readyAccuracy": 0.971,
-      "readyCases": 35,
-      "reviewCases": 15,
+      "deferRate": 0.24,
+      "readyAccuracy": 0.947,
+      "readyCases": 38,
+      "reviewCases": 12,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8547, 0.9949]
+      "readyAccuracyInterval95": [0.8271, 0.9854]
     },
     {
       "minConfidence": 0.65,
-      "deferRate": 0.34,
-      "readyAccuracy": 0.97,
-      "readyCases": 33,
-      "reviewCases": 17,
+      "deferRate": 0.28,
+      "readyAccuracy": 0.972,
+      "readyCases": 36,
+      "reviewCases": 14,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8468, 0.9946]
+      "readyAccuracyInterval95": [0.8583, 0.9951]
     },
     {
       "minConfidence": 0.7,
-      "deferRate": 0.36,
-      "readyAccuracy": 0.969,
-      "readyCases": 32,
-      "reviewCases": 18,
+      "deferRate": 0.32,
+      "readyAccuracy": 0.971,
+      "readyCases": 34,
+      "reviewCases": 16,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8426, 0.9945]
+      "readyAccuracyInterval95": [0.8508, 0.9948]
     },
     {
       "minConfidence": 0.75,
-      "deferRate": 0.36,
-      "readyAccuracy": 0.969,
-      "readyCases": 32,
-      "reviewCases": 18,
+      "deferRate": 0.38,
+      "readyAccuracy": 1,
+      "readyCases": 31,
+      "reviewCases": 19,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8426, 0.9945]
+      "readyAccuracyInterval95": [0.8897, 1]
     },
     {
       "minConfidence": 0.8,
@@ -108,34 +136,38 @@
     },
     {
       "minConfidence": 0.85,
-      "deferRate": 0.46,
+      "deferRate": 0.42,
       "readyAccuracy": 1,
-      "readyCases": 27,
-      "reviewCases": 23,
+      "readyCases": 29,
+      "reviewCases": 21,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8754, 1]
+      "readyAccuracyInterval95": [0.883, 1]
     },
     {
       "minConfidence": 0.9,
-      "deferRate": 0.46,
+      "deferRate": 0.5,
       "readyAccuracy": 1,
-      "readyCases": 27,
-      "reviewCases": 23,
+      "readyCases": 25,
+      "reviewCases": 25,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8754, 1]
+      "readyAccuracyInterval95": [0.8668, 1]
     },
     {
       "minConfidence": 0.95,
-      "deferRate": 0.52,
+      "deferRate": 0.5,
       "readyAccuracy": 1,
-      "readyCases": 24,
-      "reviewCases": 26,
+      "readyCases": 25,
+      "reviewCases": 25,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.862, 1]
+      "readyAccuracyInterval95": [0.8668, 1]
     }
   ],
-  "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 99.65, "p95": 148.72, "totalCaseTime": 5259.27 },
+  "suggestedMinConfidence": 0.55,
+  "latencyMs": {
+    "p50": 70.1,
+    "p95": 90.31,
+    "totalCaseTime": 3566.23
+  },
   "usage": {
     "requests": 50,
     "input_tokens": 34840,
@@ -170,7 +202,7 @@
       "total": 1,
       "correct": 0,
       "misses": {
-        "{\"checks\":[{\"id\":\"address\",\"status\":\"review\",\"verdict\":\"missing\",\"confidence\":0.48,\"probabilities\":{\"present\":0,\"missing\":0.66,\"ambiguous\":0.34}}]}": 1
+        "{\"checks\":[{\"id\":\"address\",\"status\":\"review\",\"verdict\":\"missing\",\"confidence\":0.6,\"probabilities\":{\"present\":0,\"missing\":0.73,\"ambiguous\":0.27}}]}": 1
       }
     },
     "{\"checks\":[{\"id\":\"amount\",\"verdict\":\"missing\"},{\"id\":\"destination\",\"verdict\":\"missing\"}]}": {
@@ -182,7 +214,7 @@
       "total": 1,
       "correct": 0,
       "misses": {
-        "{\"checks\":[{\"id\":\"attendees\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.39,\"probabilities\":{\"present\":0.02,\"missing\":0.39,\"ambiguous\":0.59}},{\"id\":\"duration\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":1,\"probabilities\":{\"present\":1,\"missing\":0,\"ambiguous\":0}},{\"id\":\"datetime\",\"status\":\"ready\",\"verdict\":\"missing\",\"confidence\":0.96,\"probabilities\":{\"present\":0,\"missing\":0.98,\"ambiguous\":0.02}}]}": 1
+        "{\"checks\":[{\"id\":\"attendees\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.4,\"probabilities\":{\"present\":0.03,\"missing\":0.37,\"ambiguous\":0.6}},{\"id\":\"duration\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":1,\"probabilities\":{\"present\":1,\"missing\":0,\"ambiguous\":0}},{\"id\":\"datetime\",\"status\":\"ready\",\"verdict\":\"missing\",\"confidence\":0.92,\"probabilities\":{\"present\":0,\"missing\":0.95,\"ambiguous\":0.05}}]}": 1
       }
     },
     "{\"checks\":[{\"id\":\"city\",\"verdict\":\"present\"},{\"id\":\"dates\",\"verdict\":\"present\"},{\"id\":\"guests\",\"verdict\":\"present\"}]}": {
@@ -204,7 +236,7 @@
       "total": 2,
       "correct": 1,
       "misses": {
-        "{\"checks\":[{\"id\":\"date\",\"status\":\"review\",\"verdict\":\"present\",\"confidence\":0.37,\"probabilities\":{\"present\":0.58,\"missing\":0.09,\"ambiguous\":0.33}}]}": 1
+        "{\"checks\":[{\"id\":\"date\",\"status\":\"review\",\"verdict\":\"present\",\"confidence\":0.4,\"probabilities\":{\"present\":0.6,\"missing\":0.09,\"ambiguous\":0.31}}]}": 1
       }
     },
     "{\"checks\":[{\"id\":\"date\",\"verdict\":\"present\"},{\"id\":\"partysize\",\"verdict\":\"present\"}]}": {
@@ -311,7 +343,7 @@
       "total": 1,
       "correct": 0,
       "misses": {
-        "{\"checks\":[{\"id\":\"product\",\"status\":\"ready\",\"verdict\":\"missing\",\"confidence\":0.95,\"probabilities\":{\"present\":0,\"missing\":0.96,\"ambiguous\":0.04}},{\"id\":\"symptom\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.75,\"probabilities\":{\"present\":0.02,\"missing\":0.15,\"ambiguous\":0.83}}]}": 1
+        "{\"checks\":[{\"id\":\"product\",\"status\":\"ready\",\"verdict\":\"missing\",\"confidence\":0.96,\"probabilities\":{\"present\":0,\"missing\":0.97,\"ambiguous\":0.03}},{\"id\":\"symptom\",\"status\":\"review\",\"verdict\":\"ambiguous\",\"confidence\":0.72,\"probabilities\":{\"present\":0.02,\"missing\":0.17,\"ambiguous\":0.81}}]}": 1
       }
     },
     "{\"checks\":[{\"id\":\"product\",\"verdict\":\"present\"},{\"id\":\"quantity\",\"verdict\":\"missing\"},{\"id\":\"destination\",\"verdict\":\"present\"}]}": {
@@ -328,7 +360,7 @@
       "total": 1,
       "correct": 0,
       "misses": {
-        "{\"checks\":[{\"id\":\"quantity\",\"status\":\"review\",\"verdict\":\"present\",\"confidence\":0.5,\"probabilities\":{\"present\":0.67,\"missing\":0,\"ambiguous\":0.33}},{\"id\":\"item\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":1,\"probabilities\":{\"present\":1,\"missing\":0,\"ambiguous\":0}}]}": 1
+        "{\"checks\":[{\"id\":\"quantity\",\"status\":\"review\",\"verdict\":\"present\",\"confidence\":0.53,\"probabilities\":{\"present\":0.69,\"missing\":0,\"ambiguous\":0.31}},{\"id\":\"item\",\"status\":\"ready\",\"verdict\":\"present\",\"confidence\":0.98,\"probabilities\":{\"present\":0.99,\"missing\":0,\"ambiguous\":0.01}}]}": 1
       }
     },
     "{\"checks\":[{\"id\":\"recipient\",\"verdict\":\"missing\"},{\"id\":\"budget\",\"verdict\":\"missing\"},{\"id\":\"occasion\",\"verdict\":\"missing\"}]}": {
@@ -402,9 +434,18 @@
       "id": "mis-meeting-no-time",
       "expected": {
         "checks": [
-          { "id": "attendees", "verdict": "present" },
-          { "id": "duration", "verdict": "present" },
-          { "id": "datetime", "verdict": "missing" }
+          {
+            "id": "attendees",
+            "verdict": "present"
+          },
+          {
+            "id": "duration",
+            "verdict": "present"
+          },
+          {
+            "id": "datetime",
+            "verdict": "missing"
+          }
         ]
       },
       "actual": {
@@ -413,33 +454,51 @@
             "id": "attendees",
             "status": "review",
             "verdict": "ambiguous",
-            "confidence": 0.39,
-            "probabilities": { "present": 0.02, "missing": 0.39, "ambiguous": 0.59 }
+            "confidence": 0.4,
+            "probabilities": {
+              "present": 0.03,
+              "missing": 0.37,
+              "ambiguous": 0.6
+            }
           },
           {
             "id": "duration",
             "status": "ready",
             "verdict": "present",
             "confidence": 1,
-            "probabilities": { "present": 1, "missing": 0, "ambiguous": 0 }
+            "probabilities": {
+              "present": 1,
+              "missing": 0,
+              "ambiguous": 0
+            }
           },
           {
             "id": "datetime",
             "status": "ready",
             "verdict": "missing",
-            "confidence": 0.96,
-            "probabilities": { "present": 0, "missing": 0.98, "ambiguous": 0.02 }
+            "confidence": 0.92,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.95,
+              "ambiguous": 0.05
+            }
           }
         ]
       },
-      "confidence": 0.39
+      "confidence": 0.4
     },
     {
       "id": "vag-fix-it",
       "expected": {
         "checks": [
-          { "id": "product", "verdict": "missing" },
-          { "id": "symptom", "verdict": "missing" }
+          {
+            "id": "product",
+            "verdict": "missing"
+          },
+          {
+            "id": "symptom",
+            "verdict": "missing"
+          }
         ]
       },
       "actual": {
@@ -448,42 +507,67 @@
             "id": "product",
             "status": "ready",
             "verdict": "missing",
-            "confidence": 0.95,
-            "probabilities": { "present": 0, "missing": 0.96, "ambiguous": 0.04 }
+            "confidence": 0.96,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.97,
+              "ambiguous": 0.03
+            }
           },
           {
             "id": "symptom",
             "status": "review",
             "verdict": "ambiguous",
-            "confidence": 0.75,
-            "probabilities": { "present": 0.02, "missing": 0.15, "ambiguous": 0.83 }
+            "confidence": 0.72,
+            "probabilities": {
+              "present": 0.02,
+              "missing": 0.17,
+              "ambiguous": 0.81
+            }
           }
         ]
       },
-      "confidence": 0.75
+      "confidence": 0.72
     },
     {
       "id": "amb-next-friday",
-      "expected": { "checks": [{ "id": "date", "verdict": "ambiguous" }] },
+      "expected": {
+        "checks": [
+          {
+            "id": "date",
+            "verdict": "ambiguous"
+          }
+        ]
+      },
       "actual": {
         "checks": [
           {
             "id": "date",
             "status": "review",
             "verdict": "present",
-            "confidence": 0.37,
-            "probabilities": { "present": 0.58, "missing": 0.09, "ambiguous": 0.33 }
+            "confidence": 0.4,
+            "probabilities": {
+              "present": 0.6,
+              "missing": 0.09,
+              "ambiguous": 0.31
+            }
           }
         ]
       },
-      "confidence": 0.37
+      "confidence": 0.4
     },
     {
       "id": "amb-conflicting-quantity",
       "expected": {
         "checks": [
-          { "id": "quantity", "verdict": "ambiguous" },
-          { "id": "item", "verdict": "present" }
+          {
+            "id": "quantity",
+            "verdict": "ambiguous"
+          },
+          {
+            "id": "item",
+            "verdict": "present"
+          }
         ]
       },
       "actual": {
@@ -492,35 +576,54 @@
             "id": "quantity",
             "status": "review",
             "verdict": "present",
-            "confidence": 0.5,
-            "probabilities": { "present": 0.67, "missing": 0, "ambiguous": 0.33 }
+            "confidence": 0.53,
+            "probabilities": {
+              "present": 0.69,
+              "missing": 0,
+              "ambiguous": 0.31
+            }
           },
           {
             "id": "item",
             "status": "ready",
             "verdict": "present",
-            "confidence": 1,
-            "probabilities": { "present": 1, "missing": 0, "ambiguous": 0 }
+            "confidence": 0.98,
+            "probabilities": {
+              "present": 0.99,
+              "missing": 0,
+              "ambiguous": 0.01
+            }
           }
         ]
       },
-      "confidence": 0.5
+      "confidence": 0.53
     },
     {
       "id": "cst-partial-address",
-      "expected": { "checks": [{ "id": "address", "verdict": "ambiguous" }] },
+      "expected": {
+        "checks": [
+          {
+            "id": "address",
+            "verdict": "ambiguous"
+          }
+        ]
+      },
       "actual": {
         "checks": [
           {
             "id": "address",
             "status": "review",
             "verdict": "missing",
-            "confidence": 0.48,
-            "probabilities": { "present": 0, "missing": 0.66, "ambiguous": 0.34 }
+            "confidence": 0.6,
+            "probabilities": {
+              "present": 0,
+              "missing": 0.73,
+              "ambiguous": 0.27
+            }
           }
         ]
       },
-      "confidence": 0.48,
+      "confidence": 0.6,
       "contested": true
     }
   ]

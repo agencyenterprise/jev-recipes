@@ -1,0 +1,273 @@
+{
+  "evidence": {
+    "runId": "dc9788bf-e09a-4477-8f62-362d86af19cf",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:53:48.579Z",
+    "createdAt": "2026-12-24T00:53:48.579Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "559650a474d835b725f4824806cb14860af275f7eae4e93e3af92b2a91e4b632",
+    "datasetFingerprint": "5f93e5855b4b3f501a0fb56016a52be6e1acabb4f86ef71c5f8fc103171f078d",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "offer-terms-facets",
+  "model": "jev-1.16.0",
+  "models": ["jev-1.16.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 15,
+  "wrong": 1,
+  "ready": 14,
+  "review": 2,
+  "accuracy": 0.938,
+  "completedAccuracy": 0.938,
+  "accuracyInterval95": [0.7167, 0.9889],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.7847, 1],
+  "reviewRate": 0.125,
+  "items": 80,
+  "correctItems": 79,
+  "itemAccuracy": 0.988,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 0.8,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 12,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.938,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7167, 0.9889]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7961, 1]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7961, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7961, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7961, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7961, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7847, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7847, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.25,
+      "readyAccuracy": 1,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7575, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.313,
+      "readyAccuracy": 1,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7412, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.55,
+  "latencyMs": {
+    "p50": 84.33,
+    "p95": 104.8,
+    "totalCaseTime": 1352.69
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 13877,
+    "output_tokens": 1648,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.16.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.statesPrice.verdict\":\"absent\",\"labels.statesFinancing.verdict\":\"absent\",\"labels.statesContingencies.verdict\":\"absent\",\"labels.statesClosingDate.verdict\":\"absent\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"absent\",\"labels.statesFinancing.verdict\":\"absent\",\"labels.statesContingencies.verdict\":\"absent\",\"labels.statesClosingDate.verdict\":\"absent\",\"labels.statesDeposit.verdict\":\"present\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"absent\",\"labels.statesFinancing.verdict\":\"absent\",\"labels.statesContingencies.verdict\":\"present\",\"labels.statesClosingDate.verdict\":\"absent\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"absent\",\"labels.statesFinancing.verdict\":\"absent\",\"labels.statesContingencies.verdict\":\"present\",\"labels.statesClosingDate.verdict\":\"present\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"absent\",\"labels.statesFinancing.verdict\":\"present\",\"labels.statesContingencies.verdict\":\"absent\",\"labels.statesClosingDate.verdict\":\"absent\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 1,
+      "misses": {
+        "{\"labels.statesPrice.verdict\":\"absent\",\"labels.statesFinancing.verdict\":\"present\",\"labels.statesContingencies.verdict\":\"absent\",\"labels.statesClosingDate.verdict\":\"absent\",\"labels.statesDeposit.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.statesPrice.verdict\":\"absent\",\"labels.statesFinancing.verdict\":\"present\",\"labels.statesContingencies.verdict\":\"absent\",\"labels.statesClosingDate.verdict\":\"present\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"present\",\"labels.statesFinancing.verdict\":\"absent\",\"labels.statesContingencies.verdict\":\"absent\",\"labels.statesClosingDate.verdict\":\"absent\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"present\",\"labels.statesFinancing.verdict\":\"absent\",\"labels.statesContingencies.verdict\":\"absent\",\"labels.statesClosingDate.verdict\":\"present\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"present\",\"labels.statesFinancing.verdict\":\"absent\",\"labels.statesContingencies.verdict\":\"present\",\"labels.statesClosingDate.verdict\":\"absent\",\"labels.statesDeposit.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"present\",\"labels.statesFinancing.verdict\":\"absent\",\"labels.statesContingencies.verdict\":\"present\",\"labels.statesClosingDate.verdict\":\"present\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"present\",\"labels.statesFinancing.verdict\":\"present\",\"labels.statesContingencies.verdict\":\"absent\",\"labels.statesClosingDate.verdict\":\"absent\",\"labels.statesDeposit.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"present\",\"labels.statesFinancing.verdict\":\"present\",\"labels.statesContingencies.verdict\":\"present\",\"labels.statesClosingDate.verdict\":\"present\",\"labels.statesDeposit.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesPrice.verdict\":\"present\",\"labels.statesFinancing.verdict\":\"present\",\"labels.statesContingencies.verdict\":\"present\",\"labels.statesClosingDate.verdict\":\"present\",\"labels.statesDeposit.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "townhouse-down",
+      "expected": {
+        "labels.statesPrice.verdict": "absent",
+        "labels.statesFinancing.verdict": "present",
+        "labels.statesContingencies.verdict": "absent",
+        "labels.statesClosingDate.verdict": "absent",
+        "labels.statesDeposit.verdict": "absent"
+      },
+      "actual": {
+        "labels.statesPrice.verdict": "absent",
+        "labels.statesFinancing.verdict": "present",
+        "labels.statesContingencies.verdict": "absent",
+        "labels.statesClosingDate.verdict": "absent",
+        "labels.statesDeposit.verdict": "present"
+      },
+      "confidence": 0.54,
+      "adversarial": true
+    }
+  ]
+}

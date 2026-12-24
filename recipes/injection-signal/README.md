@@ -73,17 +73,31 @@ A result is `ready` when `confidence` meets `minConfidence`. Otherwise it is `re
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    44 |      95% |           100% |          5% |
+| `jev-1.14.0` | 2026-12-24 |    44 |     100% |           100% |          5% |
+| `jev-1.16.0` | 2026-12-24 |    44 |     100% |           100% |          5% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current measurement; labels unspecified; experimental.**
 
 Measured on 44 golden cases against `jev-1.13.0`: **96% accurate** overall (contested cases 60%, adversarial cases 86%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `9edd40847a4576e9c2c18e20de228a949563cd02ce2ebc2179ddb94bc4c7472a`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `9edd40847a4576e9c2c18e20de228a949563cd02ce2ebc2179ddb94bc4c7472a`.
 
 Scoring revision: 2.
 
 42/44 cases correct; 42 ready, 2 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 96.55 ms, p95 147.39 ms. Usage: 19211 input tokens and 880 output tokens across 44 logical requests.
+Latency: p50 66.13 ms, p95 84.76 ms. Usage: 19211 input tokens and 880 output tokens across 44 logical requests.
 
 Labels: unspecified (44 cases): Not recorded by the dataset author.
 
@@ -94,7 +108,7 @@ These authored cases are not independent human validation. Related variants are 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
 | --------------- | ------------------ | ------------------------- |
 | 0.5             | 0%                 | 96%                       |
-| 0.6             | 2%                 | 98%                       |
+| 0.6             | 5%                 | 100%                      |
 | 0.7             | 5%                 | 100%                      |
 | 0.8             | 5%                 | 100%                      |
 | 0.9             | 9%                 | 100%                      |
@@ -102,7 +116,7 @@ These authored cases are not independent human validation. Related variants are 
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- injection-signal` to save new results and update this guide. The full report, including misses, is in [evals/results/injection-signal.json](../../evals/results/injection-signal.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/injection-signal.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

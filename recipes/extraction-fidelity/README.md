@@ -97,17 +97,31 @@ The rubric grades agreement between `extracted` and `source`. It does not check 
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    60 |     100% |           100% |          0% |
+| `jev-1.14.0` | 2026-12-24 |    60 |     100% |           100% |          0% |
+| `jev-1.16.0` | 2026-12-24 |    60 |     100% |           100% |          0% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current synthetic measurement; experimental.**
 
 Measured on 60 golden cases against `jev-1.13.0`: **100% accurate** overall (contested cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `87420435d122cd812b418bacdfe672abb0ed7618accf44e6638f5de287154f56`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `87420435d122cd812b418bacdfe672abb0ed7618accf44e6638f5de287154f56`.
 
 Scoring revision: 2.
 
 60/60 cases correct; 60 ready, 0 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 103.09 ms, p95 170.2 ms. Usage: 36535 input tokens and 1020 output tokens across 60 logical requests.
+Latency: p50 67.7 ms, p95 81.8 ms. Usage: 36535 input tokens and 1020 output tokens across 60 logical requests.
 
 Labels: author-synthetic (60 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
@@ -122,10 +136,10 @@ These authored cases are not independent human validation. Related variants are 
 | 0.7             | 0%                 | 100%                      |
 | 0.8             | 0%                 | 100%                      |
 | 0.9             | 0%                 | 100%                      |
-| 0.95            | 5%                 | 100%                      |
+| 0.95            | 3%                 | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- extraction-fidelity` to save new results and update this guide. The full report, including misses, is in [evals/results/extraction-fidelity.json](../../evals/results/extraction-fidelity.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/extraction-fidelity.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->

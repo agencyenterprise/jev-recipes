@@ -1,0 +1,258 @@
+{
+  "evidence": {
+    "runId": "77493f66-0560-440e-9a90-ed184336d687",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:49:37.155Z",
+    "createdAt": "2026-12-24T00:49:37.155Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "4740e3077ceb0727eb06a35d4c4e3c56e01da0c117fbc378b8f7e940b53c9bfa",
+    "datasetFingerprint": "e1a6928c7c05552d47a930818c0b81130f2dad2ca64407cdb5c4d88a318bf4b3",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/assert.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/child_process.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/crypto.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/diagnostics_channel.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/dns.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/errors.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/process.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/repl.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/timers.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/tls.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/util.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/vm.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/wasi.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      },
+      {
+        "method": "public-dataset",
+        "source": "https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/webcrypto.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.",
+        "cases": 8
+      }
+    ]
+  },
+  "recipe": "paragraph-boundary",
+  "model": "jev-1.14.0",
+  "models": ["jev-1.14.0"],
+  "cases": 112,
+  "completed": 112,
+  "failed": 0,
+  "correct": 112,
+  "wrong": 0,
+  "ready": 55,
+  "review": 57,
+  "accuracy": 1,
+  "completedAccuracy": 1,
+  "accuracyInterval95": [0.9668, 1],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.9347, 1],
+  "reviewRate": 0.509,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": null,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 25,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 15,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 13,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 4,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 7,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 48,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.223,
+      "readyAccuracy": 1,
+      "readyCases": 87,
+      "reviewCases": 25,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9577, 1]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.304,
+      "readyAccuracy": 1,
+      "readyCases": 78,
+      "reviewCases": 34,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9531, 1]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.357,
+      "readyAccuracy": 1,
+      "readyCases": 72,
+      "reviewCases": 40,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9493, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.411,
+      "readyAccuracy": 1,
+      "readyCases": 66,
+      "reviewCases": 46,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.945, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.473,
+      "readyAccuracy": 1,
+      "readyCases": 59,
+      "reviewCases": 53,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9389, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.509,
+      "readyAccuracy": 1,
+      "readyCases": 55,
+      "reviewCases": 57,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9347, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.509,
+      "readyAccuracy": 1,
+      "readyCases": 55,
+      "reviewCases": 57,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9347, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.518,
+      "readyAccuracy": 1,
+      "readyCases": 54,
+      "reviewCases": 58,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9336, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.571,
+      "readyAccuracy": 1,
+      "readyCases": 48,
+      "reviewCases": 64,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.9259, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.616,
+      "readyAccuracy": 1,
+      "readyCases": 43,
+      "reviewCases": 69,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.918, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 66.62,
+    "p95": 98.68,
+    "totalCaseTime": 7939.42
+  },
+  "usage": {
+    "requests": 112,
+    "input_tokens": 61304,
+    "output_tokens": 4704,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.14.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"verdict\":\"continue\"}": {
+      "total": 56,
+      "correct": 56,
+      "misses": {}
+    },
+    "{\"verdict\":\"separate\"}": {
+      "total": 56,
+      "correct": 56,
+      "misses": {}
+    }
+  },
+  "failures": []
+}

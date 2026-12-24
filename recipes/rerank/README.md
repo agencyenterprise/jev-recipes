@@ -93,17 +93,31 @@ The result includes model and token usage. Inspect the outcome as well as its re
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    57 |     100% |           100% |          0% |
+| `jev-1.14.0` | 2026-12-24 |    57 |     100% |           100% |          0% |
+| `jev-1.16.0` | 2026-12-24 |    57 |     100% |           100% |          0% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current measurement; labels unspecified; experimental.**
 
 Measured on 57 golden cases against `jev-1.13.0`: **100% accurate** overall (contested cases 100%, adversarial cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `b49302ae595364c80d2ba7cfcec2ff9a43d3345dc8b55afe0edfa95510253cb2`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `b49302ae595364c80d2ba7cfcec2ff9a43d3345dc8b55afe0edfa95510253cb2`.
 
 Scoring revision: 2.
 
 57/57 cases correct; 57 ready, 0 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 104.49 ms, p95 149.4 ms. Usage: 40528 input tokens and 4494 output tokens across 57 logical requests.
+Latency: p50 70.23 ms, p95 87.36 ms. Usage: 40528 input tokens and 4494 output tokens across 57 logical requests.
 
 Labels: unspecified (57 cases): Not recorded by the dataset author.
 
@@ -113,7 +127,7 @@ These authored cases are not independent human validation. Related variants are 
 
 This recipe has no minConfidence setting, so no confidence-threshold table is reported.
 
-Run `npm run eval -- rerank` to save new results and update this guide. The full report, including misses, is in [evals/results/rerank.json](../../evals/results/rerank.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/rerank.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

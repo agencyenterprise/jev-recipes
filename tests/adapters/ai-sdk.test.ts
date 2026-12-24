@@ -12,6 +12,7 @@ import {
 import type { InferToolOutput, ToolSet } from 'ai';
 import { MockLanguageModelV3 } from 'ai/test';
 import type { LanguageModelV3CallOptions, LanguageModelV3GenerateResult } from '@ai-sdk/provider';
+import * as catalog from '../../catalog/index.js';
 import {
   completionCheck,
   guardTools,
@@ -88,16 +89,35 @@ describe('recipeTool', () => {
     expect(client.systemOne).toHaveBeenCalledWith(expect.anything(), { signal });
   });
 
+  it('uses the description alone when the catalog has no usage guidance', async () => {
+    const recipe = catalog.describeRecipe('game-action');
+    delete recipe.useWhen;
+    vi.spyOn(catalog, 'describeRecipe').mockReturnValueOnce(recipe);
+    const choose = recipeTool('game-action');
+    expect(choose.description).toBe(recipe.description);
+    await expect(
+      choose.execute!({ gameState: {}, playerState: {}, legalActions: [] }, executionOptions),
+    ).resolves.toBeNull();
+  });
+
   it('prefers an explicit description and recipe-level signal', async () => {
     const client = createJevClient(routeRecipeAnswers(['billing'], 'billing'));
     const signal = new AbortController().signal;
-    const route = recipeTool('route', { client, description: 'Send tickets to a queue.', signal });
+    const route = recipeTool('route', {
+      client,
+      description: 'Send tickets to a queue.',
+      model: 'routing-model',
+      signal,
+    });
     expect(route.description).toBe('Send tickets to a queue.');
     await route.execute!(
       { request: 'Invoice question.', routes: { billing: 'Invoices' } },
       { ...executionOptions, abortSignal: new AbortController().signal },
     );
-    expect(client.systemOne).toHaveBeenCalledWith(expect.anything(), { signal });
+    expect(client.systemOne).toHaveBeenCalledWith(
+      expect.objectContaining({ model: 'routing-model' }),
+      { signal },
+    );
   });
 
   it('rejects invalid recipe input before calling Jev and rejects unknown recipes', async () => {
@@ -248,6 +268,27 @@ describe('guardTools', () => {
     const guarded = guardTools({ show: clientSide } as ToolSet, { request: 'Show it.' });
     expect(guarded.show).toBe(clientSide);
   });
+
+  it('keeps SDK approval ahead of a shadow preview and never executes the tool', async () => {
+    const onShadow = vi.fn();
+    const execute = vi.fn(async () => 'done');
+    const tools = guardTools(
+      {
+        draft: tool({ inputSchema: jsonSchema({ type: 'object' }), needsApproval: true, execute }),
+      },
+      { mode: 'shadow', rules: { draft: 'ask' }, onShadow },
+    );
+    const result = await generateText({
+      model: scriptedModel('draft-model', () => [toolCall('draft-1', 'draft', {})]),
+      prompt: 'Update the draft.',
+      tools,
+    });
+    expect(result.content).toContainEqual(
+      expect.objectContaining({ type: 'tool-approval-request' }),
+    );
+    expect(onShadow).not.toHaveBeenCalled();
+    expect(execute).not.toHaveBeenCalled();
+  });
 });
 
 describe('routeModelStep', () => {
@@ -310,6 +351,25 @@ describe('routeModelStep', () => {
 });
 
 describe('completionCheck', () => {
+  it('keeps an incomplete decision intact when an observer edits its copy', async () => {
+    const check = completionCheck({
+      client: createJevClient(completionAnswers('incomplete', 0.9, { unresolvedErrors: 0.95 })),
+      onDecision: ({ decision }) => {
+        decision.verdict = 'complete';
+        decision.detected.length = 0;
+      },
+    });
+    const output = await check.tools.report_completion!.execute!(
+      { report: 'Waiting.' },
+      executionOptions,
+    );
+    expect(output).toMatchObject({
+      accepted: false,
+      verdict: 'incomplete',
+      detected: ['unresolvedErrors'],
+    });
+  });
+
   it('accepts a demonstrated completion and stops the loop', async () => {
     const client = createJevClient(completionAnswers('complete'));
     const seen: unknown[] = [];

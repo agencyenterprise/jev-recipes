@@ -34,11 +34,20 @@ test('evidence separates measurement provenance, source freshness, and acceptanc
   assert.equal(summarizeEvidence(report, 'changed').kind, 'earlier');
   assert.equal(summarizeEvidence(report, 'current').kind, 'synthetic');
   assert.equal(summarizeEvidence(report, 'current').experimental, true);
+  const unsupported = { ...report, acceptance: { met: true } };
+  assert.equal(summarizeEvidence(unsupported, 'current').experimental, true);
   const publicReport = {
     ...report,
-    acceptance: { met: true },
+    acceptance: {
+      met: true,
+      minConfidence: 0.8,
+      minimumHeldOutReadyCases: 20,
+      minimumReadyAccuracy: 0.9,
+      maximumProviderFailures: 0,
+    },
     evidence: {
       ...report.evidence,
+      policy: { minConfidence: 0.8, selectedOn: { split: 'development' } },
       provenance: [
         {
           method: 'public-dataset',
@@ -51,6 +60,11 @@ test('evidence separates measurement provenance, source freshness, and acceptanc
   assert.equal(summarizeEvidence(publicReport, 'current').kind, 'public-dataset');
   assert.equal(summarizeEvidence(publicReport, 'current').experimental, false);
   assert.equal(summarizeEvidence(publicReport, 'changed').experimental, true);
+  assert.equal(summarizeEvidence({ ...publicReport, ready: 19 }, 'current').experimental, true);
+  publicReport.evidence.split = 'development';
+  const development = summarizeEvidence(publicReport, 'current');
+  assert.equal(development.experimental, true);
+  assert.equal(development.measurement.acceptanceMet, null);
 });
 
 test('catalog evidence agrees with the installed evaluator fingerprint and recorded reports', async () => {

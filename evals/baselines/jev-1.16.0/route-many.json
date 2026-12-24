@@ -1,0 +1,630 @@
+{
+  "evidence": {
+    "runId": "5cfe2505-bc5e-4f33-924e-48ece7435e3a",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:54:19.725Z",
+    "createdAt": "2026-12-24T00:54:19.725Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "eb9dc99b562568445d1ff5ff7b021cffacbbe4b2f65861df51e5c193ccb8f594",
+    "datasetFingerprint": "61a9417eb3b39ef01861aada69c0107dc934e9160433cc59b986b7683a19a6a4",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "unspecified",
+        "source": "Existing repository labels; independent review and original authorship were not recorded.",
+        "cases": 27
+      },
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 60
+      }
+    ]
+  },
+  "recipe": "route-many",
+  "model": "jev-1.16.0",
+  "models": ["jev-1.16.0"],
+  "cases": 87,
+  "completed": 87,
+  "failed": 0,
+  "correct": 84,
+  "wrong": 3,
+  "ready": 60,
+  "review": 27,
+  "accuracy": 0.966,
+  "completedAccuracy": 0.966,
+  "accuracyInterval95": [0.9035, 0.9882],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.9398, 1],
+  "reviewRate": 0.31,
+  "items": 217,
+  "correctItems": 213,
+  "itemAccuracy": 0.982,
+  "tickets": {
+    "total": 217,
+    "ready": 186,
+    "review": 31,
+    "failed": 0,
+    "correctReady": 185,
+    "wrongReady": 1,
+    "unknownReady": 0
+  },
+  "contestedAccuracy": 0.6,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 2,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 80,
+      "accuracy": 0.988
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.276,
+      "readyAccuracy": 1,
+      "readyCases": 63,
+      "reviewCases": 24,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 190,
+        "review": 27,
+        "failed": 0,
+        "correctReady": 188,
+        "wrongReady": 2,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9425, 1]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.276,
+      "readyAccuracy": 1,
+      "readyCases": 63,
+      "reviewCases": 24,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 190,
+        "review": 27,
+        "failed": 0,
+        "correctReady": 188,
+        "wrongReady": 2,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9425, 1]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.287,
+      "readyAccuracy": 1,
+      "readyCases": 62,
+      "reviewCases": 25,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 189,
+        "review": 28,
+        "failed": 0,
+        "correctReady": 187,
+        "wrongReady": 2,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9417, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.299,
+      "readyAccuracy": 1,
+      "readyCases": 61,
+      "reviewCases": 26,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 188,
+        "review": 29,
+        "failed": 0,
+        "correctReady": 186,
+        "wrongReady": 2,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9408, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.299,
+      "readyAccuracy": 1,
+      "readyCases": 61,
+      "reviewCases": 26,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 188,
+        "review": 29,
+        "failed": 0,
+        "correctReady": 186,
+        "wrongReady": 2,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9408, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.299,
+      "readyAccuracy": 1,
+      "readyCases": 61,
+      "reviewCases": 26,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 188,
+        "review": 29,
+        "failed": 0,
+        "correctReady": 186,
+        "wrongReady": 2,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9408, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.31,
+      "readyAccuracy": 1,
+      "readyCases": 60,
+      "reviewCases": 27,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 186,
+        "review": 31,
+        "failed": 0,
+        "correctReady": 185,
+        "wrongReady": 1,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9398, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.31,
+      "readyAccuracy": 1,
+      "readyCases": 60,
+      "reviewCases": 27,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 186,
+        "review": 31,
+        "failed": 0,
+        "correctReady": 185,
+        "wrongReady": 1,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9398, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.31,
+      "readyAccuracy": 1,
+      "readyCases": 60,
+      "reviewCases": 27,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 185,
+        "review": 32,
+        "failed": 0,
+        "correctReady": 184,
+        "wrongReady": 1,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9398, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.322,
+      "readyAccuracy": 1,
+      "readyCases": 59,
+      "reviewCases": 28,
+      "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 182,
+        "review": 35,
+        "failed": 0,
+        "correctReady": 182,
+        "wrongReady": 0,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9389, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 85.87,
+    "p95": 118.63,
+    "totalCaseTime": 7852.68
+  },
+  "usage": {
+    "requests": 124,
+    "input_tokens": 79511,
+    "output_tokens": 10517,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.16.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"items.0.suggestedRoute\":\"accessibility\",\"items.1.suggestedRoute\":\"translation\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"account\",\"items.1.suggestedRoute\":\"account\",\"items.2.suggestedRoute\":\"account\",\"items.3.suggestedRoute\":\"account\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"account\",\"items.1.suggestedRoute\":\"technical\",\"items.2.suggestedRoute\":\"sales\",\"items.3.suggestedRoute\":\"billing\",\"items.4.suggestedRoute\":\"account\",\"items.5.suggestedRoute\":\"technical\",\"items.6.suggestedRoute\":\"sales\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"account\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"api\",\"items.1.suggestedRoute\":\"mobile\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"billing\",\"items.1.suggestedRoute\":\"account\",\"items.2.suggestedRoute\":\"technical\",\"items.3.suggestedRoute\":\"sales\",\"items.4.suggestedRoute\":\"billing\",\"items.5.suggestedRoute\":\"technical\",\"items.6.suggestedRoute\":\"account\",\"items.7.suggestedRoute\":\"sales\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"billing\",\"items.1.suggestedRoute\":\"account\",\"items.2.suggestedRoute\":\"technical\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"billing\",\"items.1.suggestedRoute\":\"billing\",\"items.2.suggestedRoute\":\"billing\",\"items.3.suggestedRoute\":\"billing\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"billing\",\"items.1.suggestedRoute\":\"login\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"billing\",\"items.1.suggestedRoute\":\"technical\",\"items.2.suggestedRoute\":\"account\",\"items.3.suggestedRoute\":\"sales\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"billing\",\"items.1.suggestedRoute\":null,\"items.2.suggestedRoute\":null}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"items.0.suggestedRoute\":\"billing\",\"items.1.suggestedRoute\":\"technical\",\"items.2.suggestedRoute\":null}": 1
+      }
+    },
+    "{\"items.0.suggestedRoute\":\"export\",\"items.1.suggestedRoute\":\"deletion\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"hardware\",\"items.1.suggestedRoute\":\"software\",\"items.2.suggestedRoute\":\"network\",\"items.3.suggestedRoute\":\"access\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"hardware\",\"items.1.suggestedRoute\":\"software\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"installation\",\"items.1.suggestedRoute\":\"migration\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"needs_reply\",\"items.1.suggestedRoute\":\"updates\",\"items.2.suggestedRoute\":\"promotions\",\"items.3.suggestedRoute\":\"spam\",\"items.4.suggestedRoute\":\"needs_reply\",\"items.5.suggestedRoute\":\"updates\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"needs_reply\",\"items.1.suggestedRoute\":\"updates\",\"items.2.suggestedRoute\":\"promotions\",\"items.3.suggestedRoute\":\"spam\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"permissions\",\"items.1.suggestedRoute\":\"invitations\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"promotions\",\"items.1.suggestedRoute\":\"needs_reply\",\"items.2.suggestedRoute\":\"updates\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"promotions\",\"items.1.suggestedRoute\":\"needs_reply\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"quota\",\"items.1.suggestedRoute\":\"latency\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"refund\",\"items.1.suggestedRoute\":\"receipt\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"renewal\",\"items.1.suggestedRoute\":\"cancellation\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"returns\",\"items.1.suggestedRoute\":\"tracking\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"sales\",\"items.1.suggestedRoute\":\"billing\",\"items.2.suggestedRoute\":\"sales\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"sales\",\"items.1.suggestedRoute\":\"billing\",\"items.2.suggestedRoute\":\"technical\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"sales\",\"items.1.suggestedRoute\":\"support\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"security\",\"items.1.suggestedRoute\":\"profile\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"software\",\"items.1.suggestedRoute\":\"network\",\"items.2.suggestedRoute\":\"software\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"spam\",\"items.1.suggestedRoute\":\"updates\",\"items.2.suggestedRoute\":\"needs_reply\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"technical\",\"items.1.suggestedRoute\":\"billing\",\"items.2.suggestedRoute\":\"sales\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"technical\",\"items.1.suggestedRoute\":\"sales\",\"items.2.suggestedRoute\":\"billing\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"technical\",\"items.1.suggestedRoute\":\"technical\",\"items.2.suggestedRoute\":\"technical\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"training\",\"items.1.suggestedRoute\":\"outage\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":\"updates\",\"items.1.suggestedRoute\":\"updates\",\"items.2.suggestedRoute\":\"needs_reply\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":null,\"items.2.suggestedRoute\":\"needs_reply\"}": 1
+      }
+    },
+    "{\"items.0.suggestedRoute\":\"warranty\",\"items.1.suggestedRoute\":\"spares\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"access\",\"items.2.suggestedRoute\":\"hardware\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"account\",\"items.2.suggestedRoute\":null,\"items.3.suggestedRoute\":\"sales\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"billing\",\"items.2.suggestedRoute\":\"technical\",\"items.3.suggestedRoute\":\"sales\",\"items.4.suggestedRoute\":\"account\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"billing\",\"items.2.suggestedRoute\":\"account\",\"items.3.suggestedRoute\":\"sales\",\"items.4.suggestedRoute\":\"account\"}": 1
+      }
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"billing\",\"items.2.suggestedRoute\":\"technical\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"billing\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"cancellation\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"deletion\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"invitations\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"latency\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"login\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"migration\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"mobile\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"outage\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"profile\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"receipt\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"software\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"spares\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"support\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"tracking\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":\"translation\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"items.0.suggestedRoute\":null,\"items.1.suggestedRoute\":null,\"items.2.suggestedRoute\":\"updates\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "support-batched-with-review",
+      "expected": {
+        "items.0.suggestedRoute": null,
+        "items.1.suggestedRoute": "billing",
+        "items.2.suggestedRoute": "technical",
+        "items.3.suggestedRoute": "sales",
+        "items.4.suggestedRoute": "account"
+      },
+      "actual": {
+        "items.0.suggestedRoute": null,
+        "items.1.suggestedRoute": "billing",
+        "items.2.suggestedRoute": "account",
+        "items.3.suggestedRoute": "sales",
+        "items.4.suggestedRoute": "account"
+      },
+      "confidence": 0.75
+    },
+    {
+      "id": "support-refund-request-vague",
+      "expected": {
+        "items.0.suggestedRoute": "billing",
+        "items.1.suggestedRoute": null,
+        "items.2.suggestedRoute": null
+      },
+      "actual": {
+        "items.0.suggestedRoute": "billing",
+        "items.1.suggestedRoute": "technical",
+        "items.2.suggestedRoute": null
+      },
+      "confidence": 0.9,
+      "contested": true
+    },
+    {
+      "id": "email-contested-fyi",
+      "expected": {
+        "items.0.suggestedRoute": "updates",
+        "items.1.suggestedRoute": "updates",
+        "items.2.suggestedRoute": "needs_reply"
+      },
+      "actual": {
+        "items.0.suggestedRoute": null,
+        "items.1.suggestedRoute": null,
+        "items.2.suggestedRoute": "needs_reply"
+      },
+      "confidence": 0.84,
+      "contested": true
+    }
+  ]
+}

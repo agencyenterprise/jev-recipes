@@ -1,0 +1,197 @@
+.analytics {
+  max-width: 1160px;
+  padding: 0 clamp(16px, 4vw, 56px) 64px;
+  font-variant-numeric: tabular-nums;
+}
+.analytics :is(header, nav, form, .period, .section-title, dl, dl div, figcaption):not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.analytics :is(header, .period, .section-title, dl, figcaption) {
+  justify-content: space-between;
+}
+.analytics header {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.analytics h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -1.5px;
+  margin-block: 32px 22px;
+}
+.analytics h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+.analytics :is(nav, label, p, summary, dl, figcaption, .plot) {
+  font-size: 14px;
+  color: var(--muted);
+}
+.analytics :is(input, select, button) {
+  padding: 7px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.analytics :is(label, input, select) {
+  max-width: 100%;
+}
+.analytics .period :is(a, button) {
+  padding: 8px 13px;
+  border-radius: 5px;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.analytics .period nav {
+  gap: 0;
+  background: var(--wash);
+  border-radius: 5px;
+}
+.analytics .period :is(a[aria-current], a:hover, button:hover) {
+  background: var(--blue);
+  color: white;
+}
+.analytics p {
+  margin: 10px 0 16px;
+}
+.analytics section {
+  margin-block: 34px;
+}
+.analytics .metric-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+.analytics .metric-picker button {
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  padding: 12px;
+  font-size: 15px;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.analytics .metric-picker strong {
+  font-size: clamp(23px, 4vw, 36px);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.analytics .metric-picker button:hover {
+  background: var(--wash);
+}
+.analytics .metric-picker [aria-pressed='true'] {
+  color: var(--blue);
+  box-shadow: inset 0 -3px var(--blue);
+}
+.analytics figure {
+  margin: 30px 0 16px;
+}
+.analytics .empty-plot {
+  display: grid;
+  min-height: 200px;
+  place-items: center;
+}
+.analytics .plot {
+  display: grid;
+  grid-template: 1fr 1fr / minmax(44px, auto) 1fr;
+  text-align: right;
+  gap: 10px;
+}
+.analytics .plot span:last-of-type {
+  align-self: end;
+}
+.analytics svg {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 100%;
+  height: 176px;
+  fill: var(--blue);
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 25%);
+}
+.analytics rect:hover {
+  fill: var(--ink);
+}
+.analytics figcaption {
+  padding: 8px 0 0 54px;
+}
+.analytics dl {
+  background: var(--wash);
+  padding: 14px 18px;
+}
+.analytics dd {
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0;
+}
+.analytics .table-scroll {
+  max-height: min(55vh, 480px);
+  margin-top: 10px;
+}
+.analytics table {
+  width: 100%;
+  border-spacing: 0;
+  font-size: 15px;
+}
+.analytics :is(th, td) {
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  font-weight: 400;
+}
+.analytics th:first-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 140px;
+  overflow-wrap: anywhere;
+}
+.analytics thead th {
+  position: sticky;
+  top: 0;
+  background: var(--wash);
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+}
+.analytics tbody tr:hover {
+  background: var(--wash);
+}
+.analytics .copy-count {
+  display: inline-grid;
+  grid-template-columns: clamp(48px, 10vw, 140px) 7ch;
+  align-items: center;
+  gap: 8px;
+}
+.analytics meter {
+  width: 100%;
+  accent-color: var(--blue);
+}
+.analytics .gain {
+  color: var(--ready);
+}
+.analytics .loss {
+  color: var(--warning);
+}
+@media (max-width: 680px) {
+  .analytics .metric-picker,
+  .analytics dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .analytics meter {
+    display: none;
+  }
+  .analytics .copy-count {
+    display: inline;
+  }
+  .analytics :is(td, th) {
+    padding-inline: 8px;
+  }
+}

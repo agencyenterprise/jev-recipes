@@ -1,0 +1,79 @@
+---
+const { id, inputSchema } = Astro.props;
+const supportsThreshold = Object.hasOwn(inputSchema.properties ?? {}, 'minConfidence');
+const file = `${id}-cases.jsonl`;
+const baseline = `./results/${id}/baseline`;
+const candidate = `./results/${id}/review-at-90`;
+const threshold = supportsThreshold ? ' --min-confidence 0.8' : '';
+const evaluate = `npx jev-recipes evaluate ${id} --cases ./${file} --out ${baseline}${threshold}`;
+const replay = `npx jev-recipes replay ${baseline}`;
+const compareThresholds = `${replay} --min-confidence 0.9 --out ${candidate}
+npx jev-recipes compare ${baseline} ${candidate}`;
+---
+<section aria-labelledby="evaluate">
+  <h2 id="evaluate">Test with your own cases</h2>
+  <p>
+    <a href="./cases.jsonl" data-event="evaluation_downloaded" download={file}>Download {file}</a> to your project.
+    The sample shows how to label a decision. Replace it with cases from your own workflow
+    before drawing conclusions about accuracy.
+  </p>
+  <details>
+    <summary>Label cases, run the evaluation and replay the results</summary>
+    <h3>Label each decision</h3>
+    <p>
+      Keep one JSON object per line. Give each case a unique <code>id</code>, remove sensitive
+      data from <code>input</code>, and write the correct answer in <code>expected</code>.
+      Keep the field names from the example and explain the answer in <code>rationale</code>.
+      See <a href="../../docs/evaluation/#label-the-decision">how to label a case</a>.
+    </p>
+    <h3>Run a live evaluation</h3>
+    <p>
+      Set <code>TYPESAFE_API_KEY</code> in your terminal. The installed CLI sends inputs to
+      TypeSafe and uses API quota, which may incur charges. Keep the local archive private.
+      It contains your cases, requests and responses. Use a new output directory for each run.
+    </p>
+    <pre><code>{evaluate}</code></pre>
+    <h3>Replay offline</h3>
+    <p>
+      {supportsThreshold
+        ? 'Compare 80% and 90% confidence on the same saved responses. These thresholds are examples.'
+        : 'This recipe has no adjustable confidence threshold. Replay it using the saved responses.'}
+      This step makes no model calls.
+    </p>
+    <pre><code>{supportsThreshold ? compareThresholds : replay}</code></pre>
+    <h3>Read the results</h3>
+    <p>
+      In <code>report.json</code>, check <code>failed</code> for errors and <code>accuracy</code>
+      for the share of all cases that matched your labels. Compare <code>readyAccuracy</code>
+      with <code>ready</code> and <code>review</code>. A perfect score on one ready case
+      tells you little if every other case needs review.
+    </p>
+    <p>
+      Cases default to <code>development</code>. Reserve separate
+      <a href="../../docs/evaluation/#keep-held-out-cases-held-out">held-out cases</a>
+      for a final check once you have chosen a policy.
+    </p>
+  </details>
+</section>
+
+<style>
+  details {
+    border-left: 2px solid var(--line);
+    padding-left: 1rem;
+    font-size: inherit;
+  }
+
+  summary {
+    font-weight: 600;
+    padding-block: 0.4rem;
+  }
+
+  h3 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 1rem;
+  }
+
+  h3 + p {
+    margin-top: 0;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import catalog from 'virtual:jev-catalog';
+import Site from '../layouts/Site.astro';
+import Simulation from '../components/Simulation.astro';
+import '../../showcase.css';
+
+export function getStaticPaths() {
+  return catalog.showcases.map(({path, ...page}) => ({
+    params: {showcase: path.slice(1, -1)},
+    props: page,
+  }));
+}
+
+const { title, summary, content, updatedAt, type, simulation, recording } = Astro.props;
+const alternates = Astro.url.pathname === '/typesafeai-benchmark/'
+  ? [{ type: 'application/json', href: Astro.site.origin + '/typesafeai-benchmark/index.json' }]
+  : [];
+---
+<Site {title} {summary} {updatedAt} {type} {alternates}>
+  <main class="showcase-page" id="guide-content">
+    {simulation ? (
+      <Simulation example={simulation} recording={recording} />
+    ) : (
+      <Fragment set:html={content} />
+    )}
+  </main>
+  <script src="../../showcase.js"></script>
+</Site>

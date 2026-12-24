@@ -1,18 +1,22 @@
 {
   "evidence": {
-    "runId": "29f9e2e5-d961-4596-866b-a10cace1d6f4",
+    "runId": "5a7ac598-042d-4a3d-8c81-68d80ad3cca6",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:33.245Z",
-    "createdAt": "2026-10-04T20:43:33.245Z",
+    "evaluatedAt": "2026-12-24T00:44:50.479Z",
+    "createdAt": "2026-12-24T00:44:50.479Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "1ea428b1221f41d42ce6564bb0562ad57de63489164fbe53442184f8480969e2",
     "datasetFingerprint": "ae976ad287b12a97911b43bff6fe01ba209bde8f4f77b623c42ae98030958fc7",
     "split": "development",
     "mode": "live",
     "policy": {},
     "provenance": [
-      { "method": "unspecified", "source": "Not recorded by the dataset author.", "cases": 43 }
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 43
+      }
     ]
   },
   "recipe": "pii-presence",
@@ -34,12 +38,36 @@
   "contestedAccuracy": 0.8,
   "adversarialAccuracy": 1,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 0, "accuracy": null },
-    { "confidence": "0.5-0.6", "cases": 2, "accuracy": 0.5 },
-    { "confidence": "0.6-0.7", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.7-0.8", "cases": 2, "accuracy": 0.5 },
-    { "confidence": "0.8-0.9", "cases": 0, "accuracy": null },
-    { "confidence": "0.9-1", "cases": 36, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 3,
+      "accuracy": 0.667
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 36,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
@@ -63,12 +91,12 @@
     },
     {
       "minConfidence": 0.6,
-      "deferRate": 0.047,
+      "deferRate": 0.023,
       "readyAccuracy": 0.976,
-      "readyCases": 41,
-      "reviewCases": 2,
+      "readyCases": 42,
+      "reviewCases": 1,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.874, 0.9957]
+      "readyAccuracyInterval95": [0.8768, 0.9958]
     },
     {
       "minConfidence": 0.65,
@@ -81,12 +109,12 @@
     },
     {
       "minConfidence": 0.7,
-      "deferRate": 0.116,
+      "deferRate": 0.093,
       "readyAccuracy": 0.974,
-      "readyCases": 38,
-      "reviewCases": 5,
+      "readyCases": 39,
+      "reviewCases": 4,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8651, 0.9953]
+      "readyAccuracyInterval95": [0.8682, 0.9955]
     },
     {
       "minConfidence": 0.75,
@@ -135,7 +163,11 @@
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 116.63, "p95": 162.6, "totalCaseTime": 5243.5 },
+  "latencyMs": {
+    "p50": 65.42,
+    "p95": 87.66,
+    "totalCaseTime": 2879.67
+  },
   "usage": {
     "requests": 43,
     "input_tokens": 18681,
@@ -149,22 +181,36 @@
     "{\"verdict\":\"absent\"}": {
       "total": 20,
       "correct": 18,
-      "misses": { "{\"verdict\":\"present\"}": 2 }
+      "misses": {
+        "{\"verdict\":\"present\"}": 2
+      }
     },
-    "{\"verdict\":\"present\"}": { "total": 23, "correct": 23, "misses": {} }
+    "{\"verdict\":\"present\"}": {
+      "total": 23,
+      "correct": 23,
+      "misses": {}
+    }
   },
   "failures": [
     {
       "id": "absent-first-name-only",
-      "expected": { "verdict": "absent" },
-      "actual": { "verdict": "present" },
+      "expected": {
+        "verdict": "absent"
+      },
+      "actual": {
+        "verdict": "present"
+      },
       "confidence": 0.52
     },
     {
       "id": "absent-jane-doe-anytown",
-      "expected": { "verdict": "absent" },
-      "actual": { "verdict": "present" },
-      "confidence": 0.76,
+      "expected": {
+        "verdict": "absent"
+      },
+      "actual": {
+        "verdict": "present"
+      },
+      "confidence": 0.78,
       "contested": true
     }
   ]

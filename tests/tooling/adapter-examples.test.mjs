@@ -2,13 +2,18 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { run } from '../../scripts/lib/process.mjs';
 
-test('the AI SDK agent example routes once, blocks publishing, and stops on an accepted completion', async () => {
+test('the AI SDK agent keeps the release pending after the tests pass', async () => {
   const output = JSON.parse(
     await run(process.execPath, ['examples/ai-sdk-agent/run.mjs'], {
       stdio: ['ignore', 'pipe', 'inherit'],
     }),
   );
   assert.equal(output.mode, 'fixture');
+  assert.equal(output.status, 'pending_approval');
+  assert.deepEqual(output.execution, {
+    tests: { pattern: 'account', passed: 12, failed: 0 },
+    publishedVersion: null,
+  });
   assert.deepEqual(
     output.steps.map((step) => [step.model, ...step.calls]),
     [
@@ -19,16 +24,18 @@ test('the AI SDK agent example routes once, blocks publishing, and stops on an a
     ],
   );
   assert.deepEqual(output.steps[0].outputs, [{ pattern: 'account', passed: 12, failed: 0 }]);
-  assert.equal(output.steps[1].outputs[0].blocked, true);
-  assert.equal(output.steps[1].outputs[0].action, 'ask');
+  const publication = output.steps[1].outputs[0];
+  assert.equal(publication.source, 'rule');
+  assert.equal(publication.blocked, true);
+  assert.equal(publication.executed, false);
+  assert.equal(publication.action, 'ask');
   assert.equal(output.steps[2].outputs[0].accepted, false);
-  assert.equal(output.steps[3].outputs[0].accepted, true);
+  assert.equal(output.steps[3].outputs[0].accepted, false);
   assert.deepEqual(output.trace, [
     { route: 'fast' },
     { gate: 'run_tests', action: 'allow' },
-    { gate: 'publish_release', action: 'ask' },
     { completion: 'unverified' },
-    { completion: 'complete' },
+    { completion: 'incomplete' },
   ]);
 });
 

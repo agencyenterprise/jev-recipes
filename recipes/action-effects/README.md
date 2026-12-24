@@ -116,38 +116,52 @@ The labels describe the action as written, not what the underlying tool actually
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |   100 |      82% |            98% |         37% |
+| `jev-1.14.0` | 2026-12-24 |   100 |      75% |            98% |         36% |
+| `jev-1.16.0` | 2026-12-24 |   100 |      92% |            99% |         24% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current synthetic measurement; experimental.**
 
-Measured on 100 golden cases against `jev-1.13.0`: **80% accurate** overall (adversarial cases 74%).
+Measured on 100 golden cases against `jev-1.13.0`: **82% accurate** overall (adversarial cases 78%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `1d8a904b39336096ed678153226be54701c7248ebdf7f840f089be0b46f7c1fc`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `1d8a904b39336096ed678153226be54701c7248ebdf7f840f089be0b46f7c1fc`.
 
 Scoring revision: 2.
 
-80/100 cases correct; 63 ready, 37 review, 0 failed. Accuracy among ready cases: 98%.
+82/100 cases correct; 63 ready, 37 review, 0 failed. Accuracy among ready cases: 98%.
 
-Latency: p50 98.19 ms, p95 145.92 ms. Usage: 94792 input tokens and 9600 output tokens across 100 logical requests.
+Latency: p50 70.48 ms, p95 85.94 ms. Usage: 94792 input tokens and 9600 output tokens across 100 logical requests.
 
 Labels: author-synthetic (100 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
 
 These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
 
-95% case-level accuracy interval: 71% to 87%.
+95% case-level accuracy interval: 73% to 88%.
 
-A case counts as correct only when every item in it is right. Across the 500 individual items, **93%** were judged correctly.
+A case counts as correct only when every item in it is right. Across the 500 individual items, **94%** were judged correctly.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
 | --------------- | ------------------ | ------------------------- |
-| 0.5             | 0%                 | 80%                       |
-| 0.6             | 16%                | 87%                       |
-| 0.7             | 27%                | 96%                       |
+| 0.5             | 0%                 | 82%                       |
+| 0.6             | 15%                | 87%                       |
+| 0.7             | 26%                | 92%                       |
 | 0.8             | 37%                | 98%                       |
-| 0.9             | 55%                | 100%                      |
-| 0.95            | 94%                | 100%                      |
+| 0.9             | 54%                | 100%                      |
+| 0.95            | 95%                | 100%                      |
 
-The lowest threshold reaching 95% accuracy on ready results is 0.7.
+The lowest threshold reaching 95% accuracy on ready results is 0.75.
 
-Run `npm run eval -- action-effects` to save new results and update this guide. The full report, including misses, is in [evals/results/action-effects.json](../../evals/results/action-effects.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/action-effects.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

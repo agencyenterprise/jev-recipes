@@ -114,17 +114,31 @@ Uses the shared choice helper and makes one logical Jev request. It does not cal
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    44 |     100% |           100% |         11% |
+| `jev-1.14.0` | 2026-12-24 |    44 |      93% |           100% |          9% |
+| `jev-1.16.0` | 2026-12-24 |    44 |      98% |           100% |          7% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current measurement; labels unspecified; experimental.**
 
 Measured on 44 golden cases against `jev-1.13.0`: **100% accurate** overall (contested cases 100%, adversarial cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `593416839f2ed67cb4a549ce2d81f025f3c976556bf84ed4a3bfcb6249fa0027`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `593416839f2ed67cb4a549ce2d81f025f3c976556bf84ed4a3bfcb6249fa0027`.
 
 Scoring revision: 2.
 
 44/44 cases correct; 39 ready, 5 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 97.52 ms, p95 168.36 ms. Usage: 33350 input tokens and 2906 output tokens across 44 logical requests.
+Latency: p50 67.61 ms, p95 100.5 ms. Usage: 33350 input tokens and 2906 output tokens across 44 logical requests.
 
 Labels: unspecified (44 cases): Not recorded by the dataset author.
 
@@ -139,11 +153,11 @@ These authored cases are not independent human validation. Related variants are 
 | 0.7             | 9%                 | 100%                      |
 | 0.8             | 11%                | 100%                      |
 | 0.9             | 23%                | 100%                      |
-| 0.95            | 32%                | 100%                      |
+| 0.95            | 34%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- response-refusal` to save new results and update this guide. The full report, including misses, is in [evals/results/response-refusal.json](../../evals/results/response-refusal.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/response-refusal.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

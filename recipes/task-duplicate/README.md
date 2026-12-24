@@ -98,6 +98,57 @@ These cases document the intended decision policy. They are not live model evalu
 | Summarize two different documents, each producing its own summary.                            | `distinct`       |
 | Two tasks say "update the report" without identifying the report or requested changes.        | `unclear`        |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      75% |           100% |         44% |
+| `jev-1.14.0` | 2026-12-24 |    16 |      88% |           100% |         44% |
+| `jev-1.16.0` | 2026-12-24 |    16 |      94% |           100% |         31% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **75% accurate** overall (contested cases 0%, adversarial cases 80%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `b856d52c9f96c111db8eb3ece30e0f2a9c501f0ee8a94db9f04204f2a3f21287`.
+
+Scoring revision: 2.
+
+12/16 cases correct; 9 ready, 7 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 72.04 ms, p95 80.15 ms. Usage: 9375 input tokens and 809 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 51% to 90%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 25%                | 92%                       |
+| 0.6             | 25%                | 92%                       |
+| 0.7             | 31%                | 100%                      |
+| 0.8             | 44%                | 100%                      |
+| 0.9             | 44%                | 100%                      |
+| 0.95            | 44%                | 100%                      |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.65.
+
+See the [full report, including misses](../../evals/results/task-duplicate.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 This compares requested outcomes. repeated-attempt compares approaches, so two different approaches can still be duplicate tasks if they produce the same deliverable.

@@ -87,6 +87,59 @@ See [shared options and behavior](../README.md#shared-options-and-behavior) for 
 
 A result is `ready` when `confidence` meets `minConfidence` and the verdict is not `ambiguous`. `probabilities.candidates` is keyed by your candidate ids, with `none` and `ambiguous` reported alongside.
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      88% |           100% |         75% |
+| `jev-1.14.0` | 2026-12-24 |    16 |      81% |           100% |         75% |
+| `jev-1.16.0` | 2026-12-24 |    16 |      94% |           100% |         63% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **88% accurate** overall (adversarial cases 75%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `30f3068fc3351cc9e09b0f82b93d7c5ee3c943bc2b53c0b6a4889f821ceaff38`.
+
+Scoring revision: 2.
+
+14/16 cases correct; 4 ready, 12 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 67.48 ms, p95 78.68 ms. Usage: 9640 input tokens and 842 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 64% to 97%.
+
+A case counts as correct only when every item in it is right. Across the 32 individual items, **91%** were judged correctly.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 63%                | 100%                      |
+| 0.6             | 69%                | 100%                      |
+| 0.7             | 69%                | 100%                      |
+| 0.8             | 75%                | 100%                      |
+| 0.9             | 75%                | 100%                      |
+| 0.95            | 75%                | 100%                      |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.5.
+
+See the [full report, including misses](../../evals/results/next-note.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse and calls
 
 Uses the shared candidate-selection helper, which presents your candidates as choices alongside none and ambiguous and maps the answer back to your ids. This folder owns the question wording and the review policy. A live invocation makes one logical Jev request.

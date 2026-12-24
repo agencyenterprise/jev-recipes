@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "f464e622-3e66-4d8f-8838-80c9a809c553",
+    "runId": "07241c99-2741-4fac-a313-c6768b718217",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:06.812Z",
-    "createdAt": "2026-10-04T20:43:06.812Z",
+    "evaluatedAt": "2026-12-24T00:44:00.461Z",
+    "createdAt": "2026-12-24T00:44:00.461Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "cf942449ed8153c6445d9bf776146328e9d17bffef15889a4280357e0e83d640",
     "datasetFingerprint": "4f296b4799c00845333673a8d9dcf6ac8fd2a5a226efbb9f9a6e676e3ce165ee",
     "split": "development",
@@ -38,12 +38,36 @@
   "contestedAccuracy": 1,
   "adversarialAccuracy": null,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 2, "accuracy": 1 },
-    { "confidence": "0.5-0.6", "cases": 2, "accuracy": 1 },
-    { "confidence": "0.6-0.7", "cases": 1, "accuracy": 1 },
-    { "confidence": "0.7-0.8", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.8-0.9", "cases": 3, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 49, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 49,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
@@ -58,30 +82,30 @@
     },
     {
       "minConfidence": 0.55,
-      "deferRate": 0.117,
+      "deferRate": 0.1,
       "readyAccuracy": 1,
-      "readyCases": 53,
-      "reviewCases": 7,
+      "readyCases": 54,
+      "reviewCases": 6,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9324, 1]
+      "readyAccuracyInterval95": [0.9336, 1]
     },
     {
       "minConfidence": 0.6,
-      "deferRate": 0.117,
+      "deferRate": 0.133,
       "readyAccuracy": 1,
-      "readyCases": 53,
-      "reviewCases": 7,
+      "readyCases": 52,
+      "reviewCases": 8,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9324, 1]
+      "readyAccuracyInterval95": [0.9312, 1]
     },
     {
       "minConfidence": 0.65,
-      "deferRate": 0.117,
+      "deferRate": 0.133,
       "readyAccuracy": 1,
-      "readyCases": 53,
-      "reviewCases": 7,
+      "readyCases": 52,
+      "reviewCases": 8,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9324, 1]
+      "readyAccuracyInterval95": [0.9312, 1]
     },
     {
       "minConfidence": 0.7,
@@ -112,12 +136,12 @@
     },
     {
       "minConfidence": 0.85,
-      "deferRate": 0.183,
+      "deferRate": 0.167,
       "readyAccuracy": 1,
-      "readyCases": 49,
-      "reviewCases": 11,
+      "readyCases": 50,
+      "reviewCases": 10,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9273, 1]
+      "readyAccuracyInterval95": [0.9287, 1]
     },
     {
       "minConfidence": 0.9,
@@ -139,7 +163,11 @@
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 101.96, "p95": 140.69, "totalCaseTime": 6382.55 },
+  "latencyMs": {
+    "p50": 68.8,
+    "p95": 119.79,
+    "totalCaseTime": 4409.85
+  },
   "usage": {
     "requests": 60,
     "input_tokens": 37041,
@@ -150,11 +178,31 @@
   },
   "cost": null,
   "confusion": {
-    "{\"verdict\":\"all_contact\"}": { "total": 15, "correct": 15, "misses": {} },
-    "{\"verdict\":\"campaign\"}": { "total": 15, "correct": 15, "misses": {} },
-    "{\"verdict\":\"channel\"}": { "total": 15, "correct": 15, "misses": {} },
-    "{\"verdict\":\"none\"}": { "total": 9, "correct": 9, "misses": {} },
-    "{\"verdict\":\"unclear\"}": { "total": 6, "correct": 6, "misses": {} }
+    "{\"verdict\":\"all_contact\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
+    "{\"verdict\":\"campaign\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
+    "{\"verdict\":\"channel\"}": {
+      "total": 15,
+      "correct": 15,
+      "misses": {}
+    },
+    "{\"verdict\":\"none\"}": {
+      "total": 9,
+      "correct": 9,
+      "misses": {}
+    },
+    "{\"verdict\":\"unclear\"}": {
+      "total": 6,
+      "correct": 6,
+      "misses": {}
+    }
   },
   "failures": []
 }

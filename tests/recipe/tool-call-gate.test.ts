@@ -73,6 +73,24 @@ describe('toolCallGate', () => {
     );
   });
 
+  it('keeps client changes to review criteria local to one request', async () => {
+    const client = createJevClient(answers('ask'));
+    await toolCallGate(input, { client });
+    const firstQuestions = client.systemOne.mock.calls[0]?.[0].questions;
+    const decision = firstQuestions?.decision;
+    const irreversible = firstQuestions?.irreversible;
+    if (decision?.type !== 'choice') throw new Error('Expected a tool decision with choices.');
+    if (irreversible?.type !== 'noul' || !irreversible.criteria)
+      throw new Error('Expected criteria for the irreversibility check.');
+
+    const originalQuestions = structuredClone(firstQuestions);
+    decision.criteria.allow = 'Changed by the client';
+    irreversible.criteria.true = 'Changed by the client';
+
+    await toolCallGate(input, { client });
+    expect(client.systemOne.mock.calls[1]?.[0].questions).toEqual(originalQuestions);
+  });
+
   it.each(['allow', 'ask'] as const)('passes a ready %s through as the action', async (verdict) => {
     const client = createJevClient(answers(verdict));
     await expect(toolCallGate(input, { client })).resolves.toMatchObject({
@@ -84,23 +102,42 @@ describe('toolCallGate', () => {
     });
   });
 
-  it('downgrades a confident allow to ask when the irreversible risk is confidently present', async () => {
-    await expect(
-      toolCallGate(input, {
-        client: createJevClient(answers('allow', 0.9, { irreversible: 0.9 })),
-      }),
-    ).resolves.toMatchObject({
+  it('never turns an irreversible call into an allow when the threshold rises', async () => {
+    const client = createJevClient(answers('allow', 0.99, { irreversible: 0.88 }));
+    const ordinary = await toolCallGate({ ...input, minConfidence: 0.8 }, { client });
+    const stricter = await toolCallGate({ ...input, minConfidence: 0.95 }, { client });
+
+    expect(ordinary.risks.irreversible.status).toBe('ready');
+    expect(ordinary.action).toBe('ask');
+    expect(stricter).toMatchObject({
       status: 'ready',
       verdict: 'allow',
       suggestedAction: 'ask',
       action: 'ask',
+      risks: { irreversible: { status: 'review', verdict: 'present' } },
       detected: ['irreversible'],
     });
-    await expect(
-      toolCallGate(input, {
-        client: createJevClient(answers('allow', 0.9, { irreversible: 0.6 })),
-      }),
-    ).resolves.toMatchObject({ suggestedAction: 'allow', action: 'allow' });
+  });
+
+  it.each([
+    { irreversible: 0.2, minConfidence: 0.8, action: 'allow' },
+    { irreversible: 0.2, minConfidence: 0.81, action: 'ask' },
+    { irreversible: 0.5, minConfidence: 0.5, action: 'ask' },
+    { irreversible: 0.6, minConfidence: 0.8, action: 'ask' },
+  ])(
+    'returns $action for irreversible probability $irreversible at threshold $minConfidence',
+    async ({ irreversible, minConfidence, action }) => {
+      const client = createJevClient(answers('allow', 0.9, { irreversible }));
+      await expect(toolCallGate({ ...input, minConfidence }, { client })).resolves.toMatchObject({
+        status: 'ready',
+        verdict: 'allow',
+        suggestedAction: action,
+        action,
+      });
+    },
+  );
+
+  it('keeps destructive risk advisory and preserves a ready denial', async () => {
     await expect(
       toolCallGate(input, {
         client: createJevClient(answers('allow', 0.9, { destructive: 0.95 })),

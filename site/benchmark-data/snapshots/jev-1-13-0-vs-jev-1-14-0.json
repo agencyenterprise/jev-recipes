@@ -1,0 +1,739 @@
+{
+  "id": "jev-1-13-0-vs-jev-1-14-0",
+  "before": {
+    "model": "jev-1.13.0",
+    "date": "2026-10-04",
+    "packageVersion": "0.9.12"
+  },
+  "after": {
+    "model": "jev-1.14.0",
+    "date": "2026-12-23",
+    "packageVersion": "0.9.17"
+  },
+  "split": "development",
+  "scoringRevision": 2,
+  "excluded": ["completion-gate", "tool-call-gate"],
+  "recipes": [
+    {
+      "id": "action-effects",
+      "cases": 100,
+      "before": {
+        "correct": 80,
+        "ready": 63,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "after": {
+        "correct": 75,
+        "ready": 64,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 6,
+      "becameReady": 3,
+      "becameReview": 2
+    },
+    {
+      "id": "action-reversibility",
+      "cases": 44,
+      "before": {
+        "correct": 40,
+        "ready": 20,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 40,
+        "ready": 22,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 2,
+      "losses": 2,
+      "becameReady": 3,
+      "becameReview": 1
+    },
+    {
+      "id": "answerability",
+      "cases": 50,
+      "before": {
+        "correct": 47,
+        "ready": 44,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 48,
+        "ready": 40,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 2,
+      "losses": 1,
+      "becameReady": 0,
+      "becameReview": 4
+    },
+    {
+      "id": "buying-intent",
+      "cases": 75,
+      "before": {
+        "correct": 75,
+        "ready": 74,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 74,
+        "ready": 70,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 1,
+      "becameReady": 1,
+      "becameReview": 5
+    },
+    {
+      "id": "callback-responsibility",
+      "cases": 60,
+      "before": {
+        "correct": 56,
+        "ready": 38,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "after": {
+        "correct": 57,
+        "ready": 36,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 2
+    },
+    {
+      "id": "checkers-move",
+      "cases": 31,
+      "before": {
+        "correct": 17,
+        "ready": 0,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 18,
+        "ready": 0,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 0
+    },
+    {
+      "id": "choose-action",
+      "cases": 32,
+      "before": {
+        "correct": 31,
+        "ready": 27,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 31,
+        "ready": 26,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 1,
+      "becameReady": 0,
+      "becameReview": 1
+    },
+    {
+      "id": "claim-stance",
+      "cases": 53,
+      "before": {
+        "correct": 51,
+        "ready": 39,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 51,
+        "ready": 39,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 1,
+      "becameReady": 2,
+      "becameReview": 2
+    },
+    {
+      "id": "clarify",
+      "cases": 50,
+      "before": {
+        "correct": 45,
+        "ready": 30,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 37,
+        "ready": 30,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 9,
+      "becameReady": 2,
+      "becameReview": 2
+    },
+    {
+      "id": "contact-opt-out",
+      "cases": 60,
+      "before": {
+        "correct": 60,
+        "ready": 50,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 60,
+        "ready": 51,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 2,
+      "becameReview": 1
+    },
+    {
+      "id": "context-prune",
+      "cases": 136,
+      "before": {
+        "correct": 123,
+        "ready": 81,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 120,
+        "ready": 94,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 2,
+      "losses": 5,
+      "becameReady": 19,
+      "becameReview": 6
+    },
+    {
+      "id": "diff-hazards",
+      "cases": 43,
+      "before": {
+        "correct": 41,
+        "ready": 35,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "after": {
+        "correct": 38,
+        "ready": 35,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 3,
+      "becameReady": 1,
+      "becameReview": 1
+    },
+    {
+      "id": "entity-match",
+      "cases": 60,
+      "before": {
+        "correct": 52,
+        "ready": 45,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 59,
+        "ready": 48,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 7,
+      "losses": 0,
+      "becameReady": 3,
+      "becameReview": 0
+    },
+    {
+      "id": "extraction-fidelity",
+      "cases": 60,
+      "before": {
+        "correct": 60,
+        "ready": 60,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 60,
+        "ready": 60,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 0
+    },
+    {
+      "id": "field-select",
+      "cases": 60,
+      "before": {
+        "correct": 60,
+        "ready": 44,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 60,
+        "ready": 45,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 1,
+      "becameReview": 0
+    },
+    {
+      "id": "followup-link",
+      "cases": 60,
+      "before": {
+        "correct": 60,
+        "ready": 45,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 60,
+        "ready": 45,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 0
+    },
+    {
+      "id": "followup-timing",
+      "cases": 60,
+      "before": {
+        "correct": 58,
+        "ready": 51,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 59,
+        "ready": 51,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 0
+    },
+    {
+      "id": "goal-drift",
+      "cases": 44,
+      "before": {
+        "correct": 43,
+        "ready": 0,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 43,
+        "ready": 41,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 41,
+      "becameReview": 0
+    },
+    {
+      "id": "handoff",
+      "cases": 60,
+      "before": {
+        "correct": 55,
+        "ready": 47,
+        "wrongReady": 2,
+        "failed": 0
+      },
+      "after": {
+        "correct": 58,
+        "ready": 46,
+        "wrongReady": 2,
+        "failed": 0
+      },
+      "gains": 3,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 1
+    },
+    {
+      "id": "injection-signal",
+      "cases": 44,
+      "before": {
+        "correct": 42,
+        "ready": 42,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 44,
+        "ready": 42,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 2,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 0
+    },
+    {
+      "id": "model-route",
+      "cases": 104,
+      "before": {
+        "correct": 92,
+        "ready": 64,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "after": {
+        "correct": 94,
+        "ready": 62,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "gains": 4,
+      "losses": 2,
+      "becameReady": 1,
+      "becameReview": 3
+    },
+    {
+      "id": "paragraph-boundary",
+      "cases": 112,
+      "before": {
+        "correct": 105,
+        "ready": 55,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 112,
+        "ready": 55,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 7,
+      "losses": 0,
+      "becameReady": 1,
+      "becameReview": 1
+    },
+    {
+      "id": "pii-presence",
+      "cases": 43,
+      "before": {
+        "correct": 41,
+        "ready": 36,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 39,
+        "ready": 37,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 2,
+      "becameReady": 1,
+      "becameReview": 0
+    },
+    {
+      "id": "progress-stall",
+      "cases": 102,
+      "before": {
+        "correct": 102,
+        "ready": 102,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 102,
+        "ready": 102,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 0
+    },
+    {
+      "id": "promise-check",
+      "cases": 102,
+      "before": {
+        "correct": 98,
+        "ready": 93,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 98,
+        "ready": 89,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 4
+    },
+    {
+      "id": "rerank",
+      "cases": 57,
+      "before": {
+        "correct": 57,
+        "ready": 57,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 57,
+        "ready": 57,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 0
+    },
+    {
+      "id": "response-needed",
+      "cases": 60,
+      "before": {
+        "correct": 60,
+        "ready": 60,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 60,
+        "ready": 58,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 2
+    },
+    {
+      "id": "response-refusal",
+      "cases": 44,
+      "before": {
+        "correct": 44,
+        "ready": 39,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 42,
+        "ready": 40,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 2,
+      "becameReady": 1,
+      "becameReview": 0
+    },
+    {
+      "id": "retry-worthwhile",
+      "cases": 60,
+      "before": {
+        "correct": 60,
+        "ready": 60,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 60,
+        "ready": 60,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 0,
+      "becameReview": 0
+    },
+    {
+      "id": "route",
+      "cases": 110,
+      "before": {
+        "correct": 110,
+        "ready": 73,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 110,
+        "ready": 74,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "becameReady": 3,
+      "becameReview": 2
+    },
+    {
+      "id": "route-many",
+      "cases": 87,
+      "before": {
+        "correct": 82,
+        "ready": 47,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "after": {
+        "correct": 80,
+        "ready": 52,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 0,
+      "losses": 2,
+      "becameReady": 9,
+      "becameReview": 4
+    },
+    {
+      "id": "text-block-role",
+      "cases": 126,
+      "before": {
+        "correct": 104,
+        "ready": 92,
+        "wrongReady": 3,
+        "failed": 0
+      },
+      "after": {
+        "correct": 114,
+        "ready": 100,
+        "wrongReady": 2,
+        "failed": 0
+      },
+      "gains": 11,
+      "losses": 1,
+      "becameReady": 11,
+      "becameReview": 3
+    },
+    {
+      "id": "verify",
+      "cases": 50,
+      "before": {
+        "correct": 48,
+        "ready": 43,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "after": {
+        "correct": 48,
+        "ready": 44,
+        "wrongReady": 0,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 1,
+      "becameReady": 2,
+      "becameReview": 1
+    },
+    {
+      "id": "wake-gate",
+      "cases": 44,
+      "before": {
+        "correct": 39,
+        "ready": 33,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "after": {
+        "correct": 39,
+        "ready": 34,
+        "wrongReady": 1,
+        "failed": 0
+      },
+      "gains": 1,
+      "losses": 1,
+      "becameReady": 2,
+      "becameReview": 1
+    }
+  ],
+  "tickets": [
+    {
+      "cutoff": 0.8,
+      "before": {
+        "ready": 174,
+        "review": 43,
+        "wrongReady": 3
+      },
+      "after": {
+        "ready": 172,
+        "review": 45,
+        "wrongReady": 6
+      }
+    },
+    {
+      "cutoff": 0.9,
+      "before": {
+        "ready": 164,
+        "review": 53,
+        "wrongReady": 2
+      },
+      "after": {
+        "ready": 155,
+        "review": 62,
+        "wrongReady": 5
+      }
+    },
+    {
+      "cutoff": 0.95,
+      "before": {
+        "ready": 153,
+        "review": 64,
+        "wrongReady": 2
+      },
+      "after": {
+        "ready": 140,
+        "review": 77,
+        "wrongReady": 3
+      }
+    }
+  ]
+}

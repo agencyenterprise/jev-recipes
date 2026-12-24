@@ -12,7 +12,9 @@ import {
 import ts from 'typescript';
 import { replaceSection, writeOutputs, renderExports } from '../../scripts/lib/generate.mjs';
 import { scaffoldRecipe, scaffoldFromSpec, starterSpec } from '../../scripts/new-recipe.mjs';
-import { renderDocs, siteDocs } from '../../scripts/lib/docs.mjs';
+import { renderDocs } from '../../scripts/lib/docs.mjs';
+import { createGenerationSummary } from '../../scripts/lib/generation-summary.mjs';
+import { siteDocPath, siteDocs } from '../../scripts/lib/site-docs.mjs';
 
 const recipe = (id, uses = [], related = []) => ({
   id,
@@ -61,7 +63,7 @@ test('documentation generation preserves authored prose and refuses ambiguous ma
 async function writePublishedDocs(root) {
   await mkdir(join(root, 'docs'), { recursive: true });
   for (const name of siteDocs)
-    await writeFile(join(root, 'docs', `${name}.md`), `# ${name}\n\nFixture guide.\n`);
+    await writeFile(join(root, siteDocPath(name)), `# ${name}\n\nFixture guide.\n`);
 }
 
 test('psychology documentation follows recipe tags without changing category membership or counts', async () => {
@@ -199,7 +201,43 @@ test('measured accuracy sections render from eval snapshots and demand markers w
     assert.ok(!measured.includes('adversarial'));
     assert.match(measured, /\| 0\.8 \| 25% \| 97% \|/);
     assert.match(measured, /lowest threshold reaching 95% accuracy on ready results is 0\.8/);
-    assert.match(files.get('recipes/unmeasured/README.md'), /No golden dataset has been run/);
+    assert.match(files.get('recipes/unmeasured/README.md'), /no saved accuracy report/);
+    assert.match(measured, /evaluation\.md#refresh-development-results/);
+
+    const folder = join(root, 'site/benchmark-data/records');
+    await mkdir(folder, { recursive: true });
+    const digest = 'a'.repeat(64);
+    const model = 'jev-1.14.0';
+    const date = '2026-12-24';
+    await writeFile(
+      join(folder, `pinned-${model}-${date}.json`),
+      JSON.stringify({
+        source: 'pinned',
+        scope: 'catalog',
+        version: { model, date, packageVersion: '0.9.17' },
+        split: 'development',
+        scoringRevision: 2,
+        excluded: [],
+        tickets: [],
+        recipes: [
+          {
+            id: 'unmeasured',
+            recipeFingerprint: digest,
+            datasetFingerprint: digest,
+            inputFingerprint: digest,
+            answerKeyFingerprint: digest,
+            policyFingerprint: digest,
+            outcomes: ['correct-review', 'wrong-review'],
+          },
+        ],
+      }),
+    );
+    const path = 'recipes/unmeasured/README.md';
+    const regenerated = (await renderDocs(root, [record('unmeasured')])).get(path);
+    assert.match(regenerated, /jev-1\.14\.0` \| 2026-12-24 \| 2 \| 50% \| n\/a \| 100%/);
+    assert.doesNotMatch(regenerated, /no saved accuracy report/);
+    await writeFile(join(root, path), regenerated);
+    assert.equal((await renderDocs(root, [record('unmeasured')])).get(path), regenerated);
 
     await writeFile(
       join(root, 'evals/results/measured.json'),
@@ -253,6 +291,69 @@ test('measured accuracy sections render from eval snapshots and demand markers w
         '<!-- BEGIN GENERATED: input -->\n<!-- END GENERATED: input -->',
     );
     await assert.rejects(renderDocs(root, [record('measured')]), /add a "## Measured accuracy"/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('generation preserves formatting and still detects changes inside generated content', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'jev-generated-layout-'));
+  try {
+    const guide = [
+      '# Keep my spacing   ',
+      '',
+      '<!-- BEGIN GENERATED: usage -->',
+      '',
+      '```ts',
+      "const example = { label: 'two words', };",
+      '```',
+      '',
+      '<!-- END GENERATED: usage -->',
+      '',
+      '<!-- BEGIN GENERATED: input -->',
+      '',
+      '| Field   | Shape  |',
+      '| ------- | ------ |',
+      '| request | string |',
+      '',
+      '<!-- END GENERATED: input -->',
+      '',
+    ].join('\n');
+    const usage = replaceSection(
+      guide,
+      'usage',
+      '```ts\nconst example = {"label":"two words"};\n```',
+    );
+    const input = '| Field | Shape |\n| --- | --- |\n| request | string |';
+    const generated = replaceSection(usage, 'input', input);
+    const outputs = new Map([
+      ['README.md', generated],
+      ['generated.ts', "export type { Name } from './types.js';\n"],
+      ['data.json', '{"text":"two words"}'],
+    ]);
+    await writeFile(join(root, 'README.md'), guide);
+    await writeFile(join(root, 'generated.ts'), 'export type {\n  Name,\n} from "./types.js";\n');
+    await writeFile(join(root, 'data.json'), '{ "text": "two words" }\n');
+    const summary = createGenerationSummary();
+    assert.deepEqual(await writeOutputs(root, outputs, true, summary.recordChange), []);
+    assert.deepEqual(await writeOutputs(root, outputs, false, summary.recordChange), []);
+    assert.deepEqual(summary.lines(), []);
+
+    const changed = input.replace('request', 'message');
+    outputs.set('README.md', replaceSection(generated, 'input', changed));
+    outputs.set('generated.ts', "export { Name } from './types.js';\n");
+    outputs.set('data.json', '{"text":"two  words"}');
+    await assert.rejects(writeOutputs(root, outputs, true), /Generated files are stale/);
+    assert.equal(await readFile(join(root, 'README.md'), 'utf8'), guide);
+    const written = await writeOutputs(root, outputs, false, summary.recordChange);
+    assert.deepEqual(written, [...outputs.keys()]);
+    assert.ok(summary.lines().includes('1 input table'));
+    assert.ok(!summary.lines().includes('1 usage section'));
+    assert.equal(
+      await readFile(join(root, 'README.md'), 'utf8'),
+      replaceSection(guide, 'input', changed),
+    );
+    assert.equal(await readFile(join(root, 'data.json'), 'utf8'), outputs.get('data.json'));
   } finally {
     await rm(root, { recursive: true, force: true });
   }

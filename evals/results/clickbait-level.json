@@ -1,0 +1,276 @@
+{
+  "evidence": {
+    "runId": "5b97cee7-8445-4a2a-8008-ff9cd5c7bee8",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:43:55.146Z",
+    "createdAt": "2026-12-24T00:43:55.146Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "a0b7135a252b2808454f3d5402632b52bb9985af42e5fb196065c1d74216064d",
+    "datasetFingerprint": "3a5f99e4afbbf7c37bcfcb5809d9a7d5b16a550a9b1a79d3079a6d107f596fd6",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "clickbait-level",
+  "model": "jev-1.13.0",
+  "models": ["jev-1.13.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 10,
+  "wrong": 6,
+  "ready": 11,
+  "review": 5,
+  "accuracy": 0.625,
+  "completedAccuracy": 0.625,
+  "accuracyInterval95": [0.3864, 0.8152],
+  "readyAccuracy": 0.818,
+  "readyAccuracyInterval95": [0.523, 0.9486],
+  "reviewRate": 0.313,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": null,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 2,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 3,
+      "accuracy": 0.333
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 11,
+      "accuracy": 0.818
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.625,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.3864, 0.8152]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0,
+      "readyAccuracy": 0.625,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.3864, 0.8152]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.125,
+      "readyAccuracy": 0.714,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4535, 0.8828]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.125,
+      "readyAccuracy": 0.714,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4535, 0.8828]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.125,
+      "readyAccuracy": 0.714,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4535, 0.8828]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.692,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4237, 0.8732]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.313,
+      "readyAccuracy": 0.818,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.523, 0.9486]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.313,
+      "readyAccuracy": 0.818,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.523, 0.9486]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.313,
+      "readyAccuracy": 0.818,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.523, 0.9486]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.5,
+      "readyAccuracy": 1,
+      "readyCases": 8,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.6756, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.95,
+  "latencyMs": {
+    "p50": 70.7,
+    "p95": 80.32,
+    "totalCaseTime": 1144.8
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 9125,
+    "output_tokens": 272,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.13.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"bait\":\"extreme\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"bait\":\"heavy\"}": {
+      "total": 3,
+      "correct": 0,
+      "misses": {
+        "{\"bait\":\"extreme\"}": 3
+      }
+    },
+    "{\"bait\":\"mild\"}": {
+      "total": 3,
+      "correct": 2,
+      "misses": {
+        "{\"bait\":\"none\"}": 1
+      }
+    },
+    "{\"bait\":\"moderate\"}": {
+      "total": 3,
+      "correct": 1,
+      "misses": {
+        "{\"bait\":\"none\"}": 1,
+        "{\"bait\":\"heavy\"}": 1
+      }
+    },
+    "{\"bait\":\"none\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "rail-4",
+      "expected": {
+        "bait": "heavy"
+      },
+      "actual": {
+        "bait": "extreme"
+      },
+      "confidence": 0.94
+    },
+    {
+      "id": "garden-2",
+      "expected": {
+        "bait": "heavy"
+      },
+      "actual": {
+        "bait": "extreme"
+      },
+      "confidence": 0.92
+    },
+    {
+      "id": "garden-3",
+      "expected": {
+        "bait": "moderate"
+      },
+      "actual": {
+        "bait": "none"
+      },
+      "confidence": 0.57
+    },
+    {
+      "id": "baking-1",
+      "expected": {
+        "bait": "mild"
+      },
+      "actual": {
+        "bait": "none"
+      },
+      "confidence": 0.79
+    },
+    {
+      "id": "baking-3",
+      "expected": {
+        "bait": "moderate"
+      },
+      "actual": {
+        "bait": "heavy"
+      },
+      "confidence": 0.57
+    },
+    {
+      "id": "books-3",
+      "expected": {
+        "bait": "heavy"
+      },
+      "actual": {
+        "bait": "extreme"
+      },
+      "confidence": 0.77
+    }
+  ]
+}

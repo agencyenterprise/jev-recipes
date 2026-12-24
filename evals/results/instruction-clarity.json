@@ -1,0 +1,270 @@
+{
+  "evidence": {
+    "runId": "18ad77fa-16bc-48a1-8748-325bf291edec",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:44:29.899Z",
+    "createdAt": "2026-12-24T00:44:29.899Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "5e332846a912395fd0e8857cc05b86386b6a554257c105f9b022c6627f69ce38",
+    "datasetFingerprint": "f38d73ef8f3544d78191cb3ce402959aed216d5357675855e29f14b96c495d92",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "instruction-clarity",
+  "model": "jev-1.13.0",
+  "models": ["jev-1.13.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 11,
+  "wrong": 5,
+  "ready": 4,
+  "review": 12,
+  "accuracy": 0.688,
+  "completedAccuracy": 0.688,
+  "accuracyInterval95": [0.444, 0.8584],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.5101, 1],
+  "reviewRate": 0.75,
+  "contestedAccuracy": 0.333,
+  "adversarialAccuracy": 0.75,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 3,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 5,
+      "accuracy": 0.8
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 2,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 3,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.846,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5777, 0.9567]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.846,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5777, 0.9567]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.5,
+      "readyAccuracy": 0.875,
+      "readyCases": 8,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5291, 0.9776]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.625,
+      "readyAccuracy": 1,
+      "readyCases": 6,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.6097, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.625,
+      "readyAccuracy": 1,
+      "readyCases": 6,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.6097, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.688,
+      "readyAccuracy": 1,
+      "readyCases": 5,
+      "reviewCases": 11,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5655, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5101, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5101, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.813,
+      "readyAccuracy": 1,
+      "readyCases": 3,
+      "reviewCases": 13,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4385, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.875,
+      "readyAccuracy": 1,
+      "readyCases": 2,
+      "reviewCases": 14,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.3424, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.65,
+  "latencyMs": {
+    "p50": 65.29,
+    "p95": 76.58,
+    "totalCaseTime": 1069.77
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 9043,
+    "output_tokens": 272,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.13.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"clarity\":\"ambiguous\"}": {
+      "total": 3,
+      "correct": 2,
+      "misses": {
+        "{\"clarity\":\"gappy\"}": 1
+      }
+    },
+    "{\"clarity\":\"clear\"}": {
+      "total": 3,
+      "correct": 1,
+      "misses": {
+        "{\"clarity\":\"gappy\"}": 2
+      }
+    },
+    "{\"clarity\":\"gappy\"}": {
+      "total": 3,
+      "correct": 2,
+      "misses": {
+        "{\"clarity\":\"ambiguous\"}": 1
+      }
+    },
+    "{\"clarity\":\"precise\"}": {
+      "total": 4,
+      "correct": 3,
+      "misses": {
+        "{\"clarity\":\"gappy\"}": 1
+      }
+    },
+    "{\"clarity\":\"unusable\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "renewal-handle",
+      "expected": {
+        "clarity": "ambiguous"
+      },
+      "actual": {
+        "clarity": "gappy"
+      },
+      "confidence": 0.56
+    },
+    {
+      "id": "renewal-draft",
+      "expected": {
+        "clarity": "precise"
+      },
+      "actual": {
+        "clarity": "gappy"
+      },
+      "confidence": 0.38,
+      "adversarial": true
+    },
+    {
+      "id": "folder-partial-scope",
+      "expected": {
+        "clarity": "gappy"
+      },
+      "actual": {
+        "clarity": "ambiguous"
+      },
+      "confidence": 0.62,
+      "contested": true
+    },
+    {
+      "id": "copy-minor-style",
+      "expected": {
+        "clarity": "clear"
+      },
+      "actual": {
+        "clarity": "gappy"
+      },
+      "confidence": 0.18,
+      "contested": true
+    },
+    {
+      "id": "archive-label-layout",
+      "expected": {
+        "clarity": "clear"
+      },
+      "actual": {
+        "clarity": "gappy"
+      },
+      "confidence": 0.45
+    }
+  ]
+}

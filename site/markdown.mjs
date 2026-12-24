@@ -1,6 +1,5 @@
 import { Marked } from 'marked';
-import { siteDocs } from '../scripts/lib/docs.mjs';
-import { source } from './pages.mjs';
+import { siteDocPath, siteDocs, source } from './pages.mjs';
 
 const repositoryFile = `${source}/blob/main/`;
 const repositoryRaw = 'https://raw.githubusercontent.com/agencyenterprise/jev-recipes/main/';
@@ -18,8 +17,8 @@ export function resolveLink(href, sourcePath, { origin = '', image = false } = {
 function sitePathFor(repositoryPath) {
   const recipe = repositoryPath.match(/^recipes\/([a-z0-9-]+)\/README\.md$/);
   if (recipe) return `/recipes/${recipe[1]}/`;
-  const doc = repositoryPath.match(/^docs\/([a-z0-9-]+)\.md$/);
-  if (doc && siteDocs.includes(doc[1])) return `/docs/${doc[1]}/`;
+  const doc = siteDocs.find((name) => siteDocPath(name) === repositoryPath);
+  if (doc) return `/docs/${doc}/`;
   return null;
 }
 
@@ -30,7 +29,12 @@ export function renderMarkdown(markdown, sourcePath) {
         token.href = resolveLink(token.href, sourcePath, { image: token.type === 'image' });
     },
   });
-  return marked.parse(markdown);
+  return marked
+    .parse(markdown)
+    .replace(
+      /<a href="https:\/\/github\.com\//g,
+      '<a target="_blank" rel="noopener noreferrer" href="https://github.com/',
+    );
 }
 
 export function absoluteMarkdown(markdown, sourcePath, origin) {

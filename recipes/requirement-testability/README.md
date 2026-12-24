@@ -90,6 +90,57 @@ These cases document the intended decision policy. They are not live model evalu
 | "The dashboard should load quickly" with no further definition.                                        | `not_testable`   |
 | "Follow the standard" without identifying or supplying that standard.                                  | `unclear`        |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |     100% |           100% |         38% |
+| `jev-1.14.0` | 2026-12-24 |    16 |     100% |           100% |         44% |
+| `jev-1.16.0` | 2026-12-24 |    16 |     100% |           100% |         38% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **100% accurate** overall (contested cases 100%, adversarial cases 100%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `ec7d447b90c3bc205e09f9d6b3896fbc2f340e656b0fa36524cacc28180b8133`.
+
+Scoring revision: 2.
+
+16/16 cases correct; 10 ready, 6 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 67.57 ms, p95 145.33 ms. Usage: 8573 input tokens and 716 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 81% to 100%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 25%                | 100%                      |
+| 0.6             | 25%                | 100%                      |
+| 0.7             | 25%                | 100%                      |
+| 0.8             | 38%                | 100%                      |
+| 0.9             | 63%                | 100%                      |
+| 0.95            | 81%                | 100%                      |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.5.
+
+See the [full report, including misses](../../evals/results/requirement-testability.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 This checks whether completion could be observed using the stated criteria. step-complete checks whether supplied evidence shows that a known condition has been met.

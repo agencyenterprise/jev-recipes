@@ -5,7 +5,7 @@ export const metadata = {
   title: 'Route a request',
   description: 'Choose a named handler or return a review decision.',
   category: 'workflow',
-  tags: ['routing', 'intent', 'dispatch'],
+  tags: ['routing', 'intent', 'dispatch', 'support', 'tickets'],
   useWhen: 'You need to send a request to the right handler, team, or department.',
   related: [
     {

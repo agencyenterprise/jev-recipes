@@ -185,17 +185,31 @@ A saved demo response recommends `defend`. A live recommendation can differ. The
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    32 |      97% |           100% |         16% |
+| `jev-1.14.0` | 2026-12-24 |    32 |      97% |           100% |         19% |
+| `jev-1.16.0` | 2026-12-24 |    32 |      94% |           100% |         13% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current measurement; labels unspecified; experimental.**
 
 Measured on 32 golden cases against `jev-1.13.0`: **97% accurate** overall (contested cases 80%, adversarial cases 100%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `3f5ecf6afa9ec8c529c66294d49bfacab11c5c3cae74610752c7828783031b58`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `3f5ecf6afa9ec8c529c66294d49bfacab11c5c3cae74610752c7828783031b58`.
 
 Scoring revision: 2.
 
 31/32 cases correct; 27 ready, 5 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 102.73 ms, p95 164.09 ms. Usage: 26903 input tokens and 2011 output tokens across 32 logical requests.
+Latency: p50 71.33 ms, p95 97.71 ms. Usage: 26903 input tokens and 2011 output tokens across 32 logical requests.
 
 Labels: unspecified (32 cases): Not recorded by the dataset author.
 
@@ -209,12 +223,12 @@ These authored cases are not independent human validation. Related variants are 
 | 0.6             | 13%                | 100%                      |
 | 0.7             | 16%                | 100%                      |
 | 0.8             | 16%                | 100%                      |
-| 0.9             | 25%                | 100%                      |
+| 0.9             | 28%                | 100%                      |
 | 0.95            | 28%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- choose-action` to save new results and update this guide. The full report, including misses, is in [evals/results/choose-action.json](../../evals/results/choose-action.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/choose-action.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

@@ -1,0 +1,9 @@
+---
+import Site from './Site.astro';
+import { withContents } from '../../pages.mjs';
+
+const article = await Astro.slots.render('default');
+---
+<Site type="TechArticle" {...Astro.props}>
+  <main class="guide-layout" set:html={withContents(article)} />
+</Site>

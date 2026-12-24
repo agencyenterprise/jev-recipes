@@ -93,36 +93,50 @@ The caller owns ordering, whitespace, native structure, dehyphenation, and sourc
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |   112 |      95% |           100% |         52% |
+| `jev-1.14.0` | 2026-12-24 |   112 |     100% |           100% |         51% |
+| `jev-1.16.0` | 2026-12-24 |   112 |      99% |           100% |          3% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current public-dataset measurement; experimental.**
 
-Measured on 112 golden cases against `jev-1.13.0`: **94% accurate** overall.
+Measured on 112 golden cases against `jev-1.13.0`: **95% accurate** overall.
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `4740e3077ceb0727eb06a35d4c4e3c56e01da0c117fbc378b8f7e940b53c9bfa`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `4740e3077ceb0727eb06a35d4c4e3c56e01da0c117fbc378b8f7e940b53c9bfa`.
 
 Scoring revision: 2.
 
-105/112 cases correct; 55 ready, 57 review, 0 failed. Accuracy among ready cases: 100%.
+106/112 cases correct; 54 ready, 58 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 102.5 ms, p95 147.45 ms. Usage: 61304 input tokens and 4690 output tokens across 112 logical requests.
+Latency: p50 68.15 ms, p95 88.9 ms. Usage: 61304 input tokens and 4692 output tokens across 112 logical requests.
 
 Labels: public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/assert.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/child_process.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/crypto.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/diagnostics_channel.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/dns.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/errors.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/process.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/repl.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/timers.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/tls.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/util.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/vm.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/wasi.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license. public-dataset (8 cases): https://raw.githubusercontent.com/nodejs/node/v22.20.0/doc/api/webcrypto.md; source Markdown labels, transformed by build-ingestion-cases.mjs; no independent human review; Node.js MIT license.
 
 These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
 
-95% case-level accuracy interval: 88% to 97%.
+95% case-level accuracy interval: 89% to 98%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
 | --------------- | ------------------ | ------------------------- |
-| 0.5             | 29%                | 99%                       |
+| 0.5             | 30%                | 99%                       |
 | 0.6             | 43%                | 100%                      |
-| 0.7             | 46%                | 100%                      |
-| 0.8             | 51%                | 100%                      |
-| 0.9             | 55%                | 100%                      |
-| 0.95            | 60%                | 100%                      |
+| 0.7             | 47%                | 100%                      |
+| 0.8             | 52%                | 100%                      |
+| 0.9             | 56%                | 100%                      |
+| 0.95            | 59%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- paragraph-boundary` to save new results and update this guide. The full report, including misses, is in [evals/results/paragraph-boundary.json](../../evals/results/paragraph-boundary.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/paragraph-boundary.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

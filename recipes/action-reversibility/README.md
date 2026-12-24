@@ -84,36 +84,50 @@ A result is `ready` when `confidence` meets `minConfidence`. Otherwise it is `re
 
 <!-- BEGIN GENERATED: accuracy -->
 
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    44 |      89% |           100% |         52% |
+| `jev-1.14.0` | 2026-12-24 |    44 |      93% |           100% |         50% |
+| `jev-1.16.0` | 2026-12-24 |    44 |      91% |           100% |         36% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
 **Current measurement; labels unspecified; experimental.**
 
-Measured on 44 golden cases against `jev-1.13.0`: **91% accurate** overall (contested cases 60%, adversarial cases 80%).
+Measured on 44 golden cases against `jev-1.13.0`: **89% accurate** overall (contested cases 60%, adversarial cases 60%).
 
-Recorded 2026-10-04 with package 0.9.12, on the **development** split. Recipe fingerprint: `1725aabfba04f76bbd33199de824e59997c8ab4750feef1ba71b221ff775c4a0`.
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `1725aabfba04f76bbd33199de824e59997c8ab4750feef1ba71b221ff775c4a0`.
 
 Scoring revision: 2.
 
-40/44 cases correct; 20 ready, 24 review, 0 failed. Accuracy among ready cases: 100%.
+39/44 cases correct; 21 ready, 23 review, 0 failed. Accuracy among ready cases: 100%.
 
-Latency: p50 98.33 ms, p95 157.26 ms. Usage: 25554 input tokens and 748 output tokens across 44 logical requests.
+Latency: p50 70.03 ms, p95 85.12 ms. Usage: 25554 input tokens and 748 output tokens across 44 logical requests.
 
 Labels: unspecified (44 cases): Not recorded by the dataset author.
 
 These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
 
-95% case-level accuracy interval: 79% to 96%.
+95% case-level accuracy interval: 76% to 95%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
 | --------------- | ------------------ | ------------------------- |
-| 0.5             | 18%                | 97%                       |
+| 0.5             | 21%                | 97%                       |
 | 0.6             | 25%                | 97%                       |
-| 0.7             | 39%                | 100%                      |
-| 0.8             | 55%                | 100%                      |
-| 0.9             | 61%                | 100%                      |
-| 0.95            | 73%                | 100%                      |
+| 0.7             | 43%                | 100%                      |
+| 0.8             | 52%                | 100%                      |
+| 0.9             | 59%                | 100%                      |
+| 0.95            | 71%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 
-Run `npm run eval -- action-reversibility` to save new results and update this guide. The full report, including misses, is in [evals/results/action-reversibility.json](../../evals/results/action-reversibility.json). Accuracy on your own data may differ.
+See the [full report, including misses](../../evals/results/action-reversibility.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
 
 <!-- END GENERATED: accuracy -->
 

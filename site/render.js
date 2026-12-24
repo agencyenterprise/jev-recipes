@@ -19,7 +19,7 @@ export function renderEvidence(recipe, base = './') {
     ${interval ? `<p>95% case-level interval: ${interval}. Related synthetic cases are correlated.</p>` : ''}
     ${report.acceptance ? `<p class="${report.acceptance.met ? '' : 'warning'}">${escapeHtml(report.acceptance.label)}</p>` : ''}
     <p>${current ? 'This measures the recorded dataset, not general readiness. Label sources: ' + escapeHtml(recipe.evidenceDetails.measurement.provenance.map((item) => item.method + ': ' + item.source).join('; ')) : 'This measurement uses an earlier or unverified recipe or evaluator version. Rerun with the current recipe and evaluator before treating these numbers as current.'}</p>
-    <div class="links"><a href="${base}reports/${recipe.id}.json">Full report and misses</a><a href="https://github.com/agencyenterprise/jev-recipes/tree/main/evals/${recipe.id}">Dataset and labels</a></div></section>`;
+    <div class="links"><a href="${base}reports/${recipe.id}.json">Full report and misses</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/agencyenterprise/jev-recipes/tree/main/evals/${recipe.id}">Dataset and labels</a></div></section>`;
 }
 
 export function evidenceLabel(recipe) {

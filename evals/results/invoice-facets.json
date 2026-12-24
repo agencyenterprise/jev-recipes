@@ -1,0 +1,266 @@
+{
+  "evidence": {
+    "runId": "d90081d0-f7ab-46b0-b41c-72a58b7d2117",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:44:32.627Z",
+    "createdAt": "2026-12-24T00:44:32.627Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "18dd3528e226f4f48949a4f91e256aa3530d5bb6f2687becd525a419a79a6245",
+    "datasetFingerprint": "5e5abf7f92854d690b367565cd9214333a4c8431cfde5c6f068ecc46d5977137",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "invoice-facets",
+  "model": "jev-1.13.0",
+  "models": ["jev-1.13.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 16,
+  "wrong": 0,
+  "ready": 14,
+  "review": 2,
+  "accuracy": 1,
+  "completedAccuracy": 1,
+  "accuracyInterval95": [0.8064, 1],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.7847, 1],
+  "reviewRate": 0.125,
+  "items": 80,
+  "correctItems": 80,
+  "itemAccuracy": 1,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 3,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 11,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 1,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.8064, 1]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0,
+      "readyAccuracy": 1,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.8064, 1]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0,
+      "readyAccuracy": 1,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.8064, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0,
+      "readyAccuracy": 1,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.8064, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0,
+      "readyAccuracy": 1,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.8064, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0,
+      "readyAccuracy": 1,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.8064, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7847, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7847, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.313,
+      "readyAccuracy": 1,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.7412, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.625,
+      "readyAccuracy": 1,
+      "readyCases": 6,
+      "reviewCases": 10,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.6097, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 67.44,
+    "p95": 122.23,
+    "totalCaseTime": 1170.34
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 12499,
+    "output_tokens": 1648,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.13.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"present\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"present\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"present\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"present\",\"labels.statesLineItems.verdict\":\"present\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"present\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"present\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"absent\",\"labels.statesInvoiceNumber.verdict\":\"present\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"present\",\"labels.statesTotals.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"present\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"present\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"present\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"present\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"present\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"present\",\"labels.statesInvoiceNumber.verdict\":\"absent\",\"labels.statesDueDate.verdict\":\"present\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"present\",\"labels.statesInvoiceNumber.verdict\":\"present\",\"labels.statesDueDate.verdict\":\"absent\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"present\",\"labels.statesInvoiceNumber.verdict\":\"present\",\"labels.statesDueDate.verdict\":\"present\",\"labels.statesLineItems.verdict\":\"absent\",\"labels.statesTotals.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesVendor.verdict\":\"present\",\"labels.statesInvoiceNumber.verdict\":\"present\",\"labels.statesDueDate.verdict\":\"present\",\"labels.statesLineItems.verdict\":\"present\",\"labels.statesTotals.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": []
+}

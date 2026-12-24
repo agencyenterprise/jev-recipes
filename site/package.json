@@ -1,0 +1,8 @@
+{
+  "name": "jev-recipes-site",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "astro": "7.5.3"
+  }
+}

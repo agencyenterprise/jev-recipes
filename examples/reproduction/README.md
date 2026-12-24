@@ -1,6 +1,6 @@
 # Reproduce a package problem
 
-Copy this folder into a separate directory, or download these files from GitHub. It installs the published `jev-recipes@0.9.2`; it needs no repository build or API key. Requires Node.js 22.9 or newer.
+Copy this folder into a separate directory, or download these files from GitHub. It installs the published `jev-recipes@0.9.2`; it needs no repository build or API key. Requires Node.js 22.23.4 or newer.
 
 ```sh
 npm ci --ignore-scripts

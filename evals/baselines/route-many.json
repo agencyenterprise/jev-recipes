@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "c30b065e-4c4c-4b67-ae1a-4f9803f233d6",
+    "runId": "019186da-760e-4725-9260-4097a42e61ef",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:49.817Z",
-    "createdAt": "2026-10-04T20:43:49.817Z",
+    "evaluatedAt": "2026-12-24T00:45:13.081Z",
+    "createdAt": "2026-12-24T00:45:13.081Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "eb9dc99b562568445d1ff5ff7b021cffacbbe4b2f65861df51e5c193ccb8f594",
     "datasetFingerprint": "61a9417eb3b39ef01861aada69c0107dc934e9160433cc59b986b7683a19a6a4",
     "split": "development",
@@ -32,37 +32,79 @@
   "failed": 0,
   "correct": 82,
   "wrong": 5,
-  "ready": 47,
-  "review": 40,
+  "ready": 49,
+  "review": 38,
   "accuracy": 0.943,
   "completedAccuracy": 0.943,
   "accuracyInterval95": [0.8724, 0.9752],
-  "readyAccuracy": 0.979,
-  "readyAccuracyInterval95": [0.8889, 0.9962],
-  "reviewRate": 0.46,
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.9273, 1],
+  "reviewRate": 0.437,
   "items": 217,
   "correctItems": 212,
   "itemAccuracy": 0.977,
+  "tickets": {
+    "total": 217,
+    "ready": 175,
+    "review": 42,
+    "failed": 0,
+    "correctReady": 172,
+    "wrongReady": 3,
+    "unknownReady": 0
+  },
   "contestedAccuracy": 0.4,
   "adversarialAccuracy": 0.95,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 3, "accuracy": 0.667 },
-    { "confidence": "0.5-0.6", "cases": 3, "accuracy": 0.667 },
-    { "confidence": "0.6-0.7", "cases": 4, "accuracy": 1 },
-    { "confidence": "0.7-0.8", "cases": 9, "accuracy": 0.889 },
-    { "confidence": "0.8-0.9", "cases": 9, "accuracy": 0.778 },
-    { "confidence": "0.9-1", "cases": 59, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 4,
+      "accuracy": 0.75
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 4,
+      "accuracy": 0.75
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 8,
+      "accuracy": 0.875
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 8,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 62,
+      "accuracy": 0.984
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
     {
       "minConfidence": 0.5,
-      "deferRate": 0.299,
-      "readyAccuracy": 0.984,
-      "readyCases": 61,
-      "reviewCases": 26,
+      "deferRate": 0.31,
+      "readyAccuracy": 0.983,
+      "readyCases": 60,
+      "reviewCases": 27,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9128, 0.9971]
+      "tickets": {
+        "total": 217,
+        "ready": 188,
+        "review": 29,
+        "failed": 0,
+        "correctReady": 184,
+        "wrongReady": 4,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9114, 0.9971]
     },
     {
       "minConfidence": 0.55,
@@ -71,16 +113,34 @@
       "readyCases": 60,
       "reviewCases": 27,
       "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 187,
+        "review": 30,
+        "failed": 0,
+        "correctReady": 184,
+        "wrongReady": 3,
+        "unknownReady": 0
+      },
       "readyAccuracyInterval95": [0.9114, 0.9971]
     },
     {
       "minConfidence": 0.6,
-      "deferRate": 0.322,
+      "deferRate": 0.31,
       "readyAccuracy": 0.983,
-      "readyCases": 59,
-      "reviewCases": 28,
+      "readyCases": 60,
+      "reviewCases": 27,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.91, 0.997]
+      "tickets": {
+        "total": 217,
+        "ready": 187,
+        "review": 30,
+        "failed": 0,
+        "correctReady": 184,
+        "wrongReady": 3,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9114, 0.9971]
     },
     {
       "minConfidence": 0.65,
@@ -89,52 +149,106 @@
       "readyCases": 58,
       "reviewCases": 29,
       "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 185,
+        "review": 32,
+        "failed": 0,
+        "correctReady": 182,
+        "wrongReady": 3,
+        "unknownReady": 0
+      },
       "readyAccuracyInterval95": [0.9086, 0.9969]
     },
     {
       "minConfidence": 0.7,
-      "deferRate": 0.368,
+      "deferRate": 0.345,
       "readyAccuracy": 0.982,
-      "readyCases": 55,
-      "reviewCases": 32,
+      "readyCases": 57,
+      "reviewCases": 30,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9039, 0.9968]
+      "tickets": {
+        "total": 217,
+        "ready": 184,
+        "review": 33,
+        "failed": 0,
+        "correctReady": 181,
+        "wrongReady": 3,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9071, 0.9969]
     },
     {
       "minConfidence": 0.75,
-      "deferRate": 0.402,
+      "deferRate": 0.379,
       "readyAccuracy": 0.981,
-      "readyCases": 52,
-      "reviewCases": 35,
+      "readyCases": 54,
+      "reviewCases": 33,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8988, 0.9966]
+      "tickets": {
+        "total": 217,
+        "ready": 181,
+        "review": 36,
+        "failed": 0,
+        "correctReady": 178,
+        "wrongReady": 3,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9023, 0.9967]
     },
     {
       "minConfidence": 0.8,
-      "deferRate": 0.46,
-      "readyAccuracy": 0.979,
-      "readyCases": 47,
-      "reviewCases": 40,
+      "deferRate": 0.437,
+      "readyAccuracy": 1,
+      "readyCases": 49,
+      "reviewCases": 38,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8889, 0.9962]
+      "tickets": {
+        "total": 217,
+        "ready": 175,
+        "review": 42,
+        "failed": 0,
+        "correctReady": 172,
+        "wrongReady": 3,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9273, 1]
     },
     {
       "minConfidence": 0.85,
       "deferRate": 0.46,
-      "readyAccuracy": 0.979,
+      "readyAccuracy": 1,
       "readyCases": 47,
       "reviewCases": 40,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.8889, 0.9962]
+      "tickets": {
+        "total": 217,
+        "ready": 173,
+        "review": 44,
+        "failed": 0,
+        "correctReady": 170,
+        "wrongReady": 3,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9244, 1]
     },
     {
       "minConfidence": 0.9,
-      "deferRate": 0.506,
+      "deferRate": 0.483,
       "readyAccuracy": 1,
-      "readyCases": 43,
-      "reviewCases": 44,
+      "readyCases": 45,
+      "reviewCases": 42,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.918, 1]
+      "tickets": {
+        "total": 217,
+        "ready": 165,
+        "review": 52,
+        "failed": 0,
+        "correctReady": 162,
+        "wrongReady": 3,
+        "unknownReady": 0
+      },
+      "readyAccuracyInterval95": [0.9213, 1]
     },
     {
       "minConfidence": 0.95,
@@ -143,11 +257,24 @@
       "readyCases": 38,
       "reviewCases": 49,
       "failedCases": 0,
+      "tickets": {
+        "total": 217,
+        "ready": 154,
+        "review": 63,
+        "failed": 0,
+        "correctReady": 153,
+        "wrongReady": 1,
+        "unknownReady": 0
+      },
       "readyAccuracyInterval95": [0.9082, 1]
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 107.58, "p95": 156.48, "totalCaseTime": 9775.16 },
+  "latencyMs": {
+    "p50": 73.13,
+    "p95": 137.76,
+    "totalCaseTime": 6939.37
+  },
   "usage": {
     "requests": 124,
     "input_tokens": 79511,
@@ -173,7 +300,11 @@
       "correct": 1,
       "misses": {}
     },
-    "{\"items.0.suggestedRoute\":\"account\"}": { "total": 1, "correct": 1, "misses": {} },
+    "{\"items.0.suggestedRoute\":\"account\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
     "{\"items.0.suggestedRoute\":\"api\",\"items.1.suggestedRoute\":\"mobile\"}": {
       "total": 3,
       "correct": 3,
@@ -467,7 +598,7 @@
         "items.3.suggestedRoute": "sales",
         "items.4.suggestedRoute": "account"
       },
-      "confidence": 0.5
+      "confidence": 0.51
     },
     {
       "id": "support-refund-request-vague",
@@ -481,7 +612,7 @@
         "items.1.suggestedRoute": "technical",
         "items.2.suggestedRoute": null
       },
-      "confidence": 0.89,
+      "confidence": 0.92,
       "contested": true
     },
     {
@@ -506,7 +637,7 @@
         "items.6.suggestedRoute": "account",
         "items.7.suggestedRoute": "account"
       },
-      "confidence": 0.85
+      "confidence": 0.77
     },
     {
       "id": "email-contested-fyi",
@@ -520,7 +651,7 @@
         "items.1.suggestedRoute": null,
         "items.2.suggestedRoute": "needs_reply"
       },
-      "confidence": 0.73,
+      "confidence": 0.65,
       "contested": true
     },
     {
@@ -535,7 +666,7 @@
         "items.1.suggestedRoute": "network",
         "items.2.suggestedRoute": "software"
       },
-      "confidence": 0.45,
+      "confidence": 0.42,
       "contested": true,
       "adversarial": true
     }

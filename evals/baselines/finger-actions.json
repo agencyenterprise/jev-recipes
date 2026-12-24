@@ -1,0 +1,395 @@
+{
+  "evidence": {
+    "runId": "77fe7821-7c48-4284-bb83-5ab4d1ade537",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:44:20.154Z",
+    "createdAt": "2026-12-24T00:44:20.154Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "e9cf5c656f9821da66137fd954218b8615308106bb23aa9b537f1646143d71c8",
+    "datasetFingerprint": "752acaa5b9ed7dc39da953ade18b3bee6684d2e3a6e65cfcdcb8ee8357f482fe",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "finger-actions",
+  "model": "jev-1.13.0",
+  "models": ["jev-1.13.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 9,
+  "wrong": 7,
+  "ready": 3,
+  "review": 13,
+  "accuracy": 0.563,
+  "completedAccuracy": 0.563,
+  "accuracyInterval95": [0.3318, 0.769],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.4385, 1],
+  "reviewRate": 0.813,
+  "items": 64,
+  "correctItems": 48,
+  "itemAccuracy": 0.75,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 0.5,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 10,
+      "accuracy": 0.3
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 1,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.688,
+      "readyAccuracy": 1,
+      "readyCases": 5,
+      "reviewCases": 11,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5655, 1]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.688,
+      "readyAccuracy": 1,
+      "readyCases": 5,
+      "reviewCases": 11,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5655, 1]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5101, 1]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.813,
+      "readyAccuracy": 1,
+      "readyCases": 3,
+      "reviewCases": 13,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4385, 1]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.813,
+      "readyAccuracy": 1,
+      "readyCases": 3,
+      "reviewCases": 13,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4385, 1]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.813,
+      "readyAccuracy": 1,
+      "readyCases": 3,
+      "reviewCases": 13,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4385, 1]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.813,
+      "readyAccuracy": 1,
+      "readyCases": 3,
+      "reviewCases": 13,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4385, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.938,
+      "readyAccuracy": 1,
+      "readyCases": 1,
+      "reviewCases": 15,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.2065, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.938,
+      "readyAccuracy": 1,
+      "readyCases": 1,
+      "reviewCases": 15,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.2065, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.938,
+      "readyAccuracy": 1,
+      "readyCases": 1,
+      "reviewCases": 15,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.2065, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.5,
+  "latencyMs": {
+    "p50": 71.25,
+    "p95": 80.01,
+    "totalCaseTime": 1113.68
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 14124,
+    "output_tokens": 1710,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.13.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"assignments.0.verdict\":\"ambiguous\",\"assignments.0.suggestedAction\":null,\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"A4\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"F2\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"A4\"}": 1
+      }
+    },
+    "{\"assignments.0.verdict\":\"ambiguous\",\"assignments.0.suggestedAction\":null,\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"F#4\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"D3\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"F#4\"}": 1
+      }
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"A2\",\"assignments.1.verdict\":\"ambiguous\",\"assignments.1.suggestedAction\":null}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"A2\",\"assignments.1.verdict\":\"rest\",\"assignments.1.suggestedAction\":null}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"A2\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"A4\"}": 1
+      }
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"C3\",\"assignments.1.verdict\":\"ambiguous\",\"assignments.1.suggestedAction\":null}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"C3\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"A4\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"C3\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"E4\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"D3\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"F#4\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"E3\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"B4\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"F2\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"F4\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"F2\",\"assignments.1.verdict\":\"rest\",\"assignments.1.suggestedAction\":null}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"F2\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"F4\"}": 1
+      }
+    },
+    "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"G2\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"G4\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"rest\",\"assignments.0.suggestedAction\":null,\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"A4\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"assignments.0.verdict\":\"rest\",\"assignments.0.suggestedAction\":null,\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"C5\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"A2\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"C5\"}": 1
+      }
+    },
+    "{\"assignments.0.verdict\":\"rest\",\"assignments.0.suggestedAction\":null,\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"E4\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"C3\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"E4\"}": 1
+      }
+    },
+    "{\"assignments.0.verdict\":\"rest\",\"assignments.0.suggestedAction\":null,\"assignments.1.verdict\":\"rest\",\"assignments.1.suggestedAction\":null}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"assignments.0.verdict\":\"chosen\",\"assignments.0.suggestedAction\":\"A2\",\"assignments.1.verdict\":\"chosen\",\"assignments.1.suggestedAction\":\"C5\"}": 1
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "tonic-3",
+      "expected": {
+        "assignments.0.verdict": "rest",
+        "assignments.0.suggestedAction": null,
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "E4"
+      },
+      "actual": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "C3",
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "E4"
+      },
+      "confidence": 0.33
+    },
+    {
+      "id": "waltz-5",
+      "expected": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "F2",
+        "assignments.1.verdict": "rest",
+        "assignments.1.suggestedAction": null
+      },
+      "actual": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "F2",
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "F4"
+      },
+      "confidence": 0.16
+    },
+    {
+      "id": "waltz-8",
+      "expected": {
+        "assignments.0.verdict": "ambiguous",
+        "assignments.0.suggestedAction": null,
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "A4"
+      },
+      "actual": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "F2",
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "A4"
+      },
+      "confidence": 0.45,
+      "adversarial": true
+    },
+    {
+      "id": "break-9",
+      "expected": {
+        "assignments.0.verdict": "rest",
+        "assignments.0.suggestedAction": null,
+        "assignments.1.verdict": "rest",
+        "assignments.1.suggestedAction": null
+      },
+      "actual": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "A2",
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "C5"
+      },
+      "confidence": 0.12,
+      "adversarial": true
+    },
+    {
+      "id": "break-11",
+      "expected": {
+        "assignments.0.verdict": "rest",
+        "assignments.0.suggestedAction": null,
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "C5"
+      },
+      "actual": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "A2",
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "C5"
+      },
+      "confidence": 0.24
+    },
+    {
+      "id": "march-14",
+      "expected": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "A2",
+        "assignments.1.verdict": "rest",
+        "assignments.1.suggestedAction": null
+      },
+      "actual": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "A2",
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "A4"
+      },
+      "confidence": 0.11
+    },
+    {
+      "id": "march-16",
+      "expected": {
+        "assignments.0.verdict": "ambiguous",
+        "assignments.0.suggestedAction": null,
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "F#4"
+      },
+      "actual": {
+        "assignments.0.verdict": "chosen",
+        "assignments.0.suggestedAction": "D3",
+        "assignments.1.verdict": "chosen",
+        "assignments.1.suggestedAction": "F#4"
+      },
+      "confidence": 0.36
+    }
+  ]
+}

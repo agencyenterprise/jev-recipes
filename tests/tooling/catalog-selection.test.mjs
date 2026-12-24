@@ -31,6 +31,17 @@ for (const outcome of ['success', 'failure']) {
   }
 }
 
+test('selecting a recipe cancels the pending preview and marks only that row', async () => {
+  const { selectRecipe, requests, pendingPreview, rows } = await createSelectionScenario();
+  const selection = selectRecipe('verify');
+  requests.verify.resolve({ id: 'verify' });
+  await selection;
+
+  assert.equal(pendingPreview.cancelled, true);
+  assert.equal(rows.route['aria-pressed'], 'false');
+  assert.equal(rows.verify['aria-pressed'], 'true');
+});
+
 test('the current selection still reports a failed request and clears its loading state', async () => {
   const { selectRecipe, inspector, requests } = await createSelectionScenario();
   const selection = selectRecipe('route');
@@ -49,6 +60,8 @@ async function createSelectionScenario() {
   );
   assert.ok(selectRecipe, 'The catalog must define selectRecipe.');
   const requests = { route: Promise.withResolvers(), verify: Promise.withResolvers() };
+  const pendingPreview = { cancelled: false };
+  const rows = { route: recipeRow('route'), verify: recipeRow('verify') };
   const inspector = {
     textContent: '',
     busy: false,
@@ -62,13 +75,31 @@ async function createSelectionScenario() {
   const select = runInNewContext(`${selectRecipe.getText(parsed)}\nselectRecipe`, {
     selectionRequest: 0,
     selectedId: null,
+    previewTimer: pendingPreview,
+    clearTimeout(timer) {
+      if (timer === pendingPreview) pendingPreview.cancelled = true;
+    },
     recipes: [{ id: 'route' }, { id: 'verify' }],
     inspector,
-    renderResults() {},
+    results: {
+      querySelectorAll(selector) {
+        assert.equal(selector, '[data-recipe]');
+        return Object.values(rows);
+      },
+    },
     readDetails: (id) => requests[id].promise,
     renderInspector: (recipe) => {
       inspector.textContent = recipe.id;
     },
   });
-  return { selectRecipe: select, inspector, requests };
+  return { selectRecipe: select, inspector, requests, pendingPreview, rows };
+}
+
+function recipeRow(recipe) {
+  return {
+    dataset: { recipe },
+    setAttribute(name, value) {
+      this[name] = value;
+    },
+  };
 }

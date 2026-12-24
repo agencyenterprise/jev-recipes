@@ -99,6 +99,57 @@ These cases document the intended decision policy. They are not live model evalu
 | Each task explicitly requires the other task's completed output before starting. | `cyclic`              |
 | Two tasks are mentioned without enough information about their prerequisites.    | `unclear`             |
 
+## Measured accuracy
+
+<!-- BEGIN GENERATED: accuracy -->
+
+### Development benchmarks
+
+Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
+
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      94% |           100% |         31% |
+| `jev-1.14.0` | 2026-12-24 |    16 |      94% |           100% |         31% |
+| `jev-1.16.0` | 2026-12-24 |    16 |      94% |           100% |         25% |
+
+[Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
+
+### Detailed report
+
+**Current synthetic measurement; experimental.**
+
+Measured on 16 golden cases against `jev-1.13.0`: **94% accurate** overall (contested cases 100%, adversarial cases 80%).
+
+Recorded 2026-12-24 with package 0.9.17, on the **development** split. Recipe fingerprint: `d80dd1ea48078bdabd8e465acd1f1ee31d0a1d0c507619d6e69546774011b6eb`.
+
+Scoring revision: 2.
+
+15/16 cases correct; 11 ready, 5 review, 0 failed. Accuracy among ready cases: 100%.
+
+Latency: p50 67.56 ms, p95 77.62 ms. Usage: 9715 input tokens and 987 output tokens across 16 logical requests.
+
+Labels: author-synthetic (16 cases): AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.
+
+These authored cases are not independent human validation. Related variants are correlated; case-level confidence intervals can overstate independent evidence.
+
+95% case-level accuracy interval: 72% to 99%.
+
+| `minConfidence` | Deferred to review | Accuracy of ready results |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 25%                | 92%                       |
+| 0.6             | 25%                | 92%                       |
+| 0.7             | 25%                | 92%                       |
+| 0.8             | 31%                | 100%                      |
+| 0.9             | 38%                | 100%                      |
+| 0.95            | 44%                | 100%                      |
+
+The lowest threshold reaching 95% accuracy on ready results is 0.75.
+
+See the [full report, including misses](../../evals/results/task-dependency.json) and [how to refresh the measurement](../../docs/evaluation.md#refresh-development-results). Accuracy on your own data may differ.
+
+<!-- END GENERATED: accuracy -->
+
 ## Reuse
 
 This checks a necessary execution order between two tasks. It does not check completion, pick a tool, or select the next task.

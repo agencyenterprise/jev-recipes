@@ -1,0 +1,271 @@
+{
+  "evidence": {
+    "runId": "33255e73-2092-4bcc-aab9-1235358860c2",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:49:02.990Z",
+    "createdAt": "2026-12-24T00:49:02.990Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "93bdfb3b2f15a833749518a1e75919f810446f7f0ad87f816af1e3542ad06d32",
+    "datasetFingerprint": "5715e75692816b0caa731d7dc934a8257f6773b0e1a5b71a8dd29cce0d632363",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "evidence-conflict",
+  "model": "jev-1.14.0",
+  "models": ["jev-1.14.0"],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 10,
+  "wrong": 6,
+  "ready": 8,
+  "review": 8,
+  "accuracy": 0.625,
+  "completedAccuracy": 0.625,
+  "accuracyInterval95": [0.3864, 0.8152],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [0.6756, 1],
+  "reviewRate": 0.5,
+  "contestedAccuracy": 0,
+  "adversarialAccuracy": 0.8,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 4,
+      "accuracy": 0.25
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 2,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 1,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 4,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 4,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0.25,
+      "readyAccuracy": 0.75,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4677, 0.9111]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.25,
+      "readyAccuracy": 0.75,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.4677, 0.9111]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.375,
+      "readyAccuracy": 0.9,
+      "readyCases": 10,
+      "reviewCases": 6,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5958, 0.9821]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.438,
+      "readyAccuracy": 0.889,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.565, 0.9801]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.438,
+      "readyAccuracy": 0.889,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.565, 0.9801]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.438,
+      "readyAccuracy": 0.889,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.565, 0.9801]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.5,
+      "readyAccuracy": 1,
+      "readyCases": 8,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.6756, 1]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.5,
+      "readyAccuracy": 1,
+      "readyCases": 8,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.6756, 1]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5101, 1]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.75,
+      "readyAccuracy": 1,
+      "readyCases": 4,
+      "reviewCases": 12,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [0.5101, 1]
+    }
+  ],
+  "suggestedMinConfidence": 0.8,
+  "latencyMs": {
+    "p50": 67.99,
+    "p95": 108.92,
+    "totalCaseTime": 1127.86
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 7978,
+    "output_tokens": 796,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": ["jev-1.14.0"]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"verdict\":\"compatible\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"verdict\":\"conflicting\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"verdict\":\"different_scope\"}": {
+      "total": 4,
+      "correct": 2,
+      "misses": {
+        "{\"verdict\":\"compatible\"}": 2
+      }
+    },
+    "{\"verdict\":\"unclear\"}": {
+      "total": 4,
+      "correct": 0,
+      "misses": {
+        "{\"verdict\":\"compatible\"}": 3,
+        "{\"verdict\":\"conflicting\"}": 1
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "followup-unknown-recipient",
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "compatible"
+      },
+      "confidence": 0.56
+    },
+    {
+      "id": "build-unknown-attempt",
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "conflicting"
+      },
+      "confidence": 0.2
+    },
+    {
+      "id": "build-earlier-failure",
+      "expected": {
+        "verdict": "different_scope"
+      },
+      "actual": {
+        "verdict": "compatible"
+      },
+      "confidence": 0.79
+    },
+    {
+      "id": "poster-informal-assent",
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "compatible"
+      },
+      "confidence": 0.25,
+      "contested": true
+    },
+    {
+      "id": "import-preview-versus-live",
+      "expected": {
+        "verdict": "different_scope"
+      },
+      "actual": {
+        "verdict": "compatible"
+      },
+      "confidence": 0.31,
+      "adversarial": true
+    },
+    {
+      "id": "studio-rate-undated",
+      "expected": {
+        "verdict": "unclear"
+      },
+      "actual": {
+        "verdict": "compatible"
+      },
+      "confidence": 0.56
+    }
+  ]
+}

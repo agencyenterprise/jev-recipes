@@ -1,11 +1,11 @@
 {
   "evidence": {
-    "runId": "51504066-0301-4b9b-9bb5-3326fd703710",
+    "runId": "77abf310-2c6b-41d1-bcd0-3b5d89ed4476",
     "sourceMode": "live",
-    "evaluatedAt": "2026-10-04T20:43:41.765Z",
-    "createdAt": "2026-10-04T20:43:41.765Z",
+    "evaluatedAt": "2026-12-24T00:45:04.133Z",
+    "createdAt": "2026-12-24T00:45:04.133Z",
     "scoringRevision": 2,
-    "packageVersion": "0.9.12",
+    "packageVersion": "0.9.17",
     "recipeFingerprint": "accce497113821fcd870e3ebd3806c7cbe214d13e3a6ca96544043ab52b168b6",
     "datasetFingerprint": "82349d5da9900695fefdfcc826e15db6ec5246fdd6fcf792a65719d86b870aeb",
     "split": "development",
@@ -38,12 +38,36 @@
   "contestedAccuracy": null,
   "adversarialAccuracy": 1,
   "calibration": [
-    { "confidence": "0-0.5", "cases": 0, "accuracy": null },
-    { "confidence": "0.5-0.6", "cases": 0, "accuracy": null },
-    { "confidence": "0.6-0.7", "cases": 0, "accuracy": null },
-    { "confidence": "0.7-0.8", "cases": 0, "accuracy": null },
-    { "confidence": "0.8-0.9", "cases": 2, "accuracy": 1 },
-    { "confidence": "0.9-1", "cases": 58, "accuracy": 1 }
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 58,
+      "accuracy": 1
+    }
   ],
   "thresholdEvaluation": "recipe-replay",
   "thresholds": [
@@ -130,16 +154,20 @@
     },
     {
       "minConfidence": 0.95,
-      "deferRate": 0.067,
+      "deferRate": 0.05,
       "readyAccuracy": 1,
-      "readyCases": 56,
-      "reviewCases": 4,
+      "readyCases": 57,
+      "reviewCases": 3,
       "failedCases": 0,
-      "readyAccuracyInterval95": [0.9358, 1]
+      "readyAccuracyInterval95": [0.9369, 1]
     }
   ],
   "suggestedMinConfidence": 0.5,
-  "latencyMs": { "p50": 96.28, "p95": 157.98, "totalCaseTime": 6411.09 },
+  "latencyMs": {
+    "p50": 69.62,
+    "p95": 91.8,
+    "totalCaseTime": 4362.11
+  },
   "usage": {
     "requests": 60,
     "input_tokens": 26798,
@@ -150,8 +178,16 @@
   },
   "cost": null,
   "confusion": {
-    "{\"verdict\":\"no_reply_needed\"}": { "total": 30, "correct": 30, "misses": {} },
-    "{\"verdict\":\"reply_needed\"}": { "total": 30, "correct": 30, "misses": {} }
+    "{\"verdict\":\"no_reply_needed\"}": {
+      "total": 30,
+      "correct": 30,
+      "misses": {}
+    },
+    "{\"verdict\":\"reply_needed\"}": {
+      "total": 30,
+      "correct": 30,
+      "misses": {}
+    }
   },
   "failures": []
 }

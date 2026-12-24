@@ -15,8 +15,7 @@ import { convertArrayToReadableStream, MockLanguageModelV3 } from 'ai/test';
 import type { ToolExecutionOptions } from 'ai';
 import { validate } from '@cfworker/json-schema';
 import { guardTools as guardLangchain } from '../../adapters/langchain/index.js';
-import { guardTools as guardAi } from '../../adapters/ai-sdk/index.js';
-import type { BlockedToolOutput } from '../../adapters/shared.js';
+import { guardTools as guardAi, type BlockedToolOutput } from '../../adapters/ai-sdk/index.js';
 import { createJevClient } from '../recipe/helpers/jev.js';
 import { gateAnswers } from './helpers.js';
 
