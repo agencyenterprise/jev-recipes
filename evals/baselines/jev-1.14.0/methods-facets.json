@@ -1,0 +1,312 @@
+{
+  "evidence": {
+    "runId": "69bf89a0-f376-43b3-89fc-157a5e6b7ed5",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:49:29.862Z",
+    "createdAt": "2026-12-24T00:49:29.862Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "dfb791f5be5ba44a31977d45c46e1bb2605e219c503efbe276c0e7c9eb2cb740",
+    "datasetFingerprint": "5b41b6b794b8ddd73c59a460ef90747b813ced6dd5e04f621d95cb11c1e14209",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "methods-facets",
+  "model": "jev-1.14.0",
+  "models": [
+    "jev-1.14.0"
+  ],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 15,
+  "wrong": 1,
+  "ready": 15,
+  "review": 1,
+  "accuracy": 0.938,
+  "completedAccuracy": 0.938,
+  "accuracyInterval95": [
+    0.7167,
+    0.9889
+  ],
+  "readyAccuracy": 1,
+  "readyAccuracyInterval95": [
+    0.7961,
+    1
+  ],
+  "reviewRate": 0.063,
+  "items": 80,
+  "correctItems": 79,
+  "itemAccuracy": 0.988,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 1,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 13,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.938,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7167,
+        0.9889
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0,
+      "readyAccuracy": 0.938,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7167,
+        0.9889
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0,
+      "readyAccuracy": 0.938,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7167,
+        0.9889
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0,
+      "readyAccuracy": 0.938,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7167,
+        0.9889
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.063,
+      "readyAccuracy": 1,
+      "readyCases": 15,
+      "reviewCases": 1,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7961,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.125,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7847,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.188,
+      "readyAccuracy": 1,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7719,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.438,
+      "readyAccuracy": 1,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7009,
+        1
+      ]
+    }
+  ],
+  "suggestedMinConfidence": 0.7,
+  "latencyMs": {
+    "p50": 66.93,
+    "p95": 87.27,
+    "totalCaseTime": 1105.53
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 13665,
+    "output_tokens": 1728,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.14.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.statesSampleSize.verdict\":\"absent\",\"labels.statesDataSource.verdict\":\"absent\",\"labels.statesAnalysisMethod.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"absent\",\"labels.statesDataSource.verdict\":\"absent\",\"labels.statesAnalysisMethod.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"present\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"absent\",\"labels.statesDataSource.verdict\":\"absent\",\"labels.statesAnalysisMethod.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"absent\",\"labels.statesDataSource.verdict\":\"present\",\"labels.statesAnalysisMethod.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"absent\",\"labels.statesDataSource.verdict\":\"present\",\"labels.statesAnalysisMethod.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"present\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"absent\",\"labels.statesDataSource.verdict\":\"present\",\"labels.statesAnalysisMethod.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"present\",\"labels.statesDataSource.verdict\":\"absent\",\"labels.statesAnalysisMethod.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"present\",\"labels.statesDataSource.verdict\":\"absent\",\"labels.statesAnalysisMethod.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"present\",\"labels.statesDataSource.verdict\":\"absent\",\"labels.statesAnalysisMethod.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"present\",\"labels.statesDataSource.verdict\":\"present\",\"labels.statesAnalysisMethod.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"present\",\"labels.statesDataSource.verdict\":\"present\",\"labels.statesAnalysisMethod.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.statesPreregistration.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"present\",\"labels.statesDataSource.verdict\":\"present\",\"labels.statesAnalysisMethod.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.statesPreregistration.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.statesSampleSize.verdict\":\"present\",\"labels.statesDataSource.verdict\":\"present\",\"labels.statesAnalysisMethod.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.statesPreregistration.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.statesSampleSize.verdict\":\"present\",\"labels.statesDataSource.verdict\":\"absent\",\"labels.statesAnalysisMethod.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.statesPreregistration.verdict\":\"present\"}": 1
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "commuting-protocol",
+      "expected": {
+        "labels.statesSampleSize.verdict": "present",
+        "labels.statesDataSource.verdict": "present",
+        "labels.statesAnalysisMethod.verdict": "present",
+        "labels.statesLimitations.verdict": "present",
+        "labels.statesPreregistration.verdict": "present"
+      },
+      "actual": {
+        "labels.statesSampleSize.verdict": "present",
+        "labels.statesDataSource.verdict": "absent",
+        "labels.statesAnalysisMethod.verdict": "present",
+        "labels.statesLimitations.verdict": "present",
+        "labels.statesPreregistration.verdict": "present"
+      },
+      "confidence": 0.65
+    }
+  ]
+}

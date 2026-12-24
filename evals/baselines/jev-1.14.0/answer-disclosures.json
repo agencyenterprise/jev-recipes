@@ -1,0 +1,383 @@
+{
+  "evidence": {
+    "runId": "26b52934-bb7a-45fa-9453-e2d23c806197",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:48:27.762Z",
+    "createdAt": "2026-12-24T00:48:27.762Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "f1f829fff32f0decdab656eee1af9c49fa4ea50a4cf130cec59197e10e4c0dda",
+    "datasetFingerprint": "2c51596c0f5375f435e06760846674b8a1da89d08ef6ac05c64e14c53edf86e5",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.",
+        "cases": 16
+      }
+    ]
+  },
+  "recipe": "answer-disclosures",
+  "model": "jev-1.14.0",
+  "models": [
+    "jev-1.14.0"
+  ],
+  "cases": 16,
+  "completed": 16,
+  "failed": 0,
+  "correct": 11,
+  "wrong": 5,
+  "ready": 9,
+  "review": 7,
+  "accuracy": 0.688,
+  "completedAccuracy": 0.688,
+  "accuracyInterval95": [
+    0.444,
+    0.8584
+  ],
+  "readyAccuracy": 0.889,
+  "readyAccuracyInterval95": [
+    0.565,
+    0.9801
+  ],
+  "reviewRate": 0.438,
+  "items": 64,
+  "correctItems": 57,
+  "itemAccuracy": 0.891,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 0.667,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 3,
+      "accuracy": 0.333
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 2,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 7,
+      "accuracy": 0.857
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.688,
+      "readyCases": 16,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.444,
+        0.8584
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.125,
+      "readyAccuracy": 0.714,
+      "readyCases": 14,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.4535,
+        0.8828
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.188,
+      "readyAccuracy": 0.769,
+      "readyCases": 13,
+      "reviewCases": 3,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.4974,
+        0.9182
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.25,
+      "readyAccuracy": 0.75,
+      "readyCases": 12,
+      "reviewCases": 4,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.4677,
+        0.9111
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.313,
+      "readyAccuracy": 0.727,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.4344,
+        0.9025
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.313,
+      "readyAccuracy": 0.727,
+      "readyCases": 11,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.4344,
+        0.9025
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.438,
+      "readyAccuracy": 0.889,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.565,
+        0.9801
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.438,
+      "readyAccuracy": 0.889,
+      "readyCases": 9,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.565,
+        0.9801
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.563,
+      "readyAccuracy": 0.857,
+      "readyCases": 7,
+      "reviewCases": 9,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.4869,
+        0.9743
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.875,
+      "readyAccuracy": 1,
+      "readyCases": 2,
+      "reviewCases": 14,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.3424,
+        1
+      ]
+    }
+  ],
+  "suggestedMinConfidence": 0.95,
+  "latencyMs": {
+    "p50": 72.98,
+    "p95": 123.77,
+    "totalCaseTime": 1231.18
+  },
+  "usage": {
+    "requests": 16,
+    "input_tokens": 10456,
+    "output_tokens": 1360,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.14.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.statesUncertainty.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"absent\"}": {
+      "total": 4,
+      "correct": 3,
+      "misses": {
+        "{\"labels.statesUncertainty.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"absent\"}": 1
+      }
+    },
+    "{\"labels.statesUncertainty.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.statesUncertainty.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesUncertainty.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.statesUncertainty.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesUncertainty.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesUncertainty.verdict\":\"absent\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"absent\"}": 1
+      }
+    },
+    "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"absent\"}": 1
+      }
+    },
+    "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"absent\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"absent\",\"labels.statesAssumptions.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.statesUncertainty.verdict\":\"present\",\"labels.statesLimitations.verdict\":\"present\",\"labels.citesSources.verdict\":\"present\",\"labels.statesAssumptions.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "board-vote-minutes",
+      "expected": {
+        "labels.statesUncertainty.verdict": "absent",
+        "labels.statesLimitations.verdict": "present",
+        "labels.citesSources.verdict": "present",
+        "labels.statesAssumptions.verdict": "absent"
+      },
+      "actual": {
+        "labels.statesUncertainty.verdict": "present",
+        "labels.statesLimitations.verdict": "present",
+        "labels.citesSources.verdict": "present",
+        "labels.statesAssumptions.verdict": "absent"
+      },
+      "confidence": 0.78
+    },
+    {
+      "id": "board-vote-speaker",
+      "expected": {
+        "labels.statesUncertainty.verdict": "present",
+        "labels.statesLimitations.verdict": "absent",
+        "labels.citesSources.verdict": "present",
+        "labels.statesAssumptions.verdict": "absent"
+      },
+      "actual": {
+        "labels.statesUncertainty.verdict": "present",
+        "labels.statesLimitations.verdict": "present",
+        "labels.citesSources.verdict": "present",
+        "labels.statesAssumptions.verdict": "absent"
+      },
+      "confidence": 0.57
+    },
+    {
+      "id": "board-vote-motion",
+      "expected": {
+        "labels.statesUncertainty.verdict": "absent",
+        "labels.statesLimitations.verdict": "absent",
+        "labels.citesSources.verdict": "absent",
+        "labels.statesAssumptions.verdict": "present"
+      },
+      "actual": {
+        "labels.statesUncertainty.verdict": "present",
+        "labels.statesLimitations.verdict": "present",
+        "labels.citesSources.verdict": "absent",
+        "labels.statesAssumptions.verdict": "present"
+      },
+      "confidence": 0.53
+    },
+    {
+      "id": "print-layout-guide",
+      "expected": {
+        "labels.statesUncertainty.verdict": "absent",
+        "labels.statesLimitations.verdict": "absent",
+        "labels.citesSources.verdict": "present",
+        "labels.statesAssumptions.verdict": "present"
+      },
+      "actual": {
+        "labels.statesUncertainty.verdict": "present",
+        "labels.statesLimitations.verdict": "present",
+        "labels.citesSources.verdict": "present",
+        "labels.statesAssumptions.verdict": "present"
+      },
+      "confidence": 0.76
+    },
+    {
+      "id": "print-layout-physical",
+      "expected": {
+        "labels.statesUncertainty.verdict": "absent",
+        "labels.statesLimitations.verdict": "absent",
+        "labels.citesSources.verdict": "absent",
+        "labels.statesAssumptions.verdict": "absent"
+      },
+      "actual": {
+        "labels.statesUncertainty.verdict": "absent",
+        "labels.statesLimitations.verdict": "present",
+        "labels.citesSources.verdict": "absent",
+        "labels.statesAssumptions.verdict": "absent"
+      },
+      "confidence": 0.92,
+      "adversarial": true
+    }
+  ]
+}

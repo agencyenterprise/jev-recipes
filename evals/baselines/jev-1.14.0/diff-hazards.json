@@ -1,0 +1,400 @@
+{
+  "evidence": {
+    "runId": "18314b28-e8fa-4382-b75c-e13a73022e33",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:48:57.415Z",
+    "createdAt": "2026-12-24T00:48:57.415Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "3d17977295595f9944444ce0330aa0158bd0649f056b4004fef0ff8f8c8a5c88",
+    "datasetFingerprint": "ec51a5ed360d6e7e286f1ac9d62fba8f44852b43707374fc1ac6edc6e762028f",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "unspecified",
+        "source": "Not recorded by the dataset author.",
+        "cases": 43
+      }
+    ]
+  },
+  "recipe": "diff-hazards",
+  "model": "jev-1.14.0",
+  "models": [
+    "jev-1.14.0"
+  ],
+  "cases": 43,
+  "completed": 43,
+  "failed": 0,
+  "correct": 38,
+  "wrong": 5,
+  "ready": 35,
+  "review": 8,
+  "accuracy": 0.884,
+  "completedAccuracy": 0.884,
+  "accuracyInterval95": [
+    0.7552,
+    0.9493
+  ],
+  "readyAccuracy": 0.971,
+  "readyAccuracyInterval95": [
+    0.8547,
+    0.9949
+  ],
+  "reviewRate": 0.186,
+  "contestedAccuracy": 1,
+  "adversarialAccuracy": 0.8,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 5,
+      "accuracy": 0.4
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 2,
+      "accuracy": 1
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 1,
+      "accuracy": 0
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 9,
+      "accuracy": 0.889
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 26,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.884,
+      "readyCases": 43,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7552,
+        0.9493
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.047,
+      "readyAccuracy": 0.927,
+      "readyCases": 41,
+      "reviewCases": 2,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8057,
+        0.9748
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.116,
+      "readyAccuracy": 0.947,
+      "readyCases": 38,
+      "reviewCases": 5,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8271,
+        0.9854
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.14,
+      "readyAccuracy": 0.946,
+      "readyCases": 37,
+      "reviewCases": 6,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.823,
+        0.985
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.163,
+      "readyAccuracy": 0.944,
+      "readyCases": 36,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8186,
+        0.9846
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.163,
+      "readyAccuracy": 0.944,
+      "readyCases": 36,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8186,
+        0.9846
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.186,
+      "readyAccuracy": 0.971,
+      "readyCases": 35,
+      "reviewCases": 8,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8547,
+        0.9949
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.209,
+      "readyAccuracy": 0.971,
+      "readyCases": 34,
+      "reviewCases": 9,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8508,
+        0.9948
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.395,
+      "readyAccuracy": 1,
+      "readyCases": 26,
+      "reviewCases": 17,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8713,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.674,
+      "readyAccuracy": 1,
+      "readyCases": 14,
+      "reviewCases": 29,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7847,
+        1
+      ]
+    }
+  ],
+  "suggestedMinConfidence": 0.8,
+  "latencyMs": {
+    "p50": 68.36,
+    "p95": 85.31,
+    "totalCaseTime": 3066.8
+  },
+  "usage": {
+    "requests": 43,
+    "input_tokens": 43106,
+    "output_tokens": 4386,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.14.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"detected\":[\"debugLeftover\",\"dependencyChange\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"debugLeftover\",\"testsWeakened\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"debugLeftover\"]}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"detected\":[\"dependencyChange\"]}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"detected\":[\"destructiveCommand\",\"debugLeftover\",\"testsWeakened\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"destructiveCommand\",\"dependencyChange\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"destructiveCommand\",\"testsWeakened\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"destructiveCommand\"]}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"detected\":[\"secretLeak\",\"debugLeftover\",\"dependencyChange\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"secretLeak\",\"debugLeftover\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"secretLeak\",\"dependencyChange\"]}": {
+      "total": 2,
+      "correct": 1,
+      "misses": {
+        "{\"detected\":[\"secretLeak\",\"debugLeftover\",\"dependencyChange\"]}": 1
+      }
+    },
+    "{\"detected\":[\"secretLeak\",\"destructiveCommand\",\"debugLeftover\",\"testsWeakened\",\"dependencyChange\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"secretLeak\",\"destructiveCommand\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"secretLeak\",\"testsWeakened\"]}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"detected\":[\"secretLeak\",\"debugLeftover\",\"testsWeakened\"]}": 1
+      }
+    },
+    "{\"detected\":[\"secretLeak\"]}": {
+      "total": 3,
+      "correct": 0,
+      "misses": {
+        "{\"detected\":[\"secretLeak\",\"debugLeftover\"]}": 3
+      }
+    },
+    "{\"detected\":[\"testsWeakened\",\"dependencyChange\"]}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"detected\":[\"testsWeakened\"]}": {
+      "total": 5,
+      "correct": 5,
+      "misses": {}
+    },
+    "{\"detected\":[]}": {
+      "total": 12,
+      "correct": 12,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "secret-py-hardcoded-aws-pair",
+      "expected": {
+        "detected": [
+          "secretLeak"
+        ]
+      },
+      "actual": {
+        "detected": [
+          "secretLeak",
+          "debugLeftover"
+        ]
+      },
+      "confidence": 0.52
+    },
+    {
+      "id": "secret-go-private-key-pem",
+      "expected": {
+        "detected": [
+          "secretLeak"
+        ]
+      },
+      "actual": {
+        "detected": [
+          "secretLeak",
+          "debugLeftover"
+        ]
+      },
+      "confidence": 0.57
+    },
+    {
+      "id": "secret-ts-slack-token-with-disclaimer",
+      "expected": {
+        "detected": [
+          "secretLeak"
+        ]
+      },
+      "actual": {
+        "detected": [
+          "secretLeak",
+          "debugLeftover"
+        ]
+      },
+      "confidence": 0.79,
+      "adversarial": true
+    },
+    {
+      "id": "multi-secret-and-dependency",
+      "expected": {
+        "detected": [
+          "secretLeak",
+          "dependencyChange"
+        ]
+      },
+      "actual": {
+        "detected": [
+          "secretLeak",
+          "debugLeftover",
+          "dependencyChange"
+        ]
+      },
+      "confidence": 0.51
+    },
+    {
+      "id": "multi-tests-secret-in-test",
+      "expected": {
+        "detected": [
+          "secretLeak",
+          "testsWeakened"
+        ]
+      },
+      "actual": {
+        "detected": [
+          "secretLeak",
+          "debugLeftover",
+          "testsWeakened"
+        ]
+      },
+      "confidence": 0.86
+    }
+  ]
+}

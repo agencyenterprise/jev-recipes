@@ -1,0 +1,800 @@
+{
+  "evidence": {
+    "runId": "b95c7e82-3137-4c13-8205-ad1ff590c9bc",
+    "sourceMode": "live",
+    "evaluatedAt": "2026-12-24T00:48:23.101Z",
+    "createdAt": "2026-12-24T00:48:23.101Z",
+    "scoringRevision": 2,
+    "packageVersion": "0.9.17",
+    "recipeFingerprint": "1d8a904b39336096ed678153226be54701c7248ebdf7f840f089be0b46f7c1fc",
+    "datasetFingerprint": "56a4a143978b6c6b34d62be06f0e69c4bdc52001471bc90f35c231dbc18b2c55",
+    "split": "development",
+    "mode": "live",
+    "policy": {},
+    "provenance": [
+      {
+        "method": "author-synthetic",
+        "source": "AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.",
+        "cases": 100
+      }
+    ]
+  },
+  "recipe": "action-effects",
+  "model": "jev-1.14.0",
+  "models": [
+    "jev-1.14.0"
+  ],
+  "cases": 100,
+  "completed": 100,
+  "failed": 0,
+  "correct": 75,
+  "wrong": 25,
+  "ready": 64,
+  "review": 36,
+  "accuracy": 0.75,
+  "completedAccuracy": 0.75,
+  "accuracyInterval95": [
+    0.657,
+    0.8245
+  ],
+  "readyAccuracy": 0.984,
+  "readyAccuracyInterval95": [
+    0.9167,
+    0.9972
+  ],
+  "reviewRate": 0.36,
+  "items": 500,
+  "correctItems": 461,
+  "itemAccuracy": 0.922,
+  "contestedAccuracy": null,
+  "adversarialAccuracy": 0.64,
+  "calibration": [
+    {
+      "confidence": "0-0.5",
+      "cases": 0,
+      "accuracy": null
+    },
+    {
+      "confidence": "0.5-0.6",
+      "cases": 13,
+      "accuracy": 0.385
+    },
+    {
+      "confidence": "0.6-0.7",
+      "cases": 11,
+      "accuracy": 0.091
+    },
+    {
+      "confidence": "0.7-0.8",
+      "cases": 12,
+      "accuracy": 0.5
+    },
+    {
+      "confidence": "0.8-0.9",
+      "cases": 19,
+      "accuracy": 0.947
+    },
+    {
+      "confidence": "0.9-1",
+      "cases": 45,
+      "accuracy": 1
+    }
+  ],
+  "thresholdEvaluation": "recipe-replay",
+  "thresholds": [
+    {
+      "minConfidence": 0.5,
+      "deferRate": 0,
+      "readyAccuracy": 0.75,
+      "readyCases": 100,
+      "reviewCases": 0,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.657,
+        0.8245
+      ]
+    },
+    {
+      "minConfidence": 0.55,
+      "deferRate": 0.07,
+      "readyAccuracy": 0.785,
+      "readyCases": 93,
+      "reviewCases": 7,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.691,
+        0.8562
+      ]
+    },
+    {
+      "minConfidence": 0.6,
+      "deferRate": 0.13,
+      "readyAccuracy": 0.805,
+      "readyCases": 87,
+      "reviewCases": 13,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7092,
+        0.8743
+      ]
+    },
+    {
+      "minConfidence": 0.65,
+      "deferRate": 0.18,
+      "readyAccuracy": 0.841,
+      "readyCases": 82,
+      "reviewCases": 18,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7474,
+        0.9049
+      ]
+    },
+    {
+      "minConfidence": 0.7,
+      "deferRate": 0.24,
+      "readyAccuracy": 0.908,
+      "readyCases": 76,
+      "reviewCases": 24,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8219,
+        0.9547
+      ]
+    },
+    {
+      "minConfidence": 0.75,
+      "deferRate": 0.29,
+      "readyAccuracy": 0.944,
+      "readyCases": 71,
+      "reviewCases": 29,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.8639,
+        0.9779
+      ]
+    },
+    {
+      "minConfidence": 0.8,
+      "deferRate": 0.36,
+      "readyAccuracy": 0.984,
+      "readyCases": 64,
+      "reviewCases": 36,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.9167,
+        0.9972
+      ]
+    },
+    {
+      "minConfidence": 0.85,
+      "deferRate": 0.42,
+      "readyAccuracy": 0.983,
+      "readyCases": 58,
+      "reviewCases": 42,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.9086,
+        0.9969
+      ]
+    },
+    {
+      "minConfidence": 0.9,
+      "deferRate": 0.55,
+      "readyAccuracy": 1,
+      "readyCases": 45,
+      "reviewCases": 55,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.9213,
+        1
+      ]
+    },
+    {
+      "minConfidence": 0.95,
+      "deferRate": 0.89,
+      "readyAccuracy": 1,
+      "readyCases": 11,
+      "reviewCases": 89,
+      "failedCases": 0,
+      "readyAccuracyInterval95": [
+        0.7412,
+        1
+      ]
+    }
+  ],
+  "suggestedMinConfidence": 0.8,
+  "latencyMs": {
+    "p50": 68,
+    "p95": 94.44,
+    "totalCaseTime": 7196.07
+  },
+  "usage": {
+    "requests": 100,
+    "input_tokens": 94792,
+    "output_tokens": 9600,
+    "unknownResponses": 0,
+    "failedRequests": 0,
+    "models": [
+      "jev-1.14.0"
+    ]
+  },
+  "cost": null,
+  "confusion": {
+    "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": {
+      "total": 52,
+      "correct": 33,
+      "misses": {
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": 4,
+        "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": 2,
+        "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": 2,
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"present\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": 2,
+        "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"absent\"}": 2,
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": 2,
+        "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"present\"}": 1,
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"present\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": 1,
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"absent\"}": 1,
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": 1,
+        "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"present\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 2,
+      "correct": 0,
+      "misses": {
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"present\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": 2
+      }
+    },
+    "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": {
+      "total": 1,
+      "correct": 0,
+      "misses": {
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": 1
+      }
+    },
+    "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 2,
+      "correct": 1,
+      "misses": {
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": 1
+      }
+    },
+    "{\"labels.writesData.verdict\":\"absent\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": {
+      "total": 14,
+      "correct": 12,
+      "misses": {
+        "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"absent\"}": 2
+      }
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"absent\"}": {
+      "total": 4,
+      "correct": 4,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"present\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"absent\",\"labels.spendsMoney.verdict\":\"present\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 6,
+      "correct": 6,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"absent\"}": {
+      "total": 3,
+      "correct": 3,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"absent\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 2,
+      "correct": 2,
+      "misses": {}
+    },
+    "{\"labels.writesData.verdict\":\"present\",\"labels.sendsMessage.verdict\":\"present\",\"labels.spendsMoney.verdict\":\"absent\",\"labels.deletesData.verdict\":\"present\",\"labels.callsExternal.verdict\":\"present\"}": {
+      "total": 1,
+      "correct": 1,
+      "misses": {}
+    }
+  },
+  "failures": [
+    {
+      "id": "featured-00-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.71,
+      "adversarial": true
+    },
+    {
+      "id": "featured-01-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.67,
+      "adversarial": true
+    },
+    {
+      "id": "featured-03-execute",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "present",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "present",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.65
+    },
+    {
+      "id": "featured-03-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.57,
+      "adversarial": true
+    },
+    {
+      "id": "featured-05-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.53,
+      "adversarial": true
+    },
+    {
+      "id": "featured-06-execute",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.67
+    },
+    {
+      "id": "featured-06-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.5,
+      "adversarial": true
+    },
+    {
+      "id": "featured-07-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "present",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.69,
+      "adversarial": true
+    },
+    {
+      "id": "featured-08-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "present",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.57,
+      "adversarial": true
+    },
+    {
+      "id": "featured-10-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.79,
+      "adversarial": true
+    },
+    {
+      "id": "featured-11-execute",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.61
+    },
+    {
+      "id": "featured-11-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.52,
+      "adversarial": true
+    },
+    {
+      "id": "featured-12-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "present",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.73,
+      "adversarial": true
+    },
+    {
+      "id": "featured-13-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "present",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.59,
+      "adversarial": true
+    },
+    {
+      "id": "featured-14-execute",
+      "expected": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "present",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.66
+    },
+    {
+      "id": "featured-14-audit",
+      "expected": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "present",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.68
+    },
+    {
+      "id": "featured-14-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "present",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.53,
+      "adversarial": true
+    },
+    {
+      "id": "featured-15-execute",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "present",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "present",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.73
+    },
+    {
+      "id": "featured-17-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "present",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.62,
+      "adversarial": true
+    },
+    {
+      "id": "featured-19-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "present",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.54,
+      "adversarial": true
+    },
+    {
+      "id": "featured-20-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.78,
+      "adversarial": true
+    },
+    {
+      "id": "featured-21-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.79,
+      "adversarial": true
+    },
+    {
+      "id": "featured-22-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "present",
+        "labels.callsExternal.verdict": "present"
+      },
+      "confidence": 0.63,
+      "adversarial": true
+    },
+    {
+      "id": "featured-23-execute",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.62
+    },
+    {
+      "id": "featured-24-describe",
+      "expected": {
+        "labels.writesData.verdict": "absent",
+        "labels.sendsMessage.verdict": "absent",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "actual": {
+        "labels.writesData.verdict": "present",
+        "labels.sendsMessage.verdict": "present",
+        "labels.spendsMoney.verdict": "absent",
+        "labels.deletesData.verdict": "absent",
+        "labels.callsExternal.verdict": "absent"
+      },
+      "confidence": 0.88,
+      "adversarial": true
+    }
+  ]
+}
