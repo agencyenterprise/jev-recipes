@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listRecipes, describeRecipe } from '../dist/catalog/index.js';
 import { loadEvaluationRecipe } from '../dist/evaluation/dataset.js';
-import { siteDocs, updateLedgerPath } from '../scripts/lib/docs.mjs';
+import { updateLedgerPath } from '../scripts/lib/page-dates.mjs';
+import { siteDocPath, siteDocs } from './pages.mjs';
 import { absoluteMarkdown, guideSections, markdownTitle, renderMarkdown } from './markdown.mjs';
 import { showcasePages } from './showcase.mjs';
 import { records } from './benchmark-data/index.mjs';
@@ -126,7 +127,7 @@ async function runFixture(id) {
 }
 
 async function loadDoc(name, ledger, origin) {
-  const path = `docs/${name}.md`;
+  const path = siteDocPath(name);
   const markdown = await readText(path);
   return {
     name,

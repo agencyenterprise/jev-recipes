@@ -484,6 +484,7 @@ async function withEvaluationProject(check) {
       'scripts/lib/generated-content.mjs',
       'scripts/lib/package-exports.mjs',
       'scripts/lib/page-dates.mjs',
+      'scripts/lib/site-docs.mjs',
       'site/benchmark-data/compare.mjs',
       'site/benchmark-data/import.mjs',
       'site/benchmark-data/records.mjs',

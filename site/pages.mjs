@@ -1,5 +1,7 @@
 import { escapeHtml as html } from './render.js';
 
+export { siteDocPath, siteDocs } from '../scripts/lib/site-docs.mjs';
+
 export const source = 'https://github.com/agencyenterprise/jev-recipes';
 export const maintainer = { name: 'Jeff Patterson', url: 'https://github.com/jpatterson933' };
 export const description =

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { markdownContent, sameCode } from './generated-content.mjs';
+import { siteDocPath } from './site-docs.mjs';
 
 export const updateLedgerPath = 'site/updated.json';
 
@@ -22,7 +23,7 @@ export async function readPageDates(root) {
 
   async function render(siteDocs) {
     for (const name of siteDocs) {
-      const text = await readFile(join(root, 'docs', `${name}.md`), 'utf8');
+      const text = await readFile(join(root, siteDocPath(name)), 'utf8');
       record(`docs/${name}`, markdownContent(text), (hash) => hash === digest(text));
     }
     const { showcasePages } = await import('../../site/showcase.mjs');

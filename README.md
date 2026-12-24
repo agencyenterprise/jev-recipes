@@ -7,6 +7,8 @@
 [![Node.js version](https://img.shields.io/node/v/jev-recipes)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/agencyenterprise/jev-recipes/blob/main/LICENSE)
 
+[Changelog and migration guide](https://jev-recipes.com/docs/changelog/)
+
 [What it is](#what-jev-recipes-does) · [Try it](#try-it-without-an-api-key) · [Quickstart](#use-a-recipe) · [Recipe catalog](https://jev-recipes.com/recipes/) · [Examples](#examples-and-applications) · [Agent frameworks](#use-inside-an-agent-framework) · [Contributing](#contributing-and-support)
 
 ## What jev-recipes does

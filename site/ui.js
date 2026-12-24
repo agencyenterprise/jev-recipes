@@ -1,3 +1,7 @@
+import { reportCopy, reportLink } from './analytics/reporter.js';
+
+document.addEventListener('click', reportLink);
+
 const masthead = document.querySelector('.masthead');
 if (masthead && window.ResizeObserver) {
   new ResizeObserver(() => {
@@ -32,6 +36,7 @@ async function copyText(button, text, code = button.parentElement.querySelector(
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = 'Copied';
+    reportCopy(button, code);
   } catch {
     button.textContent = 'Select to copy';
     if (code) {

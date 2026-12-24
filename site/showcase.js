@@ -1,3 +1,5 @@
+import { report } from './analytics/reporter.js';
+
 enablePanels(document);
 const picker = document.querySelector('.model-picker');
 if (picker) enableModelPicker(picker);
@@ -57,6 +59,7 @@ function enableModelPicker(picker) {
       displayed = { before: from.value, after: to.value };
       title.textContent = comparisonName(benchmark);
       status.textContent = '';
+      report('benchmark_compared', { comparison: id });
     } catch {
       from.value = displayed.before;
       selectCompatibleModel(displayed.after);

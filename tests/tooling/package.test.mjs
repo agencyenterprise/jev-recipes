@@ -60,6 +60,7 @@ test('package checks accept required files and reject development files anywhere
     '.env.local',
     'coverage/summary.json',
     'scripts/generate.mjs',
+    'site/analytics/reporter.js',
     'Makefile',
     'recipes/route/README.md',
     'examples/support/demo.json',

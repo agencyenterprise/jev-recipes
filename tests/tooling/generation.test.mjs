@@ -12,8 +12,9 @@ import {
 import ts from 'typescript';
 import { replaceSection, writeOutputs, renderExports } from '../../scripts/lib/generate.mjs';
 import { scaffoldRecipe, scaffoldFromSpec, starterSpec } from '../../scripts/new-recipe.mjs';
-import { renderDocs, siteDocs } from '../../scripts/lib/docs.mjs';
+import { renderDocs } from '../../scripts/lib/docs.mjs';
 import { createGenerationSummary } from '../../scripts/lib/generation-summary.mjs';
+import { siteDocPath, siteDocs } from '../../scripts/lib/site-docs.mjs';
 
 const recipe = (id, uses = [], related = []) => ({
   id,
@@ -62,7 +63,7 @@ test('documentation generation preserves authored prose and refuses ambiguous ma
 async function writePublishedDocs(root) {
   await mkdir(join(root, 'docs'), { recursive: true });
   for (const name of siteDocs)
-    await writeFile(join(root, 'docs', `${name}.md`), `# ${name}\n\nFixture guide.\n`);
+    await writeFile(join(root, siteDocPath(name)), `# ${name}\n\nFixture guide.\n`);
 }
 
 test('psychology documentation follows recipe tags without changing category membership or counts', async () => {

@@ -18,7 +18,7 @@ const decisions = story.steps.map((step) => {
   return { ...step, result, label: label.replaceAll('_', ' ') };
 });
 ---
-<article class="simulation" data-simulation>
+<article class="simulation" data-simulation={example.id}>
   <a class="back-link" href="/typesafeai-examples/">← All examples</a>
   <h1>{example.title}</h1>
   <p class="summary">{example.summary}</p>
@@ -60,10 +60,10 @@ const decisions = story.steps.map((step) => {
       </section>
     ))}
   </details>
-  <p class="example-note">The site runs the recipes with hand-written responses at build time. Playback makes no live calls and changes no external records.</p>
+  <p class="example-note">The site runs the recipes with hand-written responses at build time. Playback makes no live model calls and changes no external records.</p>
   <div class="example-links">
-    <a href={`${source}/blob/main/${example.source}`} target="_blank" rel="noopener noreferrer">View source ↗</a>
-    <a href={`${source}/tree/main/examples/${example.id}/`} target="_blank" rel="noopener noreferrer">Setup guide ↗</a>
+    <a href={`${source}/blob/main/${example.source}`} data-event="github_opened" target="_blank" rel="noopener noreferrer">View source ↗</a>
+    <a href={`${source}/tree/main/examples/${example.id}/`} data-event="github_opened" target="_blank" rel="noopener noreferrer">Setup guide ↗</a>
   </div>
 </article>
 

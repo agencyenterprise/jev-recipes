@@ -17,6 +17,7 @@ const fields = Object.entries(inputSchema.properties ?? {});
 const required = new Set(inputSchema.required ?? []);
 ---
 <Guide
+  recipeId={id}
   title={`${title} | Jev recipes`}
   summary={description}
   head={recipeMetadata(recipe, Astro.site.origin)}
@@ -40,8 +41,8 @@ const required = new Set(inputSchema.required ?? []);
     Set <code>TYPESAFE_API_KEY</code> in your server environment for live calls, which send input to TypeSafe and use API quota.
     See the <a href="../../docs/getting-started/">installation guide</a>.
   </p>
-  <pre><code>npm install jev-recipes</code></pre>
-  <pre><code>{usageExample(recipe)}</code></pre>
+  <pre data-event="install_copied"><code>npm install jev-recipes</code></pre>
+  <pre data-event="code_copied"><code>{usageExample(recipe)}</code></pre>
 
   <h2>What does a {id} result look like?</h2>
   <p>When a result says <code>ready</code>, it has passed the recipe’s checks. Your app still decides whether the action is allowed. Send <code>review</code> results to a person or a safe fallback.</p>
@@ -102,12 +103,12 @@ const required = new Set(inputSchema.required ?? []);
   <h2>Which recipes are related to {id}?</h2>
   <ul>
     {recipe.related?.length ? recipe.related.map(item => (
-      <li><a href={`../${item.id}/`}>{item.id}</a> — {item.reason}</li>
+      <li><a href={`../${item.id}/`} data-event="recipe_selected" data-method="related" data-recipe={item.id}>{item.id}</a> — {item.reason}</li>
     )) : <li>Browse the <a href="../">full catalog</a> for more decisions.</li>}
   </ul>
   <p class="note">
     Last updated <time datetime={updatedAt}>{updatedAt}</time> ·
-    <a href={links.source} target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a> ·
+    <a href={links.source} data-event="github_opened" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a> ·
     <a href="./index.md">Markdown guide</a>
   </p>
 </Guide>

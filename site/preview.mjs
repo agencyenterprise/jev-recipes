@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { createSiteAnalytics } from './analytics/collector.mjs';
 import { createFindHandler } from './find.mjs';
 import { canonicalAddress, matchesTag, publicFileHeaders } from './delivery.mjs';
 import { siteOrigin } from './pages.mjs';
@@ -10,9 +11,10 @@ const root = fileURLToPath(new URL('./dist/', import.meta.url));
 const { recipes } = JSON.parse(
   await readFile(new URL('./dist/catalog.json', import.meta.url), 'utf8'),
 );
-const find = createFindHandler({ recipes });
 const local = process.argv.includes('--local');
 const origin = siteOrigin(process.env.SITE_URL);
+const analytics = await createSiteAnalytics({ root, recipes, origin, local });
+const find = createFindHandler({ recipes, log: analytics.log });
 const host = local ? '127.0.0.1' : '0.0.0.0';
 const port = Number(process.env.PORT ?? 4173);
 if (!Number.isInteger(port) || port < 1 || port > 65535)
@@ -32,7 +34,7 @@ const types = {
 const securityHeaders = {
   'content-security-policy': "default-src 'self'; frame-ancestors 'none'",
   'x-content-type-options': 'nosniff',
-  'referrer-policy': 'strict-origin-when-cross-origin',
+  'referrer-policy': 'strict-origin',
 };
 const notFoundPage = await readFile(resolve(root, '404.html')).catch(() => null);
 
@@ -41,6 +43,10 @@ createServer(async (request, response) => {
   response.setHeader('cache-control', 'no-store');
   try {
     const url = new URL(request.url, 'http://localhost');
+    if (url.pathname === '/api/events') {
+      await analytics.collect(request, response);
+      return;
+    }
     if (url.pathname === '/api/find') {
       await find(request, response);
       return;

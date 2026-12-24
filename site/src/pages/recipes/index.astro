@@ -22,7 +22,7 @@ const categories = Object.entries(Object.groupBy(recipes, recipe => recipe.categ
       <ul class="catalog-links">
         {entries.map(recipe => (
           <li>
-            <a href={`./${recipe.id}/`}>{recipe.title}</a>
+            <a href={`./${recipe.id}/`} data-event="recipe_selected" data-method="catalog" data-recipe={recipe.id}>{recipe.title}</a>
             <p>{recipe.description}</p>
             <span class="note">{recipe.evidenceDetails.label}</span>
           </li>

@@ -1,11 +1,12 @@
 import { rerank } from '../dist/recipes/rerank/index.js';
 import { createClient } from '../dist/src/client.js';
+import { withMatchLogging } from './analytics/request-logger.mjs';
 import { siteOrigin } from './pages.mjs';
 
 export const MIN_RELEVANCE = 0.6;
 export const BATCH_SIZE = 25;
 
-export async function findRecipes(recipes, query, { run = rerank, signal, client } = {}) {
+export async function findRecipes(recipes, query, { run = rerank, signal, client, metrics } = {}) {
   const started = performance.now();
   const batches = [];
   for (let offset = 0; offset < recipes.length; offset += BATCH_SIZE) {
@@ -20,22 +21,22 @@ export async function findRecipes(recipes, query, { run = rerank, signal, client
   const combinedSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal;
   const responses = [];
   let nextBatch = 0;
-  // Smaller batches reduced irrelevant high scores in live checks. Limit provider concurrency.
   const worker = async () => {
     while (nextBatch < batches.length) {
       combinedSignal.throwIfAborted();
       const items = batches[nextBatch++];
-      responses.push(
-        await run(
-          {
-            query: `Which Jev recipe directly implements the application's requested decision? Decision: ${query}`,
-            items,
-            topK: 5,
-            minRelevance: MIN_RELEVANCE,
-          },
-          { signal: combinedSignal, client },
-        ),
+      metrics?.startBatch();
+      const batch = await run(
+        {
+          query: `Which Jev recipe directly implements the application's requested decision? Decision: ${query}`,
+          items,
+          topK: 5,
+          minRelevance: MIN_RELEVANCE,
+        },
+        { signal: combinedSignal, client },
       );
+      metrics?.finishBatch(items.length, batch.model);
+      responses.push(batch);
     }
   };
   try {
@@ -74,6 +75,7 @@ export function createFindHandler({
   run = rerank,
   now = Date.now,
   timeoutMs = 25_000,
+  log,
 }) {
   const publicOrigin = siteOrigin(env.SITE_URL || undefined);
   const hourlyLimit = Number(env.JEV_FIND_HOURLY_LIMIT ?? 60);
@@ -94,15 +96,17 @@ export function createFindHandler({
   let windowStart = now();
   let used = 0;
   const peers = new Map();
-  return async (request, response) => {
-    const reply = (status, body) => {
+  return withMatchLogging(log, async (request, response, metrics) => {
+    const reply = (status, body, outcome = 'invalid_request') => {
       response.writeHead(status, {
         'content-type': 'application/json; charset=utf-8',
         'cache-control': 'no-store',
         ...(status === 429 ? { 'retry-after': '60' } : {}),
       });
       response.end(JSON.stringify(body));
+      metrics?.respond(status, outcome, body.items?.length);
     };
+    const fail = (status, outcome, error) => reply(status, { error }, outcome);
     if (request.method !== 'POST') return reply(405, { error: 'Use POST.' });
     if (request.headers.origin) {
       let localPreview = false;
@@ -125,12 +129,13 @@ export function createFindHandler({
     if (request.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json')
       return reply(415, { error: 'Use application/json.' });
     if (!enabled)
-      return reply(503, {
-        error:
-          env.JEV_FIND_ENABLED === 'false'
-            ? 'Jev matching is disabled on this server.'
-            : 'Jev matching needs a TypeSafe API key configured on the server.',
-      });
+      return fail(
+        503,
+        'unavailable',
+        env.JEV_FIND_ENABLED === 'false'
+          ? 'Jev matching is disabled on this server.'
+          : 'Jev matching needs a TypeSafe API key configured on the server.',
+      );
     let query;
     try {
       let size = 0;
@@ -166,10 +171,11 @@ export function createFindHandler({
       peer.used >= 5 ||
       (!peers.has(address) && peers.size >= 1000)
     )
-      return reply(429, {
-        error:
-          'Jev matching is busy or has reached its usage limit. Use keyword search or try later.',
-      });
+      return fail(
+        429,
+        'rate_limited',
+        'Jev matching is busy or has reached its usage limit. Use keyword search or try later.',
+      );
     peer.used++;
     peers.set(address, peer);
     used++;
@@ -181,27 +187,37 @@ export function createFindHandler({
     };
     response.on('close', disconnected);
     try {
-      const result = await findRecipes(recipes, query, { run, client, signal: controller.signal });
-      if (!controller.signal.aborted) reply(200, result);
+      const result = await findRecipes(recipes, query, {
+        run,
+        client,
+        signal: controller.signal,
+        metrics,
+      });
+      if (!controller.signal.aborted) reply(200, result, result.status);
       else if (!response.destroyed)
-        reply(504, { error: 'Jev took too long. Keyword search is still available.' });
+        fail(504, 'timeout', 'Jev took too long. Keyword search is still available.');
     } catch (error) {
       const timedOut = controller.signal.aborted;
       controller.abort();
-      if (!response.destroyed)
-        reply(timedOut ? 504 : 503, {
-          error: timedOut
-            ? 'Jev took too long to respond. Please try again.'
-            : [401, 403].includes(error.status)
-              ? 'Jev could not authenticate with TypeSafe. Check the server API key.'
-              : error.status === 429
-                ? 'TypeSafe has reached its usage limit. Please try later.'
-                : 'Jev matching failed at the provider. Please try again.',
-        });
+      if (response.destroyed) return;
+      if (timedOut) return fail(504, 'timeout', 'Jev took too long to respond. Please try again.');
+      if ([401, 403].includes(error?.status))
+        return fail(
+          503,
+          'provider_auth_error',
+          'Jev could not authenticate with TypeSafe. Check the server API key.',
+        );
+      if (error?.status === 429)
+        return fail(
+          503,
+          'provider_rate_limited',
+          'TypeSafe has reached its usage limit. Please try later.',
+        );
+      fail(503, 'provider_error', 'Jev matching failed at the provider. Please try again.');
     } finally {
       clearTimeout(timer);
       response.off('close', disconnected);
       active--;
     }
-  };
+  });
 }

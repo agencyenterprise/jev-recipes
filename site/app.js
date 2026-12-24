@@ -1,4 +1,5 @@
 import { addCopyButtons } from './ui.js';
+import { report, searches } from './analytics/reporter.js';
 import { searchRecipes } from '../dist/catalog/search.js';
 import { matchDecision, prioritizeDecision } from './decisions.js';
 import { usageExample } from './recipe-guidance.js';
@@ -66,7 +67,7 @@ for (const button of document.querySelectorAll('[data-start]'))
     rememberFilters();
     showResults();
     results.scrollTop = 0;
-    previewMatches();
+    previewMatches('suggestion');
   });
 
 const evidenceNames = {
@@ -98,17 +99,22 @@ for (const control of [search, collection, evidence])
     rememberFilters();
     document.querySelector('.workspace').classList.remove('show-detail');
     results.scrollTop = 0;
-    previewMatches(control === search ? 180 : 0);
+    if (control === collection && collection.value)
+      report('collection_selected', { collection: collection.value });
+    previewMatches(search.value.trim() ? 'keyword' : undefined, control === search ? 180 : 0);
   });
 findReset.addEventListener('click', () => {
   resetFind();
-  previewMatches();
+  previewMatches(search.value.trim() ? 'keyword' : undefined);
 });
 findForm.addEventListener('submit', findWithJev);
 
-function previewMatches(delay = 0) {
+function previewMatches(method, delay = 0) {
   clearTimeout(previewTimer);
-  const first = renderResults();
+  const matches = renderResults();
+  if (method) searches.show(method, matches);
+  else searches.reset();
+  const [first] = matches;
   if (first) {
     if (!delay) return selectRecipe(first.id);
     previewTimer = setTimeout(() => selectRecipe(first.id), delay);
@@ -147,6 +153,7 @@ function resetFind() {
 
 async function findWithJev(event) {
   event.preventDefault();
+  const replacingMatches = Boolean(liveResult);
   resetFind();
   const query = search.value.trim();
   if (query.length < 3) {
@@ -161,11 +168,13 @@ async function findWithJev(event) {
   findSubmit.textContent = 'Finding recipes…';
   findStatus.textContent = `Jev is evaluating ${recipes.length} recipes. Keyword matches remain below while you wait.`;
   results.setAttribute('aria-busy', 'true');
-  renderResults();
+  const fallback = renderResults();
+  if (replacingMatches) searches.show('keyword', fallback);
   let failureMessage = 'Could not reach Jev matching. Check your connection or try again.';
   try {
     const response = await fetch('./api/find', {
       method: 'POST',
+      referrer: '',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ query }),
       signal: findController.signal,
@@ -192,7 +201,7 @@ async function findWithJev(event) {
         : `Jev found ${result.items.length} matching recipes across the full catalog.`;
     document.querySelector('#find-explanation').textContent =
       `The rerank recipe evaluated ${result.evaluated} recipes in ${result.batches} batches in ${(result.elapsedMs / 1000).toFixed(1)} seconds. Minimum relevance: ${Math.round(result.minRelevance * 100)}%. Scores are model relevance estimates, not measured accuracy. Scores from separate batches may differ in calibration.`;
-    renderResults();
+    searches.show('jev', renderResults());
     if (result.items[0]) await activateRecipe(result.items[0].id);
   } catch {
     if (request !== findRequest) return;
@@ -269,11 +278,14 @@ function renderResults() {
       relevance.textContent = `Jev relevance: ${Math.round(match.relevance * 100)}% · ${recipe.useWhen}`;
       button.append(relevance);
     }
-    button.addEventListener('click', () => activateRecipe(recipe.id));
+    button.addEventListener('click', () => {
+      searches.select(recipe.id);
+      activateRecipe(recipe.id);
+    });
     results.append(button);
   }
   results.scrollTop = scrollTop;
-  return matches[0];
+  return matches;
 }
 
 function resultLabel(browsing, firstKeyword) {
@@ -312,6 +324,7 @@ async function readDetails(id) {
 }
 
 function renderInspector(recipe) {
+  inspector.dataset.recipe = recipe.id;
   const required = new Set(recipe.inputSchema.required ?? []);
   const fields = Object.entries(recipe.inputSchema.properties ?? {})
     .map(
@@ -337,7 +350,7 @@ function renderInspector(recipe) {
       <p class="note">A hand-authored response, not a live model call. Changing confidence applies the recipe’s policy to the same saved response.</p>
       <div id="decision-summary" class="decision-summary" aria-live="polite"></div>
       <div class="fixture-columns"><div><p class="fixture-label">Input</p><pre id="fixture-input"></pre></div><div><p class="fixture-label">Result</p><pre id="fixture-result"></pre></div></div>
-      <h3>Use it in your project</h3><p class="note">Live calls require a server-side TYPESAFE_API_KEY and use API quota. Handle review decisions and provider failures in your application.</p><pre id="usage-code"></pre>
+      <h3>Use it in your project</h3><p class="note">Live calls require a server-side TYPESAFE_API_KEY and use API quota. Handle review decisions and provider failures in your application.</p><pre id="usage-code" data-event="code_copied"></pre>
       <p class="note">Run the saved example offline:</p><pre><code>npx jev-recipes demo ${recipe.id}</code></pre>
       <div class="links"><a href="./docs/getting-started/">Installation and error handling</a><a href="./recipes/${recipe.id}/#build-with-ai">Build with AI</a></div>
     </section>
@@ -346,13 +359,15 @@ function renderInspector(recipe) {
         .map((field) => `<code>${escapeHtml(field)}</code>`)
         .join(' ')}</p>
       <details><summary>Full input and result schemas</summary><pre id="schemas"></pre></details>
-      <h3>Where its responsibility ends</h3><ul class="limits">${recipe.limitations.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul><a target="_blank" rel="noopener noreferrer" href="https://github.com/agencyenterprise/jev-recipes/tree/main/recipes/${recipe.id}">View implementation</a>
+      <h3>Where its responsibility ends</h3><ul class="limits">${recipe.limitations.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul><a target="_blank" rel="noopener noreferrer" data-event="github_opened" href="https://github.com/agencyenterprise/jev-recipes/tree/main/recipes/${recipe.id}">View implementation</a>
     </section>
     <section id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0" hidden><h3>What has been measured?</h3>${renderEvidence(recipe)}<div class="links"><a href="./recipes/${recipe.id}/#evaluate">Evaluate on your own cases</a><a href="./typesafeai-benchmark/?recipe=${recipe.id}">Compare models</a></div></section>
-    <section id="panel-related" role="tabpanel" aria-labelledby="tab-related" tabindex="0" hidden><h3>Nearby decisions</h3><div class="related">${(recipe.related ?? []).map((related) => `<div class="related-item"><a href="#${related.id}">${escapeHtml(recipes.find((r) => r.id === related.id)?.title ?? related.id)}</a><p>${escapeHtml(related.reason)}</p><button type="button" class="quiet-button" data-compare="${related.id}">Compare contracts</button></div>`).join('') || '<p>Search the catalog for more decisions.</p>'}</div><div id="comparison" aria-live="polite"></div></section>`;
+    <section id="panel-related" role="tabpanel" aria-labelledby="tab-related" tabindex="0" hidden><h3>Nearby decisions</h3><div class="related">${(recipe.related ?? []).map((related) => `<div class="related-item"><a href="#${related.id}" data-event="recipe_selected" data-method="related" data-recipe="${related.id}">${escapeHtml(recipes.find((r) => r.id === related.id)?.title ?? related.id)}</a><p>${escapeHtml(related.reason)}</p><button type="button" class="quiet-button" data-compare="${related.id}">Compare contracts</button></div>`).join('') || '<p>Search the catalog for more decisions.</p>'}</div><div id="comparison" aria-live="polite"></div></section>`;
   inspector.querySelector('.back-results').addEventListener('click', showResults);
   const tabButtons = [...inspector.querySelectorAll('[role="tab"]')];
   const selectTab = (button) => {
+    if (button.id === 'tab-evidence' && button.getAttribute('aria-selected') !== 'true')
+      report('evidence_viewed', { recipe: recipe.id });
     for (const tab of tabButtons) {
       const active = tab === button;
       tab.setAttribute('aria-selected', String(active));

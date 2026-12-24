@@ -4,16 +4,9 @@ import { recipeBenchmarks } from '../../site/benchmark-data/compare.mjs';
 import { readRecords } from '../../site/benchmark-data/records.mjs';
 import { replaceSection } from './generate.mjs';
 import { readPageDates, updateLedgerPath } from './page-dates.mjs';
+import { siteDocs } from './site-docs.mjs';
 
-export { updateLedgerPath };
-
-export const siteDocs = [
-  'getting-started',
-  'evaluation',
-  'integrations',
-  'gateway-validation',
-  'coding-assistants',
-];
+export { siteDocs, updateLedgerPath };
 
 const categoryTitles = {
   'answer-quality': 'Answer quality',

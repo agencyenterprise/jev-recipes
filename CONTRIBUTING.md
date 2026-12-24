@@ -174,7 +174,7 @@ Put installation instructions in the root README, contributor workflows here, ma
 | Recipe behavior or metadata | Edit the recipe, its tests, fixture and hand-written guide sections. Review affected evaluation labels.                                                                   |
 | A single-recipe dataset     | Edit `evals/<recipe>/cases.jsonl` and validate it after building. See [Model evaluation](#model-evaluation).                                                              |
 | An example                  | Update [the example directory](examples/README.md) and [gallery](site/examples-data.mjs) together. Keep simulation code and presentation in the example folder.           |
-| A published guide           | Edit its source in `docs/`. [`siteDocs`](scripts/lib/docs.mjs) selects the guides that Astro publishes.                                                                   |
+| A published guide           | Edit [CHANGELOG.md](CHANGELOG.md) or the guide in `docs/`. [`siteDocs`](scripts/lib/site-docs.mjs) lists the guides that Astro publishes.                                 |
 | A benchmark version         | Update the [approved models](evals/lib/models.mjs). Keep prior versions available to read historical snapshots. See the [benchmark guide](site/benchmark-data/README.md). |
 
 Run `make docs` after changing a recipe, published page content, saved report or benchmark snapshot. It reports how many files it updated and breaks down the changes by section, catalog entry, schema and page date. One file can contain several changes. An accuracy section already written by a benchmark only appears in this summary if generation changes it again.

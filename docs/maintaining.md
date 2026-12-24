@@ -7,7 +7,7 @@ This guide describes how jev-recipes is tested and released. Maintainers use it 
 - **Supported Node.js versions.** The package requires the version in the `engines` field of [package.json](../package.json), currently Node.js 22.23.4 or newer.
 - **Tested environments.** Every push and pull request installs the built package into new projects on Linux, Windows and macOS. See [Automated checks](#automated-checks) for the exact versions.
 - **Package contents.** The npm package contains compiled code, type declarations, catalog data and offline demonstration data. It never contains tests, scripts or examples. The full recipe guides stay on GitHub.
-- **Release notes.** Each [GitHub release](https://github.com/agencyenterprise/jev-recipes/releases) lists user-visible changes and states whether you need to change your code when you upgrade.
+- **Release notes.** The [changelog](../CHANGELOG.md) lists user-visible changes and upgrade steps for each new version. The [website](https://jev-recipes.com/docs/changelog/) publishes that same file.
 - **Accuracy.** None of these checks measures how often Jev gives the right answer. Measure each recipe on your own data with the [evaluation guide](evaluation.md).
 
 ## Automated checks
@@ -66,7 +66,7 @@ To move the pin to a newer release, install that exact version in `examples/repr
 
 Publishing to npm is a manual process. Follow these steps in order.
 
-1. **Prepare the release on `main`.** Review every change since the last release, especially changes that could break existing code. Run `make setup`, `make docs`, `make format` and `make ci`, and commit the results. `npm version` refuses to run if the working tree has uncommitted changes.
+1. **Prepare the release on `main`.** Review every change since the last release, especially changes that could break existing code. Update the [changelog](../CHANGELOG.md) with the upgrade steps and release date. Run `make setup`, `make docs`, `make format` and `make ci`, and commit the results. `npm version` refuses to run if the working tree has uncommitted changes.
 2. **Choose the version number.** Run `npm version patch`, `npm version minor` or `npm version major`. This creates a version commit and a Git tag on your machine. Do not push them yet. Do not use `make patch`, `make minor` or `make major` here, because those targets push `main` and its tags immediately, before the package is published.
 3. **Publish to npm.** Confirm that you are signed in to the correct npm account, inspect the dry run and publish:
 

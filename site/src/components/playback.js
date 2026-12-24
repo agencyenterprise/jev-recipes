@@ -1,6 +1,9 @@
+import { report } from '../../analytics/reporter.js';
+
 for (const player of document.querySelectorAll('[data-simulation]')) enablePlayback(player);
 
 function enablePlayback(player) {
+  const example = player.dataset.simulation;
   const controls = player.querySelector('.player');
   const play = controls.querySelector('[data-play]');
   const skip = controls.querySelector('[data-finish]');
@@ -32,8 +35,14 @@ function enablePlayback(player) {
   function start() {
     player.toggleAttribute('data-running', true);
     play.textContent = 'Pause';
-    if (position === 0 || position === progress.max) show(1);
-    timer = setInterval(() => show(position + 1), stepDurationMs);
+    if (position === 0 || position === progress.max) {
+      report('example_started', { example });
+      show(1);
+    }
+    timer = setInterval(() => {
+      show(position + 1);
+      if (position === progress.max) report('example_completed', { example });
+    }, stepDurationMs);
   }
 
   function pause() {

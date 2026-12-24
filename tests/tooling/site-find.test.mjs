@@ -110,6 +110,84 @@ test('low relevance returns review and provider failures do not return partial r
   );
 });
 
+test('match logging records one aggregate per search and keeps inputs and passages private', async () => {
+  const events = [];
+  const handler = createFindHandler({
+    recipes,
+    env,
+    log: (event) => events.push(event),
+    run: async ({ items }) => ({
+      model: 'jev-1.16.0',
+      items: [{ id: items[0].id, text: 'private passage', relevance: 0.95 }],
+    }),
+  });
+  const response = await request(handler, {
+    body: JSON.stringify({ query: 'private question' }),
+    headers: { referer: 'https://example.com/?q=private' },
+  });
+  assert.equal(response.status, 200);
+  assert.equal(events.length, 1);
+  const { durationMs, ...summary } = events[0];
+  assert.ok(Number.isSafeInteger(durationMs) && durationMs >= 0);
+  assert.deepEqual(summary, {
+    source: 'server',
+    event: 'recipe_match_completed',
+    status: 200,
+    outcome: 'ready',
+    batches: 10,
+    recipesEvaluated: 248,
+    results: 5,
+    model: 'jev-1.16.0',
+  });
+});
+
+test('match logging distinguishes rejected requests and provider limits without logging errors', async () => {
+  const events = [];
+  const handler = createFindHandler({
+    recipes: recipes.slice(0, 1),
+    env: { ...env, JEV_FIND_HOURLY_LIMIT: '2' },
+    log: (event) => events.push(event),
+    run: async ({ query }) => {
+      if (query.includes('limited')) throw Object.assign(new Error('private'), { status: 429 });
+      return { model: 'private', items: [] };
+    },
+  });
+  await request(handler, { body: 'private' });
+  await request(handler);
+  await request(handler, { body: JSON.stringify({ query: 'limited' }) });
+  await request(handler);
+  assert.deepEqual(
+    events.map(({ outcome, status, batches, recipesEvaluated, model }) => [
+      outcome,
+      status,
+      batches,
+      recipesEvaluated,
+      model,
+    ]),
+    [
+      ['invalid_request', 400, 0, 0, 'unknown'],
+      ['review', 200, 1, 1, 'other'],
+      ['provider_rate_limited', 503, 1, 0, 'unknown'],
+      ['rate_limited', 429, 0, 0, 'unknown'],
+    ],
+  );
+  assert.ok(!JSON.stringify(events).includes('private'));
+});
+
+test('a logging failure leaves the match response unchanged', async () => {
+  const handler = createFindHandler({
+    recipes,
+    env,
+    run: async () => ({ items: [] }),
+    log: () => {
+      throw new Error('Logging unavailable');
+    },
+  });
+  const response = await request(handler);
+  assert.equal(response.status, 200);
+  assert.equal(response.body.status, 'review');
+});
+
 test('endpoint validates requests before making model calls and does not expose provider errors', async () => {
   let calls = 0;
   const handler = createFindHandler({

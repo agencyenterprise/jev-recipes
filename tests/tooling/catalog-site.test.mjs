@@ -4,9 +4,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { listRecipes } from '../../dist/catalog/index.js';
 import { run } from '../../scripts/lib/process.mjs';
-import { recipePage, siteOrigin } from '../../site/pages.mjs';
+import { recipePage, siteDocs, siteOrigin } from '../../site/pages.mjs';
 import { escapeHtml } from '../../site/render.js';
-import { siteDocs } from '../../scripts/lib/docs.mjs';
 import { examples } from '../../site/examples-data.mjs';
 import { benchmarks } from '../../site/benchmark-data/index.mjs';
 import { canonicalAddress, matchesTag, publicFileHeaders } from '../../site/delivery.mjs';
@@ -41,6 +40,9 @@ test('the static catalog contains valid source entries, executable fixtures, and
   const evidenceByRecipe = new Map(listRecipes().map((recipe) => [recipe.id, recipe.evidence]));
   const index = await checkPage('/recipes/');
   const homepage = await checkPage('/');
+  assert.ok(homepage.includes('data-event="install_copied"'));
+  assert.ok(index.includes('data-event="recipe_selected"'));
+  assert.ok(homepage.includes('href="/docs/changelog/"'));
   assert.match(homepage, /<a [^>]*href="#explorer"[^>]*>Explore<\/a>/);
   const github = homepage.match(
     /<a [^>]*href="https:\/\/github\.com\/agencyenterprise\/jev-recipes"[^>]*>GitHub/,
@@ -55,11 +57,13 @@ test('the static catalog contains valid source entries, executable fixtures, and
   for (const name of siteDocs) {
     const doc = await checkPage(`/docs/${name}/`);
     assert.ok(doc.includes('<h1>'), name);
+    if (name === 'changelog') assert.ok(doc.includes('/blob/main/CHANGELOG.md'));
     assert.ok(!(await readFile(`site/dist/docs/${name}.md`, 'utf8')).includes('](../'), name);
   }
   const llms = await readFile('site/dist/llms.txt', 'utf8');
   const llmsFull = await readFile('site/dist/llms-full.txt', 'utf8');
   assert.ok(llms.includes('/typesafeai-benchmark/index.json'));
+  assert.ok(llms.includes('/docs/changelog.md'));
   assert.ok(llms.includes('/catalog.json'));
   await checkShowcases(homepage, urls, llms);
   assert.ok(homepage.includes('Jeff Patterson'));
@@ -79,6 +83,9 @@ test('the static catalog contains valid source entries, executable fixtures, and
     assert.ok(detail.resultSchema.properties || detail.resultSchema.anyOf, entry.id);
     assert.equal(detail.fixture.result.model, 'demo-fixture');
     const page = await checkPage(`/recipes/${entry.id}/`);
+    assert.ok(page.includes(`data-recipe="${entry.id}"`), entry.id);
+    for (const event of ['code_copied', 'ai_prompt_copied', 'evaluation_downloaded'])
+      assert.ok(page.includes(`data-event="${event}"`), entry.id);
     assert.deepEqual(entry.links, detail.links);
     assert.ok(page.includes('id="integration-prompt"'));
     assert.ok(page.includes('id="evaluate"'));
@@ -185,6 +192,7 @@ async function checkShowcases(homepage, urls, llms) {
   }
   const directory = await checkPage(examplesPath);
   const authority = await checkPage(examplesPath + 'agent-authority/');
+  assert.ok(authority.includes('data-simulation="agent-authority"'));
   for (const mode of ['unrestricted', 'shadow', 'enforced'])
     assert.ok(authority.includes(`value="${mode}"`));
   assert.ok(authority.includes('data-reset'));

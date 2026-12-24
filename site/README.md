@@ -83,9 +83,11 @@ To add a simulation, follow the [example contribution guide](../examples/README.
 
 Each recipe guide embeds the hand-written sections of `recipes/<id>/README.md`
 and has a Markdown sibling at `/recipes/<id>/index.md` with absolute links. The
-guides in `docs/` listed in `scripts/lib/docs.mjs` are published at
-`/docs/<name>/` with a Markdown sibling at `/docs/<name>.md`. `/llms.txt` indexes
-these files and `/llms-full.txt` concatenates every recipe guide.
+guides listed in [site-docs.mjs](../scripts/lib/site-docs.mjs) are published at
+`/docs/<name>/` with a Markdown sibling at `/docs/<name>.md`. The
+[changelog](../CHANGELOG.md) comes from the repository root and appears at
+`/docs/changelog/`. `/llms.txt` indexes these files and `/llms-full.txt`
+concatenates every recipe guide.
 
 Start with [catalog.json](https://jev-recipes.com/catalog.json). Every entry
 has a `links` object for the canonical guide, Markdown, schemas, evaluation,
@@ -176,6 +178,77 @@ descriptions are sent to TypeSafe; its retention policy applies independently.
 Live checks found unrelated high scores in 50- and 100-item batches for a
 tool-permission query. The finder uses 25-item batches based on that observation.
 
+## Site analytics
+
+The website measures which searches lead to recipe selections and code copies,
+which examples people play through, and how reliably live matching works. The npm
+package, CLI and recipes contain no analytics. There is no separate database or
+third-party analytics script.
+
+Public deployments enable collection by default. The browser only reports on
+the configured `SITE_URL` origin. Local previews with `make site` stay off.
+Set `JEV_ANALYTICS_ENABLED=false` at build time and runtime to disable both
+reporting and collection. Restarting with the flag off also discards events from
+previously cached pages. Rebuilding stops new pages from sending them.
+
+The browser sends small, same-origin JSON requests to `POST /api/events`, even
+when Cloudflare served the page from cache. The server checks the event name,
+fields and public IDs against the built site. It limits requests to 1 KiB each,
+120 per connection and 1,200 per process per minute. Reporting is best effort.
+Blocking requests or losing connectivity leaves the site usable.
+
+Analytics records contain no search text, prompts, clipboard contents, URLs,
+referrers, IP addresses or visitor identifiers. Analytics sets no cookies.
+Ordinary hosting and proxy access logs are separate. Opening a shared explorer
+URL can still send its `q` parameter to the host. Live matching still sends the
+description to TypeSafe.
+
+### Reading the results
+
+Look for `site_analytics` in [Railway logs](https://docs.railway.com/observability/logs).
+Each line is a JSON object with `schemaVersion`, `source` and `event`. Try these
+filters individually in Observability.
+
+```text
+logs{@event=code_copied @method=jev @firstCopy=true}
+logs{@event=recipe_selected @recipe=tool-call-gate}
+logs{@event=recipe_match_completed @outcome=timeout}
+```
+
+| Browser events                                      | What counts                                                                                                                                                                               |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search_completed`, `search_empty`                  | A result list with matches or no matches. Keyword searches settle after 700 ms of inactivity or an earlier selection or copy. Suggestions and successful Jev responses count immediately. |
+| `collection_selected`, `recipe_matched`             | A collection chosen in the explorer, or the top result returned by Jev.                                                                                                                   |
+| `recipe_selected`, `evidence_viewed`                | An explicit result, catalog or related recipe selection, or opening the evidence tab or link. Automatic previews never count as selections.                                               |
+| `code_copied`, `install_copied`, `ai_prompt_copied` | A successful clipboard write for integration code, an install command or a build prompt.                                                                                                  |
+| `evaluation_downloaded`, `github_opened`            | A click on a labeled case download or GitHub link. The destination may still fail to open.                                                                                                |
+| `example_started`, `example_completed`              | Starting or replaying a simulation and reaching the end through playback. Resuming and skipping to the end do not count.                                                                  |
+| `benchmark_compared`                                | A newly chosen model comparison loaded successfully.                                                                                                                                      |
+
+To compare discovery methods, pick one time window and one `method` (`keyword`,
+`suggestion` or `jev`). Divide `code_copied` events with `firstCopy=true` by
+`search_completed` plus `search_empty` for that method. This estimates how often
+someone copied a result on the same page. Use `recipe_selected` with
+`firstSelection=true` for the selection rate. Each flag counts once per result
+list. A visitor can copy a preview directly. Navigation ends attribution.
+Bots and missed events can skew these estimates. A copy indicates interest.
+It cannot establish whether someone installed the package.
+
+The server emits one `recipe_match_completed` summary per `/api/find` request,
+including failures and cancellations. Use `outcome`, HTTP `status`, `durationMs`,
+`model`, attempted `batches`, `recipesEvaluated` in completed batches and
+`results` to distinguish slow searches from searches with no relevant recipes.
+Keep these server counts separate from browser searches.
+
+### Extending analytics
+
+Define the allowed event fields in [events.js](analytics/events.js). Mark a
+link or copy control with `data-event` and handle it in
+[reporter.js](analytics/reporter.js), or report a completed interaction where
+it happens. [Search attribution](analytics/search.js) lives only in page memory.
+The [collector](analytics/collector.mjs) validates incoming records and the
+[logger](analytics/request-logger.mjs) owns the output format.
+
 ## Railway deployment
 
 Use the repository root as the service directory. The build needs Node.js
@@ -186,7 +259,7 @@ After changing page content, run `make docs` locally and include the refreshed
 1. **Build** with `npm run site:build`. This checks generated files, compiles
    the library into `dist/` and builds the Astro pages and downloads in `site/dist/`.
 2. **Start** with `npm run site:preview`. The Node server listens on `0.0.0.0`
-   using Railway's `PORT`. It serves the built pages and `/api/find`.
+   using Railway's `PORT`. It serves the built pages, `/api/find` and `/api/events`.
 
 Keep `--local` for local previews. Set `SITE_URL` to the public origin
 (`https://jev-recipes.com`) at build time and runtime. Only live matching
@@ -237,7 +310,7 @@ navigation remain available without JavaScript. IBM Plex Sans and Mono are serve
 from `site/fonts/` under the included SIL Open Font License.
 
 For focused checks after `make build`, run
-`node --test tests/tooling/site-find.test.mjs tests/tooling/catalog-site.test.mjs`.
+`node --test tests/tooling/site-*.test.mjs tests/tooling/catalog-site.test.mjs`.
 The catalog test builds the site and checks its pages and navigation.
 
 For offline UI review, run `JEV_FIND_ENABLED=false make site`. Verify the saved

@@ -17,7 +17,7 @@ const { id, useWhen, scenarios, evidenceDetails } = recipe;
       {scenarios.map(({ title, path }) => <li><a href={path}>{title}</a></li>)}
     </ul>
   )}
-  <p class="note"><a href="#accuracy">Evaluation evidence</a> · {evidenceDetails.label}</p>
+  <p class="note"><a href="#accuracy" data-event="evidence_viewed">Evaluation evidence</a> · {evidenceDetails.label}</p>
 </section>
 <details id="build-with-ai" class="prompt">
   <summary>Build with AI · Preview instructions</summary>
@@ -25,7 +25,7 @@ const { id, useWhen, scenarios, evidenceDetails } = recipe;
     Copy these instructions into your coding assistant. The example comes from the public
     <code>{id}</code> fixture. Copying the prompt makes no model calls.
   </p>
-  <pre id="integration-prompt" data-copy-label="Copy prompt">{implementationPrompt(recipe)}</pre>
+  <pre id="integration-prompt" data-event="ai_prompt_copied" data-copy-label="Copy prompt">{implementationPrompt(recipe)}</pre>
 </details>
 
 <style>
