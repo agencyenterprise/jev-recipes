@@ -6,6 +6,9 @@ import { loadEvaluationRecipe } from '../dist/evaluation/dataset.js';
 import { siteDocs, updateLedgerPath } from '../scripts/lib/docs.mjs';
 import { absoluteMarkdown, guideSections, markdownTitle, renderMarkdown } from './markdown.mjs';
 import { showcasePages } from './showcase.mjs';
+import { records } from './benchmark-data/index.mjs';
+import { recipeBenchmarks } from './benchmark-data/compare.mjs';
+import { markdownResources, recipeResources } from './recipe-resources.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -14,18 +17,26 @@ export async function loadCatalog(origin) {
   const ledger = await readJson(updateLedgerPath);
   const catalog = listRecipes();
   validateLinks(catalog, collections);
+  const benchmarks = recipeBenchmarks(records);
   const recipes = [];
   for (const recipe of catalog) {
     const updatedAt = pageDate(ledger, `recipes/${recipe.id}`);
-    recipes.push(await loadRecipe(recipe, collections, updatedAt, origin));
+    recipes.push(
+      await loadRecipe(recipe, collections, updatedAt, origin, benchmarks.get(recipe.id)),
+    );
   }
   const docs = await Promise.all(siteDocs.map((name) => loadDoc(name, ledger, origin)));
   const showcases = await Promise.all(showcasePages.map((page) => loadShowcase(page, ledger)));
-  const latestUpdate = [...recipes, ...docs, ...showcases]
+  const latestUpdate = lastModification([...recipes, ...docs, ...showcases]);
+  const latestRecipeUpdate = lastModification(recipes);
+  return { collections, recipes, docs, showcases, latestUpdate, latestRecipeUpdate };
+}
+
+function lastModification(pages) {
+  return pages
     .map((page) => page.updatedAt)
     .sort()
     .at(-1);
-  return { collections, recipes, docs, showcases, latestUpdate };
 }
 
 async function loadShowcase(page, ledger) {
@@ -44,21 +55,24 @@ function validateLinks(recipes, collections) {
       if (!known.has(id)) throw new Error(`Unknown related recipe: ${id}`);
 }
 
-async function loadRecipe(recipe, collections, updatedAt, origin) {
+async function loadRecipe(recipe, collections, updatedAt, origin, benchmarks = []) {
   const { id } = recipe;
   const detail = {
     ...describeRecipe(id),
     ...recipe,
     collection: Object.keys(collections).find((name) => collections[name].includes(id)) ?? null,
     ...(await evidenceFor(recipe)),
+    ...recipeResources(id, origin),
+    benchmarks,
     updatedAt,
     functionName: await recipeFunction(id),
     fixture: await runFixture(id),
   };
+  if (detail.report) detail.links.report = `${origin}/reports/${id}.json`;
   const path = `recipes/${id}/README.md`;
   const readme = await readText(path);
   const guide = renderMarkdown(guideSections(readme), path);
-  const markdown = `${absoluteMarkdown(readme, path, origin).trim()}\n\nCanonical guide: ${origin}/recipes/${id}/\nEvidence: ${recipe.evidence.label}. Last updated ${updatedAt}.\n`;
+  const markdown = `${absoluteMarkdown(readme, path, origin).trim()}\n\n${markdownResources(detail)}\n`;
   return { id, updatedAt, detail, guide, markdown };
 }
 
@@ -78,6 +92,7 @@ async function evidenceFor(recipe) {
           cases: report.cases,
           accuracy: report.accuracy,
           ready: report.ready ?? null,
+          readyAccuracy: report.readyAccuracy ?? null,
           review: report.review ?? null,
           failed: report.failed ?? null,
           model: report.model,

@@ -74,8 +74,8 @@ function exampleDetail(example) {
     ${choices('Choose a scenario', scenarios)}
     <p class="example-note">These steps use saved responses. Switching scenarios makes no model calls.</p>
     <div class="example-links">
-      <a href="${source}/blob/main/${html(example.source)}">View source ↗</a>
-      <a href="${setup}">Setup guide</a>
+      <a href="${source}/blob/main/${html(example.source)}" target="_blank" rel="noopener noreferrer">View source ↗</a>
+      <a href="${setup}"${setup.startsWith(source) ? ' target="_blank" rel="noopener noreferrer"' : ''}>Setup guide</a>
     </div>
   </article>`;
 }

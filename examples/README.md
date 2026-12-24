@@ -4,9 +4,9 @@ Start with a simulation to see a decision change what an application does. The s
 
 ## Play a simulation
 
-Use Node.js 22.23.4 or newer. From the repository root, run `make setup` once, then `make site`. If generated files are out of date, run `make docs` before `make site`. Open the [local gallery](http://127.0.0.1:4173/typesafeai-examples/) and choose **Play simulation** on an example page.
+Use Node.js 22.23.4 or newer. From the repository root, run `make setup` once, then `make site`. If generated files are out of date, run `make docs` before `make site`. Open the [local gallery](http://127.0.0.1:4173/typesafeai-examples/) and choose **Run agent** or **Play simulation** on an example page.
 
-- [Agent authority](agent-authority/README.md) follows an email agent as it tries to offer a discount and send a draft without permission.
+- [Agent authority](agent-authority/README.md) compares Unrestricted, Shadow and Enforced modes when a support agent tries to send a draft, refund $49 and open a private record.
 - [Scope creep](scope-creep/README.md) catches a promise of extra work during a project call.
 - [Appointment rebooking](appointment-rebooking/README.md) keeps the original appointment until a caller accepts an exact replacement.
 

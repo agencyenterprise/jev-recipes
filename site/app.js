@@ -1,5 +1,7 @@
 import { addCopyButtons } from './ui.js';
 import { searchRecipes } from '../dist/catalog/search.js';
+import { matchDecision, prioritizeDecision } from './decisions.js';
+import { usageExample } from './recipe-guidance.js';
 import { renderEvidence, evidenceLabel, resultFields, schemaType, escapeHtml } from './render.js';
 
 const search = document.querySelector('#search');
@@ -21,6 +23,7 @@ let recipes = [];
 const isPageAnchor = (id) => Boolean(id && document.getElementById(id));
 let selectedId = isPageAnchor(location.hash.slice(1)) ? 'route' : location.hash.slice(1) || 'route';
 let selectionRequest = 0;
+let previewTimer;
 let heroRequest = 0;
 const featured = ['route', 'tool-call-gate', 'rerank', 'verify', 'model-route'];
 const initialParams = new URLSearchParams(location.search);
@@ -28,6 +31,7 @@ search.value = initialParams.get('q') ?? '';
 collection.value = initialParams.get('collection') ?? '';
 function rememberFilters() {
   const url = new URL(location.href);
+  if (url.hash && !isPageAnchor(url.hash.slice(1))) url.hash = 'explorer';
   for (const [key, value] of [
     ['q', search.value],
     ['collection', collection.value],
@@ -44,14 +48,13 @@ function showResults() {
   document.querySelector('#explorer').scrollIntoView({ block: 'start' });
   search.focus({ preventScroll: true });
 }
-async function activateRecipe(id) {
+async function activateRecipe(id, { scroll = false } = {}) {
   if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
   await selectRecipe(id);
   if (selectedId !== id) return;
-  if (matchMedia('(max-width: 760px)').matches) {
-    document.querySelector('.workspace').classList.add('show-detail');
-    inspector.scrollIntoView({ block: 'start' });
-  }
+  const mobile = matchMedia('(max-width: 760px)').matches;
+  if (mobile) document.querySelector('.workspace').classList.add('show-detail');
+  if (mobile || scroll) inspector.scrollIntoView({ block: 'start' });
   inspector.focus({ preventScroll: true });
 }
 for (const button of document.querySelectorAll('[data-start]'))
@@ -61,7 +64,9 @@ for (const button of document.querySelectorAll('[data-start]'))
     evidence.value = '';
     resetFind();
     rememberFilters();
-    activateRecipe(button.dataset.start);
+    showResults();
+    results.scrollTop = 0;
+    previewMatches();
   });
 
 const evidenceNames = {
@@ -76,9 +81,12 @@ try {
   recipes = catalog.recipes;
   offerAvailableEvidence();
   evidence.value = initialParams.get('evidence') ?? '';
-  renderResults();
-  await selectRecipe(selectedId);
-  if (location.hash && !isPageAnchor(location.hash.slice(1))) await activateRecipe(selectedId);
+  if (location.hash && !isPageAnchor(location.hash.slice(1))) {
+    renderResults();
+    await activateRecipe(selectedId, { scroll: true });
+  } else {
+    await previewMatches();
+  }
   await renderHero('route');
 } catch {
   count.textContent = 'The catalog could not load. Refresh this page to try again.';
@@ -90,13 +98,27 @@ for (const control of [search, collection, evidence])
     rememberFilters();
     document.querySelector('.workspace').classList.remove('show-detail');
     results.scrollTop = 0;
-    renderResults();
+    previewMatches(control === search ? 180 : 0);
   });
 findReset.addEventListener('click', () => {
   resetFind();
-  renderResults();
+  previewMatches();
 });
 findForm.addEventListener('submit', findWithJev);
+
+function previewMatches(delay = 0) {
+  clearTimeout(previewTimer);
+  const first = renderResults();
+  if (first) {
+    if (!delay) return selectRecipe(first.id);
+    previewTimer = setTimeout(() => selectRecipe(first.id), delay);
+    return;
+  }
+  selectionRequest++;
+  selectedId = '';
+  inspector.removeAttribute('aria-busy');
+  inspector.textContent = 'Adjust your search to see matching recipes.';
+}
 
 function offerAvailableEvidence() {
   const counts = new Map();
@@ -111,6 +133,7 @@ function offerAvailableEvidence() {
 }
 
 function resetFind() {
+  clearTimeout(previewTimer);
   findRequest++;
   findController?.abort();
   liveResult = null;
@@ -160,7 +183,6 @@ async function findWithJev(event) {
     liveResult = result;
     findReset.hidden = false;
     findDetails.hidden = false;
-    // Live discovery searches the full catalog; clear filters rather than hiding matches.
     collection.value = '';
     evidence.value = '';
     rememberFilters();
@@ -189,32 +211,32 @@ async function findWithJev(event) {
 }
 window.addEventListener('hashchange', () => {
   const id = location.hash.slice(1);
-  if (id && !isPageAnchor(id)) activateRecipe(id);
+  if (id && !isPageAnchor(id)) activateRecipe(id, { scroll: true });
   else if (!id || id === 'explorer') showResults();
 });
 
 function renderResults() {
+  const decision = liveResult ? null : matchDecision(search.value, recipes);
   let ranked = liveResult
     ? liveResult.items
         .map((item) => recipes.find((recipe) => recipe.id === item.id))
         .filter(Boolean)
-    : searchRecipes(recipes, { query: search.value });
+    : prioritizeDecision(decision, recipes, searchRecipes(recipes, { query: search.value }));
   const browsing = !liveResult && !search.value.trim();
   if (browsing)
     ranked = [...ranked].sort((a, b) => {
       const priority = (id) => (featured.includes(id) ? featured.indexOf(id) : featured.length);
       return priority(a.id) - priority(b.id);
     });
-  document.querySelector('#list-mode').textContent = liveResult
-    ? 'AI matches'
-    : browsing
-      ? 'Suggested first'
-      : 'Keyword matches';
   const matches = ranked.filter(
     (recipe) =>
       (!collection.value || recipe.collection === collection.value) &&
       (!evidence.value || recipe.evidence === evidence.value),
   );
+  const firstKeyword = decision
+    ? matches.findIndex(({ id }) => !Object.hasOwn(decision.matches, id))
+    : 0;
+  document.querySelector('#list-mode').textContent = resultLabel(browsing, firstKeyword);
   const scrollTop = results.scrollTop;
   count.textContent = `${matches.length} ${matches.length === 1 ? 'recipe' : 'recipes'}`;
   results.replaceChildren();
@@ -226,12 +248,20 @@ function renderResults() {
       : 'No recipes match these filters. Try a shorter task description or choose all collections.';
     results.append(empty);
   }
-  for (const recipe of matches) {
+  for (const [index, recipe] of matches.entries()) {
+    if (index > 0 && index === firstKeyword) {
+      const divider = document.createElement('p');
+      divider.className = 'note';
+      divider.textContent = 'Other keyword matches';
+      results.append(divider);
+    }
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'recipe-row';
+    button.dataset.recipe = recipe.id;
     button.setAttribute('aria-pressed', String(recipe.id === selectedId));
-    button.innerHTML = `<strong>${escapeHtml(recipe.title)}</strong><p>${escapeHtml(recipe.description)}</p><span class="evidence-label ${recipe.evidence === 'measured' ? 'current' : ''}">${evidenceLabel(recipe)}</span>`;
+    const reason = decision?.matches[recipe.id];
+    button.innerHTML = `<strong>${escapeHtml(recipe.title)}</strong><p>${escapeHtml(reason ?? recipe.description)}</p><span class="evidence-label ${recipe.evidence === 'measured' ? 'current' : ''}">${evidenceLabel(recipe)}</span>`;
     if (liveResult) {
       const match = liveResult.items.find((item) => item.id === recipe.id);
       const relevance = document.createElement('p');
@@ -243,16 +273,26 @@ function renderResults() {
     results.append(button);
   }
   results.scrollTop = scrollTop;
+  return matches[0];
+}
+
+function resultLabel(browsing, firstKeyword) {
+  if (liveResult) return 'AI matches';
+  if (browsing) return 'Suggested first';
+  return firstKeyword === 0 ? 'Keyword matches' : 'Suggested for this task';
 }
 
 async function selectRecipe(id) {
+  clearTimeout(previewTimer);
   const request = ++selectionRequest;
   if (!recipes.some((recipe) => recipe.id === id)) {
     inspector.textContent = 'This recipe is not in the catalog. Choose one from the list.';
     return;
   }
   selectedId = id;
-  renderResults();
+  for (const row of results.querySelectorAll('[data-recipe]')) {
+    row.setAttribute('aria-pressed', String(row.dataset.recipe === id));
+  }
   inspector.setAttribute('aria-busy', 'true');
   try {
     const recipe = await readDetails(id);
@@ -299,16 +339,16 @@ function renderInspector(recipe) {
       <div class="fixture-columns"><div><p class="fixture-label">Input</p><pre id="fixture-input"></pre></div><div><p class="fixture-label">Result</p><pre id="fixture-result"></pre></div></div>
       <h3>Use it in your project</h3><p class="note">Live calls require a server-side TYPESAFE_API_KEY and use API quota. Handle review decisions and provider failures in your application.</p><pre id="usage-code"></pre>
       <p class="note">Run the saved example offline:</p><pre><code>npx jev-recipes demo ${recipe.id}</code></pre>
-      <a href="./docs/getting-started/">Installation and error handling</a>
+      <div class="links"><a href="./docs/getting-started/">Installation and error handling</a><a href="./recipes/${recipe.id}/#build-with-ai">Build with AI</a></div>
     </section>
     <section id="panel-contract" role="tabpanel" aria-labelledby="tab-contract" tabindex="0" hidden><h3>Input contract</h3><div class="table-scroll"><table class="contract-table"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Needed</th></tr></thead><tbody>${fields}</tbody></table></div>
       <h3>Result fields</h3><p class="result-fields">${resultFields(recipe.resultSchema)
         .map((field) => `<code>${escapeHtml(field)}</code>`)
         .join(' ')}</p>
       <details><summary>Full input and result schemas</summary><pre id="schemas"></pre></details>
-      <h3>Where its responsibility ends</h3><ul class="limits">${recipe.limitations.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul><a href="https://github.com/agencyenterprise/jev-recipes/tree/main/recipes/${recipe.id}">View implementation</a>
+      <h3>Where its responsibility ends</h3><ul class="limits">${recipe.limitations.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul><a target="_blank" rel="noopener noreferrer" href="https://github.com/agencyenterprise/jev-recipes/tree/main/recipes/${recipe.id}">View implementation</a>
     </section>
-    <section id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0" hidden><h3>What has been measured?</h3>${renderEvidence(recipe)}<a href="./docs/evaluation/">Evaluate on your own cases</a></section>
+    <section id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence" tabindex="0" hidden><h3>What has been measured?</h3>${renderEvidence(recipe)}<div class="links"><a href="./recipes/${recipe.id}/#evaluate">Evaluate on your own cases</a><a href="./typesafeai-benchmark/?recipe=${recipe.id}">Compare models</a></div></section>
     <section id="panel-related" role="tabpanel" aria-labelledby="tab-related" tabindex="0" hidden><h3>Nearby decisions</h3><div class="related">${(recipe.related ?? []).map((related) => `<div class="related-item"><a href="#${related.id}">${escapeHtml(recipes.find((r) => r.id === related.id)?.title ?? related.id)}</a><p>${escapeHtml(related.reason)}</p><button type="button" class="quiet-button" data-compare="${related.id}">Compare contracts</button></div>`).join('') || '<p>Search the catalog for more decisions.</p>'}</div><div id="comparison" aria-live="polite"></div></section>`;
   inspector.querySelector('.back-results').addEventListener('click', showResults);
   const tabButtons = [...inspector.querySelectorAll('[role="tab"]')];
@@ -348,8 +388,7 @@ function renderInspector(recipe) {
     const result = confidence ? recipe.fixture.policies[confidence] : recipe.fixture.result;
     inspector.querySelector('#fixture-input').textContent = JSON.stringify(input, null, 2);
     inspector.querySelector('#fixture-result').textContent = JSON.stringify(result, null, 2);
-    inspector.querySelector('#usage-code').textContent =
-      `import { ${recipe.functionName} } from 'jev-recipes/${recipe.id}';\n\nconst result = await ${recipe.functionName}(${JSON.stringify(input, null, 2)});\nconsole.log(result);`;
+    inspector.querySelector('#usage-code').textContent = usageExample(recipe, input);
     const summary = inspector.querySelector('#decision-summary');
     const status =
       result.status ??

@@ -34,6 +34,8 @@
   src: url('./fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
 }
 :root {
+  --masthead-height: 77px;
+  scroll-padding-top: var(--masthead-height);
   color-scheme: light;
   --paper: #fff;
   --ink: #172444;
@@ -117,10 +119,14 @@ footer {
   margin-inline: auto;
 }
 .masthead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 26px 56px;
+  padding: 14px 56px;
   gap: 32px;
   border-bottom: 1px solid var(--line);
 }
@@ -144,6 +150,7 @@ footer {
   font-size: 14px;
 }
 .masthead nav a {
+  white-space: nowrap;
   color: var(--ink);
   text-decoration: none;
 }
@@ -156,8 +163,7 @@ footer {
 }
 @media (max-width: 900px) {
   .masthead {
-    padding: 18px 24px;
-    gap: 16px;
+    gap: 6px 16px;
     flex-wrap: wrap;
   }
   .masthead nav {
@@ -522,7 +528,7 @@ pre,
   padding: 20px 16px;
   background: #f9faff;
   position: sticky;
-  top: 16px;
+  top: calc(var(--masthead-height) + 16px);
   border-radius: 10px 0 0 10px;
 }
 .filters {
@@ -561,7 +567,7 @@ select {
   margin: 0;
 }
 .results {
-  max-height: min(680px, calc(100dvh - 185px));
+  max-height: clamp(160px, 100dvh - var(--masthead-height) - 185px, 680px);
   overflow-y: auto;
   scrollbar-gutter: stable;
   padding: 4px;
@@ -957,9 +963,9 @@ footer {
 }
 .guide-toc {
   position: sticky;
-  top: 28px;
+  top: calc(var(--masthead-height) + 28px);
   align-self: start;
-  max-height: calc(100dvh - 56px);
+  max-height: calc(100dvh - var(--masthead-height) - 56px);
   overflow-y: auto;
 }
 .guide-toc h2 {
@@ -1041,7 +1047,7 @@ footer {
 }
 @media (max-width: 1080px) {
   .masthead {
-    padding: 22px 32px;
+    padding: 14px 32px;
   }
   .introduction {
     padding: 44px 32px 52px;
@@ -1063,7 +1069,7 @@ footer {
     flex-direction: column;
   }
   .results {
-    max-height: calc(100dvh - 245px);
+    max-height: max(160px, 100dvh - var(--masthead-height) - 245px);
   }
   .recipe-tabs {
     gap: 14px;
@@ -1089,16 +1095,19 @@ footer {
   }
 }
 @media (max-width: 760px) {
+  :root {
+    --masthead-height: 100px;
+  }
   .masthead {
-    padding: 18px 20px;
-    gap: 16px;
-    flex-wrap: wrap;
+    padding: 8px 20px;
   }
   .brand {
     font-size: 27px;
   }
   .masthead nav {
-    gap: 8px 16px;
+    width: 100%;
+    padding-block: 4px;
+    gap: 6px 18px;
     font-size: 13px;
   }
   .introduction {
@@ -1280,6 +1289,15 @@ footer {
     font-size: 24px;
   }
 }
+@media (max-width: 480px) {
+  :root {
+    --masthead-height: 122px;
+  }
+  .masthead nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   button,
   a {
@@ -1290,10 +1308,9 @@ footer {
   }
 }
 
-/* Keep navigation available while reading a long recipe example. */
 .inspector-actions {
   position: sticky;
-  top: 0;
+  top: var(--masthead-height);
   z-index: 2;
   display: flex;
   justify-content: space-between;

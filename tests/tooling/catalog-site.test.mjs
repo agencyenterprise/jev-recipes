@@ -9,6 +9,7 @@ import { escapeHtml } from '../../site/render.js';
 import { siteDocs } from '../../scripts/lib/docs.mjs';
 import { examples } from '../../site/examples-data.mjs';
 import { benchmarks } from '../../site/benchmark-data/index.mjs';
+import { canonicalAddress, matchesTag, publicFileHeaders } from '../../site/delivery.mjs';
 
 async function checkPage(path) {
   const page = await readFile(`site/dist${path}index.html`, 'utf8');
@@ -40,6 +41,12 @@ test('the static catalog contains valid source entries, executable fixtures, and
   const evidenceByRecipe = new Map(listRecipes().map((recipe) => [recipe.id, recipe.evidence]));
   const index = await checkPage('/recipes/');
   const homepage = await checkPage('/');
+  assert.match(homepage, /<a [^>]*href="#explorer"[^>]*>Explore<\/a>/);
+  const github = homepage.match(
+    /<a [^>]*href="https:\/\/github\.com\/agencyenterprise\/jev-recipes"[^>]*>GitHub/,
+  );
+  assert.match(github?.[0] ?? '', /target="_blank"/);
+  assert.match(github[0], /noopener/);
   assert.ok(!homepage.includes('<!-- ROUTE_POLICY_TABLE -->'));
   const sitemap = await readFile('site/dist/sitemap.xml', 'utf8');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -52,6 +59,8 @@ test('the static catalog contains valid source entries, executable fixtures, and
   }
   const llms = await readFile('site/dist/llms.txt', 'utf8');
   const llmsFull = await readFile('site/dist/llms-full.txt', 'utf8');
+  assert.ok(llms.includes('/typesafeai-benchmark/index.json'));
+  assert.ok(llms.includes('/catalog.json'));
   await checkShowcases(homepage, urls, llms);
   assert.ok(homepage.includes('Jeff Patterson'));
   assert.ok(
@@ -70,6 +79,10 @@ test('the static catalog contains valid source entries, executable fixtures, and
     assert.ok(detail.resultSchema.properties || detail.resultSchema.anyOf, entry.id);
     assert.equal(detail.fixture.result.model, 'demo-fixture');
     const page = await checkPage(`/recipes/${entry.id}/`);
+    assert.deepEqual(entry.links, detail.links);
+    assert.ok(page.includes('id="integration-prompt"'));
+    assert.ok(page.includes('id="evaluate"'));
+    assert.ok(page.includes(entry.links.schema));
     assert.match(detail.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(page.includes(`"dateModified":"${detail.updatedAt}"`));
     assert.ok(llms.includes(`${siteOrigin(process.env.SITE_URL)}/recipes/${entry.id}/index.md`));
@@ -86,6 +99,7 @@ test('the static catalog contains valid source entries, executable fixtures, and
       assert.ok(catalog.recipes.some((recipe) => recipe.id === related.id));
   }
   const route = JSON.parse(await readFile('site/dist/recipes/route.json', 'utf8'));
+  await checkResources(route);
   for (const [threshold, result] of Object.entries(route.fixture.policies)) {
     assert.ok(
       homepage.includes(
@@ -113,6 +127,25 @@ test('the static catalog contains valid source entries, executable fixtures, and
   assert.equal(await readFile('site/dist/catalog.json', 'utf8'), first);
 });
 
+async function checkResources(recipe) {
+  const read = (url) => readFile('site/dist' + new URL(url).pathname, 'utf8');
+  const { links, id, inputSchema, resultSchema, fixture } = recipe;
+  const schema = JSON.parse(await read(links.schema));
+  assert.deepEqual(schema, { id, input: inputSchema, result: resultSchema });
+  const evidence = JSON.parse(await read(links.evaluation));
+  assert.deepEqual(evidence.evidence, recipe.evidenceDetails);
+  assert.deepEqual(evidence.benchmarks, recipe.benchmarks);
+  const examples = JSON.parse(await read(links.examples));
+  assert.deepEqual(examples.offline.result, fixture.result);
+  const cases = (await read(links.cases))
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line));
+  assert.ok(cases.length > 0 && cases.length <= 2);
+  for (const entry of cases)
+    assert.deepEqual(Object.keys(entry).sort(), ['expected', 'id', 'input', 'rationale']);
+}
+
 async function checkShowcases(homepage, urls, llms) {
   const benchmarkPath = '/typesafeai-benchmark/';
   const examplesPath = '/typesafeai-examples/';
@@ -128,17 +161,33 @@ async function checkShowcases(homepage, urls, llms) {
   }
   for (const path of [benchmarkPath, examplesPath]) assert.ok(homepage.includes(`href=".${path}"`));
   const chart = await checkPage(benchmarkPath);
+  const index = JSON.parse(await readFile('site/dist/typesafeai-benchmark/index.json', 'utf8'));
+  assert.equal(index.comparisons.length, benchmarks.length);
+  for (const { model, snapshot, url } of index.models) {
+    const data = JSON.parse(await readFile('site/dist' + new URL(url).pathname, 'utf8'));
+    assert.equal(data.model, model);
+    assert.equal(data.id, snapshot);
+    assert.equal(data.totals.ready + data.totals.review + data.totals.failed, data.totals.cases);
+    assert.ok(data.recipes.every((recipe) => !('outcomes' in recipe)));
+  }
   assert.ok(chart.indexOf('Frequently asked questions') > chart.indexOf('Download data'));
   for (const snapshot of benchmarks) {
     const json = benchmarkPath + snapshot.id + '.json';
     assert.ok(chart.includes(`data-pair="${snapshot.id}"`));
     assert.deepEqual(JSON.parse(await readFile('site/dist' + json, 'utf8')), snapshot);
+    const changes = index.comparisons.find((pair) => pair.id === snapshot.id).changes;
+    const details = JSON.parse(await readFile('site/dist' + new URL(changes).pathname, 'utf8'));
+    assert.equal(details.id, snapshot.id);
     if (snapshot === benchmarks[0]) {
       assert.ok(chart.includes(`href="${json}"`));
       for (const { id } of snapshot.recipes) assert.ok(chart.includes(`href="/recipes/${id}/"`));
     }
   }
   const directory = await checkPage(examplesPath);
+  const authority = await checkPage(examplesPath + 'agent-authority/');
+  for (const mode of ['unrestricted', 'shadow', 'enforced'])
+    assert.ok(authority.includes(`value="${mode}"`));
+  assert.ok(authority.includes('data-reset'));
   for (const example of examples) {
     const path = examplesPath + example.id + '/';
     assert.ok(directory.includes(`href="${path}"`));
@@ -152,6 +201,21 @@ async function checkShowcases(homepage, urls, llms) {
       assert.ok(detail.includes(escapeHtml(scenario.outcome)));
   }
 }
+
+test('delivery preserves canonical paths, local previews and conditional requests', () => {
+  const origin = 'https://example.com';
+  const url = new URL('/recipes/route/?q=billing', origin);
+  assert.equal(canonicalAddress(origin, 'www.example.com', url), url.href);
+  assert.equal(canonicalAddress(origin, 'example.com', url), null);
+  assert.equal(canonicalAddress(origin, 'localhost:4173', url), null);
+  const file = { size: 123, mtimeMs: 1000 };
+  const page = publicFileHeaders(url.pathname, file, false);
+  assert.match(page['cache-control'], /s-maxage=300/);
+  assert.match(publicFileHeaders('/_astro/app.abc.js', file, false)['cache-control'], /immutable/);
+  assert.equal(publicFileHeaders('/catalog.json', file, true)['cache-control'], 'no-cache');
+  assert.ok(matchesTag(`"older", ${page.etag}`, page.etag));
+  assert.ok(!matchesTag(page.etag, publicFileHeaders('/', { ...file, mtimeMs: 2000 }).etag));
+});
 
 test('site URLs must be deployment origins', () => {
   assert.equal(siteOrigin('https://example.com/'), 'https://example.com');

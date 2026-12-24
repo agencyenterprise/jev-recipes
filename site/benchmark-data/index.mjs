@@ -6,7 +6,13 @@ export const records = await readRecords();
 export const benchmarks = comparablePairs(records);
 
 function comparablePairs(records) {
-  const newestFirst = records.toSorted((a, b) => b.version.date.localeCompare(a.version.date));
+  const newestFirst = records.toSorted(
+    (a, b) =>
+      Number(b.source === 'pinned') - Number(a.source === 'pinned') ||
+      Number(b.scope === 'catalog') - Number(a.scope === 'catalog') ||
+      b.version.date.localeCompare(a.version.date) ||
+      b.version.model.localeCompare(a.version.model, 'en', { numeric: true }),
+  );
   const pairs = [];
   for (const after of newestFirst) {
     for (const before of newestFirst) {

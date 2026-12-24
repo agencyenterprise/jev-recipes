@@ -1,0 +1,66 @@
+---
+import { implementationPrompt } from '../../recipe-guidance.js';
+
+const { recipe } = Astro.props;
+const { id, useWhen, scenarios, evidenceDetails } = recipe;
+---
+<section class="start" aria-label="Choosing this recipe">
+  <p><strong>When to use it</strong> {useWhen}</p>
+  <p><strong>Where it stops</strong> {recipe.limitations[0]}</p>
+  <div class="actions">
+    <a href="#try-it" class="primary-link">Try the saved example</a>
+    <button type="button" class="copy-button" data-copy-target="integration-prompt" hidden>Copy AI prompt</button>
+    <a href="#evaluate">Test your own data</a>
+  </div>
+  {scenarios.length > 0 && (
+    <ul>
+      {scenarios.map(({ title, path }) => <li><a href={path}>{title}</a></li>)}
+    </ul>
+  )}
+  <p class="note"><a href="#accuracy">Evaluation evidence</a> · {evidenceDetails.label}</p>
+</section>
+<details id="build-with-ai" class="prompt">
+  <summary>Build with AI · Preview instructions</summary>
+  <p>
+    Copy these instructions into your coding assistant. The example comes from the public
+    <code>{id}</code> fixture. Copying the prompt makes no model calls.
+  </p>
+  <pre id="integration-prompt" data-copy-label="Copy prompt">{implementationPrompt(recipe)}</pre>
+</details>
+
+<style>
+  .start {
+    margin: 24px 0;
+    padding: 4px 0 4px 20px;
+    border-left: 3px solid var(--blue);
+  }
+  .start p {
+    margin: 0 0 10px;
+  }
+  .start p:last-child {
+    margin: 12px 0 0;
+  }
+  .start strong {
+    display: block;
+    font-size: 14px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .primary-link {
+    padding: 9px 14px;
+  }
+  .prompt {
+    border-block: 1px solid var(--line);
+    padding-block: 14px;
+  }
+  .prompt summary {
+    font-weight: 600;
+    color: var(--blue);
+  }
+</style>

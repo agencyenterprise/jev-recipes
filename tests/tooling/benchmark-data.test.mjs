@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { compareModels, recipeBenchmarks } from '../../site/benchmark-data/compare.mjs';
+import { benchmarkPages, caseDetails } from '../../site/benchmark.mjs';
+import { caseChanges } from '../../site/benchmark-data/cases.mjs';
+import {
+  changedCases,
+  compareModels,
+  recipeBenchmarks,
+} from '../../site/benchmark-data/compare.mjs';
 import { benchmarkSchema, recordSchema, historicalId } from '../../site/benchmark-data/schema.mjs';
 import { listRecipes } from '../../dist/catalog/index.js';
+import { datasetFingerprints } from '../../dist/evaluation/dataset.js';
+import { loadValidatedCases } from '../../evals/lib/harness.mjs';
 import { benchmarks, records } from '../../site/benchmark-data/index.mjs';
 import { identifyRun, recipeRecord } from '../../site/benchmark-data/import.mjs';
 import { evaluationModel, verifyPinnedRun } from '../../evals/lib/models.mjs';
@@ -93,6 +101,65 @@ test('case outcomes are aligned by stable case ID, independent of file order and
   run.rows.reverse();
   assert.deepEqual(recipeRecord(run), recipe);
   assert.ok(!JSON.stringify(recipe).includes('provider error'));
+});
+
+test('case changes distinguish losses, gains and readiness without counting failures', () => {
+  const from = {
+    outcomes: ['correct-ready', 'wrong-ready', 'correct-review', 'failed', 'wrong-ready'],
+  };
+  const to = {
+    outcomes: ['wrong-ready', 'correct-review', 'correct-ready', 'correct-ready', 'wrong-ready'],
+  };
+  assert.deepEqual(
+    [...changedCases(from, to)],
+    [
+      { number: 1, before: 'correct-ready', after: 'wrong-ready', change: 'lost' },
+      { number: 2, before: 'wrong-ready', after: 'correct-review', change: 'gained' },
+      { number: 3, before: 'correct-review', after: 'correct-ready', change: 'readiness' },
+    ],
+  );
+});
+
+test('case details name only matching public development cases', async () => {
+  const id = 'action-scope';
+  const cases = (await loadValidatedCases(id)).filter((entry) => entry.split === 'development');
+  const firstId = cases.map((entry) => entry.id).sort()[0];
+  const record = (model) => ({
+    source: 'pinned',
+    version: { model, date: '2026-12-24' },
+    split: 'development',
+    scoringRevision: 2,
+    excluded: [],
+    tickets: [],
+    recipes: [{ id, ...datasetFingerprints(cases), outcomes: cases.map(() => 'correct-ready') }],
+  });
+  const from = record('jev-1.13.0');
+  const to = record('jev-1.14.0');
+  to.recipes[0].outcomes[0] = 'wrong-ready';
+  const details = () => caseChanges(compareModels(from, to), [from, to]);
+  const matched = await details();
+  const change = { number: 1, before: 'correct-ready', after: 'wrong-ready', change: 'lost' };
+  assert.deepEqual(matched.recipes, [{ id, changes: [{ ...change, id: firstId }] }]);
+  assert.match(caseDetails(matched, id), /Wrong · Ready/);
+  for (const run of [from, to]) run.recipes[0].datasetFingerprint = 'archived';
+  const archived = await details();
+  assert.deepEqual(archived.recipes, [{ id, changes: [change] }]);
+  assert.match(caseDetails(archived, id), /Case 1/);
+  assert.doesNotMatch(caseDetails(archived, id), /cases\.jsonl/);
+});
+
+test('the picker sorts versions numerically and preserves the displayed pair', () => {
+  const pair = (from, to) => ({
+    ...benchmarks[0],
+    id: `pinned-${from}-vs-${to}`,
+    before: { ...benchmarks[0].before, model: `jev-1.${from}.0` },
+    after: { ...benchmarks[0].after, model: `jev-1.${to}.0` },
+  });
+  const [{ content }] = benchmarkPages([pair(9, 10), pair(10, 9)]);
+  const baseline = content.split('<select>')[1].split('</select>')[0];
+  assert.match(baseline, /Jev 1\.10\.0.*selected>Jev 1\.9\.0/);
+  assert.match(content, /data-pair="pinned-9-vs-10" selected/);
+  assert.match(content, /data-pair="pinned-10-vs-9"/);
 });
 
 test('guide rows use the latest comparable catalog run for each model', () => {

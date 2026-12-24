@@ -4,6 +4,34 @@ import { Readable } from 'node:stream';
 import { EventEmitter } from 'node:events';
 import { findRecipes, createFindHandler } from '../../site/find.mjs';
 import { rerank } from '../../dist/recipes/rerank/index.js';
+import { listRecipes } from '../../dist/catalog/index.js';
+import { matchDecision, prioritizeDecision, startingQuestions } from '../../site/decisions.js';
+
+test('local task suggestions explain their matches and keep exact recipe names', () => {
+  const catalog = listRecipes();
+  for (const { question, matches } of startingQuestions) {
+    const decision = matchDecision(question, catalog);
+    assert.deepEqual(decision?.matches, matches, question);
+    const ranked = prioritizeDecision(decision, catalog, catalog);
+    assert.equal(new Set(ranked).size, catalog.length);
+    assert.deepEqual(
+      ranked.slice(0, Object.keys(matches).length).map(({ id }) => id),
+      Object.keys(matches),
+    );
+  }
+  const scope = matchDecision(
+    'Stop my coding agent making changes outside its assigned task',
+    catalog,
+  );
+  assert.deepEqual(Object.keys(scope.matches), [
+    'action-scope',
+    'tool-call-gate',
+    'action-reversibility',
+    'goal-drift',
+  ]);
+  assert.equal(matchDecision('tool-call-gate', catalog), null);
+  assert.equal(matchDecision('checkers-move', catalog), null);
+});
 
 const recipes = Array.from({ length: 248 }, (_, index) => ({
   id: `recipe-${index}`,

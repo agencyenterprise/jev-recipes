@@ -132,7 +132,10 @@ export function recipeMetadata(recipe, origin) {
     summary: recipe.description,
     type: 'TechArticle',
     updatedAt: recipe.updatedAt,
-    alternates: [{ type: 'text/markdown', href: `${origin}/recipes/${recipe.id}/index.md` }],
+    alternates: [
+      { type: 'text/markdown', href: `${origin}/recipes/${recipe.id}/index.md` },
+      { type: 'application/json', href: `${origin}/recipes/${recipe.id}.json` },
+    ],
   });
 }
 

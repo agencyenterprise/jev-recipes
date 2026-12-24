@@ -4,13 +4,15 @@ function enablePlayback(player) {
   const controls = player.querySelector('.player');
   const play = controls.querySelector('[data-play]');
   const skip = controls.querySelector('[data-finish]');
+  const reset = controls.querySelector('[data-reset]');
+  const startLabel = play.textContent;
   const progress = controls.querySelector('progress');
   const frames = [...player.querySelectorAll('[data-at]')].map((element) => ({
     element,
     start: Number(element.dataset.at),
     end: Number(element.dataset.until ?? Infinity),
   }));
-  const stepDurationMs = 2200;
+  const stepDurationMs = Number(controls.dataset.stepDurationMs ?? 2200);
   let position = 0;
   let timer;
 
@@ -18,6 +20,11 @@ function enablePlayback(player) {
   controls.hidden = false;
   play.addEventListener('click', () => (timer ? pause() : start()));
   skip.addEventListener('click', () => show(progress.max));
+  reset?.addEventListener('click', () => {
+    pause();
+    show(0);
+    play.textContent = startLabel;
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && timer) pause();
   });
@@ -43,6 +50,7 @@ function enablePlayback(player) {
       element.hidden = position < start || position >= end;
     }
     skip.disabled = position === progress.max;
+    if (reset) reset.disabled = position === 0;
     if (skip.disabled) pause();
   }
 }

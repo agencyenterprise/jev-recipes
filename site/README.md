@@ -27,13 +27,26 @@ The library and preview server do not depend on Astro at runtime.
    [Page templates](src/pages/) share the [site and guide layouts](src/layouts/).
    One recipe template generates every guide. Astro bundles the styles, fonts
    and browser scripts. The explorer imports the library's own keyword search.
-3. [The download builder](downloads.mjs) writes the catalog, Markdown, aggregate
-   benchmarks, reports, sitemap and discovery files from the same data.
+3. [The download builder](downloads.mjs) writes the catalog, Markdown, benchmarks,
+   reports, sitemap and discovery files from the same data. The
+   [development case loader](development-cases.mjs) reads each public dataset
+   once for both the labeled templates and the benchmark case names.
 
 The build also creates a linked catalog at `/recipes/` and a complete HTML guide at
 `/recipes/<id>/` for each recipe. These pages include the same contracts, fixtures,
 evidence, and limitations without requiring JavaScript. The homepage retains the
 interactive explorer and links to the guides.
+
+The [decision search](decisions.js) recognizes common tasks and explains the
+matching recipes. Add a task by giving it groups of words to match and one
+reason per recipe. A label and a sample question also put it on the homepage.
+Exact recipe names keep their priority. Other queries use the package search.
+Typing and choosing a starting question work without a TypeSafe key.
+
+**Build with AI** creates a prompt locally from the public fixture, schema,
+limits and evaluation links. It opens no external service. **Test your own
+data** offers a JSONL starter with up to two labeled development cases.
+Running the evaluation sends inputs to TypeSafe. Replaying an archive is offline.
 
 ## Benchmark and examples
 
@@ -59,8 +72,10 @@ For example, the [email workflow](../examples/agent-authority/example.mjs)
 runs the recipes against hand-written responses at build time. Its
 [inbox scene](../examples/agent-authority/Showcase.astro) displays the results.
 The [shared player](src/components/Simulation.astro) synchronizes the scene
-and the recipe decisions using the same numbered steps. With JavaScript
-disabled, the full story and its outcome are visible together.
+and the recipe decisions using the same numbered steps. Switch between
+Unrestricted, Shadow and Enforced to compare the same proposed action under
+different permissions. With JavaScript disabled, the full story and its
+enforced outcome are visible together.
 
 To add a simulation, follow the [example contribution guide](../examples/README.md#add-your-project).
 
@@ -71,6 +86,23 @@ and has a Markdown sibling at `/recipes/<id>/index.md` with absolute links. The
 guides in `docs/` listed in `scripts/lib/docs.mjs` are published at
 `/docs/<name>/` with a Markdown sibling at `/docs/<name>.md`. `/llms.txt` indexes
 these files and `/llms-full.txt` concatenates every recipe guide.
+
+Start with [catalog.json](https://jev-recipes.com/catalog.json). Every entry
+has a `links` object for the canonical guide, Markdown, schemas, evaluation,
+examples, case template, benchmark and source. A full report link appears
+only when a report exists. The [recipe resource module](recipe-resources.mjs)
+keeps the Markdown links and downloadable data together.
+
+| Resource under `/recipes/<id>/` | Contents                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| `schema.json`                   | Input and result JSON schemas                                              |
+| `examples.json`                 | Offline command, input, result and related site examples                   |
+| `evaluation.json`               | Evidence provenance, available measurement and comparable development runs |
+| `cases.jsonl`                   | Editable labeled cases for the CLI                                         |
+
+The existing `/recipes/<id>.json` detail files remain available. The
+[benchmark index](https://jev-recipes.com/typesafeai-benchmark/index.json)
+lists model summaries, dated snapshots and compatible comparisons.
 
 `site/updated.json` records a content hash and the last update date for each
 recipe, guide, example and benchmark page. `make docs` compares Markdown by
@@ -133,9 +165,8 @@ socket-address limit until `JEV_FIND_TRUST_FORWARDED` is enabled. Before
 scaling to multiple instances, use a shared quota store. The hourly limit caps
 request count, not dollar spend.
 
-The preview server sends `cache-control: public, max-age=300,
-stale-while-revalidate=86400` for built files and `no-store` for `/api/find`
-and error responses. Every response carries a `default-src 'self'` content
+The server sends `no-store` for `/api/find` and error responses.
+Every response carries a `default-src 'self'` content
 security policy, `x-content-type-options: nosniff`, and a strict referrer
 policy. Missing paths return the built `404.html` with the site navigation.
 
@@ -161,6 +192,37 @@ Keep `--local` for local previews. Set `SITE_URL` to the public origin
 (`https://jev-recipes.com`) at build time and runtime. Only live matching
 needs the server-side `TYPESAFE_API_KEY`. The running server needs the compiled
 library, site output and runtime dependencies. Astro runs only during the build.
+
+## Delivery and Cloudflare
+
+The deployed server redirects the alternate `www` host to the configured
+public origin and preserves paths and queries. HTML, Markdown, JSON and other
+public files have a one-minute browser lifetime and five-minute shared cache
+lifetime. Astro assets under `/_astro/` use content-based filenames and can be
+cached for a year. Local previews revalidate files on every request. An unchanged
+file can return HTTP 304 when the browser supplies its ETag.
+
+Cloudflare's [default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
+leaves HTML and JSON out of the cache. To enable edge caching, add a
+[Cache Rule](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/)
+for GET and HEAD requests on the canonical host. Limit it to the public paths
+below. Select **Eligible for cache** and respect origin cache headers.
+
+```text
+(http.host eq "jev-recipes.com" and http.request.method in {"GET" "HEAD"} and (
+  http.request.uri.path in {"/" "/catalog.json" "/llms.txt" "/llms-full.txt" "/robots.txt" "/sitemap.xml"}
+  or starts_with(http.request.uri.path, "/recipes/")
+  or starts_with(http.request.uri.path, "/reports/")
+  or starts_with(http.request.uri.path, "/docs/")
+  or starts_with(http.request.uri.path, "/typesafeai-examples/")
+  or starts_with(http.request.uri.path, "/typesafeai-benchmark/")
+))
+```
+
+Keep the rule away from `/api/`. After a deploy, purge changed URLs if they
+need to refresh immediately. To verify the rule, check repeated requests to
+the same guide in Cloudflare Logs for a cache hit. The site build does not
+change Cloudflare settings.
 
 ## Interface and local verification
 

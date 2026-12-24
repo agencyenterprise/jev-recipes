@@ -1,21 +1,20 @@
 ---
 import catalog from 'virtual:jev-catalog';
 import Guide from '../../layouts/Guide.astro';
-import { recipeMetadata, source } from '../../../pages.mjs';
-import { escapeHtml, renderEvidence, schemaType } from '../../../render.js';
+import RecipeStart from '../../components/RecipeStart.astro';
+import EvaluateLocally from '../../components/EvaluateLocally.astro';
+import { recipeMetadata } from '../../../pages.mjs';
+import { reviewGuidance, usageExample } from '../../../recipe-guidance.js';
+import { escapeHtml, percent, renderEvidence, schemaType } from '../../../render.js';
 
 export function getStaticPaths() {
   return catalog.recipes.map(recipe => ({params: {id: recipe.id}, props: {recipe}}));
 }
 
 const {recipe} = Astro.props;
-const {id, title, description, useWhen, updatedAt, fixture, inputSchema, resultSchema, functionName} = recipe;
+const {id, title, description, updatedAt, fixture, inputSchema, resultSchema, links, benchmarks} = recipe;
 const fields = Object.entries(inputSchema.properties ?? {});
 const required = new Set(inputSchema.required ?? []);
-const example = `import { ${functionName} } from 'jev-recipes/${id}';
-
-const result = await ${functionName}(${JSON.stringify(fixture.input, null, 2)});
-console.log(result);`;
 ---
 <Guide
   title={`${title} | Jev recipes`}
@@ -24,25 +23,31 @@ console.log(result);`;
 >
   <p class="note"><a href="../">Recipe catalog</a> / {id}</p>
   <h1>{title}</h1>
-  <p class="purpose">
-    <code>{id}</code> is a Jev recipe from the <code>jev-recipes</code> TypeScript package.
-    <Fragment set:html={escapeHtml(description)} />
-    Use it when {useWhen.charAt(0).toLowerCase() + useWhen.slice(1)}
-  </p>
-  <p class="note">Last updated <time datetime={updatedAt}>{updatedAt}</time>.</p>
+  <p class="purpose" set:html={escapeHtml(description)} />
+  <RecipeStart {recipe} />
+
+  <h2 id="try-it">Try the saved example</h2>
+  <p>Run this example with Node.js 22.23.4 or newer. It uses a hand-written response and needs no API key.</p>
+  <pre><code>npx jev-recipes demo {id}</code></pre>
   <p>
-    <a href={'../../#' + id}>Explore this recipe interactively</a> ·
-    <a href={source + '/tree/main/recipes/' + id}>Source and implementation guide</a> ·
-    <a href="./index.md">Markdown version</a>
+    <a href={'../../#' + id}>Explore the saved input and result</a> or
+    <a href="./examples.json">download the example as JSON</a>.
   </p>
 
   <h2>How do I use {id} in TypeScript?</h2>
   <p>
-    Install with <code>npm install jev-recipes</code>. Requires Node.js 22.23.4 or newer and ES modules.
+    Install <code>jev-recipes</code> in a TypeScript project with ES modules.
     Set <code>TYPESAFE_API_KEY</code> in your server environment for live calls, which send input to TypeSafe and use API quota.
-    See the <a href={source + '/blob/main/README.md#use-a-recipe'}>installation guide</a>.
+    See the <a href="../../docs/getting-started/">installation guide</a>.
   </p>
-  <pre><code>{example}</code></pre>
+  <pre><code>npm install jev-recipes</code></pre>
+  <pre><code>{usageExample(recipe)}</code></pre>
+
+  <h2>What does a {id} result look like?</h2>
+  <p>When a result says <code>ready</code>, it has passed the recipe’s checks. Your app still decides whether the action is allowed. Send <code>review</code> results to a person or a safe fallback.</p>
+  <p>{reviewGuidance(recipe)}</p>
+  <p class="note">Saved result from the offline example</p>
+  <pre set:html={escapeHtml(JSON.stringify(fixture.result, null, 2))} />
 
   <h2>What input does {id} take?</h2>
   <div class="table-scroll">
@@ -61,20 +66,38 @@ console.log(result);`;
   </div>
   <details>
     <summary>Full input and result schemas</summary>
+    <a href="./schema.json">Download both schemas</a>
     <pre>{JSON.stringify({input: inputSchema, result: resultSchema}, null, 2)}</pre>
   </details>
 
-  <h2>What does a {id} result look like?</h2>
-  <p>This hand-authored response demonstrates the contract. Run it without an API key using <code>npx jev-recipes demo {id}</code>.</p>
-  <pre set:html={escapeHtml(JSON.stringify(fixture.result, null, 2))} />
-  <Fragment set:html={recipe.guide} />
-
-  <h2>How accurate is {id}?</h2>
+  <h2 id="accuracy">How accurate is {id}?</h2>
   <Fragment set:html={renderEvidence(recipe, '../../')} />
-  <p>Use the <a href="../../docs/evaluation/">evaluation guide</a> to measure this decision on your own labeled cases.</p>
+  {benchmarks.length > 0 && (
+    <div class="table-scroll">
+      <table class="contract-table">
+        <caption>Comparable development runs for {id}</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Date</th><th scope="col">Cases</th><th scope="col">Correct</th><th scope="col">Correct when ready</th><th scope="col">Review</th></tr></thead>
+        <tbody>
+          {benchmarks.map(row => (
+            <tr>
+              <th scope="row">{row.model}</th><td>{row.date}</td><td>{row.cases}</td>
+              <td>{percent(row.accuracy)}</td><td>{percent(row.readyAccuracy)}</td><td>{percent(row.reviewRate)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+  <p>
+    <a href={`/typesafeai-benchmark/?recipe=${id}`}>Compare model decisions</a> ·
+    <a href="./evaluation.json">Evaluation data (JSON)</a>
+  </p>
+  <EvaluateLocally {id} {inputSchema} />
 
   <h2>What are the limits of {id}?</h2>
   <ul>{recipe.limitations.map(limit => <li set:html={escapeHtml(limit)} />)}</ul>
+
+  <Fragment set:html={recipe.guide} />
 
   <h2>Which recipes are related to {id}?</h2>
   <ul>
@@ -82,4 +105,9 @@ console.log(result);`;
       <li><a href={`../${item.id}/`}>{item.id}</a> — {item.reason}</li>
     )) : <li>Browse the <a href="../">full catalog</a> for more decisions.</li>}
   </ul>
+  <p class="note">
+    Last updated <time datetime={updatedAt}>{updatedAt}</time> ·
+    <a href={links.source} target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a> ·
+    <a href="./index.md">Markdown guide</a>
+  </p>
 </Guide>

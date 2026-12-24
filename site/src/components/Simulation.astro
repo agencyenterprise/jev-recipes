@@ -11,6 +11,7 @@ if (!Scene) throw new Error(`Missing Showcase.astro for ${example.id}.`);
 
 const [story] = example.scenarios;
 const finish = story.steps.at(-1).at + 2;
+const { inlineDecisions, canReset, playLabel, stepDurationMs } = recording.scene.playback ?? {};
 const decisions = story.steps.map((step) => {
   const result = recording.results[step.name];
   const label = result.action ?? result.commitment ?? result.verdict;
@@ -21,14 +22,15 @@ const decisions = story.steps.map((step) => {
   <a class="back-link" href="/typesafeai-examples/">← All examples</a>
   <h1>{example.title}</h1>
   <p class="summary">{example.summary}</p>
-  <div class="player" hidden>
-    <button type="button" data-play>Play simulation</button>
+  <div class="player" hidden data-step-duration-ms={stepDurationMs}>
+    <button type="button" data-play>{playLabel ?? 'Play simulation'}</button>
     <progress value="0" max={finish} aria-label="Simulation progress"></progress>
     <button type="button" data-finish>Skip to outcome</button>
+    {canReset && <button type="button" data-reset>Reset</button>}
   </div>
-  <div class="stage">
-    <Scene input={story.input} scene={recording.scene} />
-    <section class="checks" aria-label="Recipe decisions">
+  <div class:list={{ stage: !inlineDecisions }}>
+    <Scene input={story.input} scene={recording.scene} {decisions} {finish} model={example.model} />
+    {!inlineDecisions && <section class="checks" aria-label="Recipe decisions">
       <h2>What Jev checks</h2>
       <span class="model">{example.model} · Simulated timing</span>
       <p data-at="0" data-until="1" hidden>Press play to follow the decisions as they happen.</p>
@@ -44,24 +46,24 @@ const decisions = story.steps.map((step) => {
           </li>
         ))}
       </ol>
-    </section>
+    </section>}
   </div>
-  <div role="status">
+  {!inlineDecisions && <div role="status">
     <p class="outcome" data-at={finish}>{story.outcome}</p>
-  </div>
+  </div>}
   <details class="trace">
     <summary>Recipe inputs and results</summary>
-    {decisions.map(({ recipe, input, result }, index) => (
+    {decisions.map(({ recipe, title, input, result }, index) => (
       <section>
-        <h3>{index + 1}. {recipe}</h3>
+        <h3>{index + 1}. {title && `${title} · `}{recipe}</h3>
         <pre>{JSON.stringify({ input, result }, null, 2)}</pre>
       </section>
     ))}
   </details>
   <p class="example-note">The site runs the recipes with hand-written responses at build time. Playback makes no live calls and changes no external records.</p>
   <div class="example-links">
-    <a href={`${source}/blob/main/${example.source}`}>View source ↗</a>
-    <a href={`${source}/tree/main/examples/${example.id}/`}>Setup guide</a>
+    <a href={`${source}/blob/main/${example.source}`} target="_blank" rel="noopener noreferrer">View source ↗</a>
+    <a href={`${source}/tree/main/examples/${example.id}/`} target="_blank" rel="noopener noreferrer">Setup guide ↗</a>
   </div>
 </article>
 
@@ -200,6 +202,12 @@ const decisions = story.steps.map((step) => {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
+    }
+    .player:has([data-reset]) {
+      grid-template-columns: 1fr auto auto;
+    }
+    .player:has([data-reset]) button {
+      padding-inline: 6px;
     }
     .player [data-play] {
       min-width: 0;

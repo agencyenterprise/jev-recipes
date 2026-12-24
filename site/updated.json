@@ -1012,60 +1012,60 @@
     "updatedAt": "2026-12-24"
   },
   "typesafeai-benchmark": {
-    "hash": "v2:4d172fd3a3bedcc8",
+    "hash": "v2:0c9bd90cc18b0d7c",
     "updatedAt": "2026-12-24"
   },
   "typesafeai-examples": {
-    "hash": "v2:546d41d7a729a9d0",
+    "hash": "v2:d19e1ef44e8be2fa",
     "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/agent-authority": {
-    "hash": "v2:c2d979aa4d29baf7",
+    "hash": "v2:b07b7e6e35b50aba",
     "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/agent-loop": {
-    "hash": "v2:27df25a8300a174c",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:4893ccb03cf0f912",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/ai-sdk-agent": {
-    "hash": "v2:39148d48936f0e8c",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:c564a176ee475d12",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/appointment-rebooking": {
     "hash": "v2:54cda643807c5e8a",
     "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/checkers": {
-    "hash": "v2:8794fafc0b997716",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:2bdf733e2fa9dc73",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/customer-queue": {
-    "hash": "v2:9b39fe3826845157",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:f9d268f9afc4896e",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/getting-started": {
-    "hash": "v2:4fd25f6c106f0f05",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:9b1d24c23d1988d6",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/ingestion": {
-    "hash": "v2:8f6d48ab1fd63158",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:0e45d606da620e1e",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/integrations": {
-    "hash": "v2:960a6f8630363aa0",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:cf5570c086d65133",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/jevthoven": {
-    "hash": "v2:47c3ac95c25e4b9d",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:a3a4f2f65e2611d1",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/langchain-tools": {
-    "hash": "v2:78b3a996ca9c71a0",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:329487b27efdaeea",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/reproduction": {
-    "hash": "v2:18c70e84f116cda3",
-    "updatedAt": "2026-12-23"
+    "hash": "v2:67e986b5019c99cf",
+    "updatedAt": "2026-12-24"
   },
   "typesafeai-examples/scope-creep": {
     "hash": "v2:5aa7e2a7a741f98d",

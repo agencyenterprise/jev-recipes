@@ -2,6 +2,7 @@
 import catalog from 'virtual:jev-catalog';
 import Site from '../layouts/Site.astro';
 import { description } from '../../pages.mjs';
+import { startingQuestions } from '../../decisions.js';
 
 const route = catalog.recipes.find(recipe => recipe.id === 'route');
 const policies = Object.entries(route.fixture.policies).sort(([a], [b]) => Number(a) - Number(b));
@@ -10,6 +11,7 @@ const policies = Object.entries(route.fixture.policies).sort(([a], [b]) => Numbe
   title="Jev recipes | TypeScript guide to route decisions, review results, and evidence"
   summary={description}
   updatedAt={catalog.latestUpdate}
+  alternates={[{ type: 'application/json', href: Astro.site.origin + '/catalog.json' }]}
 >
   <main>
     <section class="introduction">
@@ -73,7 +75,7 @@ const policies = Object.entries(route.fixture.policies).sort(([a], [b]) => Numbe
       <div class="explorer-heading">
         <div>
           <h2>What does your app need to decide?</h2>
-          <p>Find a small function for the moment your code needs judgment.</p>
+          <p>Describe the problem or choose a question to see which recipes can help.</p>
         </div>
         <a href="./recipes/">All recipe guides</a>
       </div>
@@ -83,7 +85,7 @@ const policies = Object.entries(route.fixture.policies).sort(([a], [b]) => Numbe
           <input
             id="search"
             type="search"
-            placeholder="Try “choose a model” or “verify evidence”"
+            placeholder="How do I stop my agent going outside its assigned task?"
             autocomplete="off"
             maxlength="1000"
             aria-describedby="find-help"
@@ -91,7 +93,7 @@ const policies = Object.entries(route.fixture.policies).sort(([a], [b]) => Numbe
         </div>
         <div class="finder-meta">
           <p id="find-help">
-            Keyword search updates as you type. “Match with Jev” sends your description to
+            Search runs in your browser as you type. “Match with Jev” sends your description to
             TypeSafe. Avoid private information.
           </p>
           <button id="find-reset" type="button" class="quiet-button" hidden>
@@ -99,10 +101,10 @@ const policies = Object.entries(route.fixture.policies).sort(([a], [b]) => Numbe
           </button>
         </div>
         <div class="quick-starts" role="group" aria-label="Start with a decision">
-          <span>Start with</span><button type="button" data-start="route">Route a request</button
-          ><button type="button" data-start="tool-call-gate">Review an agent action</button
-          ><button type="button" data-start="rerank">Rank evidence</button
-          ><button type="button" data-start="verify">Verify claims</button>
+          <span>Try a question</span>
+          {startingQuestions.map(({ label, question }) => (
+            <button type="button" data-start={question}>{label}</button>
+          ))}
         </div>
       </form>
       <p id="find-status" class="note" role="status" aria-live="polite"></p>
@@ -142,17 +144,18 @@ const policies = Object.entries(route.fixture.policies).sort(([a], [b]) => Numbe
       <div>
         <h2>See what your agent would do</h2>
         <p>
-          Preview five proposed tool calls. Then require approval to edit a shared draft and see
-          how the decisions change. No tools run.
+          Ask a support agent to draft a reply. Watch what happens when it tries to send the
+          email, issue a refund and open a private record. No tools run.
         </p>
-        <a href="./docs/evaluation/#preview-tool-calls-in-shadow-mode"
-          >Compare your own decisions</a
-        >
+        <a href="./typesafeai-examples/agent-authority/">Run the inbox simulation</a>
       </div>
       <div>
         <pre><code>jev-recipes shadow
 jev-recipes shadow --ask edit_shared_draft</code></pre>
-        <p class="note">Node.js 22.23.4+ · Saved examples run offline.</p>
+        <p class="note">
+          The CLI previews five saved tool calls offline.
+          <a href="./docs/evaluation/#preview-tool-calls-in-shadow-mode">Compare your own decisions</a>
+        </p>
       </div>
     </section>
     <section class="showcase" aria-label="Built with Jev">
@@ -167,9 +170,9 @@ jev-recipes shadow --ask edit_shared_draft</code></pre>
       <div class="showcase-links">
         <a href="./typesafeai-examples/">Browse all examples</a
         ><a href="https://jev-ai-music.com/">Explore Jevthoven</a
-        ><a href="./typesafeai-examples/agent-authority/">Try the email agent simulation</a
         ><a
           href="https://github.com/agencyenterprise/jev-recipes/blob/main/examples/README.md#add-your-project"
+          target="_blank" rel="noopener noreferrer"
           >Share what you’re building</a
         >
         <p class="note">
@@ -180,20 +183,20 @@ jev-recipes shadow --ask edit_shared_draft</code></pre>
     <section id="about" class="site-guide">
       <h2>About Jev recipes</h2>
       <p>
-        Maintained by <a rel="author" href="https://github.com/jpatterson933">Jeff Patterson</a>
+        Maintained by <a target="_blank" rel="author noopener noreferrer" href="https://github.com/jpatterson933">Jeff Patterson</a>
         with
-        <a href="https://github.com/agencyenterprise/jev-recipes/graphs/contributors"
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/agencyenterprise/jev-recipes/graphs/contributors"
           >jev-recipes contributors</a
         >. This is an independent community project released under the
-        <a href="https://github.com/agencyenterprise/jev-recipes/blob/main/LICENSE">MIT license</a
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/agencyenterprise/jev-recipes/blob/main/LICENSE">MIT license</a
         >. Jev and TypeSafe are products of
         <a href="https://docs.typesafe.ai/introduction">TypeSafe AI</a>.
       </p>
       <p>
         Recipe guides are built from the same metadata, schemas, saved fixtures, and evaluation
         reports used by the package. Inspect the
-        <a href="https://github.com/agencyenterprise/jev-recipes">source repository</a> or
-        <a href="https://github.com/agencyenterprise/jev-recipes/issues"
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/agencyenterprise/jev-recipes">source repository</a> or
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/agencyenterprise/jev-recipes/issues"
           >report a bug or request a recipe</a
         >.
       </p>

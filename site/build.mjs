@@ -36,12 +36,13 @@ async function loadAstro() {
   return (await import('astro')).build;
 }
 
-function catalogModule({ recipes, docs, showcases, latestUpdate }) {
+function catalogModule({ recipes, docs, showcases, latestUpdate, latestRecipeUpdate }) {
   const pages = {
     recipes: recipes.map(({ detail, guide }) => ({ ...detail, guide })),
     docs: docs.map(({ name, title, body, updatedAt }) => ({ name, title, body, updatedAt })),
     showcases,
     latestUpdate,
+    latestRecipeUpdate,
   };
   return {
     name: 'jev-catalog',

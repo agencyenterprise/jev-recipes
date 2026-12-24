@@ -2,6 +2,23 @@
 
 The [Jev benchmark page](https://jev-recipes.com/typesafeai-benchmark/) shows how recipe results change between two runs of Jev. This guide explains how to record those runs, how the comparison is made and what it can show.
 
+## Download model results
+
+Read [index.json](https://jev-recipes.com/typesafeai-benchmark/index.json)
+to discover the available versions, snapshots and comparison URLs. The
+per-model URL such as [jev-1.16.0.json](https://jev-recipes.com/typesafeai-benchmark/jev-1.16.0.json)
+points to the newest full catalog run for that version. If a version has
+only partial data, pinned runs take priority over historical defaults.
+Use the snapshot URL to refer to one specific measurement. Always check
+`source`, `scope`, `split`, `packageVersion`, `date` and `scoringRevision`.
+
+Each file includes totals across all cases and a row per recipe with the
+experiment fingerprints. Rates are fractions from 0 to 1. Accuracy includes
+all cases. Review excludes failed calls. Ready accuracy is `null` when no
+case was ready. The `wrongReady` count shows how many incorrect decisions
+passed the confidence check. To compare versions fairly, use the pair URLs
+from the index, which include only matching experiments.
+
 ## Terms used in this guide
 
 | Term                  | Meaning                                                                                                                                                                   |
@@ -42,7 +59,9 @@ make format
 make site
 ```
 
-Open the [local benchmark](http://127.0.0.1:4173/typesafeai-benchmark/) and choose two compatible snapshots.
+Open the [local benchmark](http://127.0.0.1:4173/typesafeai-benchmark/). **Change models** lists versions in descending order, with pinned runs and historical defaults grouped separately. Choose a baseline and the second list shows compatible runs. Select the other version as the baseline to reverse the comparison. Dates distinguish repeat measurements of the same model.
+
+To go straight to a recipe, open a link such as [the action-scope comparison](http://127.0.0.1:4173/typesafeai-benchmark/?recipe=action-scope). Select a linked count in the **Cases** row to see individual losses, gains and changes in readiness. A case marked _Wrong · Ready_ missed the expected answer and still passed the confidence check.
 
 ### What a benchmark updates
 
@@ -72,13 +91,15 @@ Keep the existing snapshots. Record each model again on the expanded dataset. A 
 2. The [benchmark runner](../../evals/benchmark.mjs) looks for saved evidence from a focused evaluation or a previous attempt under `evals/runs/benchmarks/<model>/<date>/<recipe>/`. A run is reused only if it has no failed cases and matches on UTC date, model, package version, recipe implementation, development cases, scoring revision and the default confidence policy. Any recipe without a match is run live.
 3. The [importer](import.mjs) checks that every request named the model and every response came from it. It replays each recording offline and confirms the cases match the public dataset before any guide or baseline changes.
 4. The [results writer](../../evals/lib/results.mjs) uses those recordings to update evidence, guides and regression baselines. It saves the snapshot in `records/` and reads it back to verify it. The snapshot stores the model, date, package version, scoring revision, split, fingerprints, per-case outcomes and `route-many` ticket counts. Raw requests and responses stay out of the site.
-5. When the site is built, [index.mjs](index.mjs) pairs every compatible pair of snapshots in both directions. For example, after recording 1.13.0 and 1.14.0, either can be chosen as the starting version on `/typesafeai-benchmark/`. Only aggregate JSON files are written to `site/dist`. Opening the page makes no model calls.
+5. When the site is built, [index.mjs](index.mjs) compares compatible snapshots in both directions. The [benchmark index](https://jev-recipes.com/typesafeai-benchmark/index.json) links to per-model summaries, aggregate comparisons and separate files of changed cases. Opening the page makes no model calls.
 
 Snapshot files are named `pinned-<model>-<date>.json`. The two historical records are `historical-jev-1.13.0.json` and `historical-jev-1.14.0.json`.
 
 ## What the comparison counts
 
 Each recipe's outcomes are stored in ascending case ID order. For each case, a snapshot records only whether the answer was correct, whether it was ready, or that the call failed. It contains no case IDs, prompts, answer text, customer records or credentials.
+
+[Case changes](cases.mjs) are calculated from those same outcomes. Each `<comparison>.changes.json` lists only cases that changed correctness or readiness. Each entry includes a one-based position in the original sorted case IDs and both outcomes. The build adds public case IDs only if the current development dataset matches the snapshot fingerprint and case count. Otherwise, the page shows the position alone. The position refers to the sorted snapshot, so it may differ from the line number in `cases.jsonl`.
 
 Two snapshots can be compared only if both are pinned (or both historical) and they share the scoring revision and split. A recipe is included only if both snapshots used the same implementation, dataset, inputs, answer key, confidence policy and number of cases. The page lists the recipes it left out. A pair with no matching recipes is not shown. Each pair has its own set of matching recipes, so check the case count before comparing totals across pairs.
 

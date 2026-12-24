@@ -6,11 +6,12 @@ if (search) enableExampleSearch(search);
 
 function enableModelPicker(picker) {
   const [from, to] = picker.querySelectorAll('select');
-  const swap = picker.querySelector('button');
+  const title = picker.querySelector('.model-pair');
   const status = picker.querySelector('[role="status"]');
   const chart = document.querySelector('[data-comparison]');
   const pairs = [...to.options];
-  let recipeView = enableRecipeBrowser(chart);
+  const query = new URL(location.href).searchParams.get('recipe') ?? '';
+  let recipeView = enableRecipeBrowser(chart, { query });
   let displayed = { before: from.value, after: to.value };
   selectCompatibleModel(displayed.after);
   from.addEventListener('change', () => {
@@ -18,12 +19,7 @@ function enableModelPicker(picker) {
     updateChart();
   });
   to.addEventListener('change', updateChart);
-  swap.addEventListener('click', () => {
-    from.value = displayed.after;
-    selectCompatibleModel(displayed.before);
-    updateChart();
-  });
-  document.querySelector('.model-pair').hidden = true;
+  document.querySelector('p.model-pair').hidden = true;
   picker.hidden = false;
 
   function selectCompatibleModel(preferred) {
@@ -31,15 +27,16 @@ function enableModelPicker(picker) {
     to.replaceChildren(...compatible);
     to.value =
       compatible.find((option) => option.value === preferred)?.value ?? compatible[0].value;
+    to.disabled = compatible.length === 1;
   }
 
   async function updateChart() {
     const id = to.selectedOptions[0].dataset.pair;
-    from.disabled = to.disabled = swap.disabled = true;
+    from.disabled = to.disabled = true;
     chart.setAttribute('aria-busy', 'true');
-    status.textContent = '';
+    status.textContent = 'Loading comparison…';
     try {
-      const [{ comparison }, response] = await Promise.all([
+      const [{ comparison, comparisonName }, response] = await Promise.all([
         import('./benchmark.mjs'),
         fetch(`./${id}.json`),
       ]);
@@ -58,12 +55,15 @@ function enableModelPicker(picker) {
         [...group.children].find((button) => button.textContent === selected[index])?.click();
       });
       displayed = { before: from.value, after: to.value };
+      title.textContent = comparisonName(benchmark);
+      status.textContent = '';
     } catch {
       from.value = displayed.before;
       selectCompatibleModel(displayed.after);
       status.textContent = 'Could not load that comparison. Showing the previous results.';
     } finally {
-      from.disabled = to.disabled = swap.disabled = false;
+      from.disabled = false;
+      to.disabled = to.options.length === 1;
       chart.removeAttribute('aria-busy');
     }
   }
@@ -103,10 +103,18 @@ function enableRecipeBrowser(comparison, { query = '', first = 0 } = {}) {
   let count = 0;
   let visible = 1;
 
+  enableCaseDetails(comparison);
   controls.hidden = false;
   search.value = query;
   filter(first);
-  search.addEventListener('input', () => filter(0));
+  search.addEventListener('input', () => {
+    filter(0);
+    const url = new URL(location.href);
+    const recipe = search.value.trim();
+    if (recipe) url.searchParams.set('recipe', recipe);
+    else url.searchParams.delete('recipe');
+    history.replaceState(history.state, '', url);
+  });
   previous.addEventListener('click', () => moveTo(first - visible));
   next.addEventListener('click', () => moveTo(first + visible));
   matrix.addEventListener('scroll', updatePosition);
@@ -125,6 +133,7 @@ function enableRecipeBrowser(comparison, { query = '', first = 0 } = {}) {
     count = 0;
     for (const { name, cells } of columns) {
       const match = name.includes(term);
+      if (name === term) start = count;
       for (const cell of cells) cell.hidden = !match;
       if (match) count++;
     }
@@ -156,6 +165,45 @@ function enableRecipeBrowser(comparison, { query = '', first = 0 } = {}) {
     previous.disabled = first === 0;
     next.disabled = end >= count;
   }
+}
+
+function enableCaseDetails(comparison) {
+  const chart = comparison.querySelector('.recipe-chart');
+  const dialog = comparison.querySelector('.case-dialog');
+  if (!dialog.showModal) return;
+  const title = dialog.querySelector('h2');
+  const status = dialog.querySelector('[role="status"]');
+  const results = dialog.querySelector('[data-case-results]');
+  let changes;
+
+  chart.addEventListener('click', async (event) => {
+    const link = event.target.closest('[data-cases]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const recipe = link.dataset.cases;
+    title.textContent = recipe;
+    status.textContent = 'Loading changed cases…';
+    results.replaceChildren();
+    dialog.showModal();
+    try {
+      changes ??= loadChanges(link.href, chart.dataset.comparisonId);
+      const [{ caseDetails }, data] = await Promise.all([import('./benchmark.mjs'), changes]);
+      if (!dialog.open || title.textContent !== recipe) return;
+      results.innerHTML = caseDetails(data, recipe);
+      status.textContent = '';
+    } catch {
+      changes = undefined;
+      status.textContent = 'Could not load case changes. Close and select the count to retry.';
+    }
+  });
+}
+
+async function loadChanges(url, comparisonId) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Missing case changes.');
+  const changes = await response.json();
+  if (changes.id !== comparisonId) throw new Error('Unexpected case changes.');
+  return changes;
 }
 
 function enableExampleSearch(search) {

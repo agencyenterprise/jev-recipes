@@ -30,7 +30,12 @@ export function renderMarkdown(markdown, sourcePath) {
         token.href = resolveLink(token.href, sourcePath, { image: token.type === 'image' });
     },
   });
-  return marked.parse(markdown);
+  return marked
+    .parse(markdown)
+    .replace(
+      /<a href="https:\/\/github\.com\//g,
+      '<a target="_blank" rel="noopener noreferrer" href="https://github.com/',
+    );
 }
 
 export function absoluteMarkdown(markdown, sourcePath, origin) {

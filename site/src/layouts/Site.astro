@@ -32,17 +32,17 @@ const links = [
       <a class="brand" href={base} aria-label="Jev recipes home">jev<span>recipes</span></a>
       <nav aria-label="Resources">
         {links.map(([route, label]) => (
-          <a href={base + route} aria-current={path === '/' + route ? 'page' : undefined}>{label}</a>
+          <a href={home && route.startsWith('#') ? route : base + route} aria-current={path === '/' + route ? 'page' : undefined}>{label}</a>
         ))}
-        <a href={source}>GitHub</a>
+        <a href={source} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub ↗</a>
       </nav>
     </header>
     <slot />
     <footer>
-      <span>Maintained by <a rel="author" href={maintainer.url}>{maintainer.name}</a> with
-        <a href={source + '/graphs/contributors'}>jev-recipes contributors</a>.
+      <span>Maintained by <a target="_blank" rel="author noopener noreferrer" href={maintainer.url}>{maintainer.name}</a> with
+        <a href={source + '/graphs/contributors'} target="_blank" rel="noopener noreferrer">jev-recipes contributors</a>.
         MIT licensed. Independent community project. Jev and TypeSafe are products of TypeSafe AI.</span>
-      <a href={source + '/issues'}>Feedback &amp; contributions</a>
+      <a href={source + '/issues'} target="_blank" rel="noopener noreferrer">Feedback &amp; contributions</a>
     </footer>
   </body>
 </html>

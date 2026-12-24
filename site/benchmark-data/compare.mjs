@@ -64,16 +64,8 @@ export function recipeBenchmarks(records) {
 }
 
 function modelAccuracy(model, date, recipe) {
-  const { correct, ready, wrongReady } = counts(recipe.outcomes);
-  const cases = recipe.outcomes.length;
-  return {
-    model,
-    date,
-    cases,
-    accuracy: correct / cases,
-    readyAccuracy: ready ? (ready - wrongReady) / ready : null,
-    reviewRate: (cases - ready) / cases,
-  };
+  const { cases, accuracy, readyAccuracy, reviewRate } = metrics(recipe.outcomes);
+  return { model, date, cases, accuracy, readyAccuracy, reviewRate };
 }
 
 function sameExperiment(before, after) {
@@ -90,32 +82,61 @@ function sameExperiment(before, after) {
 }
 
 function compareRecipe(first, second) {
-  const before = first.outcomes;
-  const after = second.outcomes;
   const changes = { gains: 0, losses: 0, becameReady: 0, becameReview: 0 };
-  for (const [index, initial] of before.entries()) {
-    const final = after[index];
-    if (initial === final || initial === 'failed' || final === 'failed') continue;
-    if (isCorrect(initial) !== isCorrect(final)) changes[isCorrect(final) ? 'gains' : 'losses']++;
-    if (isReady(initial) !== isReady(final))
-      changes[isReady(final) ? 'becameReady' : 'becameReview']++;
+  for (const { before, after, change } of changedCases(first, second)) {
+    if (change === 'gained') changes.gains++;
+    if (change === 'lost') changes.losses++;
+    if (isReady(before) !== isReady(after))
+      changes[isReady(after) ? 'becameReady' : 'becameReview']++;
   }
   return {
     id: first.id,
-    cases: before.length,
-    before: counts(before),
-    after: counts(after),
+    cases: first.outcomes.length,
+    before: counts(first.outcomes),
+    after: counts(second.outcomes),
     ...changes,
   };
 }
 
-function counts(outcomes) {
+export function* changedCases(first, second) {
+  for (const [index, before] of first.outcomes.entries()) {
+    const after = second.outcomes[index];
+    if (before === after || before === 'failed' || after === 'failed') continue;
+    yield { number: index + 1, before, after, change: outcomeChange(before, after) };
+  }
+}
+
+function outcomeChange(before, after) {
+  if (isCorrect(before) === isCorrect(after)) return 'readiness';
+  return isCorrect(after) ? 'gained' : 'lost';
+}
+
+export function metrics(outcomes) {
+  const cases = outcomes.length;
+  const { correct, ready, wrongReady, failed } = counts(outcomes);
+  const review = cases - ready - failed;
   return {
-    correct: outcomes.filter(isCorrect).length,
-    ready: outcomes.filter(isReady).length,
-    wrongReady: outcomes.filter((result) => result === 'wrong-ready').length,
-    failed: outcomes.filter((result) => result === 'failed').length,
+    cases,
+    correct,
+    accuracy: correct / cases,
+    ready,
+    readyAccuracy: ready ? (ready - wrongReady) / ready : null,
+    wrongReady,
+    review,
+    reviewRate: review / cases,
+    failed,
   };
+}
+
+function counts(outcomes) {
+  const total = { correct: 0, ready: 0, wrongReady: 0, failed: 0 };
+  for (const outcome of outcomes) {
+    if (isCorrect(outcome)) total.correct++;
+    if (isReady(outcome)) total.ready++;
+    if (outcome === 'wrong-ready') total.wrongReady++;
+    if (outcome === 'failed') total.failed++;
+  }
+  return total;
 }
 
 function isCorrect(result) {
