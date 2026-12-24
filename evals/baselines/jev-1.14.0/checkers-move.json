@@ -21,9 +21,7 @@
   },
   "recipe": "checkers-move",
   "model": "jev-1.14.0",
-  "models": [
-    "jev-1.14.0"
-  ],
+  "models": ["jev-1.14.0"],
   "cases": 31,
   "completed": 31,
   "failed": 0,
@@ -33,10 +31,7 @@
   "review": 31,
   "accuracy": 0.581,
   "completedAccuracy": 0.581,
-  "accuracyInterval95": [
-    0.4077,
-    0.7358
-  ],
+  "accuracyInterval95": [0.4077, 0.7358],
   "readyAccuracy": null,
   "readyAccuracyInterval95": null,
   "reviewRate": 1,
@@ -83,10 +78,7 @@
       "readyCases": 9,
       "reviewCases": 22,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.7009,
-        1
-      ]
+      "readyAccuracyInterval95": [0.7009, 1]
     },
     {
       "minConfidence": 0.55,
@@ -95,10 +87,7 @@
       "readyCases": 8,
       "reviewCases": 23,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.6756,
-        1
-      ]
+      "readyAccuracyInterval95": [0.6756, 1]
     },
     {
       "minConfidence": 0.6,
@@ -107,10 +96,7 @@
       "readyCases": 7,
       "reviewCases": 24,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.6457,
-        1
-      ]
+      "readyAccuracyInterval95": [0.6457, 1]
     },
     {
       "minConfidence": 0.65,
@@ -119,10 +105,7 @@
       "readyCases": 4,
       "reviewCases": 27,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.5101,
-        1
-      ]
+      "readyAccuracyInterval95": [0.5101, 1]
     },
     {
       "minConfidence": 0.7,
@@ -131,10 +114,7 @@
       "readyCases": 3,
       "reviewCases": 28,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.4385,
-        1
-      ]
+      "readyAccuracyInterval95": [0.4385, 1]
     },
     {
       "minConfidence": 0.75,
@@ -143,10 +123,7 @@
       "readyCases": 1,
       "reviewCases": 30,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.2065,
-        1
-      ]
+      "readyAccuracyInterval95": [0.2065, 1]
     },
     {
       "minConfidence": 0.8,
@@ -197,9 +174,7 @@
     "output_tokens": 1850,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": [
-      "jev-1.14.0"
-    ]
+    "models": ["jev-1.14.0"]
   },
   "cost": null,
   "confusion": {

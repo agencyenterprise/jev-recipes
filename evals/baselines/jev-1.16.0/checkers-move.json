@@ -21,9 +21,7 @@
   },
   "recipe": "checkers-move",
   "model": "jev-1.16.0",
-  "models": [
-    "jev-1.16.0"
-  ],
+  "models": ["jev-1.16.0"],
   "cases": 31,
   "completed": 31,
   "failed": 0,
@@ -33,15 +31,9 @@
   "review": 27,
   "accuracy": 0.645,
   "completedAccuracy": 0.645,
-  "accuracyInterval95": [
-    0.4695,
-    0.7888
-  ],
+  "accuracyInterval95": [0.4695, 0.7888],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [
-    0.5101,
-    1
-  ],
+  "readyAccuracyInterval95": [0.5101, 1],
   "reviewRate": 0.871,
   "contestedAccuracy": 0.4,
   "adversarialAccuracy": 0.6,
@@ -86,10 +78,7 @@
       "readyCases": 16,
       "reviewCases": 15,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8064,
-        1
-      ]
+      "readyAccuracyInterval95": [0.8064, 1]
     },
     {
       "minConfidence": 0.55,
@@ -98,10 +87,7 @@
       "readyCases": 15,
       "reviewCases": 16,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.7961,
-        1
-      ]
+      "readyAccuracyInterval95": [0.7961, 1]
     },
     {
       "minConfidence": 0.6,
@@ -110,10 +96,7 @@
       "readyCases": 13,
       "reviewCases": 18,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.7719,
-        1
-      ]
+      "readyAccuracyInterval95": [0.7719, 1]
     },
     {
       "minConfidence": 0.65,
@@ -122,10 +105,7 @@
       "readyCases": 11,
       "reviewCases": 20,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.7412,
-        1
-      ]
+      "readyAccuracyInterval95": [0.7412, 1]
     },
     {
       "minConfidence": 0.7,
@@ -134,10 +114,7 @@
       "readyCases": 9,
       "reviewCases": 22,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.7009,
-        1
-      ]
+      "readyAccuracyInterval95": [0.7009, 1]
     },
     {
       "minConfidence": 0.75,
@@ -146,10 +123,7 @@
       "readyCases": 7,
       "reviewCases": 24,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.6457,
-        1
-      ]
+      "readyAccuracyInterval95": [0.6457, 1]
     },
     {
       "minConfidence": 0.8,
@@ -158,10 +132,7 @@
       "readyCases": 4,
       "reviewCases": 27,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.5101,
-        1
-      ]
+      "readyAccuracyInterval95": [0.5101, 1]
     },
     {
       "minConfidence": 0.85,
@@ -203,9 +174,7 @@
     "output_tokens": 1850,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": [
-      "jev-1.16.0"
-    ]
+    "models": ["jev-1.16.0"]
   },
   "cost": null,
   "confusion": {

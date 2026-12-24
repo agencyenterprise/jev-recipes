@@ -24,7 +24,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use action-scope to check whether a single action stays within the requested work.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:23.510Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 0.889,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'action-effects',
@@ -58,7 +84,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:42:48.259Z',
+        date: '2026-12-24T00:43:34.888Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -106,14 +132,14 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:42:51.224Z',
+        date: '2026-12-24T00:43:36.824Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 44,
-        ready: 20,
-        reviewRate: 0.545,
+        ready: 21,
+        reviewRate: 0.523,
         readyAccuracy: 1,
         failed: 0,
         provenance: [
@@ -140,7 +166,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use instruction-fit to decide whether a particular instruction applies.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:37.738Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'age-appropriateness',
@@ -166,7 +218,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use policy-severity to grade how seriously content breaches a stated policy.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:38.049Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'alert-actionability',
@@ -194,7 +272,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use issue-impact to grade how much a reported problem matters, rather than how well the alert tells you what to do about it.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:38.372Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'answer-consistency',
@@ -213,7 +317,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use verify to assess a claim against evidence rather than another statement.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:38.667Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 0.9,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'answer-coverage',
@@ -233,7 +363,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use answer-relevance to assess how directly the draft addresses the overall request.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:38.982Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'answer-disclosures',
@@ -259,7 +415,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use citation-needed to decide whether a statement requires evidence under your rules.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:39.317Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 0.8,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'answer-grade',
@@ -287,7 +469,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use grounding-level when the criterion is fidelity to a source passage rather than a rubric.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:39.625Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.909,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'answer-invalidation',
@@ -307,7 +515,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use cache-match to check reuse for a new question when evidence has not changed.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:39.935Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 0.769,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'answer-relevance',
@@ -325,7 +559,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use answer-coverage to check separate question parts individually.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:40.222Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 0.846,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'answerability',
@@ -350,14 +610,14 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:42:52.472Z',
+        date: '2026-12-24T00:43:40.539Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 50,
-        ready: 44,
-        reviewRate: 0.12,
+        ready: 43,
+        reviewRate: 0.14,
         readyAccuracy: 1,
         failed: 0,
         provenance: [
@@ -400,7 +660,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use feedback-kind to classify general feedback on a product or service, rather than a formal appeal of a decision.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:41.453Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'appointment-request-kind',
@@ -427,7 +713,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use cancellation-check when you only need to know whether a message cancels something.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:41.801Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'argument-fit',
@@ -446,7 +758,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use tool-fit to check the tool capability before choosing its arguments.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:42.108Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'attempted-step',
@@ -464,7 +802,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use troubleshooting-fit to check whether the procedure fits the symptoms.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:42.389Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'attribution-match',
@@ -510,7 +874,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use reference-resolve to select the referent of an ambiguous expression from supplied candidates.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:42.700Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.909,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'audience-fit',
@@ -526,7 +916,33 @@ export const recipeMetadata: CatalogRecipe[] = [
     related: [
       { id: 'tone-check', reason: 'Use tone-check to evaluate specific writing criteria.' },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:43.009Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'breaking-change-signal',
@@ -553,7 +969,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use instruction-conflict when a change may disagree with an existing documented rule or requirement.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:43.306Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'budget-fit',
@@ -580,7 +1022,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use plan-completeness to check that the plan covers its goal; a plan can fit the budget by leaving work out.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:43.598Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 0.917,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'budget-narrative-fit',
@@ -608,7 +1076,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use commit-message-fit for the analogous check that a commit message describes the change it accompanies.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:43.904Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 0.933,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'bug-report-completeness',
@@ -635,7 +1129,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use requirement-testability to check whether a described expected behavior can be verified.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:44.202Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 0.933,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'buying-intent',
@@ -666,7 +1186,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:42:53.964Z',
+        date: '2026-12-24T00:43:44.516Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -705,7 +1225,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use query-equivalence to compare questions without assessing a saved answer.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:45.951Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 0.833,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'callback-responsibility',
@@ -737,15 +1283,15 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:42:56.097Z',
+        date: '2026-12-24T00:43:46.236Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 60,
-        ready: 38,
-        reviewRate: 0.367,
-        readyAccuracy: 0.974,
+        ready: 37,
+        reviewRate: 0.383,
+        readyAccuracy: 1,
         failed: 0,
         provenance: [
           {
@@ -775,7 +1321,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use intent-change to assess broader changes to the current goal.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:47.396Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'care-urgency-wording',
@@ -802,7 +1374,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use handoff to decide whether a message should leave the automated flow for a human, such as a nurse line.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:47.714Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'category-fit',
@@ -828,7 +1426,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use route to pick the best category from several candidates instead of checking one.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:48.026Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'causal-attribution',
@@ -870,7 +1494,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use verify to assess supplied evidence for a causal claim; causal-attribution does not establish causation.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:48.358Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'causal-language-strength',
@@ -905,7 +1555,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use uncertainty-expression to grade how hedged a statement is overall, rather than the strength of its causal claim specifically.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:48.685Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'certainty-match',
@@ -920,7 +1596,33 @@ export const recipeMetadata: CatalogRecipe[] = [
     related: [
       { id: 'tone-check', reason: 'Use tone-check to evaluate other explicit writing criteria.' },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:49.001Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 8,
+        reviewRate: 0.5,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'change-meaning',
@@ -939,7 +1641,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use answer-invalidation to assess how changed evidence affects a saved claim.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:49.303Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 0.923,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'change-risk',
@@ -965,7 +1693,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use action-scope to check whether a change stays within the work that was requested.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:49.585Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'change-window-fit',
@@ -993,7 +1747,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use action-scope to check whether an action stays within what was requested, rather than whether its timing is allowed.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:49.878Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'checkers-move',
@@ -1027,7 +1807,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:42:57.724Z',
+        date: '2026-12-24T00:43:50.173Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -1095,7 +1875,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:42:58.654Z',
+        date: '2026-12-24T00:43:50.870Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -1127,7 +1907,33 @@ export const recipeMetadata: CatalogRecipe[] = [
     related: [
       { id: 'verify', reason: 'Use verify when each claim already has its own paired evidence.' },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:51.508Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 0.938,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'citation-needed',
@@ -1145,7 +1951,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use citation-match to find supporting passages once a citation is needed.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:51.823Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 0.917,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'claim-facets',
@@ -1180,7 +2012,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify to decide whether to ask the claimant a follow-up question about the facets this recipe finds missing.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:52.114Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'claim-stance',
@@ -1225,7 +2083,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:42:59.711Z',
+        date: '2026-12-24T00:43:52.461Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -1266,7 +2124,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:01.233Z',
+        date: '2026-12-24T00:43:53.443Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -1308,7 +2166,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use evidence-conflict to check whether two factual statements contradict each other rather than whether two requirements can both be met.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:54.458Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'clause-kind',
@@ -1334,7 +2218,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use document-role to classify the purpose of a whole document rather than one clause.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:54.814Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'clickbait-level',
@@ -1361,7 +2271,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use question-leading to detect questions that push the reader toward a particular answer.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:55.146Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.818,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'commit-message-fit',
@@ -1388,7 +2324,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use change-meaning to decide whether an edit to text alters its meaning or is editorial only.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:55.463Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'commitment-strength',
@@ -1414,7 +2376,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use certainty-match to compare expressed certainty with the evidence rather than commitment to act.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:55.771Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'comparable-fit',
@@ -1442,7 +2430,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use passage-compare to pick which of two passages better answers a question, rather than to judge similarity between two property descriptions.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:56.065Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'completion-gate',
@@ -1473,19 +2487,19 @@ export const recipeMetadata: CatalogRecipe[] = [
       },
     ],
     evidence: {
-      kind: 'earlier',
-      label: 'Earlier-version measurement',
+      kind: 'mixed',
+      label: 'Current mixed-source measurement',
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:02.671Z',
+        date: '2026-12-24T00:43:56.362Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 144,
-        ready: 91,
-        reviewRate: 0.368,
+        ready: 90,
+        reviewRate: 0.375,
         readyAccuracy: 1,
         failed: 0,
         provenance: [
@@ -1522,7 +2536,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use cancellation-check to assess instructions to stop or pause a task.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:59.171Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'consent-request',
@@ -1549,7 +2589,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use promise-check to detect commitments the text makes to the reader rather than permission it asks of them.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:59.495Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'consent-scope-fit',
@@ -1575,7 +2641,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use source-applicability to check whether a policy or source document applies to a situation at all.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:43:59.791Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'constraint-strength',
@@ -1615,7 +2707,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use instruction-conflict to compare the requirements of two instructions.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:00.114Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'contact-opt-out',
@@ -1651,7 +2769,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:06.812Z',
+        date: '2026-12-24T00:44:00.461Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -1697,7 +2815,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use argument-fit to judge whether a specific argument supports a specific claim.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:01.667Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'content-freshness-signal',
@@ -1724,7 +2868,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use freshness-needed to decide whether a question requires current information to answer.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:01.998Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'context-prune',
@@ -1761,14 +2931,14 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:08.518Z',
+        date: '2026-12-24T00:44:02.345Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 136,
-        ready: 81,
-        reviewRate: 0.404,
+        ready: 87,
+        reviewRate: 0.36,
         readyAccuracy: 1,
         failed: 0,
         provenance: [
@@ -1800,7 +2970,33 @@ export const recipeMetadata: CatalogRecipe[] = [
     ],
     useWhen: 'You want to identify the role a passage plays in answering a question.',
     related: [{ id: 'rerank', reason: 'Use rerank to select and order passages by relevance.' }],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:05.160Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 8,
+        reviewRate: 0.5,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'continuation-compare',
@@ -1828,7 +3024,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use action-compare to compare two next steps against a goal and constraints, rather than two continuations against a musical context.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:05.456Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 8,
+        reviewRate: 0.5,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'correction-target',
@@ -1847,7 +3069,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use reference-resolve for references that are not corrections.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:05.759Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'corrective-action-fit',
@@ -1875,7 +3123,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use troubleshooting-fit to assess a diagnostic procedure rather than a proposed fix.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:06.057Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'daw-request-kind',
@@ -1903,7 +3177,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use turn-intent to classify the conversational role of a turn, such as a question or a correction, rather than which production operation it asks for.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:06.358Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'deadline-risk',
@@ -1931,7 +3231,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use task-complexity to grade how hard a task is before it starts, rather than how it is tracking once underway.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:06.712Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'defect-report-facets',
@@ -1959,7 +3285,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify to phrase the follow-up question once a report is known to be missing a facet.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:07.039Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'delegation-fit',
@@ -1985,7 +3337,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use route to choose among several named delegates at once when more than one might fit.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:07.368Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'diff-hazards',
@@ -2030,14 +3408,14 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:12.519Z',
+        date: '2026-12-24T00:44:07.668Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 43,
-        ready: 35,
-        reviewRate: 0.186,
+        ready: 34,
+        reviewRate: 0.209,
         readyAccuracy: 0.971,
         failed: 0,
         provenance: [
@@ -2073,7 +3451,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           "Use clarify to decide whether a buyer's question about the disclosure is too ambiguous to answer, rather than what the disclosure itself addresses.",
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:08.526Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'dispute-kind',
@@ -2100,7 +3504,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use route when the destinations are caller-defined queues rather than this fixed set of billing dispute types.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:08.895Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'document-role',
@@ -2118,7 +3548,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use context-role to assess how a passage relates to a specific question.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:09.208Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'draft-compare',
@@ -2136,7 +3592,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use tone-check to evaluate each writing criterion for one draft.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:09.520Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'dynamic-change',
@@ -2164,7 +3646,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use tone-check to check a draft against caller-defined writing criteria; this recipe steers loudness, not prose.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:09.834Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'eligibility-facets',
@@ -2192,7 +3700,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           "Use clarify to decide whether an applicant's question is too ambiguous to answer, rather than which eligibility topics their statement addresses.",
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:10.151Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'emotion-kind',
@@ -2217,7 +3751,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use uncertainty-expression to detect hedging and doubt rather than emotion.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:10.735Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'entity-match',
@@ -2248,7 +3808,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:14.302Z',
+        date: '2026-12-24T00:44:11.104Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -2296,7 +3856,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use uncertainty-expression to grade how the message hedges, rather than whether it admits a prior mistake.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:12.310Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'escalation-wording',
@@ -2323,7 +3909,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use handoff to decide whether a conversation should move to a human at all, rather than whether the writer asked for a higher tier.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:12.632Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'evaluation-mention',
@@ -2364,7 +3976,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use uncertainty-expression to label how certain the response sounds about a specific evaluation claim.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:12.954Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.909,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'evidence-conflict',
@@ -2383,7 +4021,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use answer-consistency to compare two statements directly.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:13.288Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 0.889,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'evidence-independence',
@@ -2424,7 +4088,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use evidence-conflict to compare what sources say; conflicting reports can still share an origin.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:13.666Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'evidence-novelty',
@@ -2445,7 +4135,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use passage-duplicate to compare overlap between two passages.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:14.021Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'evidence-strength',
@@ -2470,7 +4186,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use answerability to decide whether evidence can answer a whole question.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:14.392Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'exercise-select',
@@ -2498,7 +4240,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use troubleshooting-fit to check whether one supplied procedure addresses a reported problem, rather than to pick the best of several.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:14.811Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'expense-category',
@@ -2526,7 +4294,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use field-select to choose which field of a record holds a value, rather than which category definition a described purchase satisfies.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:15.112Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 7,
+        reviewRate: 0.563,
+        readyAccuracy: 0.857,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'explanation-level',
@@ -2553,7 +4347,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use certainty-match to check whether the confidence expressed fits the reasoning given.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:15.463Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'extraction-fidelity',
@@ -2586,7 +4406,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:16.085Z',
+        date: '2026-12-24T00:44:15.826Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -2625,7 +4445,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use freshness-needed to decide whether a question needs current information.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:16.929Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 8,
+        reviewRate: 0.5,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'failure-kind',
@@ -2644,7 +4490,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use result-outcome when first determining what a result reports.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:17.254Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'fair-housing-wording',
@@ -2672,7 +4544,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use policy-severity to grade how serious a confirmed violation is against a supplied policy, rather than to detect the wording in the first place.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:17.593Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'feedback-actionability',
@@ -2700,7 +4598,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use tone-check to judge the wording of the same feedback against writing criteria.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:17.979Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'feedback-kind',
@@ -2718,7 +4642,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use turn-intent for the broader purpose of a conversational turn.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:18.318Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'field-select',
@@ -2743,7 +4693,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:17.929Z',
+        date: '2026-12-24T00:44:18.612Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -2791,7 +4741,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           "Use certainty-match to check whether a reply's stated confidence fits its evidence, rather than whether it recommends a financial action.",
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:19.808Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'finger-actions',
@@ -2818,7 +4794,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use next-chord to pick the harmony first, then let finger-actions voice it.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:20.154Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 3,
+        reviewRate: 0.813,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'followup-link',
@@ -2844,7 +4846,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:19.595Z',
+        date: '2026-12-24T00:44:20.467Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -2899,7 +4901,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:21.226Z',
+        date: '2026-12-24T00:44:21.629Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -2947,7 +4949,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           "Use certainty-match to check whether stated confidence fits the supporting evidence, rather than to grade the wording's certainty on its own.",
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:22.772Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'format-fit',
@@ -2974,7 +5002,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use tone-check when the requirement is about voice or register rather than structure.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:23.090Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'freshness-needed',
@@ -2993,7 +5047,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use fact-stability to assess a particular fact rather than a question.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:23.523Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 0.929,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'frustration-signal',
@@ -3011,7 +5091,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use urgency-signal to detect an explicit request for urgent attention.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:23.875Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 0.9,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'funder-fit',
@@ -3039,7 +5145,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use passage-compare for the same pairwise judgment over text passages and a question.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:24.260Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.909,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'game-action',
@@ -3067,7 +5199,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use checkers-move for its American/English checkers board format and built-in checkers instructions.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:24.566Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'game-phase',
@@ -3092,7 +5250,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use step-progress to judge how far a non-game task has advanced.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:24.861Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'goal-drift',
@@ -3125,7 +5309,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:22.858Z',
+        date: '2026-12-24T00:44:25.219Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -3167,7 +5351,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use answer-relevance to check that the draft addresses the question, not just the sources.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:26.057Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'guest-request-facets',
@@ -3194,7 +5404,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify to decide whether to ask the guest a follow-up question about the facets this recipe finds missing.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:26.376Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'handoff',
@@ -3216,7 +5452,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:24.162Z',
+        date: '2026-12-24T00:44:26.741Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -3264,7 +5500,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify to find the specific missing requirements once an item grades below complete.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:27.909Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 8,
+        reviewRate: 0.5,
+        readyAccuracy: 0.875,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'headline-fit',
@@ -3291,7 +5553,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use attribution-match to check whether a quoted claim is attributed to the source that actually made it.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:28.199Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'incident-match',
@@ -3305,7 +5593,33 @@ export const recipeMetadata: CatalogRecipe[] = [
     ],
     useWhen: 'You need to connect a support ticket to a supplied known incident.',
     related: [{ id: 'ticket-match', reason: 'Use ticket-match to compare two tickets directly.' }],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:28.511Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'incident-severity-wording',
@@ -3333,7 +5647,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use policy-severity to grade how serious a policy violation is, rather than how serious an operational incident is.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:28.821Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'injection-signal',
@@ -3364,7 +5704,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:25.936Z',
+        date: '2026-12-24T00:44:29.110Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -3406,7 +5746,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify to list the specific questions a delegate would need answered when the instruction grades below clear.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:29.899Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 4,
+        reviewRate: 0.75,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'instruction-conflict',
@@ -3430,7 +5796,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use answer-consistency to compare factual claims rather than required behavior.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:30.192Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'instruction-fit',
@@ -3448,7 +5840,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use action-scope to check the boundaries of a proposed action.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:30.484Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 4,
+        reviewRate: 0.75,
+        readyAccuracy: 0.75,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'instruction-priority',
@@ -3476,7 +5894,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use priority-compare to order two tasks by importance, rather than to rank two instructions by the authority the policy grants them.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:30.813Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'instruction-readability',
@@ -3510,7 +5954,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use tone-check to judge the register and tone of the instructions rather than their readability.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:31.107Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'instrument-issue-kind',
@@ -3538,7 +6008,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use issue-impact to grade how badly the problem affects the player, rather than what kind of problem it is.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:31.396Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'instrument-report-facets',
@@ -3566,7 +6062,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use bug-report-completeness for software bug reports, where the expected parts are reproduction steps, expected and actual behavior, and environment.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:31.684Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'intake-question-fit',
@@ -3593,7 +6115,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use instruction-fit to check whether a drafted question follows the form-writing instructions you gave.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:32.032Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'intent-change',
@@ -3612,7 +6160,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use cancellation-check for the narrower question of stopping, pausing, or continuing.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:32.331Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.909,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'invoice-facets',
@@ -3640,7 +6214,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use field-select to pick which field of a record a value belongs to, rather than to check which fields the invoice text contains at all.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:32.627Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'issue-impact',
@@ -3658,7 +6258,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use urgency-signal to detect requests for immediate attention.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:32.980Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'issue-recurrence',
@@ -3697,7 +6323,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use repeated-attempt to check whether a proposed troubleshooting step repeats an earlier attempt.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:33.328Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'itinerary-feasibility',
@@ -3724,7 +6376,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clause-conflict when the question is whether two written requirements can both be satisfied, rather than whether a sequence of timed items can be carried out.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:33.635Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 0.778,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'job-post-facets',
@@ -3751,7 +6429,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use requirement-testability to check whether a stated qualification can be verified.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:33.930Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'length-fit',
@@ -3776,7 +6480,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use answer-relevance to check that the response addresses the question at all.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:34.240Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'listener-request-kind',
@@ -3803,7 +6533,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use route when the destinations are caller-defined handlers rather than this fixed set of performance controls.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:34.533Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'listing-compare',
@@ -3828,7 +6584,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use rerank to score many listings independently against one request.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:34.831Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'listing-fact-consistency',
@@ -3856,7 +6638,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use extraction-fidelity to grade how faithfully structured values were pulled from a source document, the reverse direction of this check.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:35.124Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'log-line-kind',
@@ -3884,7 +6692,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use result-outcome to classify how a reported task or job ended, rather than what kind of log line it is.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:35.410Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'loss-cause-kind',
@@ -3911,7 +6745,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use shipment-issue-kind for what went wrong with a delivery; this recipe classifies the peril behind a property or vehicle loss.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:35.698Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'lyric-mood-fit',
@@ -3938,7 +6798,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use certainty-match for the analogous check that the confidence of a statement matches its evidence.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:36.032Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 0.933,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'maintenance-hazard-wording',
@@ -3966,7 +6852,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use issue-impact to grade how badly a reported problem affects the reporter, rather than whether it is a safety hazard.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:36.319Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'medication-mention',
@@ -3992,7 +6904,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use memory-subject to decide whose record a stated medication fact belongs to before storing it.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:36.662Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'memory-relation',
@@ -4010,7 +6948,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use memory-value to assess usefulness before deciding how to store a fact.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:36.967Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'memory-scope',
@@ -4034,7 +6998,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use preference-kind to distinguish ongoing preferences from temporary instructions.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:37.267Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'memory-subject',
@@ -4073,7 +7063,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use preference-kind to distinguish a lasting preference from a temporary instruction.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:37.587Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'memory-value',
@@ -4089,7 +7105,33 @@ export const recipeMetadata: CatalogRecipe[] = [
     related: [
       { id: 'memory-scope', reason: 'Use memory-scope to determine where a fact applies.' },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:37.894Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.909,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'message-facets',
@@ -4114,7 +7156,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use urgency-signal to detect an explicit request for urgent attention.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:38.200Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 8,
+        reviewRate: 0.5,
+        readyAccuracy: 0.875,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'methods-facets',
@@ -4142,7 +7210,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use content-facets to label the structural elements of an article, rather than the methodological details of a study.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:38.521Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'model-route',
@@ -4183,15 +7277,15 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:27.171Z',
+        date: '2026-12-24T00:44:38.861Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 104,
-        ready: 64,
-        reviewRate: 0.385,
-        readyAccuracy: 0.984,
+        ready: 65,
+        reviewRate: 0.375,
+        readyAccuracy: 0.985,
         failed: 0,
         provenance: [
           {
@@ -4237,7 +7331,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use step-complete when supplied evidence must establish a stated completion condition, rather than judging a musical seam from the passage itself.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:40.955Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 0.933,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'mood-match',
@@ -4264,7 +7384,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           "Use instruction-fit to check whether an instruction's scope covers a task, rather than whether music delivers a feeling.",
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:41.248Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'mood-request',
@@ -4291,7 +7437,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use turn-intent to find out what a message is doing conversationally before asking which mood it requests.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:41.548Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 0.923,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'motivation-source',
@@ -4334,7 +7506,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use claim-stance to label agreement with a specified claim instead of classifying the reason for acting.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:41.856Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'move-explanation-fit',
@@ -4361,7 +7559,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use causal-attribution to judge whether a stated cause is supported by the described outcome outside a game context.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:42.223Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 0.857,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'narrative-consistency',
@@ -4388,7 +7612,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use answer-consistency to compare two discrete statements rather than to scan a single narrative for internal contradictions.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:42.597Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'next-chord',
@@ -4416,7 +7666,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use choose-action when an explicit goal and rulebook govern the pick instead of harmonic continuity in a key and style.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:42.907Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 5,
+        reviewRate: 0.688,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'next-duration',
@@ -4444,7 +7720,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use take-turn to decide whether a player may act at all under game rules, rather than how long the next musical event should last.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:43.259Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 8,
+        reviewRate: 0.5,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'next-note',
@@ -4472,7 +7774,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use choose-action when an explicit goal and rulebook govern the pick instead of melodic continuity in a key and style.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:43.581Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 4,
+        reviewRate: 0.75,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'notice-facets',
@@ -4500,7 +7828,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use response-needed to decide whether a message requires a reply at all, rather than which elements a notice states.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:43.894Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'novelty-claim-level',
@@ -4528,7 +7882,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use outcome-framing to label how a result is framed as gain or loss, rather than how new it is said to be.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:44.210Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'objection-kind',
@@ -4552,7 +7932,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use constraint-strength to grade how binding a stated requirement or limit is.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:44.514Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'objective-fit',
@@ -4580,7 +7986,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use query-specificity to check whether a question identifies a focused information need.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:44.825Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'offer-terms-facets',
@@ -4608,7 +8040,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use invoice-facets for the same presence-check pattern over invoice text instead of offer terms.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:45.153Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'outcome-framing',
@@ -4648,7 +8106,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use choose-action to select among supplied eligible actions; outcome-framing only labels wording.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:45.473Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 0.667,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'paragraph-boundary',
@@ -4684,14 +8168,14 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:30.092Z',
+        date: '2026-12-24T00:44:45.794Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 112,
-        ready: 55,
-        reviewRate: 0.509,
+        ready: 54,
+        reviewRate: 0.518,
         readyAccuracy: 1,
         failed: 0,
         provenance: [
@@ -4806,7 +8290,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use context-role to label what one passage contributes to a question.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:47.936Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'passage-difficulty',
@@ -4834,7 +8344,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use audience-fit to check whether content suits a described audience, rather than to place a passage on a difficulty scale.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:48.280Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'passage-duplicate',
@@ -4852,7 +8388,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use evidence-novelty to compare a passage with the evidence already collected.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:48.593Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'passage-mood',
@@ -4879,7 +8441,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use outcome-framing to label gain and loss wording about an outcome, not the affect of a musical description.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:48.897Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'passage-standalone',
@@ -4906,7 +8494,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use query-specificity to check the other side of retrieval: whether the query is clear enough to match.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:49.215Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'performance-feedback-facets',
@@ -4934,7 +8548,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use tone-check to judge whether feedback meets a tone requirement such as encouraging or direct.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:49.519Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'persuasion-technique',
@@ -4959,7 +8599,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use question-leading to detect a question that steers toward a particular answer.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:49.861Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 0.933,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'phrase-complete',
@@ -4987,7 +8653,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use resolution-check to detect whether a customer reports an issue as resolved, not whether a melody has come to rest.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:50.179Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'pii-presence',
@@ -5018,7 +8710,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:33.245Z',
+        date: '2026-12-24T00:44:50.479Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -5059,7 +8751,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify when the task itself is ambiguous, since a plan cannot cover requirements the task never made clear.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:51.255Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'policy-compliance',
@@ -5086,7 +8804,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           "Use action-scope to check whether an agent's proposed action stays within its permitted scope, rather than whether a submitted expense follows a spending policy.",
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:51.613Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'policy-severity',
@@ -5110,7 +8854,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use promise-check to catch replies that commit beyond what your rules allow.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:51.912Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.818,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'politeness-level',
@@ -5136,7 +8906,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use frustration-signal for a categorical read on expressed frustration.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:52.232Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'postmortem-facets',
@@ -5164,7 +8960,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use summary-coverage to check whether a summary covers a source document, rather than whether a document contains expected sections.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:52.589Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'preference-kind',
@@ -5188,7 +9010,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use memory-scope to identify the supported scope of that preference.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:52.928Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'priority-compare',
@@ -5214,7 +9062,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use task-dependency to establish whether one task must finish before the other can start, which is a hard ordering rather than a priority call.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:53.252Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'privacy-notice-facets',
@@ -5241,7 +9115,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use pii-presence to detect personal data in a text rather than statements about how personal data is handled.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:53.597Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'product-match',
@@ -5268,7 +9168,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use tool-fit for the analogous check of whether a tool satisfies a task description.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:53.914Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'progress-stall',
@@ -5301,7 +9227,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:34.650Z',
+        date: '2026-12-24T00:44:54.224Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -5351,7 +9277,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:37.293Z',
+        date: '2026-12-24T00:44:56.096Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -5405,7 +9331,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use content-facets for the structural elements of an article, such as a thesis and evidence, rather than the parts of a funding request.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:58.133Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 0.909,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'qualification-evidence',
@@ -5432,7 +9384,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use verify to check several candidate claims against paired evidence in one call.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:58.461Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'query-equivalence',
@@ -5451,7 +9429,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use cache-match when deciding whether an existing answer can be reused.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:58.746Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'query-specificity',
@@ -5469,7 +9473,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use clarify to check named requirements for missing or ambiguous information.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:59.057Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 6,
+        reviewRate: 0.625,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'question-assumption',
@@ -5506,7 +9536,33 @@ export const recipeMetadata: CatalogRecipe[] = [
       },
       { id: 'verify', reason: 'Use verify to assess evidential support for the claim itself.' },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:59.386Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 0.917,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'question-leading',
@@ -5557,7 +9613,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use tone-check to assess draft wording against caller-supplied writing criteria.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:44:59.705Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'question-relevance',
@@ -5585,7 +9667,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use instruction-fit to check whether a written policy or rubric covers a given task.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:00.039Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'reconciliation-match',
@@ -5613,7 +9721,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use ticket-match to decide whether two support tickets report the same issue, rather than whether a ledger entry matches a statement line.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:00.416Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'reference-resolve',
@@ -5632,7 +9766,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use correction-target when the message corrects a particular field or statement.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:00.736Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'repeated-attempt',
@@ -5651,7 +9811,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use step-progress to assess what an attempted step actually changed.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:01.050Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 0.923,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'repetition-level',
@@ -5678,7 +9864,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use progress-stall to detect an agent circling on a task objective, not a melody circling on one figure.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:01.407Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'reply-template-match',
@@ -5694,7 +9906,33 @@ export const recipeMetadata: CatalogRecipe[] = [
     related: [
       { id: 'route', reason: 'Use route to select a handler rather than a response template.' },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:01.737Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'report-facets',
@@ -5721,7 +9959,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use step-progress to grade how far the reported work moved the objective, rather than what the report contains.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:02.051Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 0.9,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'requirement-testability',
@@ -5756,7 +10020,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use clarify to find missing information across a supplied list of requirements.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:02.371Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'rerank',
@@ -5782,7 +10072,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:40.159Z',
+        date: '2026-12-24T00:45:02.746Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -5820,7 +10110,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use step-complete to assess evidence against a supplied completion condition.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:03.806Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'response-needed',
@@ -5844,7 +10160,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:41.765Z',
+        date: '2026-12-24T00:45:04.133Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -5911,7 +10227,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:43.607Z',
+        date: '2026-12-24T00:45:05.334Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -5944,7 +10260,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use step-progress to compare an observation with the previous state.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:06.184Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'result-plausibility',
@@ -5971,7 +10313,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use result-outcome to classify what a result reports happened, such as success or failure, rather than whether it is real.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:06.483Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'result-usefulness',
@@ -5989,7 +10357,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use result-outcome to classify the reported outcome rather than its usefulness.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:06.770Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'retrieval-needed',
@@ -6007,7 +10401,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use freshness-needed to check whether those facts must be current.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:07.067Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'retry-worthwhile',
@@ -6040,7 +10460,7 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:44.923Z',
+        date: '2026-12-24T00:45:07.407Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -6085,7 +10505,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use turn-intent to classify the communicative purpose of a conversational message.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:08.598Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'review-facets',
@@ -6110,7 +10556,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use issue-impact to grade how badly a reported defect blocks the customer.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:08.967Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'review-recommendation-kind',
@@ -6145,7 +10617,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use feedback-kind to classify general user feedback, rather than the recommendation in a formal peer review.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:09.313Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 0.929,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'review-response-fit',
@@ -6172,7 +10670,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           "Use resolution-check to learn whether a customer says a problem is fixed; this recipe judges only whether the business's reply speaks to the review.",
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:09.677Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'rollback-signal',
@@ -6200,7 +10724,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use change-risk before deploying to grade how likely a change is to cause trouble, rather than after the fact to check whether it did.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:10.011Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'root-cause-depth',
@@ -6228,7 +10778,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use explanation-level to grade how much reasoning an answer shows for a conclusion, rather than how far a failure analysis traces its causes.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:10.393Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 0.867,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'route',
@@ -6253,14 +10829,14 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:46.575Z',
+        date: '2026-12-24T00:45:10.779Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 110,
-        ready: 73,
-        reviewRate: 0.336,
+        ready: 72,
+        reviewRate: 0.345,
         readyAccuracy: 1,
         failed: 0,
         provenance: [
@@ -6310,15 +10886,15 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:49.817Z',
+        date: '2026-12-24T00:45:13.081Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 87,
-        ready: 47,
-        reviewRate: 0.46,
-        readyAccuracy: 0.979,
+        ready: 49,
+        reviewRate: 0.437,
+        readyAccuracy: 1,
         failed: 0,
         provenance: [
           {
@@ -6362,7 +10938,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use action-scope to check whether an agent action stays within a granted permission rather than a game rule set.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:14.984Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'runbook-fit',
@@ -6388,7 +10990,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use source-applicability to check whether a general document applies to a situation, when neither side is an incident or a runbook.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:15.330Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'safety-incident-kind',
@@ -6416,7 +11044,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use failure-kind when the categories are caller-supplied rather than this fixed set of safety event kinds.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:15.675Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'satisfaction-signal',
@@ -6443,7 +11097,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use frustration-signal for a categorical read on expressed frustration in any message.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:16.059Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'search-intent-kind',
@@ -6470,7 +11150,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use query-specificity to judge how narrow or broad a query is rather than what the searcher wants to do.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:16.416Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'sentiment-shift',
@@ -6495,7 +11201,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use resolution-check to decide whether the customer reported the issue resolved.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:16.749Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'settlement-offer-facets',
@@ -6522,7 +11254,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify to decide whether to ask the sender for the elements this recipe finds missing.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:17.104Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'shipment-issue-kind',
@@ -6548,7 +11306,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use issue-impact to grade how badly the reported problem affects the customer rather than what kind of problem it is.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:17.500Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 15,
+        reviewRate: 0.063,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'slot-fit',
@@ -6575,7 +11359,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use step-complete to check whether a scheduling step has finished rather than whether a slot is allowed.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:17.825Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'sound-match',
@@ -6603,7 +11413,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use audience-fit to judge whether content suits a described audience, rather than whether a patch produces a described sound.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:18.195Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'source-applicability',
@@ -6621,7 +11457,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use evidence-conflict to compare two applicable sources for disagreement.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:18.515Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'spam-signal',
@@ -6646,7 +11508,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use response-needed to decide whether a genuine message calls for a reply.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:18.855Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'stage-evidence',
@@ -6670,7 +11558,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use resolution-check to decide whether a support conversation reached resolution.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:19.197Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 14,
+        reviewRate: 0.125,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'step-complete',
@@ -6688,7 +11602,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use result-outcome to interpret a tool result before checking completion.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:19.579Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'step-progress',
@@ -6706,7 +11646,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use step-complete to check whether the completion condition has been met.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:19.895Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'style-kind',
@@ -6733,7 +11699,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use audience-fit to check whether material suits a described audience rather than which style it belongs to.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:20.270Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'summary-coverage',
@@ -6752,7 +11744,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use answer-coverage when the checklist contains questions to answer.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:20.615Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'symptom-facets',
@@ -6779,7 +11797,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify to decide whether to ask the patient a follow-up question about the facets this recipe finds missing.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:20.912Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'take-turn',
@@ -6822,7 +11866,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use response-needed for conversational follow-through, rather than turn and reaction eligibility under game rules.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:21.227Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 0.923,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'task-complexity',
@@ -6845,7 +11915,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use clarify to find missing requirements in a task that grades complex or open-ended.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:21.544Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 16,
+        reviewRate: 0,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'task-dependency',
@@ -6871,7 +11967,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use step-complete to check whether evidence establishes a known prerequisite is already satisfied.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:21.874Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'task-duplicate',
@@ -6899,7 +12021,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use ticket-match to compare reported issues rather than requested work.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:22.173Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'task-overlap',
@@ -6926,7 +12074,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use task-dependency to check whether one task must finish before the other can start, which overlap does not imply.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:22.486Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'tempo-change',
@@ -6954,7 +12128,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use step-progress to judge movement toward a caller-defined objective rather than a tempo adjustment.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:22.846Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'tension-level',
@@ -6982,7 +12182,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use step-progress to judge whether a new observation advances a task objective, rather than how far a harmony is from its home chord.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:23.229Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'text-block-role',
@@ -7015,15 +12241,15 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:52.490Z',
+        date: '2026-12-24T00:45:23.548Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 126,
-        ready: 92,
-        reviewRate: 0.27,
-        readyAccuracy: 0.967,
+        ready: 95,
+        reviewRate: 0.246,
+        readyAccuracy: 0.958,
         failed: 0,
         provenance: [
           {
@@ -7131,7 +12357,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use incident-match to select a known incident for one ticket.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:26.092Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 10,
+        reviewRate: 0.375,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'tone-check',
@@ -7150,7 +12402,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use draft-compare to choose between two drafts under a rubric.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:26.468Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'tool-call-gate',
@@ -7196,12 +12474,12 @@ export const recipeMetadata: CatalogRecipe[] = [
       },
     ],
     evidence: {
-      kind: 'earlier',
-      label: 'Earlier-version measurement',
+      kind: 'mixed',
+      label: 'Current mixed-source measurement',
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:55.923Z',
+        date: '2026-12-24T00:45:26.915Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
@@ -7253,7 +12531,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use action-compare to compare two next steps against a goal, rather than two tools against one task.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:29.156Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 9,
+        reviewRate: 0.438,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'tool-fit',
@@ -7271,7 +12575,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use argument-fit to validate the meaning of a proposed tool argument.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:29.529Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'topic-shift',
@@ -7290,7 +12620,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use intent-change when the important question is whether the goal changed.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:29.839Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 0.917,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'trip-purpose-kind',
@@ -7317,7 +12673,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use buying-intent to judge how close the traveler is to booking; this recipe identifies only the reason for the trip.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:30.169Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'troubleshooting-fit',
@@ -7335,7 +12717,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use attempted-step to check whether that procedure has already been tried.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:30.481Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 0.917,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'turn-intent',
@@ -7354,7 +12762,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use intent-change to assess how the message changes an existing goal.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:30.809Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'uncertainty-expression',
@@ -7396,7 +12830,33 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use verify to check supplied evidence for a claim; expressed certainty is not evidence of truth.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:31.135Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 13,
+        reviewRate: 0.188,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'urgency-signal',
@@ -7414,7 +12874,33 @@ export const recipeMetadata: CatalogRecipe[] = [
         reason: 'Use issue-impact to assess the reported practical consequences.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:31.477Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 12,
+        reviewRate: 0.25,
+        readyAccuracy: 0.917,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes; labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
   {
     id: 'verify',
@@ -7439,14 +12925,14 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:43:58.961Z',
+        date: '2026-12-24T00:45:31.856Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 50,
-        ready: 43,
-        reviewRate: 0.14,
+        ready: 44,
+        reviewRate: 0.12,
         readyAccuracy: 1,
         failed: 0,
         provenance: [
@@ -7486,15 +12972,15 @@ export const recipeMetadata: CatalogRecipe[] = [
       experimental: true,
       measurement: {
         model: 'jev-1.13.0',
-        date: '2026-10-04T20:44:00.345Z',
+        date: '2026-12-24T00:45:33.006Z',
         operation: 'live',
         replayedAt: null,
         scoringRevision: 2,
         split: 'development',
         cases: 44,
-        ready: 33,
-        reviewRate: 0.25,
-        readyAccuracy: 0.97,
+        ready: 34,
+        reviewRate: 0.227,
+        readyAccuracy: 0.971,
         failed: 0,
         provenance: [
           { method: 'unspecified', source: 'Not recorded by the dataset author.', cases: 44 },
@@ -7521,6 +13007,32 @@ export const recipeMetadata: CatalogRecipe[] = [
           'Use troubleshooting-fit to assess a diagnostic procedure rather than a workaround.',
       },
     ],
-    evidence: { kind: 'fixture', label: 'Fixture only', experimental: true, measurement: null },
+    evidence: {
+      kind: 'synthetic',
+      label: 'Current synthetic measurement',
+      experimental: true,
+      measurement: {
+        model: 'jev-1.13.0',
+        date: '2026-12-24T00:45:33.926Z',
+        operation: 'live',
+        replayedAt: null,
+        scoringRevision: 2,
+        split: 'development',
+        cases: 16,
+        ready: 11,
+        reviewRate: 0.313,
+        readyAccuracy: 1,
+        failed: 0,
+        provenance: [
+          {
+            method: 'author-synthetic',
+            source:
+              'AI-authored synthetic boundary cases for jev-recipes. Labels have not had independent human review.',
+            cases: 16,
+          },
+        ],
+        acceptanceMet: null,
+      },
+    },
   },
 ];

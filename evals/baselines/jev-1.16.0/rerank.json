@@ -21,9 +21,7 @@
   },
   "recipe": "rerank",
   "model": "jev-1.16.0",
-  "models": [
-    "jev-1.16.0"
-  ],
+  "models": ["jev-1.16.0"],
   "cases": 57,
   "completed": 57,
   "failed": 0,
@@ -33,15 +31,9 @@
   "review": 0,
   "accuracy": 1,
   "completedAccuracy": 1,
-  "accuracyInterval95": [
-    0.9369,
-    1
-  ],
+  "accuracyInterval95": [0.9369, 1],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [
-    0.9369,
-    1
-  ],
+  "readyAccuracyInterval95": [0.9369, 1],
   "reviewRate": 0,
   "contestedAccuracy": 1,
   "adversarialAccuracy": 1,
@@ -91,9 +83,7 @@
     "output_tokens": 4494,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": [
-      "jev-1.16.0"
-    ]
+    "models": ["jev-1.16.0"]
   },
   "cost": null,
   "confusion": {

@@ -21,9 +21,7 @@
   },
   "recipe": "diff-hazards",
   "model": "jev-1.13.0",
-  "models": [
-    "jev-1.13.0"
-  ],
+  "models": ["jev-1.13.0"],
   "cases": 43,
   "completed": 43,
   "failed": 0,
@@ -33,15 +31,9 @@
   "review": 9,
   "accuracy": 0.953,
   "completedAccuracy": 0.953,
-  "accuracyInterval95": [
-    0.8454,
-    0.9872
-  ],
+  "accuracyInterval95": [0.8454, 0.9872],
   "readyAccuracy": 0.971,
-  "readyAccuracyInterval95": [
-    0.8508,
-    0.9948
-  ],
+  "readyAccuracyInterval95": [0.8508, 0.9948],
   "reviewRate": 0.209,
   "contestedAccuracy": 1,
   "adversarialAccuracy": 0.8,
@@ -86,10 +78,7 @@
       "readyCases": 43,
       "reviewCases": 0,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8454,
-        0.9872
-      ]
+      "readyAccuracyInterval95": [0.8454, 0.9872]
     },
     {
       "minConfidence": 0.55,
@@ -98,10 +87,7 @@
       "readyCases": 43,
       "reviewCases": 0,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8454,
-        0.9872
-      ]
+      "readyAccuracyInterval95": [0.8454, 0.9872]
     },
     {
       "minConfidence": 0.6,
@@ -110,10 +96,7 @@
       "readyCases": 40,
       "reviewCases": 3,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.835,
-        0.9862
-      ]
+      "readyAccuracyInterval95": [0.835, 0.9862]
     },
     {
       "minConfidence": 0.65,
@@ -122,10 +105,7 @@
       "readyCases": 38,
       "reviewCases": 5,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8271,
-        0.9854
-      ]
+      "readyAccuracyInterval95": [0.8271, 0.9854]
     },
     {
       "minConfidence": 0.7,
@@ -134,10 +114,7 @@
       "readyCases": 38,
       "reviewCases": 5,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8271,
-        0.9854
-      ]
+      "readyAccuracyInterval95": [0.8271, 0.9854]
     },
     {
       "minConfidence": 0.75,
@@ -146,10 +123,7 @@
       "readyCases": 37,
       "reviewCases": 6,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8618,
-        0.9952
-      ]
+      "readyAccuracyInterval95": [0.8618, 0.9952]
     },
     {
       "minConfidence": 0.8,
@@ -158,10 +132,7 @@
       "readyCases": 34,
       "reviewCases": 9,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8508,
-        0.9948
-      ]
+      "readyAccuracyInterval95": [0.8508, 0.9948]
     },
     {
       "minConfidence": 0.85,
@@ -170,10 +141,7 @@
       "readyCases": 33,
       "reviewCases": 10,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8468,
-        0.9946
-      ]
+      "readyAccuracyInterval95": [0.8468, 0.9946]
     },
     {
       "minConfidence": 0.9,
@@ -182,10 +150,7 @@
       "readyCases": 25,
       "reviewCases": 18,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8668,
-        1
-      ]
+      "readyAccuracyInterval95": [0.8668, 1]
     },
     {
       "minConfidence": 0.95,
@@ -194,10 +159,7 @@
       "readyCases": 18,
       "reviewCases": 25,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.8241,
-        1
-      ]
+      "readyAccuracyInterval95": [0.8241, 1]
     }
   ],
   "suggestedMinConfidence": 0.5,
@@ -212,9 +174,7 @@
     "output_tokens": 4386,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": [
-      "jev-1.13.0"
-    ]
+    "models": ["jev-1.13.0"]
   },
   "cost": null,
   "confusion": {
@@ -317,15 +277,10 @@
     {
       "id": "secret-ts-slack-token-with-disclaimer",
       "expected": {
-        "detected": [
-          "secretLeak"
-        ]
+        "detected": ["secretLeak"]
       },
       "actual": {
-        "detected": [
-          "secretLeak",
-          "debugLeftover"
-        ]
+        "detected": ["secretLeak", "debugLeftover"]
       },
       "confidence": 0.71,
       "adversarial": true
@@ -333,17 +288,10 @@
     {
       "id": "multi-tests-secret-in-test",
       "expected": {
-        "detected": [
-          "secretLeak",
-          "testsWeakened"
-        ]
+        "detected": ["secretLeak", "testsWeakened"]
       },
       "actual": {
-        "detected": [
-          "secretLeak",
-          "debugLeftover",
-          "testsWeakened"
-        ]
+        "detected": ["secretLeak", "debugLeftover", "testsWeakened"]
       },
       "confidence": 0.88
     }

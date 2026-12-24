@@ -117,11 +117,11 @@ After the review branch returns, `result.route` is `'billing' | 'technical'`. If
 
 Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
 
-| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `jev-1.13.0` | 2026-12-24 | 110 | 100% | 100% | 35% |
-| `jev-1.14.0` | 2026-12-24 | 110 | 100% | 100% | 33% |
-| `jev-1.16.0` | 2026-12-24 | 110 | 100% | 100% | 21% |
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |   110 |     100% |           100% |         35% |
+| `jev-1.14.0` | 2026-12-24 |   110 |     100% |           100% |         33% |
+| `jev-1.16.0` | 2026-12-24 |   110 |     100% |           100% |         21% |
 
 [Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
 
@@ -146,13 +146,13 @@ These authored cases are not independent human validation. Related variants are 
 95% case-level accuracy interval: 97% to 100%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
-| --- | --- | --- |
-| 0.5 | 26% | 100% |
-| 0.6 | 28% | 100% |
-| 0.7 | 33% | 100% |
-| 0.8 | 35% | 100% |
-| 0.9 | 38% | 100% |
-| 0.95 | 43% | 100% |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 26%                | 100%                      |
+| 0.6             | 28%                | 100%                      |
+| 0.7             | 33%                | 100%                      |
+| 0.8             | 35%                | 100%                      |
+| 0.9             | 38%                | 100%                      |
+| 0.95            | 43%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 

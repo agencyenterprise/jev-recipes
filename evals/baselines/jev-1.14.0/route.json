@@ -26,9 +26,7 @@
   },
   "recipe": "route",
   "model": "jev-1.14.0",
-  "models": [
-    "jev-1.14.0"
-  ],
+  "models": ["jev-1.14.0"],
   "cases": 110,
   "completed": 110,
   "failed": 0,
@@ -38,15 +36,9 @@
   "review": 36,
   "accuracy": 1,
   "completedAccuracy": 1,
-  "accuracyInterval95": [
-    0.9663,
-    1
-  ],
+  "accuracyInterval95": [0.9663, 1],
   "readyAccuracy": 1,
-  "readyAccuracyInterval95": [
-    0.9507,
-    1
-  ],
+  "readyAccuracyInterval95": [0.9507, 1],
   "reviewRate": 0.327,
   "contestedAccuracy": 1,
   "adversarialAccuracy": 1,
@@ -91,10 +83,7 @@
       "readyCases": 84,
       "reviewCases": 26,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.9563,
-        1
-      ]
+      "readyAccuracyInterval95": [0.9563, 1]
     },
     {
       "minConfidence": 0.55,
@@ -103,10 +92,7 @@
       "readyCases": 84,
       "reviewCases": 26,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.9563,
-        1
-      ]
+      "readyAccuracyInterval95": [0.9563, 1]
     },
     {
       "minConfidence": 0.6,
@@ -115,10 +101,7 @@
       "readyCases": 81,
       "reviewCases": 29,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.9547,
-        1
-      ]
+      "readyAccuracyInterval95": [0.9547, 1]
     },
     {
       "minConfidence": 0.65,
@@ -127,10 +110,7 @@
       "readyCases": 77,
       "reviewCases": 33,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.9525,
-        1
-      ]
+      "readyAccuracyInterval95": [0.9525, 1]
     },
     {
       "minConfidence": 0.7,
@@ -139,10 +119,7 @@
       "readyCases": 76,
       "reviewCases": 34,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.9519,
-        1
-      ]
+      "readyAccuracyInterval95": [0.9519, 1]
     },
     {
       "minConfidence": 0.75,
@@ -151,10 +128,7 @@
       "readyCases": 75,
       "reviewCases": 35,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.9513,
-        1
-      ]
+      "readyAccuracyInterval95": [0.9513, 1]
     },
     {
       "minConfidence": 0.8,
@@ -163,10 +137,7 @@
       "readyCases": 74,
       "reviewCases": 36,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.9507,
-        1
-      ]
+      "readyAccuracyInterval95": [0.9507, 1]
     },
     {
       "minConfidence": 0.85,
@@ -175,10 +146,7 @@
       "readyCases": 73,
       "reviewCases": 37,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.95,
-        1
-      ]
+      "readyAccuracyInterval95": [0.95, 1]
     },
     {
       "minConfidence": 0.9,
@@ -187,10 +155,7 @@
       "readyCases": 66,
       "reviewCases": 44,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.945,
-        1
-      ]
+      "readyAccuracyInterval95": [0.945, 1]
     },
     {
       "minConfidence": 0.95,
@@ -199,10 +164,7 @@
       "readyCases": 58,
       "reviewCases": 52,
       "failedCases": 0,
-      "readyAccuracyInterval95": [
-        0.9379,
-        1
-      ]
+      "readyAccuracyInterval95": [0.9379, 1]
     }
   ],
   "suggestedMinConfidence": 0.5,
@@ -217,9 +179,7 @@
     "output_tokens": 5416,
     "unknownResponses": 0,
     "failedRequests": 0,
-    "models": [
-      "jev-1.14.0"
-    ]
+    "models": ["jev-1.14.0"]
   },
   "cost": null,
   "confusion": {

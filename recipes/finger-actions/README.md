@@ -156,11 +156,11 @@ An entry is `ready` when its `confidence` meets `minConfidence` and the verdict 
 
 Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
 
-| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `jev-1.13.0` | 2026-12-24 | 16 | 56% | 100% | 81% |
-| `jev-1.14.0` | 2026-12-24 | 16 | 63% | 100% | 94% |
-| `jev-1.16.0` | 2026-12-24 | 16 | 94% | 100% | 56% |
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      56% |           100% |         81% |
+| `jev-1.14.0` | 2026-12-24 |    16 |      63% |           100% |         94% |
+| `jev-1.16.0` | 2026-12-24 |    16 |      94% |           100% |         56% |
 
 [Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
 
@@ -187,13 +187,13 @@ These authored cases are not independent human validation. Related variants are 
 A case counts as correct only when every item in it is right. Across the 64 individual items, **75%** were judged correctly.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
-| --- | --- | --- |
-| 0.5 | 69% | 100% |
-| 0.6 | 75% | 100% |
-| 0.7 | 81% | 100% |
-| 0.8 | 81% | 100% |
-| 0.9 | 94% | 100% |
-| 0.95 | 94% | 100% |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 69%                | 100%                      |
+| 0.6             | 75%                | 100%                      |
+| 0.7             | 81%                | 100%                      |
+| 0.8             | 81%                | 100%                      |
+| 0.9             | 94%                | 100%                      |
+| 0.95            | 94%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.5.
 

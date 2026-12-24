@@ -102,11 +102,11 @@ The caller supplies ordered, retained text and owns native tags, extraction, off
 
 Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
 
-| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `jev-1.13.0` | 2026-12-24 | 126 | 83% | 96% | 25% |
-| `jev-1.14.0` | 2026-12-24 | 126 | 90% | 98% | 21% |
-| `jev-1.16.0` | 2026-12-24 | 126 | 98% | 100% | 11% |
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |   126 |      83% |            96% |         25% |
+| `jev-1.14.0` | 2026-12-24 |   126 |      90% |            98% |         21% |
+| `jev-1.16.0` | 2026-12-24 |   126 |      98% |           100% |         11% |
 
 [Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
 
@@ -131,13 +131,13 @@ These authored cases are not independent human validation. Related variants are 
 95% case-level accuracy interval: 76% to 89%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
-| --- | --- | --- |
-| 0.5 | 4% | 84% |
-| 0.6 | 10% | 88% |
-| 0.7 | 16% | 91% |
-| 0.8 | 25% | 96% |
-| 0.9 | 33% | 98% |
-| 0.95 | 43% | 100% |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 4%                 | 84%                       |
+| 0.6             | 10%                | 88%                       |
+| 0.7             | 16%                | 91%                       |
+| 0.8             | 25%                | 96%                       |
+| 0.9             | 33%                | 98%                       |
+| 0.95            | 43%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.8.
 

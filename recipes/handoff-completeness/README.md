@@ -85,11 +85,11 @@ A result is `ready` when `confidence` meets `minConfidence`. Otherwise it is `re
 
 Latest comparable run per model on the same labeled development cases. Ready accuracy counts only decisions that cleared the review policy. Verify these results on your own data.
 
-| Model | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `jev-1.13.0` | 2026-12-24 | 16 | 94% | 88% | 50% |
-| `jev-1.14.0` | 2026-12-24 | 16 | 88% | 100% | 69% |
-| `jev-1.16.0` | 2026-12-24 | 16 | 100% | 100% | 44% |
+| Model        | Date (UTC) | Cases | Accuracy | Ready accuracy | Review rate |
+| ------------ | ---------- | ----: | -------: | -------------: | ----------: |
+| `jev-1.13.0` | 2026-12-24 |    16 |      94% |            88% |         50% |
+| `jev-1.14.0` | 2026-12-24 |    16 |      88% |           100% |         69% |
+| `jev-1.16.0` | 2026-12-24 |    16 |     100% |           100% |         44% |
 
 [Compare runs](https://jev-recipes.com/typesafeai-benchmark/) · [How the benchmark works](../../site/benchmark-data/README.md)
 
@@ -114,13 +114,13 @@ These authored cases are not independent human validation. Related variants are 
 95% case-level accuracy interval: 72% to 99%.
 
 | `minConfidence` | Deferred to review | Accuracy of ready results |
-| --- | --- | --- |
-| 0.5 | 13% | 93% |
-| 0.6 | 19% | 92% |
-| 0.7 | 31% | 91% |
-| 0.8 | 50% | 88% |
-| 0.9 | 69% | 80% |
-| 0.95 | 94% | 100% |
+| --------------- | ------------------ | ------------------------- |
+| 0.5             | 13%                | 93%                       |
+| 0.6             | 19%                | 92%                       |
+| 0.7             | 31%                | 91%                       |
+| 0.8             | 50%                | 88%                       |
+| 0.9             | 69%                | 80%                       |
+| 0.95            | 94%                | 100%                      |
 
 The lowest threshold reaching 95% accuracy on ready results is 0.95.
 
