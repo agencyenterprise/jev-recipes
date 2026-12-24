@@ -37,7 +37,8 @@ export async function readPageDates(root) {
   function record(name, content, matchesLegacy) {
     const prior = previous[name];
     const hash = `v2:${digest(content)}`;
-    const unchanged = prior?.hash === hash || (isLegacyHash(prior?.hash) && matchesLegacy(prior.hash));
+    const unchanged =
+      prior?.hash === hash || (isLegacyHash(prior?.hash) && matchesLegacy(prior.hash));
     pages.set(name, { hash, updatedAt: unchanged ? prior.updatedAt : today });
   }
 

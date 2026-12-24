@@ -29,7 +29,8 @@ function preserveUnchangedSections(previous, generated) {
 
 const markdown = new Marked({
   walkTokens(token) {
-    if (token.type === 'text' && !token.escaped) token.text = token.text.replace(/[ \t\r\n]+/g, ' ');
+    if (token.type === 'text' && !token.escaped)
+      token.text = token.text.replace(/[ \t\r\n]+/g, ' ');
     if (token.type !== 'code') return;
     if (token.lang === 'json') token.text = jsonContent(token.text);
     if (['ts', 'js', 'typescript', 'javascript'].includes(token.lang))

@@ -41,7 +41,11 @@ test('schema counts distinguish inputs, results and removed files', () => {
   summary.recordChange(path + 'one.json', before, before.replace('string', 'number'));
   summary.recordChange(path + 'two.json', '', before);
   summary.recordChange(path + 'three.json', '', null);
-  assert.deepEqual(summary.lines(), ['2 input schemas', '1 result schema', '1 removed schema file']);
+  assert.deepEqual(summary.lines(), [
+    '2 input schemas',
+    '1 result schema',
+    '1 removed schema file',
+  ]);
 });
 
 test('page checksum migrations are separate from changes to page dates', () => {
